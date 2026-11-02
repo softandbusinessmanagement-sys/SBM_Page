@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SBM TECH | Software & Business Management Technologies</title>
+<meta name="description" content="Desarrollo de sistemas SaaS, software a medida, landing pages y automatización con IA. SBM TECH - Huancayo, Perú." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ========== RESET & BASE ========== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a1a;
+    color: #e8e8f0;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* Fondo animado tipo malla/partículas */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.15), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(138, 43, 226, 0.18), transparent 45%),
+      radial-gradient(circle at 50% 100%, rgba(0, 150, 255, 0.12), transparent 50%),
+      linear-gradient(135deg, #0a0a1a 0%, #12122a 50%, #0a0a1a 100%);
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(circle at 50% 30%, black, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at 50% 30%, black, transparent 80%);
+  }
+
+  /* ========== UTILIDADES ========== */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 100px 0; position: relative; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .section-subtitle { font-size: 1.05rem; color: #a0a0b8; max-width: 640px; margin-bottom: 60px; }
+  .accent { color: #00E5FF; }
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  }
+
+  /* ========== NAVBAR ========== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 0;
+    transition: all 0.3s ease;
+  }
+  header.scrolled {
+    background: rgba(10, 10, 26, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 0;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo { display: flex; flex-direction: column; text-decoration: none; }
+  .logo-main { font-weight: 800; font-size: 1.35rem; color: #fff; letter-spacing: -0.02em; }
+  .logo-main span { color: #00E5FF; }
+  .logo-sub { font-size: 0.65rem; color: #8888a0; letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 32px; align-items: center; list-style: none; }
+  .nav-links a { color: #c0c0d8; text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: #00E5FF; }
+  .nav-cta {
+    background: linear-gradient(135deg, #00E5FF, #0099ff);
+    color: #000 !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600 !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,229,255,0.35); }
+  .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
+
+  /* ========== HERO ========== */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 120px; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 100px;
+    background: rgba(0, 229, 255, 0.1);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    color: #00E5FF; font-size: 0.8rem; font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: #00E5FF; box-shadow: 0 0 10px #00E5FF;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #ffffff 0%, #b0b0d0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(135deg, #00E5FF, #0099ff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p { font-size: 1.1rem; color: #a0a0b8; max-width: 520px; margin-bottom: 36px; }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 12px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    border: none; cursor: pointer; transition: all 0.3s ease;
+  }
+  .btn-primary { background: linear-gradient(135deg, #00E5FF, #0099ff); color: #000; }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,229,255,0.4); }
+  .btn-ghost { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.15); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+
+  /* Tarjeta glass con preview de código */
+  .hero-visual { position: relative; }
+  .code-card {
+    padding: 24px; border-radius: 20px; position: relative; overflow: hidden;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform: translateY(0);} 50%{transform: translateY(-12px);} }
+  .code-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 40px;
+    background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .code-dots { display: flex; gap: 6px; position: absolute; top: 14px; left: 18px; z-index: 2; }
+  .code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #ff5f57; } .dot-yellow { background: #febc2e; } .dot-green { background: #28c840; }
+  .code-content { margin-top: 28px; font-family: 'Courier New', monospace; font-size: 0.82rem; line-height: 1.9; }
+  .code-line { display: block; }
+  .k { color: #ff79c6; } /* keyword */
+  .v { color: #50fa7b; } /* value */
+  .s { color: #f1fa8c; } /* string */
+  .c { color: #6272a4; } /* comment */
+  .p { color: #8be9fd; } /* property */
+  .blink { animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ========== SERVICIOS ========== */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .service-card {
+    padding: 32px 24px; border-radius: 20px;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0,229,255,0.35);
+    box-shadow: 0 16px 48px rgba(0,229,255,0.15);
+  }
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 20px;
+    background: linear-gradient(135deg, rgba(0,229,255,0.2), rgba(0,153,255,0.15));
+    border: 1px solid rgba(0,229,255,0.3);
+  }
+  .service-card h3 { font-size: 1.15rem; margin-bottom: 10px; font-weight: 700; }
+  .service-card p { font-size: 0.9rem; color: #a0a0b8; }
+
+  /* ========== PROYECTOS ========== */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+  .project-card {
+    padding: 28px; border-radius: 20px; display: flex; flex-direction: column;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0,229,255,0.35);
+    box-shadow: 0 16px 48px rgba(0,229,255,0.18);
+  }
+  .project-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 100px;
+    background: rgba(0,229,255,0.12); color: #00E5FF;
+    border: 1px solid rgba(0,229,255,0.3);
+    margin-bottom: 16px; width: fit-content; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .project-card h3 { font-size: 1.25rem; margin-bottom: 12px; font-weight: 700; }
+  .project-card p { font-size: 0.9rem; color: #a0a0b8; margin-bottom: 20px; flex-grow: 1; }
+  .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tech-tag {
+    font-size: 0.72rem; padding: 4px 10px; border-radius: 6px;
+    background: rgba(255,255,255,0.06); color: #c0c0d8;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .project-link {
+    color: #00E5FF; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 12px; }
+
+  /* ========== SOBRE MÍ ========== */
+  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 60px; align-items: center; }
+  .about-avatar {
+    width: 100%; aspect-ratio: 1; border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; font-weight: 800;
+    background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(138,43,226,0.15));
+    border: 1px solid rgba(0,229,255,0.25);
+    color: #00E5FF;
+    max-width: 340px;
+  }
+  .about-content h2 { margin-bottom: 20px; }
+  .about-content p { color: #a0a0b8; margin-bottom: 16px; font-size: 1rem; }
+  .about-content strong { color: #fff; }
+  .about-list { list-style: none; margin: 24px 0; }
+  .about-list li { padding: 8px 0 8px 28px; position: relative; color: #c0c0d8; font-size: 0.95rem; }
+  .about-list li::before { content: '▹'; position: absolute; left: 0; color: #00E5FF; font-weight: 700; }
+  .about-links { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
+  /* ========== CONTACTO ========== */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
+  .contact-info h2 { margin-bottom: 20px; }
+  .contact-info p { color: #a0a0b8; margin-bottom: 32px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .contact-item-label { font-size: 0.78rem; color: #8888a0; text-transform: uppercase; letter-spacing: 0.05em; }
+  .contact-item-value { color: #fff; font-weight: 500; text-decoration: none; word-break: break-word; }
+  .contact-item-value:hover { color: #00E5FF; }
+
+  .contact-form { padding: 36px; border-radius: 24px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 8px; color: #c0c0d8; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 14px 16px; border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #fff; font-family: inherit; font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    outline: none; border-color: #00E5FF; background: rgba(0,229,255,0.05);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: #666680; }
+  .btn-submit { width: 100%; justify-content: center; }
+
+  /* ========== FOOTER ========== */
+  footer {
+    padding: 48px 0 32px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    background: rgba(5,5,15,0.6);
+    backdrop-filter: blur(10px);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+  .footer-brand .logo-main { margin-bottom: 8px; display: inline-block; }
+  .footer-brand p { font-size: 0.85rem; color: #8888a0; margin-top: 12px; max-width: 320px; }
+  .footer-col h4 { font-size: 0.9rem; margin-bottom: 14px; color: #fff; text-transform: uppercase; letter-spacing: 0.05em; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { color: #a0a0b8; text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-col a:hover { color: #00E5FF; }
+  .footer-bottom {
+    padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 0.8rem; color: #666680;
+  }
+
+  /* ========== WHATSAPP FLOAT ========== */
+  .whatsapp-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 99;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    transition: transform 0.2s; text-decoration: none;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  .whatsapp-float svg { width: 30px; height: 30px; fill: #fff; }
+
+  /* ========== ANIMACIONES SCROLL ========== */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding-top: 100px; min-height: auto; }
+    .hero-visual { order: -1; max-width: 400px; margin: 0 auto; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    section { padding: 70px 0; }
+  }
+  @media (max-width: 768px) {
+    .nav-links {
+      position: fixed; top: 70px; right: -100%; flex-direction: column;
+      background: rgba(10,10,26,0.95); backdrop-filter: blur(20px);
+      width: 80%; max-width: 300px; height: calc(100vh - 70px);
+      padding: 40px 24px; gap: 24px; align-items: flex-start;
+      transition: right 0.3s ease; border-left: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-links.open { right: 0; }
+    .menu-toggle { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header id="header">
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">
+        <span class="logo-main">SBM<span>TECH</span></span>
+        <span class="logo-sub">Software & Business Management Technologies</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto" class="nav-cta">Hablemos</a></li>
+      </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">Disponible para nuevos proyectos</div>
+        <h1>Transformamos ideas en <span class="accent">software</span> que impulsa tu negocio</h1>
+        <p>Desarrollo de sistemas SaaS, software a medida, landing pages y automatización con IA. Tecnología moderna, resultados reales.</p>
+        <div class="hero-buttons">
+          <a href="#proyectos" class="btn btn-primary">Ver proyectos →</a>
+          <a href="#contacto" class="btn btn-ghost">Contactar</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="code-card glass">
+          <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+          <div class="code-content">
+            <span class="code-line"><span class="k">const</span> <span class="p">sbmTech</span> = {</span>
+            <span class="code-line">&nbsp;&nbsp;<span class="p">name</span>: <span class="s">"SBM TECH"</span>,</span>
+            <span class="code-line">&nbsp;&nbsp;<span class="p">services</span>: [<span class="s">"SaaS"</span>, <span class="s">"Web"</span>, <span class="s">"IA"</span>],</span>
+            <span class="code-line">&nbsp;&nbsp;<span class="p">location</span>: <span class="s">"Huancayo, PE"</span>,</span>
+            <span class="code-line">&nbsp;&nbsp;<span class="p">ready</span>: <span class="v">true</span> <span class="c">// ✓</span></span>
+            <span class="code-line">};</span>
+            <span class="code-line"><span class="c">// Tu próximo proyecto aquí</span> <span class="blink">▊</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICIOS ========== -->
+<section id="servicios">
+  <div class="container">
+    <div class="reveal">
+      <h2 class="section-title">Servicios <span class="accent">especializados</span></h2>
+      <p class="section-subtitle">Soluciones de software diseñadas para escalar, automatizar y potenciar tu negocio.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card glass reveal">
+        <div class="service-icon">☁️</div>
+        <h3>Sistemas SaaS</h3>
+        <p>Plataformas escalables listas para la nube, con arquitectura moderna y multi-usuario.</p>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="service-icon">⚙️</div>
+        <h3>Software a Medida</h3>
+        <p>Soluciones personalizadas que se adaptan exactamente a tus procesos de negocio.</p>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="service-icon">🎯</div>
+        <h3>Landing Pages</h3>
+        <p>Páginas de aterrizaje optimizadas para conversión, con diseño premium y rendimiento.</p>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="service-icon">🤖</div>
+        <h3>Automatización con IA</h3>
+        <p>Integra inteligencia artificial en tus flujos de trabajo para ahorrar tiempo y costos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROYECTOS ========== -->
+<section id="proyectos">
+  <div class="container">
+    <div class="reveal">
+      <h2 class="section-title">Proyectos <span class="accent">destacados</span></h2>
+      <p class="section-subtitle">Una muestra del trabajo real: desde plataformas educativas hasta soluciones para negocios locales.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card glass reveal">
+        <span class="project-tag">Sistema Web · Educación</span>
+        <h3>GMSchool</h3>
+        <p>Plataforma de gestión académica para institución educativa. Digitalización completa de procesos administrativos y académicos.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Web</span>
+          <span class="tech-tag">Base de Datos</span>
+          <span class="tech-tag">Gestión Académica</span>
+        </div>
+        <a href="https://gmschool.pe/" target="_blank" rel="noopener" class="project-link">Visitar sitio →</a>
+      </div>
+
+      <div class="project-card glass reveal">
+        <span class="project-tag">Software a Medida · Negocio Local</span>
+        <h3>Sistema de Ventas – Taller Buendía</h3>
+        <p>Aplicación de escritorio para control de ventas, clientes, contratos e inventario. Digitalización de la operación diaria del negocio familiar.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Java Swing</span>
+          <span class="tech-tag">Access DB</span>
+          <span class="tech-tag">CRUD</span>
+        </div>
+      </div>
+
+      <div class="project-card glass reveal">
+        <span class="project-tag">Algoritmos · Estructuras de Datos</span>
+        <h3>Sistema de Inventario en C++</h3>
+        <p>Implementación de listas enlazadas para gestión de inventario con operaciones CRUD, búsqueda y ordenamiento eficiente.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">C++</span>
+          <span class="tech-tag">Listas Enlazadas</span>
+          <span class="tech-tag">Algoritmos</span>
+        </div>
+      </div>
+
+      <div class="project-card glass reveal">
+        <span class="project-tag">IoT · Automatización</span>
+        <h3>Incubadora Automatizada con Arduino</h3>
+        <p>Control de temperatura y humedad con sensor DHT11 para automatización de calefacción en incubación de precisión.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Arduino</span>
+          <span class="tech-tag">DHT11</span>
+          <span class="tech-tag">Automatización</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== SOBRE MÍ ========== -->
+<section id="sobre-mi">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-avatar reveal">JE</div>
+      <div class="about-content reveal">
+        <h2 class="section-title">Detrás de <span class="accent">SBM TECH</span></h2>
+        <p>Soy <strong>Joseph Eduardo Huatuco Buendia</strong>, estudiante de Ingeniería de Sistemas e Informática en la Universidad Continental. Fundador de SBM TECH, con experiencia en desarrollo Java, C++ y bases de datos SQL Server.</p>
+        <p>Combino el pensamiento analítico con la pasión por resolver problemas reales. Mi objetivo es aportar valor desde el primer día, aplicando las últimas tecnologías para crear soluciones robustas y escalables.</p>
+        <ul class="about-list">
+          <li>Desarrollo en Java, C++ y bases de datos SQL Server</li>
+          <li>Programación orientada a objetos y estructuras de datos</li>
+          <li>Automatización de procesos e integración con IA</li>
+          <li>Experiencia en proyectos académicos y reales</li>
+        </ul>
+        <div class="about-links">
+          <a href="https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn →</a>
+          <a href="https://www.instagram.com/softandbusinessmanagement" target="_blank" rel="noopener" class="btn btn-ghost">Instagram →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACTO ========== -->
+<section id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h2 class="section-title">¿Listo para <span class="accent">digitalizar</span> tu negocio?</h2>
+        <p>Cuéntame tu idea o necesidad. Te responderé en menos de 24 horas con una propuesta clara.</p>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <a href="mailto:sbm.tech.eirl@gmail.com" class="contact-item-value">sbm.tech.eirl@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-item-label">Teléfono / WhatsApp</div>
+            <a href="https://wa.me/51973012326" target="_blank" rel="noopener" class="contact-item-value">+51 973 012 326</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Ubicación</div>
+            <span class="contact-item-value">Huancayo, Junín, Perú</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form glass reveal" id="contactForm">
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-submit">Enviar mensaje →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-main">SBM<span>TECH</span></span>
+        <p>SOFTWARE Y BUSINESS MANAGEMENT TECHNOLOGIES<br><span style="font-size:0.75rem;">Antes: SOFT AND BUSINESS MANAGEMENT</span></p>
+        <p style="margin-top: 8px;">Desarrollo de software a medida, SaaS y automatización con IA desde Huancayo, Perú.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Sistemas SaaS</a></li>
+          <li><a href="#servicios">Software a Medida</a></li>
+          <li><a href="#servicios">Landing Pages</a></li>
+          <li><a href="#servicios">Automatización con IA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:sbm.tech.eirl@gmail.com">sbm.tech.eirl@gmail.com</a></li>
+          <li><a href="https://wa.me/51973012326" target="_blank" rel="noopener">+51 973 012 326</a></li>
+          <li><a href="https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/softandbusinessmanagement" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SBM TECH — SOFTWARE Y BUSINESS MANAGEMENT TECHNOLOGIES. Todos los derechos reservados.</span>
+      <span>Hecho en Huancayo, Perú 🇵🇪</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== WHATSAPP FLOAT ========== -->
+<a href="https://wa.me/51973012326?text=Hola%20SBM%20TECH%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+  // Header con scroll
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Menú móvil
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Formulario → abre el cliente de correo con los datos
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value;
+    const email = document.getElementById('email').value;
+    const mensaje = document.getElementById('mensaje').value;
+    const subject = encodeURIComponent(`Contacto desde web SBM TECH - ${nombre}`);
+    const body = encodeURIComponent(`Nombre: ${nombre}\nEmail: ${email}\n\nMensaje:\n${mensaje}`);
+    window.location.href = `mailto:sbm.tech.eirl@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
+
+</body>
+</html>
