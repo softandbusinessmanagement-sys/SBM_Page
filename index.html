@@ -54,12 +54,16 @@
                 <ul class="nav-links" id="navLinks">
                     <li><a href="#home" class="nav-link">Inicio</a></li>
                     <li><a href="#services" class="nav-link">Servicios</a></li>
-                    <li><a href="#projects" class="nav-link">Proyectos</a></li>
+                    <li><a href="#tools" class="nav-link">Herramientas</a></li>
+                    <li><a href="#projects" class="nav-link">Líneas Estratégicas</a></li>
                     <li><a href="#about" class="nav-link">Sobre Nosotros</a></li>
                     <li><a href="#contact" class="nav-link">Contacto</a></li>
                 </ul>
                 
                 <div class="nav-actions">
+                    <a href="#tools" class="btn btn-ghost btn-sm">
+                        <i class="fas fa-tools"></i> Herramientas
+                    </a>
                     <a href="#contact" class="btn btn-primary btn-sm">
                         <i class="fas fa-paper-plane"></i> Hablemos
                     </a>
@@ -265,6 +269,457 @@
     </section>
 
     <!-- About Section -->
+    <!-- SBM Tools Section - Catálogo de Herramientas -->
+    <section id="tools" class="tools-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag"><i class="fas fa-tools"></i> SBM Tools</span>
+                <h2 class="section-title">Catálogo de <span class="accent">Herramientas Digitales</span></h2>
+                <p class="section-description">
+                    Herramientas prácticas para resolver problemas cotidianos. Procesamiento local, sin necesidad de bases de datos propias. 
+                    <strong>Modelo de suscripción:</strong> Ingresos recurrentes desde S/ 4.90 mensuales.
+                </p>
+            </div>
+            
+            <div class="tools-filter">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="productividad">Productividad</button>
+                <button class="filter-btn" data-filter="documentos">Documentos</button>
+                <button class="filter-btn" data-filter="calculos">Cálculos</button>
+                <button class="filter-btn" data-filter="ia">Inteligencia Artificial</button>
+                <button class="filter-btn" data-filter="negocios">Negocios</button>
+            </div>
+            
+            <div class="tools-grid">
+                <!-- EXCELPRO - Prioridad 1 -->
+                <article class="tool-card glass-card reveal" data-category="productividad" data-priority="1">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #00E5FF, #00B8E6);">
+                            <i class="fas fa-file-excel"></i>
+                        </div>
+                        <div class="tool-badge">Prioridad Alta</div>
+                        <div class="tool-status available">Disponible</div>
+                    </div>
+                    <h3 class="tool-title">EXCELPRO</h3>
+                    <p class="tool-description">
+                        Suite de herramientas inteligentes para trabajar con archivos Excel y CSV sin instalar programas adicionales. 
+                        Procesamiento 100% en el navegador.
+                    </p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> Unir múltiples archivos Excel</li>
+                        <li><i class="fas fa-check"></i> Separar archivos por columnas</li>
+                        <li><i class="fas fa-check"></i> Eliminar registros duplicados</li>
+                        <li><i class="fas fa-check"></i> Comparar y limpiar información</li>
+                        <li><i class="fas fa-check"></i> Convertir Excel ↔ CSV</li>
+                    </ul>
+                    <div class="tool-pricing">
+                        <div class="pricing-plans">
+                            <div class="plan">
+                                <span class="plan-name">Gratis</span>
+                                <span class="plan-price">S/ 0</span>
+                                <span class="plan-features">5 operaciones/día</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Básico</span>
+                                <span class="plan-price">S/ 6.90</span>
+                                <span class="plan-period">/mes</span>
+                                <span class="plan-features">Operaciones ilimitadas</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Premium</span>
+                                <span class="plan-price">S/ 11.90</span>
+                                <span class="plan-period">/mes</span>
+                                <span class="plan-features">+ Funciones avanzadas</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="tools/excelpro/" class="btn btn-primary btn-sm">
+                            <i class="fas fa-rocket"></i> Ir a EXCELPRO
+                        </a>
+                        <a href="#contact" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-info-circle"></i> Más info
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- DOCUPRO - Prioridad 2 -->
+                <article class="tool-card glass-card reveal" data-category="documentos" data-priority="2">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #8A2BE2, #6A1BBE);">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="tool-badge">Prioridad Alta</div>
+                        <div class="tool-status available">Disponible</div>
+                    </div>
+                    <h3 class="tool-title">DOCUPRO</h3>
+                    <p class="tool-description">
+                        Generador inteligente de documentos empresariales. Crea cotizaciones, proformas, órdenes de servicio, contratos, cartas y certificados en minutos.
+                    </p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> Cotizaciones profesionales</li>
+                        <li><i class="fas fa-check"></i> Proformas detalladas</li>
+                        <li><i class="fas fa-check"></i> Órdenes de servicio</li>
+                        <li><i class="fas fa-check"></i> Contratos personalizables</li>
+                        <li><i class="fas fa-check"></i> Cartas y certificados</li>
+                    </ul>
+                    <div class="tool-pricing">
+                        <div class="pricing-plans">
+                            <div class="plan">
+                                <span class="plan-name">Gratis</span>
+                                <span class="plan-price">S/ 0</span>
+                                <span class="plan-features">3 documentos/mes</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Básico</span>
+                                <span class="plan-price">S/ 4.90</span>
+                                <span class="plan-period">/mes</span>
+                                <span class="plan-features">10 documentos/mes</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Profesional</span>
+                                <span class="plan-price">S/ 9.90</span>
+                                <span class="plan-period">/mes</span>
+                                <span class="plan-features">Ilimitados + plantillas premium</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="tools/docupro/" class="btn btn-primary btn-sm">
+                            <i class="fas fa-rocket"></i> Probar DOCUPRO
+                        </a>
+                        <a href="tools/docupro/README.md" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-book"></i> Documentación
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- PDFMASTER - Prioridad 3 -->
+                <article class="tool-card glass-card reveal" data-category="documentos" data-priority="3">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #FF5F57, #E04A42);">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="tool-badge">Prioridad Alta</div>
+                        <div class="tool-status available">Disponible</div>
+                    </div>
+                    <h3 class="tool-title">PDFMASTER</h3>
+                    <p class="tool-description">
+                        Plataforma profesional de gestión y edición de PDF. Unir, dividir, comprimir, convertir y proteger documentos sin instalar software.
+                    </p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> Unir y dividir PDF</li>
+                        <li><i class="fas fa-check"></i> Comprimir archivos</li>
+                        <li><i class="fas fa-check"></i> Convertir imágenes ↔ PDF</li>
+                        <li><i class="fas fa-check"></i> Añadir marcas de agua</li>
+                        <li><i class="fas fa-check"></i> Proteger con contraseña</li>
+                    </ul>
+                    <div class="tool-pricing">
+                        <div class="pricing-plans">
+                            <div class="plan">
+                                <span class="plan-name">Gratis</span>
+                                <span class="plan-price">S/ 0</span>
+                                <span class="plan-features">Operaciones limitadas</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Básico</span>
+                                <span class="plan-price">S/ 5.90</span>
+                                <span class="plan-period">/mes</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Premium</span>
+                                <span class="plan-price">S/ 9.90</span>
+                                <span class="plan-period">/mes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="tools/pdfmaster/" class="btn btn-primary btn-sm">
+                            <i class="fas fa-rocket"></i> Ir a PDFMASTER
+                        </a>
+                        <a href="#contact" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-info-circle"></i> Más info
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- COTIZAPRO - Prioridad 4 -->
+                <article class="tool-card glass-card reveal" data-category="negocios" data-priority="4">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #28C840, #1FA32F);">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="tool-badge">Prioridad Alta</div>
+                        <div class="tool-status available">Disponible</div>
+                    </div>
+                    <h3 class="tool-title">COTIZAPRO</h3>
+                    <p class="tool-description">
+                        Generador de cotizaciones y presupuestos profesionales. Crea documentos comerciales en minutos con tu identidad corporativa.
+                    </p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> Generador de cotizaciones</li>
+                        <li><i class="fas fa-check"></i> Catálogo de productos</li>
+                        <li><i class="fas fa-check"></i> Cálculo automático de impuestos</li>
+                        <li><i class="fas fa-check"></i> Plantillas corporativas</li>
+                        <li><i class="fas fa-check"></i> Exportación a PDF</li>
+                    </ul>
+                    <div class="tool-pricing">
+                        <div class="pricing-plans">
+                            <div class="plan">
+                                <span class="plan-name">Gratis</span>
+                                <span class="plan-price">S/ 0</span>
+                                <span class="plan-features">3 cotizaciones</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Básico</span>
+                                <span class="plan-price">S/ 7.90</span>
+                                <span class="plan-period">/mes</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Premium</span>
+                                <span class="plan-price">S/ 12.90</span>
+                                <span class="plan-period">/mes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="tools/cotizapro/" class="btn btn-primary btn-sm">
+                            <i class="fas fa-rocket"></i> Ir a COTIZAPRO
+                        </a>
+                        <a href="#contact" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-info-circle"></i> Más info
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- CALCULAPRO - Prioridad 5 -->
+                <article class="tool-card glass-card reveal" data-category="calculos" data-priority="5">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #FEBE2E, #E0A800);">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="tool-badge">Prioridad Media</div>
+                        <div class="tool-status coming">Próximamente</div>
+                    </div>
+                    <h3 class="tool-title">CALCULAPRO</h3>
+                    <p class="tool-description">
+                        Centro de calculadoras profesionales para el mercado peruano. IGV, márgenes, rentabilidad, costos y más.
+                    </p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> Calculadora de IGV</li>
+                        <li><i class="fas fa-check"></i> Cálculo de márgenes</li>
+                        <li><i class="fas fa-check"></i> Punto de equilibrio</li>
+                        <li><i class="fas fa-check"></i> Costos de proyectos</li>
+                        <li><i class="fas fa-check"></i> Presupuestos</li>
+                    </ul>
+                    <div class="tool-pricing">
+                        <div class="pricing-plans">
+                            <div class="plan">
+                                <span class="plan-name">Gratis</span>
+                                <span class="plan-price">S/ 0</span>
+                                <span class="plan-features">Calculadoras básicas</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Premium</span>
+                                <span class="plan-price">S/ 9.90</span>
+                                <span class="plan-period">/mes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="tools/calculapro/" class="btn btn-primary btn-sm">
+                            <i class="fas fa-rocket"></i> Ir a CALCULAPRO
+                        </a>
+                        <span class="btn btn-ghost btn-sm coming-soon">
+                            <i class="fas fa-clock"></i> Próximamente
+                        </span>
+                    </div>
+                </article>
+                
+                <!-- CONSTRUCALC - Prioridad 6 -->
+                <article class="tool-card glass-card reveal" data-category="calculos" data-priority="6">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #FF9F1C, #E68A00);">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <div class="tool-badge">Prioridad Media</div>
+                        <div class="tool-status coming">Próximamente</div>
+                    </div>
+                    <h3 class="tool-title">CONSTRUCALC</h3>
+                    <p class="tool-description">
+                        Herramientas para construcción y presupuestos de obra. Cálculo de materiales, concreto, ladrillos, pintura y más.
+                    </p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> Calculadora de concreto</li>
+                        <li><i class="fas fa-check"></i> Cálculo de ladrillos</li>
+                        <li><i class="fas fa-check"></i> Cemento y agregados</li>
+                        <li><i class="fas fa-check"></i> Pintura y cerámicos</li>
+                        <li><i class="fas fa-check"></i> Presupuestos básicos</li>
+                    </ul>
+                    <div class="tool-pricing">
+                        <div class="pricing-plans">
+                            <div class="plan">
+                                <span class="plan-name">Gratis</span>
+                                <span class="plan-price">S/ 0</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Premium</span>
+                                <span class="plan-price">S/ 14.90</span>
+                                <span class="plan-period">/mes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="tools/construcalc/" class="btn btn-primary btn-sm">
+                            <i class="fas fa-rocket"></i> Ir a CONSTRUCALC
+                        </a>
+                        <span class="btn btn-ghost btn-sm coming-soon">
+                            <i class="fas fa-clock"></i> Próximamente
+                        </span>
+                    </div>
+                </article>
+                
+                <!-- PROMPTIA - Prioridad 7 -->
+                <article class="tool-card glass-card reveal" data-category="ia" data-priority="7">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #00D4FF, #0099CC);">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="tool-badge">Prioridad Media</div>
+                        <div class="tool-status coming">Próximamente</div>
+                    </div>
+                    <h3 class="tool-title">PROMPTIA</h3>
+                    <p class="tool-description">
+                        Biblioteca y generador inteligente de prompts para IA. Optimiza tus instrucciones para ChatGPT, imágenes, programación y más.
+                    </p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> Generador de prompts</li>
+                        <li><i class="fas fa-check"></i> Para programación y marketing</li>
+                        <li><i class="fas fa-check"></i> Optimizador de instrucciones</li>
+                        <li><i class="fas fa-check"></i> Biblioteca especializada</li>
+                        <li><i class="fas fa-check"></i> Evaluador de calidad</li>
+                    </ul>
+                    <div class="tool-pricing">
+                        <div class="pricing-plans">
+                            <div class="plan">
+                                <span class="plan-name">Gratis</span>
+                                <span class="plan-price">S/ 0</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Premium</span>
+                                <span class="plan-price">S/ 9.90</span>
+                                <span class="plan-period">/mes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="tools/promptia/" class="btn btn-primary btn-sm">
+                            <i class="fas fa-rocket"></i> Ir a PROMPTIA
+                        </a>
+                        <span class="btn btn-ghost btn-sm coming-soon">
+                            <i class="fas fa-clock"></i> Próximamente
+                        </span>
+                    </div>
+                </article>
+                
+                <!-- MARKETINGAI - Prioridad 8 -->
+                <article class="tool-card glass-card reveal" data-category="ia" data-priority="8">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #8A2BE2, #6A1BBE);">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="tool-badge">Prioridad Media</div>
+                        <div class="tool-status coming">Próximamente</div>
+                    </div>
+                    <h3 class="tool-title">MARKETINGAI</h3>
+                    <p class="tool-description">
+                        Generador de publicidad y contenido comercial para redes sociales y canales de venta. Crea publicaciones, anuncios y promociones automáticamente.
+                    </p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> Publicaciones para Facebook</li>
+                        <li><i class="fas fa-check"></i> Contenido para Instagram</li>
+                        <li><i class="fas fa-check"></i> Descripciones de productos</li>
+                        <li><i class="fas fa-check"></i> Generador de hashtags</li>
+                        <li><i class="fas fa-check"></i> Calendario de contenido</li>
+                    </ul>
+                    <div class="tool-pricing">
+                        <div class="pricing-plans">
+                            <div class="plan">
+                                <span class="plan-name">Gratis</span>
+                                <span class="plan-price">S/ 0</span>
+                                <span class="plan-features">5 contenidos</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Premium</span>
+                                <span class="plan-price">S/ 19.90</span>
+                                <span class="plan-period">/mes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="tools/marketingai/" class="btn btn-primary btn-sm">
+                            <i class="fas fa-rocket"></i> Ir a MARKETINGAI
+                        </a>
+                        <span class="btn btn-ghost btn-sm coming-soon">
+                            <i class="fas fa-clock"></i> Próximamente
+                        </span>
+                    </div>
+                </article>
+                
+                <!-- QRBUSINESS - Prioridad 9 -->
+                <article class="tool-card glass-card reveal" data-category="negocios" data-priority="9">
+                    <div class="tool-header">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #000, #333);">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="tool-badge">Prioridad Baja</div>
+                        <div class="tool-status coming">Próximamente</div>
+                    </div>
+                    <h3 class="tool-title">QRBUSINESS</h3>
+                    <p class="tool-description">
+                        Generador profesional de códigos QR para empresas. Crea códigos para WhatsApp, páginas web, menús digitales, redes sociales y más.
+                    </p>
+                    <ul class="tool-features">
+                        <li><i class="fas fa-check"></i> QR para WhatsApp</li>
+                        <li><i class="fas fa-check"></i> QR para páginas web</li>
+                        <li><i class="fas fa-check"></i> QR para catálogos</li>
+                        <li><i class="fas fa-check"></i> QR para restaurantes</li>
+                        <li><i class="fas fa-check"></i> Códigos personalizados</li>
+                    </ul>
+                    <div class="tool-pricing">
+                        <div class="pricing-plans">
+                            <div class="plan">
+                                <span class="plan-name">Gratis</span>
+                                <span class="plan-price">S/ 0</span>
+                                <span class="plan-features">QR estáticos</span>
+                            </div>
+                            <div class="plan premium">
+                                <span class="plan-name">Premium</span>
+                                <span class="plan-price">S/ 9.90</span>
+                                <span class="plan-period">/mes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="tools/qrbusiness/" class="btn btn-primary btn-sm">
+                            <i class="fas fa-rocket"></i> Ir a QRBUSINESS
+                        </a>
+                        <span class="btn btn-ghost btn-sm coming-soon">
+                            <i class="fas fa-clock"></i> Próximamente
+                        </span>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="tools-cta text-center">
+                <p><strong>¿Buscas una herramienta específica que no está en la lista?</strong> Tenemos 200+ ideas adicionales. Contáctanos y podemos desarrollarla para ti.</p>
+                <a href="#contact" class="btn btn-primary btn-lg">
+                    <i class="fas fa-paper-plane"></i> Solicitar herramienta personalizada
+                </a>
+            </div>
+        </div>
+    </section>
+
     <section id="about" class="about-section">
         <div class="container">
             <div class="about-grid">
@@ -521,7 +976,8 @@
                     <h4 class="footer-col-title">Enlaces Rápidos</h4>
                     <ul class="footer-links">
                         <li><a href="#home">Inicio</a></li>
-                        <li><a href="#projects">Proyectos</a></li>
+                        <li><a href="#tools">Herramientas</a></li>
+                        <li><a href="#projects">Líneas Estratégicas</a></li>
                         <li><a href="#about">Sobre Nosotros</a></li>
                         <li><a href="#contact">Contacto</a></li>
                     </ul>

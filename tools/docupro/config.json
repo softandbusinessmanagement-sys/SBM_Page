@@ -1,0 +1,334 @@
+{
+  "name": "DOCUPRO",
+  "version": "1.0.0",
+  "description": "Generador Inteligente de Documentos Empresariales",
+  "author": "SBM TECH E.I.R.L.",
+  "license": "MIT",
+  "homepage": "https://www.sbmtech.pe/tools/docupro/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SBM-Tech/SBM_Tech/tree/main/tools/docupro"
+  },
+  
+  "tool": {
+    "id": 2,
+    "priority": 2,
+    "category": "documentos",
+    "status": "available",
+    "launch_date": "2024-10-15",
+    "last_update": "2024-10-15"
+  },
+  
+  "features": {
+    "document_types": [
+      {
+        "id": "cotizacion",
+        "name": "Cotización",
+        "description": "Generador de cotizaciones profesionales con cálculos automáticos",
+        "requires_premium": false,
+        "icon": "fa-file-invoice-dollar"
+      },
+      {
+        "id": "proforma",
+        "name": "Proforma",
+        "description": "Creación de proformas para clientes",
+        "requires_premium": false,
+        "icon": "fa-file-invoice"
+      },
+      {
+        "id": "orden-servicio",
+        "name": "Orden de Servicio",
+        "description": "Generador de órdenes de servicio detalladas",
+        "requires_premium": false,
+        "icon": "fa-clipboard-list"
+      },
+      {
+        "id": "contrato",
+        "name": "Contrato",
+        "description": "Generador de contratos con cláusulas personalizables",
+        "requires_premium": true,
+        "icon": "fa-file-contract"
+      },
+      {
+        "id": "carta",
+        "name": "Carta",
+        "description": "Generador de cartas formales y comerciales",
+        "requires_premium": true,
+        "icon": "fa-envelope-open-text"
+      },
+      {
+        "id": "certificado",
+        "name": "Certificado",
+        "description": "Generador de certificados profesionales",
+        "requires_premium": true,
+        "icon": "fa-certificate"
+      }
+    ],
+    
+    "templates": [
+      {
+        "id": "classica",
+        "name": "Clásica",
+        "description": "Diseño tradicional y profesional",
+        "category": "general"
+      },
+      {
+        "id": "moderna",
+        "name": "Moderna",
+        "description": "Estilo contemporáneo y elegante",
+        "category": "general"
+      },
+      {
+        "id": "ejecutiva",
+        "name": "Ejecutiva",
+        "description": "Para documentos de alto nivel",
+        "category": "premium",
+        "requires_premium": true
+      },
+      {
+        "id": "legal",
+        "name": "Legal",
+        "description": "Optimizada para contratos",
+        "category": "specialized"
+      },
+      {
+        "id": "formal",
+        "name": "Formal",
+        "description": "Para cartas oficiales",
+        "category": "specialized"
+      },
+      {
+        "id": "elegant",
+        "name": "Elegante",
+        "description": "Para certificados especiales",
+        "category": "specialized"
+      },
+      {
+        "id": "simple",
+        "name": "Simple",
+        "description": "Minimalista y directa",
+        "category": "general"
+      }
+    ],
+    
+    "export_formats": ["PDF"],
+    "local_storage": true,
+    "offline_capable": true
+  },
+  
+  "subscription": {
+    "model": "freemium",
+    "currency": "PEN",
+    "plans": {
+      "free": {
+        "name": "Gratis",
+        "price": 0,
+        "billing_cycle": "monthly",
+        "features": [
+          "3 documentos por mes",
+          "2 plantillas básicas",
+          "Tipos: Cotización, Proforma, Orden de Servicio",
+          "Generación de PDF",
+          "Sin marca de agua"
+        ],
+        "limitations": [
+          "Límite de documentos mensuales",
+          "Plantillas premium bloqueadas",
+          "Documentos premium bloqueados"
+        ]
+      },
+      "basic": {
+        "name": "Básico",
+        "price": 4.90,
+        "billing_cycle": "monthly",
+        "features": [
+          "10 documentos por mes",
+          "4 plantillas disponibles",
+          "Todos los tipos de documentos",
+          "Generación de PDF",
+          "Sin marca de agua",
+          "Soporte básico"
+        ]
+      },
+      "professional": {
+        "name": "Profesional",
+        "price": 9.90,
+        "billing_cycle": "monthly",
+        "features": [
+          "Documentos ilimitados",
+          "6 plantillas disponibles",
+          "Todos los tipos de documentos",
+          "Generación de PDF",
+          "Sin marca de agua",
+          "Soporte prioritario",
+          "Guardado de plantillas personalizadas"
+        ]
+      },
+      "enterprise": {
+        "name": "Empresarial",
+        "price": 19.90,
+        "billing_cycle": "monthly",
+        "features": [
+          "Documentos ilimitados",
+          "Todas las plantillas",
+          "Todos los tipos de documentos",
+          "Generación de PDF",
+          "Sin marca de agua",
+          "Soporte 24/7",
+          "Plantillas personalizadas ilimitadas",
+          "Integración con API"
+        ]
+      }
+    },
+    "annual_discount": 20,
+    "lifetime_option": "coming_soon"
+  },
+  
+  "dependencies": {
+    "libraries": [
+      {
+        "name": "jsPDF",
+        "version": "^2.5.1",
+        "purpose": "PDF generation",
+        "cdn": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+      },
+      {
+        "name": "Font Awesome",
+        "version": "^6.4.0",
+        "purpose": "Icons",
+        "cdn": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      },
+      {
+        "name": "Google Fonts - Inter",
+        "version": "latest",
+        "purpose": "Typography",
+        "cdn": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      }
+    ],
+    "optional": []
+  },
+  
+  "target_audience": [
+    "Emprendedores",
+    "Pequeñas y medianas empresas",
+    "Profesionales independientes",
+    "Contadores",
+    "Asesores comerciales",
+    "Consultores",
+    "Abogados",
+    "Arquitectos",
+    "Freelancers"
+  ],
+  
+  "use_cases": [
+    "Crear cotizaciones para clientes",
+    "Generar proformas comerciales",
+    "Elaborar órdenes de servicio",
+    "Redactar contratos básicos",
+    "Crear cartas formales",
+    "Emitir certificados",
+    "Documentación empresarial",
+    "Automatización de procesos documentales"
+  ],
+  
+  "keywords": [
+    "generador de documentos",
+    "cotizaciones",
+    "proformas",
+    "ordenes de servicio",
+    "contratos",
+    "cartas",
+    "certificados",
+    "PDF",
+    "empresarial",
+    "negocios",
+    "productividad",
+    "oficina",
+    "automatización"
+  ],
+  
+  "related_tools": [
+    {
+      "id": 1,
+      "name": "EXCELPRO",
+      "relation": "Complementario para manejo de datos"
+    },
+    {
+      "id": 3,
+      "name": "PDFMASTER",
+      "relation": "Complementario para gestión de PDF"
+    },
+    {
+      "id": 4,
+      "name": "COTIZAPRO",
+      "relation": "Alternativa especializada en cotizaciones"
+    }
+  ],
+  
+  "support": {
+    "email": "soporte@sbmtech.pe",
+    "phone": "+51 973 012 326",
+    "whatsapp": "+51 973 012 326",
+    "documentation": "https://github.com/SBM-Tech/SBM_Tech/blob/main/tools/docupro/README.md",
+    "response_time": {
+      "free": "24-48 horas",
+      "paid": "4-8 horas"
+    }
+  },
+  
+  "roadmap": {
+    "v1.0.0": {
+      "date": "2024-10-15",
+      "features": [
+        "MVP completo",
+        "6 tipos de documentos",
+        "7 plantillas",
+        "Generación de PDF",
+        "Sistema de planes"
+      ]
+    },
+    "v1.1.0": {
+      "date": "2024-11-01",
+      "features": [
+        "Exportación a Word",
+        "Guardado de documentos",
+        "Historial de documentos",
+        "Mejoras en UI/UX"
+      ]
+    },
+    "v1.2.0": {
+      "date": "2024-12-01",
+      "features": [
+        "Plantillas personalizadas",
+        "Integración con Google Drive",
+        "Firma digital básica",
+        "Sincronización entre dispositivos"
+      ]
+    },
+    "v2.0.0": {
+      "date": "2025-Q2",
+      "features": [
+        "Versión móvil",
+        "Integración con sistemas contables",
+        "API para desarrolladores",
+        "Automatización avanzada"
+      ]
+    }
+  },
+  
+  "statistics": {
+    "lines_of_code": 15000,
+    "file_size": "2MB",
+    "load_time": "< 1s",
+    "browser_support": [
+      "Chrome 90+",
+      "Firefox 88+",
+      "Edge 90+",
+      "Safari 14+",
+      "Opera 75+"
+    ],
+    "mobile_support": true
+  },
+  
+  "notes": "DOCUPRO es la segunda herramienta de la suite SBM Tools. Se enfoca en resolver la necesidad de generar documentos empresariales de manera rápida y profesional sin depender de software costoso. Utiliza tecnologías 100% cliente-side para garantizar la privacidad de los datos."
+}

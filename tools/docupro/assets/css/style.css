@@ -1,0 +1,771 @@
+/* ==========================================
+   DOCUPRO - Custom Styles
+   ========================================== */
+
+/* Override some base styles for DOCUPRO */
+:root {
+    --docupro-primary: #8A2BE2;
+    --docupro-secondary: #00E5FF;
+}
+
+.tool-hero .hero-section {
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.15), rgba(0, 229, 255, 0.15)),
+                linear-gradient(180deg, var(--bg-dark), var(--bg-darker));
+}
+
+/* Features Section - Same as EXCELPRO but with different colors */
+.features-section {
+    position: relative;
+    padding-top: 6rem;
+}
+
+.features-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.feature-category {
+    text-align: center;
+}
+
+.feature-category h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.feature-category h3 i {
+    color: var(--docupro-primary);
+}
+
+.category-tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.tool-card-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius);
+    transition: all var(--transition);
+}
+
+.tool-card-feature:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(138, 43, 226, 0.3);
+    transform: translateY(-4px);
+}
+
+.tool-icon-feature {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--border-radius);
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(106, 27, 190, 0.15));
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: var(--docupro-primary);
+}
+
+.tool-card-feature h4 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.tool-card-feature p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.tool-badge {
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    border-radius: 100px;
+    background: rgba(138, 43, 226, 0.2);
+    border: 1px solid rgba(138, 43, 226, 0.4);
+    color: var(--docupro-primary);
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tool-badge.premium {
+    background: rgba(254, 188, 46, 0.2);
+    border-color: rgba(254, 188, 46, 0.4);
+    color: var(--warning);
+}
+
+/* Templates Section */
+.templates-section {
+    position: relative;
+    padding-top: 6rem;
+}
+
+.templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.template-card {
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+    transition: all var(--transition);
+}
+
+.template-card:hover {
+    transform: translateY(-8px);
+}
+
+.template-preview {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.template-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+}
+
+.template-preview.custom {
+    background: rgba(255, 255, 255, 0.04);
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+}
+
+.template-preview.custom i {
+    font-size: 3rem;
+    color: var(--text-muted);
+}
+
+.template-card .glass-card {
+    padding: 1rem;
+    border-radius: 0;
+    border-top: none;
+}
+
+.template-card h3 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.template-card p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.template-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(138, 43, 226, 0.2);
+    border: 1px solid rgba(138, 43, 226, 0.4);
+    color: var(--docupro-primary);
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.5rem;
+}
+
+.template-badge.premium {
+    background: rgba(254, 188, 46, 0.2);
+    border-color: rgba(254, 188, 46, 0.4);
+    color: var(--warning);
+}
+
+/* Tool Section */
+.tool-section {
+    position: relative;
+    padding-top: 6rem;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.3), transparent);
+}
+
+.tool-container {
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.tool-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.tool-header h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.tool-header h2 i {
+    color: var(--docupro-primary);
+}
+
+.tool-header p {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+}
+
+/* Document Selector */
+.document-selector {
+    margin-bottom: 2rem;
+}
+
+.document-selector h3 {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+}
+
+.document-selector h3 i {
+    color: var(--docupro-primary);
+}
+
+.doc-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.doc-type-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.doc-type-card:hover {
+    border-color: var(--docupro-primary);
+    background: rgba(138, 43, 226, 0.08);
+    transform: translateY(-4px);
+}
+
+.doc-type-card.selected {
+    border-color: var(--docupro-primary);
+    background: rgba(138, 43, 226, 0.15);
+    box-shadow: 0 4px 16px rgba(138, 43, 226, 0.2);
+}
+
+.doc-type-card.premium {
+    position: relative;
+}
+
+.doc-type-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius);
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(106, 27, 190, 0.15));
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--docupro-primary);
+}
+
+.doc-type-card span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.premium-badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #FEBE2E, #E0A800);
+    color: #000;
+    font-size: 0.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Document Form */
+.document-form {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 2rem;
+}
+
+.form-placeholder {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    margin: 0;
+    padding: 2rem;
+}
+
+.form-section {
+    margin-bottom: 2rem;
+}
+
+.form-section:last-child {
+    margin-bottom: 0;
+}
+
+.form-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--docupro-primary);
+    background: rgba(138, 43, 226, 0.05);
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23c0c0d8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+}
+
+.add-row-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.add-row-btn:hover {
+    border-color: var(--docupro-primary);
+    color: var(--docupro-primary);
+    background: rgba(138, 43, 226, 0.05);
+}
+
+.row-item {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr auto;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 1rem;
+}
+
+.row-item .form-input {
+    margin-bottom: 0;
+}
+
+.row-item .remove-row {
+    align-self: center;
+    justify-self: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 95, 87, 0.2);
+    border: 1px solid rgba(255, 95, 87, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--danger);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.row-item .remove-row:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+/* Template Selector */
+.template-selector {
+    margin-bottom: 1.5rem;
+}
+
+.template-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+}
+
+.template-option {
+    aspect-ratio: 1;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--border-radius);
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.template-option:hover {
+    border-color: var(--docupro-primary);
+    transform: scale(1.05);
+}
+
+.template-option.selected {
+    border-color: var(--docupro-primary);
+    box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.3);
+}
+
+.template-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+}
+
+.template-option i {
+    font-size: 2rem;
+    color: var(--text-muted);
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--docupro-primary), var(--docupro-secondary));
+    color: #000;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(138, 43, 226, 0.4);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* HowTo Section */
+.howto-section {
+    position: relative;
+    padding-top: 6rem;
+}
+
+.howto-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto 3rem;
+}
+
+.howto-step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--docupro-primary), var(--docupro-secondary));
+    color: #000;
+    font-size: 1.25rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.step-content h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.step-content p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.step-image {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--border-radius);
+    background: rgba(138, 43, 226, 0.1);
+    border: 1px solid rgba(138, 43, 226, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: var(--docupro-primary);
+    margin-top: 0.75rem;
+}
+
+/* Results Preview */
+.tool-results {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tool-results.hidden {
+    display: none;
+}
+
+.results-preview {
+    margin-bottom: 1.5rem;
+}
+
+.document-preview {
+    width: 100%;
+    max-width: 100%;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    background: #fff;
+    color: #000;
+    margin-bottom: 1rem;
+}
+
+.document-preview iframe {
+    width: 100%;
+    height: 500px;
+    border: none;
+}
+
+.document-preview img {
+    width: 100%;
+    display: block;
+}
+
+.results-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.results-actions .btn {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .features-grid {
+        gap: 2rem;
+    }
+    
+    .category-tools {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    
+    .tool-container {
+        padding: 1.5rem;
+    }
+    
+    .doc-types {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .row-item {
+        grid-template-columns: 2fr 1fr auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .templates-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+    }
+    
+    .pricing-card.popular {
+        transform: scale(1);
+    }
+    
+    .howto-steps {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .howto-step {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .step-number {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .doc-types {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .row-item {
+        grid-template-columns: 1fr;
+    }
+    
+    .row-item .form-input {
+        width: 100%;
+    }
+    
+    .remove-row {
+        grid-column: span 1;
+        width: 100%;
+        height: 36px;
+        border-radius: var(--border-radius);
+        margin-top: 0.5rem;
+    }
+}
+
+/* Loading state for form */
+.form-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.form-loading::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.form-loading::after::before {
+    content: '';
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--docupro-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
