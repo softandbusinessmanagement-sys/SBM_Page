@@ -1,343 +1,274 @@
-# SBM EXCELPRO
+# EXCELPRO - Suite de Herramientas para Excel y CSV
 
-> **Suite de Herramientas Inteligentes para Excel y CSV**
+![EXCELPRO Logo](https://img.icons8.com/color/96/000000/microsoft-excel-2019.png) **EXCELPRO**
 
-EXCELPRO es una aplicación web profesional desarrollada por **SBM TECH E.I.R.L.** que permite procesar archivos Excel (XLSX, XLS) y CSV directamente en el navegador, sin necesidad de instalar programas adicionales.
-
-## 📌 Características Principales
-
-### ✅ Procesamiento Local
-- Tus archivos se procesan directamente en tu navegador
-- **Máxima privacidad**: No almacenamos tus datos en nuestros servidores
-- Velocidad optimizada para archivos grandes
-
-### 📊 Herramientas Disponibles
-
-#### 🔗 **Unir**
-- Unir múltiples archivos Excel en uno solo
-- Unir múltiples hojas de un mismo archivo
-- Consolidar datos de diferentes fuentes
-
-#### ➗ **Dividir**
-- Dividir archivos por número de filas
-- Dividir por tamaño máximo
-- Dividir columnas específicas
-
-#### ↔️ **Convertir**
-- Excel a CSV
-- CSV a Excel
-- Excel a JSON
-- JSON a Excel
-
-#### 🧹 **Limpiar**
-- Eliminar filas duplicadas
-- Limpiar celdas vacías
-- Recortar espacios en blanco
-- Normalizar formatos
-
-#### 🔍 **Comparar**
-- Comparar dos archivos Excel/CSV
-- Encontrar diferencias entre archivos
-- Identificar registros únicos
-
-#### 📈 **Analizar**
-- Estadísticas básicas (promedio, suma, mínimo, máximo)
-- Distribución de datos
-- Análisis de columnas
-
-## 🚀 Tecnologías Utilizadas
-
-| Categoría | Tecnología |
-|-----------|------------|
-| **Frontend** | React 18 + TypeScript |
-| **UI Framework** | Tailwind CSS |
-| **Build Tool** | Vite 5 |
-| **State Management** | Zustand |
-| **Animaciones** | Framer Motion |
-| **Excel Processing** | SheetJS (xlsx) |
-| **CSV Processing** | Papa Parse |
-| **Autenticación** | Firebase Auth |
-| **Base de Datos** | Firebase Firestore |
-| **Almacenamiento** | Firebase Storage |
-| **Iconos** | Lucide React + Font Awesome |
-| **PWA** | Vite PWA Plugin |
-
-## 📁 Estructura del Proyecto
-
-```
-excelpro/
-├── public/                          # Assets estáticos
-│   ├── excelpro-icon.svg           # Icono de la app
-│   └── manifest.json               # PWA Manifest
-│
-├── src/
-│   ├── components/                 # Componentes reutilizables
-│   │   ├── FileDropZone.tsx         # Zona de arrastre de archivos
-│   │   ├── FeatureCard.tsx          # Tarjeta de características
-│   │   ├── LoadingScreen.tsx        # Pantalla de carga
-│   │   ├── ToolCard.tsx             # Tarjeta de herramienta
-│   │   ├── ToolGrid.tsx             # Grid de herramientas
-│   │   └── CTASection.tsx           # Sección de llamado a la acción
-│   │
-│   ├── data/                       # Datos estáticos
-│   │   └── tools.ts                 # Definición de herramientas
-│   │
-│   ├── pages/                      # Páginas
-│   │   ├── HomePage.tsx             # Página principal
-│   │   ├── ToolsPage.tsx            # Lista de herramientas
-│   │   ├── ProcessPage.tsx          # Procesamiento de archivos
-│   │   ├── ToolDetailPage.tsx       # Detalle de herramienta
-│   │   ├── PricingPage.tsx          # Planes y precios
-│   │   ├── AccountPage.tsx          # Panel de cuenta
-│   │   ├── LoginPage.tsx            # Inicio de sesión
-│   │   └── NotFoundPage.tsx         # Página 404
-│   │
-│   ├── services/                   # Servicios
-│   │   └── excelService.ts          # Lógica de procesamiento Excel
-│   │
-│   ├── styles/                     # Estilos
-│   │   └── index.css                # Estilos globales
-│   │
-│   ├── types/                       # Tipos TypeScript
-│   │   └── index.ts                 # Definiciones de tipos
-│   │
-│   ├── utils/                       # Utilidades
-│   ├── hooks/                       # Hooks personalizados
-│   ├── App.tsx                      # Componente principal
-│   └── main.tsx                     # Punto de entrada
-│
-├── shared/                         # Código compartido con otros productos
-│   ├── auth/                        # Autenticación
-│   │   ├── authService.ts           # Servicio de autenticación
-│   │   └── useAuth.ts               # Hook de autenticación
-│   │
-│   ├── subscriptions/              # Suscripciones
-│   │   ├── subscriptionService.ts   # Servicio de suscripciones
-│   │   └── useSubscription.ts        # Hook de suscripciones
-│   │
-│   ├── config/                     # Configuración
-│   │   └── index.ts                 # Configuración de la app
-│   │
-│   └── ui/                          # Componentes UI compartidos
-│
-├── .env.example                    # Variables de entorno de ejemplo
-├── .gitignore                      # Ignorar archivos
-├── index.html                      # HTML principal
-├── package.json                    # Dependencias
-├── tailwind.config.js              # Configuración Tailwind
-├── postcss.config.js               # Configuración PostCSS
-├── tsconfig.json                   # Configuración TypeScript
-├── vite.config.ts                  # Configuración Vite
-└── README.md                       # Este archivo
-```
-
-## 🛠️ Configuración Inicial
-
-### 1. Clonar el Repositorio
-
-```bash
-cd /home/joseph/Escritorio/SBM_Tech
-git clone <repository-url> tools/excelpro
-```
-
-### 2. Instalar Dependencias
-
-```bash
-cd tools/excelpro
-npm install
-```
-
-### 3. Configurar Variables de Entorno
-
-Copia el archivo `.env.example` a `.env` y completa las variables:
-
-```bash
-cp .env.example .env
-# Edita .env con tus credenciales
-```
-
-Necesitas configurar:
-- **Firebase**: `VITE_FIREBASE_*` (Api Key, Auth Domain, Project ID, etc.)
-- **Culqi**: `VITE_CULQI_PUBLIC_KEY` (para pagos en Perú)
-
-### 4. Iniciar el Proyecto
-
-```bash
-npm run dev
-```
-
-La aplicación estara disponible en `http://localhost:3001`
-
-## 🎯 Planes y Precios
-
-| Plan | Precio | Características |
-|------|--------|----------------|
-| **Gratis** | S/ 0 | 5 herramientas básicas, 5 operaciones/día, hasta 10MB por archivo |
-| **Básico** | S/ 7.90/mes | Todas las herramientas básicas, 50 operaciones/día, hasta 50MB |
-| **Premium** | S/ 11.90/mes | Todas las herramientas + Premium, ilimitado, hasta 100MB |
-| **Profesional** | S/ 19.90/mes | Todo Premium + procesamiento por lotes, hasta 500MB |
-
-## 📊 Arquitectura
-
-### 🏗️ PWA (Progressive Web App)
-EXCELPRO está configurado como una PWA:
-- Se puede instalar en el escritorio o móvil
-- Funciona offline (con limitaciones)
-- Actualizaciones automáticas
-
-### 🔒 Autenticación
-- Firebase Auth para autenticación
-- Soporte para Email/Password, Google, Facebook
-- Gestión de sesiones persistentes
-
-### 💳 Suscripciones
-- Firestore para almacenar información de suscripciones
-- Integración con pasarelas de pago peruanas (Culqi, Mercado Pago)
-- Verificación de accesos y límites
-
-### 📦 Procesamiento de Archivos
-- **SheetJS (xlsx)**: Lectura y escritura de archivos Excel
-- **Papa Parse**: Procesamiento de CSV
-- Procesamiento 100% en el navegador (sin backend)
-
-## 🚀 Despliegue
-
-### Opción 1: Cloudflare Pages (Recomendado)
-
-1. Configura el proyecto en Cloudflare Pages
-2. Usa el comando de build:
-
-```bash
-npm run build
-```
-
-3. La salida estará en la carpeta `dist/`
-
-### Opción 2: Vercel
-
-```bash
-npm run build
-vercel --prod
-```
-
-### Opción 3: Netlify
-
-```bash
-npm run build
-netlify deploy --prod
-```
-
-## 📝 API Reference
-
-### Procesamiento de Archivos
-
-```typescript
-import { processExcelFiles, downloadResult } from './services/excelService';
-
-const result = await processExcelFiles({
-  operation: 'merge',
-  files: [fileData1, fileData2],
-});
-
-if (result.success) {
-  downloadResult(result);
-}
-```
-
-### Operaciones Disponibles
-
-```typescript
-| Operación | Descripción |
-|-----------|-------------|
-| 'merge' | Unir archivos |
-| 'split' | Dividir por filas |
-| 'remove-duplicates' | Eliminar duplicados |
-| 'compare' | Comparar archivos |
-| 'convert-csv' | Excel a CSV |
-| 'convert-excel' | CSV a Excel |
-| 'clean' | Limpiar celdas |
-```
-
-## 🤖 Integración con SBM TECH
-
-EXCELPRO es parte del ecosistema **SBM TOOLS** de SBM TECH E.I.R.L.
-
-### líneas de Productos
-1. **SBM Solutions**: Desarrollo de software a medida
-2. **SBM Tools**: Herramientas digitales propias (EXCELPRO, DOCUPRO, PDFMASTER, etc.)
-3. **SBM Enterprise**: Soluciones empresariales especializadas
-
-### En el Sitio Web Principal
-El sitio web de SBM TECH en `index.html` ya incluye referencias a EXCELPRO como una herramienta en desarrollo.
-
-## 🔧 Personalización
-
-### Temas
-EXCELPRO soporta temas claro y oscuro (por defecto: oscuro)
-
-### Idioma
-Soporte para español (es) e inglés (en)
-
-### Personalización de Marcas
-Para el plan Profesional:
-- Logo personalizado
-- Colores corporativos
-- Mensajes personalizados
-
-## 🐛 Solución de Problemas
-
-### Problemas Comunes
-
-1. **Los archivos no se procesan**
-   - Verifica que los archivos no excedan el límite de tamaño
-   - Asegúrate de estar usando los formatos soportados (XLSX, XLS, CSV)
-
-2. **Error de autenticación**
-   - Verifica que las credenciales de Firebase sean correctas
-   - Asegúrate de que la configuración de CORS esté correctamente configurada
-
-3. **Errores de pago**
-   - Verifica que las claves de Culqi sean correctas
-   - Asegúrate de que el dominio esté registrado en Culqi
-
-### Depuración
-
-```bash
-# Iniciar en modo desarrollo
-npm run dev
-
-# Verificar las dependencias
-npm ls
-
-# Verificar la configuración
-cat .env
-```
-
-## 📞 Soporte
-
-Para soporte técnico, contacta a:
-
-- **Email**: sbm.tech.eirl@gmail.com
-- **WhatsApp**: +51 973 012 326
-- **Sitio Web**: https://sbmtech.pe
-
-## 📜 Licencia
-
-EXCELPRO es propiedad de **SOFTWARE & BUSINESS MANAGEMENT TECHNOLOGIES E.I.R.L. (SBM TECH)**.
-
-Copyright © 2026 SBM TECH E.I.R.L.
-
-## 🎉 Próximos Pasos
-
-1. **Completar la integración con Culqi** para pagos recurrentes
-2. **Desarrollar DOCUPRO** (generador de documentos)
-3. **Desarrollar PDFMASTER** (gestión de PDF)
-4. **Crear panel de administración** para gestionar usuarios y suscripciones
-5. **Implementar sistema de referidos**
-6. **Optimizar SEO** para cada herramienta
+> **Suite profesional de herramientas para procesamiento local de archivos Excel y CSV. 100% en el navegador, sin subir tus archivos a la nube.**
 
 ---
 
-**Hecho con ❤️ en Huancayo, Perú 🇵🇪**
+## 📌 Descripción
 
-SBM TECH - Software & Business Management Technologies E.I.R.L.
+EXCELPRO es una **suite completa de 12 herramientas especializadas** para trabajar con archivos Excel (.xlsx, .xls) y CSV de manera profesional. Diseñada para contadores, administradores, estudiantes y profesionales que necesitan procesar datos de forma rápida, segura y eficiente.
+
+Todas las operaciones se ejecutan **localmente en tu navegador**, garantizando que **tus archivos nunca abandonan tu computadora**. Usa la biblioteca [SheetJS (xlsx)](https://sheetjs.com/) para el procesamiento de datos.
+
+---
+
+## ✨ Funcionalidades
+
+### 🗂️ **Fusión de Archivos**
+| Herramienta | Descripción | Tipo |
+|------------|-------------|------|
+| **Unir Excel** | Combina múltiples archivos Excel en uno solo, con opción de incluir/excluir encabezados | Excel |
+| **Unir CSV** | Combina múltiples archivos CSV en uno solo, con configuración de delimitador | CSV |
+
+### 🔀 **División de Archivos**
+| Herramienta | Descripción | Tipo |
+|------------|-------------|------|
+| **Dividir Excel** | Divide un archivo Excel por hojas o por cantidad de filas | Excel |
+| **Dividir CSV** | Divide un archivo CSV en múltiples partes según filas | CSV |
+
+### 🔄 **Conversión de Formatos**
+| Herramienta | Descripción | Tipo |
+|------------|-------------|------|
+| **Excel a CSV** | Convierte archivos Excel a formato CSV con delimitador configurable | Excel → CSV |
+| **CSV a Excel** | Convierte archivos CSV a formato Excel con nombre de hoja personalizable | CSV → Excel |
+
+### 🧹 **Limpieza y Deduplicación**
+| Herramienta | Descripción | Tipo |
+|------------|-------------|------|
+| **Deduplicar** | Elimina registros duplicados basados en columnas clave, con opción de mantener primera ocurrencia | Excel/CSV |
+| **Limpiar Datos** | Limpieza avanzada: recortar espacios, normalizar texto (MAYÚSCULAS, minúsculas, Título), eliminar celdas vacías | Excel/CSV |
+
+### 📊 **Análisis y Comparación**
+| Herramienta | Descripción | Tipo |
+|------------|-------------|------|
+| **Comparar Excel** | Compara dos archivos Excel y encuentra diferencias, coincidencias y registros únicos | Excel |
+| **Comparar CSV** | Compara dos archivos CSV con configuración de delimitador y columna clave | CSV |
+| **Estadísticas** | Calcula suma, promedio, conteo, mínimo y máximo para columnas seleccionadas | Excel/CSV |
+
+### ✅ **Validación Peruana**
+| Herramienta | Descripción | Tipo |
+|------------|-------------|------|
+| **Validar RUC/DNI** | Valida formato de RUC (11 dígitos) y DNI (8 dígitos) en columnas de documentos | Excel/CSV |
+
+---
+
+## 💰 Planes de Suscripción
+
+| Plan | Precio | Operaciones/Día | Operaciones/Semana | Operaciones/Mes | Archivos Máx. | Tamaño Máx./Archivo | Acceso Premium |
+|------|--------|------------------|---------------------|-------------------|---------------|---------------------|----------------|
+| **Gratis** | S/ 0.00 | 5 | 35 | 150 | 1 | 5 MB | ❌ |
+| **Básico** | S/ 6.90 | 50 | 350 | 1,500 | 3 | 15 MB | ❌ |
+| **Premium** | S/ 11.90 | ∞ | ∞ | ∞ | 10 | 50 MB | ✅ |
+| **Profesional** | S/ 19.90 | ∞ | ∞ | ∞ | 20 | 100 MB | ✅ |
+
+> ⚠️ **Nota:** Los contadores se reinician automáticamente cada día, semana y mes respectivamente.
+
+---
+
+## 🛠️ Tecnologías Utilizadas
+
+- **Frontend:** HTML5 Semántico, CSS3 (Glassmorphism, Variables CSS)
+- **JavaScript:** Vanilla JavaScript (ES6+), sin frameworks
+- **Librerías:** [SheetJS (xlsx.js)](https://sheetjs.com/) v0.20+ (CDN)
+- **Iconos:** [Font Awesome](https://fontawesome.com/) v6+ (CDN)
+- **Fuentes:** [Google Fonts - Inter](https://fonts.google.com/specimen/Inter)
+- **Persistencia:** localStorage (para estado de usuario y contadores)
+- **Exportación:** Descarga directa de archivos (.xlsx, .csv)
+
+---
+
+## 🚀 Cómo Usar
+
+### 1. **Acceso**
+- Abre `tools/excelpro/index.html` en tu navegador
+- La herramienta funciona completamente offline después de la primera carga
+
+### 2. **Seleccionar Herramienta**
+- Navega por las categorías: Fusión, División, Conversión, Limpieza, Análisis
+- Haz clic en la herramienta que necesitas
+
+### 3. **Cargar Archivos**
+- **Arrastrar y soltar** archivos en el área designada
+- O haz clic en "Seleccionar archivos" para usar el diálogo de archivo
+- Soporta selección múltiple según la herramienta
+
+### 4. **Configurar Opciones**
+- Cada herramienta tiene opciones específicas:
+  - Delimitadores (CSV)
+  - Columnas clave (Deduplicación, Comparación)
+  - Operaciones de limpieza
+  - Números de filas para división
+
+### 5. **Ejecutar y Descargar**
+- Haz clic en el botón de acción (Unir, Dividir, Convertir, etc.)
+- El resultado se descargará automáticamente
+- Se incrementará tu contador de operaciones
+
+---
+
+## 📁 Estructura de Archivos
+
+```
+tools/excelpro/
+├── index.html              # Página principal de la herramienta
+├── README.md               # Este documento
+├── config.json             # Configuración de la herramienta
+├── assets/
+│   ├── css/
+│   │   └── style.css       # Estilos CSS (Glassmorphism)
+│   └── js/
+│       └── app.js          # Lógica principal de la aplicación
+```
+
+---
+
+## 🎨 Características de la Interfaz
+
+### Diseño Visual
+- **Glassmorphism:** Efectos de vidrio esmerilado con blur y transparencias
+- **Responsive:** 100% adaptable a móvil, tablet y desktop
+- **Tema Oscuro/Claro:** Compatible con preferencias del sistema
+- **Animaciones Suaves:** Transiciones fluidas entre estados
+
+### Interactividad
+- **Notificaciones:** Mensajes emergentes para éxito, advertencia y error
+- **Arrastrar y Soltar:** Carga intuitiva de archivos
+- **Vista Previa:** Previsualización de datos antes de procesar
+- **Estado de Carga:** Indicadores visuales durante operaciones
+
+### Navegación
+- **Filtro por Categorías:** Filtra herramientas por tipo de operación
+- **Historial:** Lista de archivos cargados
+- **Statistics:** Contadores de operaciones diarias/semanales/mensuales
+
+---
+
+## 🔒 Privacidad y Seguridad
+
+✅ **100% Local:** Todos los archivos se procesan en tu navegador
+✅ **Sin Subida a la Nube:** Tus datos nunca abandonan tu dispositivo
+✅ **Sin Backend:** No hay servidores ni bases de datos externas
+✅ **Sin Registro Obligatorio:** Usa la versión gratuita sin crear cuenta
+✅ **localStorage:** Solo se almacenan contadores y preferencias localmente
+
+---
+
+## 📊 Ejemplos de Uso
+
+### Caso 1: Unir Facturas Mensuales
+```
+1. Abre la herramienta "Unir Excel"
+2. Selecciona todos tus archivos de facturas (factura_enero.xlsx, factura_febrero.xlsx, ...)
+3. Configura para incluir encabezados solo en el primer archivo
+4. Descarga el archivo unificado: facturas_2024.xlsx
+```
+
+### Caso 2: Limpiar Base de Datos de Clientes
+```
+1. Abre la herramienta "Limpiar Datos"
+2. Carga tu archivo clientes.xlsx
+3. Selecciona: Recortar espacios, Normalizar a formato Título, Eliminar vacías
+4. Descarga el archivo limpio: clientes_limpio.xlsx
+```
+
+### Caso 3: Validar Documentos de Proveedores
+```
+1. Abre la herramienta "Validar RUC/DNI"
+2. Carga tu archivo proveedores.xlsx con columnas RUC y DNI
+3. Ejecuta la validación
+4. Descarga el archivo con columna adicional "Válido/Sí/No"
+```
+
+### Caso 4: Comparar Inventarios
+```
+1. Abre la herramienta "Comparar Excel"
+2. Carga inventario_anterior.xlsx e inventario_actual.xlsx
+3. Selecciona la columna "Código de Producto" como clave
+4. Descarga el archivo de comparación con diferencias marcadas
+```
+
+---
+
+## 🎯 Público Objetivo
+
+- ✅ **Contadores y Asesores Tributarios** - Para procesamiento de información fiscal
+- ✅ **Administradores** - Para gestión de datos empresariales
+- ✅ **Estudiantes** - Para proyectos académicos
+- ✅ **Analistas de Datos** - Para limpieza y transformación rápida
+- ✅ **Emprendedores** - Para gestión de inventarios y clientes
+- ✅ **Freelancers** - Para procesamiento de información de clientes
+
+---
+
+## 🌟 Ventajas Competitivas
+
+| Característica | EXCELPRO | Otras Herramientas |
+|----------------|----------|-------------------|
+| **100% Local** | ✅ | ❌ (requieren subir archivos) |
+| **Sin Registro** | ✅ | ❌ (requieren cuenta) |
+| **Sin Límites** (Premium) | ✅ | ❌ (siempre con límites) |
+| **12 Herramientas** | ✅ | ❌ (solo 1-2 por sitio) |
+| **Soporte Peruano** | ✅ | ❌ (validación RUC/DNI) |
+| **Diseño Profesional** | ✅ | ⚠️ |
+| **Responsive** | ✅ | ⚠️ |
+
+---
+
+## 📈 Roadmap
+
+### 🟢 Versión 1.0 (Actual)
+- ✅ 12 herramientas funcionales
+- ✅ Interfaz Glassmorphism
+- ✅ Sistema de planes y límites
+- ✅ Procesamiento local completo
+
+### 🟡 Versión 1.1 (Próximo)
+- [ ] Exportación a Google Sheets (vía enlace)
+- [ ] Soporte para archivos .ods (OpenDocument)
+- [ ] Validación de otros formatos peruanos (CE, etc.)
+- [ ] Historia de operaciones
+
+### 🔴 Versión 1.2 (Futuro)
+- [ ] Procesamiento por lotes automatizado
+- [ ] Integración con API de SUNAT (consulta de RUC)
+- [ ] Plantillas predefinidas para diferentes usos
+- [ ] Comparación de más de 2 archivos simultáneamente
+
+---
+
+## 🤝 Integración con SBM TOOLS
+
+EXCELPRO es parte del ecosistema **SBM TOOLS** de [SBM TECH E.I.R.L.](https://sbmtech.pe)
+
+**Herramientas Relacionadas:**
+- 📄 **DOCUPRO** - Generador de documentos empresariales
+- 📄 **PDFMASTER** - Suite de herramientas PDF
+- 💰 **COTIZAPRO** - Generador de cotizaciones
+- 📊 **CALCULAPRO** - Centro de calculadoras
+
+---
+
+## 📄 Licencia
+
+**Propietario:** SBM TECH E.I.R.L. (Perú)
+**Licencia:** Uso personal y comercial con suscripción
+**Prohibido:** Redistribución, modificación sin autorización
+
+---
+
+## 🆘 Soporte
+
+- **Documentación:** Este archivo README.md
+- **Preguntas Frecuentes:** En desarrollo
+- **Contacto:** soporte@sbmtech.pe
+- **Versión:** 1.0.0
+- **Última Actualización:** 2024
+
+---
+
+> **SBM TECH E.I.R.L.** - Software & Business Management Technologies
+> *Soluciones tecnológicas para el éxito de tu negocio*
+
+![SBM TECH](https://img.icons8.com/color/48/000000/gears.png) **Hecho en Perú con ❤️**

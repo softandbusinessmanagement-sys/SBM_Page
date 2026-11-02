@@ -1,47 +1,619 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/excelpro-icon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="EXCELPRO - Suite de Herramientas Inteligentes para Excel y CSV. Une, divide, convierte y analiza tus archivos sin instalar programas." />
-  <meta name="keywords" content="excel, csv, unir excel, dividir excel, convertir excel csv, herramientas excel, procesar datos, SBM TECH, Perú" />
-  <meta name="author" content="SBM TECH E.I.R.L." />
-  
-  <!-- Open Graph / Social -->
-  <meta property="og:title" content="SBM EXCELPRO - Herramientas para Excel y CSV" />
-  <meta property="og:description" content="Suite profesional de herramientas para trabajar con archivos Excel y CSV en el navegador." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://tools.sbmtech.pe/excelpro" />
-  <meta property="og:image" content="https://tools.sbmtech.pe/excelpro-og.png" />
-  
-  <!-- PWA -->
-  <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#0a0a1a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  
-  <title>SBM EXCELPRO | Herramientas para Excel y CSV</title>
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EXCELPRO - Suite de herramientas inteligentes para Excel y CSV. Unir, dividir, convertir, deduplicar, comparar y analizar archivos sin instalar programas.">
+    <meta name="keywords" content="Excel, CSV, unir archivos, comparar Excel, deduplicar datos, convertir Excel CSV, herramientas Excel, procesamiento local, SBM TECH">
+    <meta name="author" content="SBM TECH E.I.R.L.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="EXCELPRO - Herramientas Inteligentes para Excel y CSV">
+    <meta property="og:description" content="Procesa tus archivos Excel y CSV sin instalar programas. Suite completa de herramientas profesionales.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sbmtech.pe/tools/excelpro/">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&h=630&fit=crop">
+    
+    <title>EXCELPRO | Herramientas Inteligentes para Excel y CSV</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- SheetJS for Excel processing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.20.0/xlsx.full.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2300E5FF'/><text y='.9em' font-size='80' text-anchor='middle' fill='white'>E</text></svg>">
 </head>
-
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-  
-  <!-- Google Analytics -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-YOUR-GA-ID');
-  </script>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="loader-icon">
+                <i class="fas fa-file-excel fa-3x"></i>
+            </div>
+            <div class="loader-text">EXCELPRO</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <div class="loader-status">Inicializando herramientas...</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="tool-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Volver a SBM Tools</span>
+                </a>
+                <div class="header-brand">
+                    <div class="tool-logo">
+                        <i class="fas fa-file-excel"></i>
+                        <span class="tool-name">EXCELPRO</span>
+                    </div>
+                    <p class="tool-tagline">Suite de Herramientas para Excel y CSV</p>
+                </div>
+                <div class="header-actions">
+                    <div class="user-plan" id="userPlanIndicator">
+                        <i class="fas fa-user"></i>
+                        <span class="plan-name" id="currentPlan">Gratis</span>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" id="changePlanBtn">
+                        <i class="fas fa-exchange-alt"></i> Cambiar Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Plan Selection Modal -->
+    <div id="planModal" class="modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3><i class="fas fa-crown"></i> Planes de Suscripción</h3>
+                <button class="modal-close" onclick="closePlanModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="plans-grid">
+                    <!-- Free Plan -->
+                    <div class="plan-card" onclick="selectPlan('free')">
+                        <div class="plan-header">
+                            <h4>Gratis</h4>
+                            <div class="plan-price">S/ 0.00</div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> 5 operaciones/día</li>
+                            <li><i class="fas fa-check"></i> 1 archivo a la vez</li>
+                            <li><i class="fas fa-check"></i> Tamaño máximo: 5MB</li>
+                            <li><i class="fas fa-check"></i> Herramientas básicas</li>
+                        </ul>
+                        <button class="btn btn-ghost btn-sm">Seleccionar</button>
+                    </div>
+                    
+                    <!-- Basic Plan -->
+                    <div class="plan-card premium" onclick="selectPlan('basic')">
+                        <div class="plan-header">
+                            <h4>Básico</h4>
+                            <div class="plan-price">S/ 6.90 <span>/mes</span></div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> 50 operaciones/día</li>
+                            <li><i class="fas fa-check"></i> 3 archivos a la vez</li>
+                            <li><i class="fas fa-check"></i> Tamaño máximo: 15MB</li>
+                            <li><i class="fas fa-check"></i> Todas las herramientas</li>
+                            <li><i class="fas fa-check"></i> Soporte prioritario</li>
+                        </ul>
+                        <button class="btn btn-primary btn-sm">Seleccionar</button>
+                    </div>
+                    
+                    <!-- Premium Plan -->
+                    <div class="plan-card premium" onclick="selectPlan('premium')">
+                        <div class="plan-header">
+                            <h4>Premium</h4>
+                            <div class="plan-price">S/ 11.90 <span>/mes</span></div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Operaciones ilimitadas</li>
+                            <li><i class="fas fa-check"></i> 10 archivos a la vez</li>
+                            <li><i class="fas fa-check"></i> Tamaño máximo: 50MB</li>
+                            <li><i class="fas fa-check"></i> Todas las herramientas</li>
+                            <li><i class="fas fa-check"></i> Procesamiento rápido</li>
+                            <li><i class="fas fa-check"></i> Soporte prioritario</li>
+                        </ul>
+                        <button class="btn btn-primary btn-sm">Seleccionar</button>
+                    </div>
+                    
+                    <!-- Pro Plan -->
+                    <div class="plan-card premium" onclick="selectPlan('pro')">
+                        <div class="plan-header">
+                            <h4>Profesional</h4>
+                            <div class="plan-price">S/ 19.90 <span>/mes</span></div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Operaciones ilimitadas</li>
+                            <li><i class="fas fa-check"></i> 20 archivos a la vez</li>
+                            <li><i class="fas fa-check"></i> Tamaño máximo: 100MB</li>
+                            <li><i class="fas fa-check"></i> Todas las herramientas</li>
+                            <li><i class="fas fa-check"></i> Herramientas avanzadas</li>
+                            <li><i class="fas fa-check"></i> Soporte 24/7</li>
+                        </ul>
+                        <button class="btn btn-primary btn-sm">Seleccionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="section-tag">
+                        <i class="fas fa-cog"></i> Herramienta #1
+                    </span>
+                    <h1 class="hero-title">
+                        Domina tus datos con <span class="accent">EXCELPRO</span>
+                    </h1>
+                    <p class="hero-description">
+                        Suite completa de herramientas para procesar, transformar y analizar archivos Excel y CSV 
+                        directamente en tu navegador. Sin instalaciones, sin límites, sin complicaciones.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="stat-info">
+                                <span class="stat-number">12+</span>
+                                <span class="stat-label">Herramientas</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <div class="stat-info">
+                                <span class="stat-number">0s</span>
+                                <span class="stat-label">Carga</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-download"></i>
+                            <div class="stat-info">
+                                <span class="stat-number">50MB</span>
+                                <span class="stat-label">Máximo</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-lock"></i>
+                            <div class="stat-info">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Privado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="file-icons">
+                        <div class="file-icon file-excel"><i class="fas fa-file-excel"></i></div>
+                        <div class="file-icon file-csv"><i class="fas fa-file-csv"></i></div>
+                        <div class="file-icon file-chart"><i class="fas fa-chart-bar"></i></div>
+                        <div class="file-icon file-table"><i class="fas fa-table"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool Categories -->
+        <section class="tool-categories-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-tools"></i> Categorías de Herramientas
+                    </h2>
+                    <p class="section-description">
+                        Organizadas para que encuentres rápidamente lo que necesitas
+                    </p>
+                </div>
+                <div class="categories-grid">
+                    <button class="category-card active" data-category="todos">
+                        <i class="fas fa-th"></i>
+                        <span>Todas</span>
+                        <span class="category-count">12</span>
+                    </button>
+                    <button class="category-card" data-category="fusion">
+                        <i class="fas fa-merge"></i>
+                        <span>Fusión</span>
+                        <span class="category-count">2</span>
+                    </button>
+                    <button class="category-card" data-category="division">
+                        <i class="fas fa-split"></i>
+                        <span>División</span>
+                        <span class="category-count">2</span>
+                    </button>
+                    <button class="category-card" data-category="conversion">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Conversión</span>
+                        <span class="category-count">2</span>
+                    </button>
+                    <button class="category-card" data-category="limpieza">
+                        <i class="fas fa-broom"></i>
+                        <span>Limpieza</span>
+                        <span class="category-count">3</span>
+                    </button>
+                    <button class="category-card" data-category="analisis">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Análisis</span>
+                        <span class="category-count">3</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Grid -->
+        <section class="tools-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-wrench"></i> Herramientas Disponibles
+                    </h2>
+                    <p class="section-description">
+                        Procesamiento 100% local. Tus archivos nunca salen de tu computadora.
+                    </p>
+                </div>
+                
+                <div class="tools-grid" id="toolsGrid">
+                    <!-- Tool 1: Unir Excel -->
+                    <div class="tool-card" data-category="fusion" data-priority="1">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #00E5FF, #00B8E6);">
+                            <i class="fas fa-file-excel"></i>
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>Unir Excel</h3>
+                            <p>Combina múltiples archivos Excel en uno solo, manteniendo el formato original</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> Fusión</span>
+                                <span class="tool-limit"><i class="fas fa-file"></i> Hasta 20 archivos</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openTool('unir-excel')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool 2: Unir CSV -->
+                    <div class="tool-card" data-category="fusion" data-priority="1">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #28C840, #1FA32F);">
+                            <i class="fas fa-file-csv"></i>
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>Unir CSV</h3>
+                            <p>Fusiona archivos CSV manteniendo los encabezados y el formato</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> Fusión</span>
+                                <span class="tool-limit"><i class="fas fa-file"></i> Hasta 20 archivos</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openTool('unir-csv')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool 3: Dividir Excel -->
+                    <div class="tool-card" data-category="division" data-priority="1">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #FF9F1C, #E68A00);">
+                            <i class="fas fa-file-excel"></i>
+                            <i class="fas fa-arrows-alt-v"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>Dividir Excel</h3>
+                            <p>Divide un archivo Excel grande en múltiples archivos más pequeños</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> División</span>
+                                <span class="tool-limit"><i class="fas fa-file"></i> Por hojas o filas</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openTool('dividir-excel')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool 4: Dividir CSV -->
+                    <div class="tool-card" data-category="division" data-priority="1">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #FF5F57, #E04A42);">
+                            <i class="fas fa-file-csv"></i>
+                            <i class="fas fa-arrows-alt-v"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>Dividir CSV</h3>
+                            <p>Separa archivos CSV grandes en partes más manejables</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> División</span>
+                                <span class="tool-limit"><i class="fas fa-file"></i> Por número de filas</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openTool('dividir-csv')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool 5: Excel a CSV -->
+                    <div class="tool-card" data-category="conversion" data-priority="1">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #8A2BE2, #6A1BBE);">
+                            <i class="fas fa-file-excel"></i>
+                            <i class="fas fa-arrow-right"></i>
+                            <i class="fas fa-file-csv"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>Excel a CSV</h3>
+                            <p>Convierte archivos Excel (.xlsx, .xls) a formato CSV</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> Conversión</span>
+                                <span class="tool-limit"><i class="fas fa-file"></i> 1 o múltiples hojas</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openTool('excel-a-csv')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool 6: CSV a Excel -->
+                    <div class="tool-card" data-category="conversion" data-priority="1">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #FEBE2E, #E0A800);">
+                            <i class="fas fa-file-csv"></i>
+                            <i class="fas fa-arrow-right"></i>
+                            <i class="fas fa-file-excel"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>CSV a Excel</h3>
+                            <p>Transforma archivos CSV en hojas de cálculo Excel profesionales</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> Conversión</span>
+                                <span class="tool-limit"><i class="fas fa-file"></i> 1 archivo a la vez</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openTool('csv-a-excel')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool 7: Deduplicar -->
+                    <div class="tool-card" data-category="limpieza" data-priority="1">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #00D4FF, #0099CC);">
+                            <i class="fas fa-copy"></i>
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>Deduplicar</h3>
+                            <p>Elimina registros duplicados de tus archivos Excel o CSV</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> Limpieza</span>
+                                <span class="tool-limit"><i class="fas fa-file"></i> Por columna(s) clave</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openTool('deduplicar')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool 8: Comparar Excel -->
+                    <div class="tool-card" data-category="analisis" data-priority="1">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #FF6B6B, #FF4757);">
+                            <i class="fas fa-file-excel"></i>
+                            <i class="fas fa-exchange-alt"></i>
+                            <i class="fas fa-file-excel"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>Comparar Excel</h3>
+                            <p>Identifica diferencias entre dos archivos Excel</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> Análisis</span>
+                                <span class="tool-limit"><i class="fas fa-file"></i> 2 archivos</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openTool('comparar-excel')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool 9: Comparar CSV -->
+                    <div class="tool-card" data-category="analisis" data-priority="1">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #4834D4, #3023AE);">
+                            <i class="fas fa-file-csv"></i>
+                            <i class="fas fa-exchange-alt"></i>
+                            <i class="fas fa-file-csv"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>Comparar CSV</h3>
+                            <p>Encuentra diferencias entre dos archivos CSV</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> Análisis</span>
+                                <span class="tool-limit"><i class="fas fa-file"></i> 2 archivos</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openTool('comparar-csv')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool 10: Limpiar Datos -->
+                    <div class="tool-card" data-category="limpieza" data-priority="1">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #FFD93D, #FFC900);">
+                            <i class="fas fa-broom"></i>
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>Limpiar Datos</h3>
+                            <p>Normaliza, corrige y limpia datos en tus archivos</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> Limpieza</span>
+                                <span class="tool-limit"><i class="fas fa-file"></i> Excel o CSV</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openTool('limpiar-datos')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool 11: Estadísticas -->
+                    <div class="tool-card" data-category="analisis" data-priority="1">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #6FCF97, #55B87D);">
+                            <i class="fas fa-chart-bar"></i>
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>Estadísticas</h3>
+                            <p>Genera estadísticas básicas de tus datos: sumas, promedios, conteos</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> Análisis</span>
+                                <span class="tool-limit"><i class="fas fa-file"></i> Por columna</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openTool('estadisticas')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool 12: Validar RUC/DNI -->
+                    <div class="tool-card premium" data-category="limpieza" data-priority="2">
+                        <div class="tool-icon" style="background: linear-gradient(135deg, #8A2BE2, #6A1BBE);">
+                            <i class="fas fa-id-card"></i>
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="tool-content">
+                            <h3>Validar RUC/DNI</h3>
+                            <p>Valida números de RUC y DNI en tus archivos</p>
+                            <div class="tool-meta">
+                                <span class="tool-type"><i class="fas fa-tag"></i> Limpieza</span>
+                                <span class="tool-limit"><i class="fas fa-crown"></i> Premium</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="checkPremium('validar-ruc-dni')">
+                                <i class="fas fa-rocket"></i> Usar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Usage Stats -->
+        <section class="usage-section" id="usageStats">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> Mis Estadísticas</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-day"></i>
+                        <div class="stat-info">
+                            <span class="stat-number" id="dailyOperations">0</span>
+                            <span class="stat-label">Operaciones hoy</span>
+                        </div>
+                        <span class="stat-limit">/ 5 en Gratis</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-week"></i>
+                        <div class="stat-info">
+                            <span class="stat-number" id="weeklyOperations">0</span>
+                            <span class="stat-label">Operaciones esta semana</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div class="stat-info">
+                            <span class="stat-number" id="monthlyOperations">0</span>
+                            <span class="stat-label">Operaciones este mes</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info">
+                            <span class="stat-number" id="lastReset">Nunca</span>
+                            <span class="stat-label">Último reset</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-ghost" onclick="resetStats()">
+                    <i class="fas fa-redo"></i> Reiniciar Contador
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Tool Workspace Modal -->
+    <div id="toolWorkspace" class="workspace-modal">
+        <div class="workspace-content glass-card">
+            <div class="workspace-header">
+                <h2 id="workspaceTitle"><i class="fas fa-cog"></i> Herramienta</h2>
+                <button class="workspace-close" onclick="closeTool()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="workspace-body" id="workspaceBody">
+                <!-- Tool content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="resultsModal" class="results-modal">
+        <div class="results-content glass-card">
+            <div class="results-header">
+                <h2><i class="fas fa-check-circle"></i> Resultado</h2>
+                <button class="results-close" onclick="closeResults()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="results-body">
+                <div id="resultsPreview"></div>
+                <div class="results-actions" id="resultsActions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="tool-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="tool-logo">
+                        <i class="fas fa-file-excel"></i>
+                        <span class="tool-name">EXCELPRO</span>
+                    </div>
+                    <p>Herramienta #1 de SBM Tools</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/tools/docupro/">DOCUPRO</a>
+                    <a href="#">PDFMASTER</a>
+                    <a href="#">COTIZAPRO</a>
+                    <a href="#">CALCULAPRO</a>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2024 SBM TECH E.I.R.L.</p>
+                    <p>Todos los derechos reservados</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Container -->
+    <div class="notification-container"></div>
+
+    <!-- Load jsPDF for Excel export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="assets/js/app.js"></script>
 </body>
 </html>
