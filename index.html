@@ -27,9 +27,9 @@
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/components.css">
-
+    <link rel="stylesheet" href="assets/css/ux-ui-enhancements.css">
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="assets/images/logos/sbmtech-logo-simple.svg">
 </head>
 <body>
     <!-- Loading Screen -->
@@ -54,7 +54,14 @@
         <div class="container">
             <nav class="navbar">
                 <a href="#home" class="logo">
-                    <span class="logo-icon"><i class="fas fa-code"></i></span>
+                    <span class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 15 L35 15 L35 35 L15 35 Z" fill="var(--primary)"/>
+                            <path d="M20 20 L30 20" stroke="#fff" stroke-width="2"/>
+                            <path d="M20 25 L30 25" stroke="#fff" stroke-width="2"/>
+                            <path d="M20 30 L30 30" stroke="#fff" stroke-width="2"/>
+                        </svg>
+                    </span>
                     <span class="logo-text">SBM<span class="accent">TECH</span></span>
                 </a>
 
@@ -62,7 +69,8 @@
                     <li><a href="#home" class="nav-link">Inicio</a></li>
                     <li><a href="#services" class="nav-link">Servicios</a></li>
                     <li><a href="#tools" class="nav-link">Herramientas</a></li>
-                    <li><a href="#projects" class="nav-link">Líneas Estratégicas</a></li>
+                    <li><a href="#lines" class="nav-link">Líneas de trabajo</a></li>
+                    <li><a href="#projects" class="nav-link">Proyectos</a></li>
                     <li><a href="#about" class="nav-link">Sobre Nosotros</a></li>
                     <li><a href="#contact" class="nav-link">Contacto</a></li>
                 </ul>
@@ -74,6 +82,10 @@
                     <a href="#contact" class="btn btn-primary btn-sm">
                         <i class="fas fa-paper-plane"></i> Hablemos
                     </a>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                        <i class="fas fa-moon icon-moon"></i>
+                        <i class="fas fa-sun icon-sun"></i>
+                    </button>
                     <button class="menu-toggle" id="menuToggle" aria-label="Menú">
                         <span></span>
                         <span></span>
@@ -87,6 +99,7 @@
     <!-- Hero Section -->
     <section id="home" class="hero-section">
         <div class="hero-background">
+            <!-- Imagen de fondo -->
             <div class="hero-bg-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1920&h=1080&fit=crop');"></div>
             <div class="hero-overlay"></div>
         </div>
@@ -108,8 +121,11 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
+                    <a href="#lines" class="btn btn-primary">
                         <i class="fas fa-layer-group"></i> Ver líneas de trabajo
+                    </a>
+                    <a href="https://docx2pdf-jet.vercel.app/" target="_blank" class="btn btn-ghost">
+                        <i class="fas fa-file-pdf"></i> docx2pdf
                     </a>
                     <a href="#contact" class="btn btn-ghost">
                         <i class="fas fa-paper-plane"></i> Hablemos de tu proyecto
@@ -155,7 +171,7 @@
                 <!-- Service 1 - SaaS -->
                 <div class="service-card glass-card reveal">
                     <div class="service-image">
-                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=80&h=80&fit=crop" alt="SaaS" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=80&h=80&fit=crop" alt="Red global de infraestructura digital" loading="lazy">
                     </div>
                     <h3 class="service-title">Sistemas SaaS</h3>
                     <p class="service-description">
@@ -237,30 +253,30 @@
         </div>
     </section>
 
-    <!-- Líneas estratégicas de SBM TECH -->
-    <section id="projects" class="projects-section">
+    <!-- Líneas de trabajo de SBM TECH -->
+    <section id="lines" class="projects-section strategic-lines-section">
         <div class="container">
             <div class="section-header text-center">
                 <span class="section-tag"><i class="fas fa-layer-group"></i> Qué hacemos</span>
                 <h2 class="section-title">Tres líneas para <span class="accent">resolver necesidades digitales</span></h2>
                 <p class="section-description">Tres líneas de trabajo para diseñar, desarrollar y mejorar soluciones digitales con un alcance claro.</p>
             </div>
-            <div class="projects-grid">
-                <article class="project-card glass-card reveal">
+            <div class="strategic-lines-grid">
+                <article class="strategic-line-card glass-card reveal">
                     <span class="project-tag">SBM Solutions</span>
                     <h3>Software y servicios a medida</h3>
                     <p>Diseñamos y desarrollamos sitios, aplicaciones y sistemas alineados con los procesos y objetivos de cada organización.</p>
                     <div class="tech-tags"><span class="tech-tag">Desarrollo</span><span class="tech-tag">Consultoría</span><span class="tech-tag">Soporte</span></div>
                     <a href="#contact" class="project-link">Conversemos sobre tu proyecto <i class="fas fa-arrow-right"></i></a>
                 </article>
-                <article class="project-card glass-card reveal">
+                <article class="strategic-line-card glass-card reveal">
                     <span class="project-tag">SBM Tools</span>
                     <h3>Herramientas digitales propias</h3>
                     <p>Desarrollamos herramientas web para documentos, archivos, cálculos, estudio y gestión. Varias procesan información directamente en el navegador.</p>
                     <div class="tech-tags"><span class="tech-tag">DOCUPRO</span><span class="tech-tag">EXCELPRO</span><span class="tech-tag">PDFMASTER</span></div>
                     <a href="#tools" class="project-link">Explorar las herramientas disponibles <i class="fas fa-arrow-right"></i></a>
                 </article>
-                <article class="project-card glass-card reveal">
+                <article class="strategic-line-card glass-card reveal">
                     <span class="project-tag">SBM Enterprise</span>
                     <h3>Soluciones empresariales</h3>
                     <p>Integramos soluciones para ordenar procesos y facilitar la operación, con alcance y prioridades definidos junto con cada empresa.</p>
@@ -271,6 +287,154 @@
             <div class="section-cta text-center">
                 <p>Los productos de SBM Tools se irán priorizando y validando con usuarios antes de su lanzamiento.</p>
                 <a href="#contact" class="btn btn-primary btn-lg"><i class="fas fa-paper-plane"></i> Solicitar información</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag"><i class="fas fa-folder-open"></i> Portfolio</span>
+                <h2 class="section-title">Proyectos <span class="accent">Destacados</span></h2>
+                <p class="section-description">Conoce algunos de nuestros proyectos recientes y el trabajo que representan.</p>
+            </div>
+            <div class="projects-filter reveal">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="desktop">Desktop</button>
+                <button class="filter-btn" data-filter="iot">IoT</button>
+            </div>
+            <div class="projects-grid">
+                <!-- Project 1 - GMSchool -->
+                <div class="project-card glass-card reveal" data-category="web">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=250&fit=crop" alt="GMSchool" loading="lazy">
+                        <div class="project-badge">Educación</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">GMSchool</h3>
+                        <p class="project-description">
+                            Plataforma de gestión académica completa para instituciones educativas,
+                            digitalizando procesos administrativos y académicos.
+                        </p>
+                        <div class="project-meta">
+                            <div class="tech-tags">
+                                <span class="tech-tag"><i class="fas fa-globe"></i> Web</span>
+                                <span class="tech-tag"><i class="fas fa-database"></i> MySQL</span>
+                                <span class="tech-tag"><i class="fas fa-code"></i> PHP</span>
+                            </div>
+                        </div>
+                        <a href="https://gmschool.pe/" target="_blank" class="project-link">
+                            Visitar Sitio <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 - Taller Buendía -->
+                <div class="project-card glass-card reveal" data-category="desktop">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" alt="Sistema de Ventas - Taller Buendía" loading="lazy">
+                        <div class="project-badge">Negocio Local</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Sistema de Ventas – Taller Buendía</h3>
+                        <p class="project-description">
+                            Aplicación de escritorio para control completo de ventas, clientes,
+                            contratos e inventario, digitalizando la operación diaria.
+                        </p>
+                        <div class="project-meta">
+                            <div class="tech-tags">
+                                <span class="tech-tag"><i class="fas fa-coffee"></i> Java Swing</span>
+                                <span class="tech-tag"><i class="fas fa-database"></i> Access DB</span>
+                                <span class="tech-tag"><i class="fas fa-plus"></i> CRUD</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="project-link">
+                            Solicitar Demo <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 - C++ Inventory -->
+                <div class="project-card glass-card reveal" data-category="desktop">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=400&h=250&fit=crop" alt="Sistema de Inventario en C++" loading="lazy">
+                        <div class="project-badge">Estructuras de Datos</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Sistema de Inventario en C++</h3>
+                        <p class="project-description">
+                            Implementación de listas enlazadas para gestión de inventario con
+                            operaciones CRUD, búsqueda y ordenamiento eficiente.
+                        </p>
+                        <div class="project-meta">
+                            <div class="tech-tags">
+                                <span class="tech-tag"><i class="fas fa-code"></i> C++</span>
+                                <span class="tech-tag"><i class="fas fa-link"></i> Listas Enlazadas</span>
+                                <span class="tech-tag"><i class="fas fa-calculator"></i> Algoritmos</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="project-link">
+                            Ver Código <i class="fas fa-code"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4 - docx2pdf -->
+                <div class="project-card glass-card reveal" data-category="web">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" alt="docx2pdf - Conversor a PDF" loading="lazy">
+                        <div class="project-badge">Herramienta Web</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">docx2pdf</h3>
+                        <p class="project-description">
+                            Aplicación estilo ILovePDF para convertir archivos y carpetas a PDF.
+                            Soporta PNG, JPG, WEBP, GIF, BMP, TXT, MD, LOG, CSV, TSV, XLS, XLSX, DOCX, PPTX.
+                            Conversión local sin servidores.
+                        </p>
+                        <div class="project-meta">
+                            <div class="tech-tags">
+                                <span class="tech-tag"><i class="fas fa-globe"></i> Web</span>
+                                <span class="tech-tag"><i class="fas fa-file-pdf"></i> PDF</span>
+                                <span class="tech-tag"><i class="fas fa-code"></i> jsPDF</span>
+                                <span class="tech-tag"><i class="fas fa-code"></i> SheetJS</span>
+                            </div>
+                        </div>
+                        <a href="https://docx2pdf-jet.vercel.app/" target="_blank" class="project-link">
+                            Usar Ahora <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 5 - Arduino Incubator -->
+                <div class="project-card glass-card reveal" data-category="iot">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&h=250&fit=crop" alt="Incubadora Automatizada con Arduino" loading="lazy">
+                        <div class="project-badge">Automatización</div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Incubadora Automatizada con Arduino</h3>
+                        <p class="project-description">
+                            Sistema de control de temperatura y humedad con sensor DHT11 para
+                            automatización de calefacción en incubación de precisión.
+                        </p>
+                        <div class="project-meta">
+                            <div class="tech-tags">
+                                <span class="tech-tag"><i class="fas fa-microchip"></i> Arduino</span>
+                                <span class="tech-tag"><i class="fas fa-thermometer-half"></i> DHT11</span>
+                                <span class="tech-tag"><i class="fas fa-cogs"></i> IoT</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="project-link">
+                            Solicitar Información <i class="fas fa-info-circle"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="section-cta text-center">
+                <a href="#contact" class="btn btn-primary btn-lg"><i class="fas fa-plus"></i> ¿Tienes un proyecto en mente?</a>
             </div>
         </div>
     </section>
@@ -730,7 +894,13 @@
                 <div class="about-image reveal">
                     <div class="glass-card about-card">
                         <div class="avatar-container">
-                            <div class="avatar-image avatar-placeholder" aria-label="SBM TECH">SBM</div>
+                            <img
+                                src="assets/images/Foto de perfil.jpg"
+                                alt="Joseph Eduardo Huatuco Buendia"
+                                class="avatar-image"
+                                loading="lazy"
+                            >
+                            <div class="avatar-status online"></div>
                         </div>
                         <h3 class="avatar-name">Joseph Eduardo</h3>
                         <p class="avatar-title">Fundador & Desarrollador</p>
@@ -878,31 +1048,33 @@
                         <h3 class="form-title">
                             <i class="fas fa-paper-plane"></i> Cuéntanos sobre tu proyecto
                         </h3>
-
-                        <form id="contactForm" class="contact-form">
+                        <form id="contactForm" class="contact-form" autocomplete="off">
                             <div class="form-grid">
                                 <div class="form-group">
                                     <label for="nombre" class="form-label">Nombre completo</label>
                                     <input type="text" id="nombre" name="nombre"
-                                           class="form-input" placeholder="Ej.: Juan Pérez" autocomplete="name" required>
+                                           class="form-input" placeholder="Ej.: Juan Pérez"
+                                           maxlength="50" minlength="2" required autocomplete="nope">
                                 </div>
 
                                 <div class="form-group">
                                     <label for="email" class="form-label">Email</label>
                                     <input type="email" id="email" name="email"
-                                           class="form-input" placeholder="Ej.: juan@empresa.com" autocomplete="email" required>
+                                           class="form-input" placeholder="Ej.: juan@empresa.com"
+                                           maxlength="100" required autocomplete="nope">
                                 </div>
                             </div>
 
                             <div class="form-group">
                                 <label for="phone" class="form-label">Teléfono (opcional)</label>
                                 <input type="tel" id="phone" name="phone"
-                                       class="form-input" placeholder="Ej.: +51 987 654 321" autocomplete="tel">
+                                       class="form-input" placeholder="Ej.: +51 987 654 321"
+                                       maxlength="20" autocomplete="nope">
                             </div>
 
                             <div class="form-group">
                                 <label for="subject" class="form-label">Asunto</label>
-                                <select id="subject" name="subject" class="form-input form-select" required>
+                                <select id="subject" name="subject" class="form-input form-select" required autocomplete="nope">
                                     <option value="" disabled selected>Selecciona un asunto</option>
                                     <option value="cotizacion">Solicitar cotización</option>
                                     <option value="consulta">Consulta general</option>
@@ -916,7 +1088,12 @@
                                 <label for="mensaje" class="form-label">Mensaje</label>
                                 <textarea id="mensaje" name="mensaje" class="form-input form-textarea"
                                           placeholder="Cuéntanos qué necesitas resolver, qué resultado buscas y cualquier plazo o contexto relevante."
-                                          rows="5" required></textarea>
+                                          rows="5" maxlength="1000" minlength="10" required autocomplete="nope"></textarea>
+                                <div class="char-counter" data-target="mensaje">
+                                    <span class="char-used">0</span>
+                                    <span class="char-separator">/</span>
+                                    <span class="char-max">1000</span>
+                                </div>
                             </div>
 
                             <div class="form-actions">
@@ -976,9 +1153,17 @@
                     <ul class="footer-links">
                         <li><a href="#home">Inicio</a></li>
                         <li><a href="#tools">Herramientas</a></li>
-                        <li><a href="#projects">Líneas Estratégicas</a></li>
+                        <li><a href="#lines">Líneas de trabajo</a></li>
+                        <li><a href="#projects">Proyectos</a></li>
                         <li><a href="#about">Sobre Nosotros</a></li>
                         <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Nuestras Apps</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://docx2pdf-jet.vercel.app/" target="_blank"><i class="fas fa-file-pdf"></i> docx2pdf</a></li>
                     </ul>
                 </div>
 
