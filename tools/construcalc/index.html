@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONSTRUCALC | SBM TECH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/tools.css">
+    <style>
+        /* CONSTRUCALC Specific Styles */
+        :root {
+            --tool-primary: #FF9F1C;
+        }
+
+        .loading-screen .loader-icon {
+            color: var(--tool-primary);
+        }
+
+        .tool-logo i {
+            color: var(--tool-primary);
+        }
+
+        /* Animation for tool cards */
+        .tool-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .tool-card:nth-child(1) { animation-delay: 0.1s; }
+        .tool-card:nth-child(2) { animation-delay: 0.2s; }
+        .tool-card:nth-child(3) { animation-delay: 0.3s; }
+        .tool-card:nth-child(4) { animation-delay: 0.4s; }
+        .tool-card:nth-child(5) { animation-delay: 0.5s; }
+        .tool-card:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Category colors for tool icons */
+        .tool-card:nth-child(1) .tool-icon { background: rgba(255, 159, 28, 0.15); }
+        .tool-card:nth-child(2) .tool-icon { background: rgba(0, 212, 255, 0.15); }
+        .tool-card:nth-child(3) .tool-icon { background: rgba(40, 200, 64, 0.15); }
+        .tool-card:nth-child(4) .tool-icon { background: rgba(138, 43, 226, 0.15); }
+        .tool-card:nth-child(5) .tool-icon { background: rgba(255, 95, 87, 0.15); }
+        .tool-card:nth-child(6) .tool-icon { background: rgba(78, 205, 196, 0.15); }
+
+        .tool-card:nth-child(1) .tool-icon i { color: var(--accent-orange); }
+        .tool-card:nth-child(2) .tool-icon i { color: var(--accent-blue); }
+        .tool-card:nth-child(3) .tool-icon i { color: var(--accent-green); }
+        .tool-card:nth-child(4) .tool-icon i { color: var(--accent-purple); }
+        .tool-card:nth-child(5) .tool-icon i { color: var(--accent-red); }
+        .tool-card:nth-child(6) .tool-icon i { color: var(--accent-teal); }
+
+        /* Section headers */
+        .section-title i.fa-hard-hat { color: var(--tool-primary); }
+
+        /* Material Card */
+        .material-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 15px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .material-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .material-icon.concrete { background: rgba(255, 159, 28, 0.2); color: var(--accent-orange); }
+        .material-icon.brick { background: rgba(255, 95, 87, 0.2); color: var(--accent-red); }
+        .material-icon.cement { background: rgba(70, 70, 70, 0.2); color: var(--text2); }
+        .material-icon.paint { background: rgba(138, 43, 226, 0.2); color: var(--accent-purple); }
+
+        .material-info {
+            flex: 1;
+        }
+
+        .material-name {
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .material-amount {
+            color: var(--text2);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+<div id="loading" class="loading-screen"><div><div><i class="fas fa-hard-hat fa-2x"></i></div><div>CONSTRUCALC</div><div>Preparando calculadoras de construcción...</div></div></div>
+<header class="header"><div class="container"><div class="header-content">
+<a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Volver a SBM TECH</span></a>
+<div class="header-brand"><div class="tool-logo"><i class="fas fa-hard-hat"></i><span class="tool-name">CONSTRUCALC</span></div><p class="tool-tagline">Estimaciones de materiales y costos de obra</p></div>
+<div class="header-plans"><div class="user-plan"><i class="fas fa-user"></i><span class="plan-name" id="currentPlan">Gratis</span></div>
+<button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')"><i class="fas fa-crown"></i><span>Planes</span></button></div></div></div></header>
+<div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="construcalc-plans-title">
+<div class="modal-content plan-modal-content">
+<div class="modal-header"><h2 class="modal-title" id="construcalc-plans-title">Planes de CONSTRUCALC</h2>
+<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+<div class="modal-body">
+<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
+<div class="plans-grid">
+<article class="plan-card-new plan-free">
+<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
+<p class="plan-subtitle-new">Para estimar materiales en trabajos pequeños.</p><div class="plan-divider"></div>
+<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 5 cálculos al día</li><li><i class="fas fa-check" aria-hidden="true"></i> Estimaciones de mezcla, pintura y pisos</li><li><i class="fas fa-check" aria-hidden="true"></i> Cálculo de ladrillos y presupuesto básico</li><li><i class="fas fa-check" aria-hidden="true"></i> Resultados en este navegador</li></ul>
+<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
+<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
+</article>
+<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">6.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">12.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">24.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+</div>
+<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Las cantidades son aproximadas. Verifica dimensiones, desperdicio, mezclas y especificaciones con un profesional.</span></div>
+</div></div></div>
+<main class="container">
+<section class="hero"><h1 class="hero-title">Planifica materiales y costos con <span class="accent">CONSTRUCALC</span></h1>
+<p class="hero-desc">Obtén estimaciones de materiales y presupuesto para trabajos de construcción. Los resultados son orientativos: confirma medidas y especificaciones antes de comprar o ejecutar una obra.</p>
+<div class="hero-stats"><div class="stat-item"><div class="stat-number">6</div><div class="stat-label">Calculadoras</div></div><div class="stat-item"><div class="stat-number">Local</div><div class="stat-label">Procesamiento</div></div><div class="stat-item"><div class="stat-number">Guía</div><div class="stat-label">Estimaciones</div></div></div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-hard-hat"></i><span>Calculadoras de construcción</span></h2>
+<p class="section-desc">Selecciona la calculadora que necesitas</p></div>
+<div class="grid">
+<div class="tool-card card" onclick="openTool('calculadora-mortero')"><div class="tool-icon"><i class="fas fa-trowel"></i></div><h3>Calculadora de Mortero</h3><p>Calcula las cantidades de cemento, arena y agua para mezclar mortero</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-concreto')"><div class="tool-icon"><i class="fas fa-cube"></i></div><h3>Calculadora de Concreto</h3><p>Calcula las proporciones de cemento, arena, piedra y agua para concreto</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-enpresillado')"><div class="tool-icon"><i class="fas fa-brush"></i></div><h3>Calculadora de ladrillos</h3><p>Estima ladrillos y mortero para un muro según sus dimensiones.</p><button class="btn btn-primary">Abrir calculadora</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-pintura')"><div class="tool-icon"><i class="fas fa-paint-roller"></i></div><h3>Calculadora de Pintura</h3><p>Calcula la cantidad de pintura necesaria para paredes y techos</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-piso')"><div class="tool-icon"><i class="fas fa-floor"></i></div><h3>Calculadora de pisos</h3><p>Estima el material necesario según el área y el formato elegido.</p><button class="btn btn-primary">Abrir calculadora</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-presupuesto')"><div class="tool-icon"><i class="fas fa-file-invoice"></i></div><h3>Presupuesto de obra</h3><p>Organiza partidas y costos para preparar un presupuesto referencial.</p><button class="btn btn-primary">Abrir calculadora</button></div>
+</div></section>
+<section class="stats-section"><h2 class="section-title">Tu actividad en este dispositivo</h2>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calculator"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Calculos hoy</div></div><div class="stat-limit" id="dailyLimit">/ 5 Gratis</div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><div class="stat-number" id="weeklyOps">0</div><div class="stat-label">Calculos esta semana</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="stat-number" id="monthlyOps">0</div><div class="stat-label">Calculos este mes</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Gratis</span></div><div class="stat-label">Plan actual</div></div></div>
+</div><button onclick="resetStats()" class="btn btn-ghost"><i class="fas fa-redo"></i> Reiniciar Contador</button></section>
+</main>
+<div id="workspace" class="workspace"><div class="workspace-content"><div class="workspace-header"><h2 class="workspace-title" id="workspaceTitle">Herramienta</h2><button onclick="closeWorkspace()"><i class="fas fa-times"></i></button></div><div class="workspace-body" id="workspaceBody"></div></div></div>
+<div class="notification-container" id="notifications"></div>
+<script>
+const S = { plan: 'free', daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
+const Plans = { free: { name: 'Gratis', daily: 5, weekly: 35, monthly: 150 }, basic: { name: 'Basico', daily: 50, weekly: 350, monthly: 1500 }, premium: { name: 'Premium', daily: Infinity, weekly: Infinity, monthly: Infinity }, pro: { name: 'Profesional', daily: Infinity, weekly: Infinity, monthly: Infinity } };
+try { Object.assign(S, JSON.parse(localStorage.getItem('construcalc_state') || '{}')); } catch(e) {}
+        S.plan = 'free';
+S.files = [];
+function saveState() { try { const { files, ...p } = S; localStorage.setItem('construcalc_state', JSON.stringify(p)); } catch(e) {} }
+function checkReset() {
+    const now = new Date(); const today = now.toDateString(); const monthKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+    const weekStart = new Date(now); weekStart.setHours(0,0,0,0); weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+    const weekKey = `${weekStart.getFullYear()}-${String(weekStart.getMonth()+1).padStart(2,'0')}-${String(weekStart.getDate()).padStart(2,'0')}`;
+    if(S.lastDate !== today) { S.daily = 0; S.lastDate = today; }
+    if(S.weekKey !== weekKey) { S.weekly = 0; S.weekKey = weekKey; }
+    if(S.monthKey !== monthKey) { S.monthly = 0; S.monthKey = monthKey; }
+    saveState();
+}
+function increment() { S.daily++; S.weekly++; S.monthly++; S.lastDate = new Date().toDateString(); saveState(); updateStats(); }
+function updateStats() {
+    document.getElementById('dailyOps').textContent = S.daily;
+    document.getElementById('weeklyOps').textContent = S.weekly;
+    document.getElementById('monthlyOps').textContent = S.monthly;
+    document.getElementById('currentPlan').textContent = Plans[S.plan].name;
+    document.getElementById('currentPlan2').textContent = Plans[S.plan].name;
+    document.getElementById('dailyLimit').textContent = Plans[S.plan].daily === Infinity ? '/Ilimitado' : `/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
+}
+function resetStats() { if(!confirm('Reiniciar contadores?')) return; S.daily = 0; S.weekly = 0; S.monthly = 0; saveState(); updateStats(); notify('Reiniciado', 'Contadores puestos a cero'); }
+function selectPlan(p) { document.getElementById('planModal').classList.remove('active'); if(p !== 'free') { notify('Pagos no habilitados', 'Los planes pagados aún no están disponibles.'); return; } S.plan = 'free'; saveState(); updateStats(); notify('Plan', 'Plan gratis seleccionado.'); }
+function closeWorkspace() { document.getElementById('workspace').classList.remove('active'); document.body.style.overflow = 'auto'; S.files = []; }
+function notify(title, msg, duration = 5000) { const n = document.createElement('div'); n.className = 'notification'; n.innerHTML = `<div class="notification-title">${title}</div><div class="notification-message">${msg}</div>`; document.getElementById('notifications').appendChild(n); setTimeout(() => { n.remove(); }, duration); }
+function canPerform() { const p = Plans[S.plan]; if(S.daily >= p.daily) { notify('Limite', `Maximo: ${p.daily} calculos/dia`); return false; } if(S.weekly >= p.weekly) { notify('Limite', `Maximo: ${p.weekly} calculos/semana`); return false; } if(S.monthly >= p.monthly) { notify('Limite', `Maximo: ${p.monthly} calculos/mes`); return false; } return true; }
+function openTool(id) { document.getElementById('workspace').classList.add('active'); document.body.style.overflow = 'hidden'; document.getElementById('workspaceTitle').textContent = getName(id); loadTool(id); }
+function getName(id) { const names = {'calculadora-mortero':'Calculadora de Mortero','calculadora-concreto':'Calculadora de Concreto','calculadora-enpresillado':'Calculadora de Ladrillos','calculadora-pintura':'Calculadora de Pintura','calculadora-piso':'Calculadora de Piso','calculadora-presupuesto':'Calculadora de Presupuesto'}; return names[id] || id; }
+function loadTool(id) {
+    const fields = {
+      'calculadora-mortero':[['area','Área de aplicación (m²)'],['thickness','Espesor (cm)']],
+      'calculadora-concreto':[['area','Área (m²)'],['thickness','Espesor (cm)']],
+      'calculadora-enpresillado':[['area','Área de muro (m²)']],
+      'calculadora-pintura':[['area','Área a pintar (m²)'],['coats','Número de manos'],['coverage','Rendimiento (m²/L)']],
+      'calculadora-piso':[['area','Área de piso (m²)'],['tile','Área por caja (m²)']],
+      'calculadora-presupuesto':[['area','Área (m²)'],['unitCost','Costo estimado por m² (S/)']]
+    }[id];
+    const body = document.getElementById('workspaceBody');
+    body.innerHTML = '<p class="text-muted mb-20">Estimación orientativa. Verifica medidas, desperdicio y especificaciones del fabricante antes de comprar.</p>'+fields.map(([key,label])=>'<div class="form-group"><label class="form-label" for="build_'+key+'">'+label+'</label><input id="build_'+key+'" type="number" min="0" step="any"></div>').join('')+'<button onclick="generateCalc()" class="btn btn-primary">Calcular</button><div id="buildResult" class="mt-20" aria-live="polite"></div>';
+}
+function generateCalc() {
+    if(!canPerform()) return;
+    const v=key=>Number(document.getElementById('build_'+key)?.value), area=v('area'); let result='';
+    if(!Number.isFinite(area)||area<=0){notify('Revisa el área','Ingresa un área mayor que cero.');return;}
+    if(idBuild('calculadora-mortero')||idBuild('calculadora-concreto')){
+      const t=v('thickness'); if(!Number.isFinite(t)||t<=0)return notify('Revisa el espesor','Ingresa un espesor mayor que cero.');
+      const volume=area*t/100*1.1, cementPart=idBuild('calculadora-mortero')?1/5:1/6, sandPart=idBuild('calculadora-mortero')?4/5:2/6, stonePart=idBuild('calculadora-concreto')?3/6:0, cementM3=volume*cementPart, bags=cementM3/0.035, sand=volume*sandPart, water=bags*25;
+      result='Volumen con 10% de desperdicio: '+volume.toFixed(2)+' m³ · Cemento: '+Math.ceil(bags)+' bolsas de 50 kg · Arena: '+sand.toFixed(2)+' m³'+(stonePart?' · Piedra: '+(volume*stonePart).toFixed(2)+' m³':'')+' · Agua inicial estimada: '+Math.round(water)+' L.';
+    } else if(idBuild('calculadora-enpresillado')) { const bricks=Math.ceil(area*40*1.1-1e-9); result='Ladrillos aproximados (40 ladrillos/m² + 10%): '+bricks+' unidades. Mortero orientativo: '+(area*0.02).toFixed(2)+' m³.'; }
+    else if(idBuild('calculadora-pintura')) { const coats=v('coats'), cover=v('coverage'); if(!(coats>0)||!(cover>0))return notify('Revisa los datos','Manos y rendimiento deben ser mayores que cero.'); result='Pintura estimada: '+(area*coats/cover*1.1).toFixed(1)+' L (incluye 10% adicional).'; }
+    else if(idBuild('calculadora-piso')) { const tile=v('tile'); if(!(tile>0))return notify('Revisa la caja','Ingresa el rendimiento de una caja.'); result='Compra estimada con 10% adicional: '+Math.ceil(area*1.1/tile)+' cajas.'; }
+    else if(idBuild('calculadora-presupuesto')) { const cost=v('unitCost'); if(!Number.isFinite(cost)||cost<0)return notify('Revisa el costo','Ingresa un costo válido por m².'); result='Presupuesto estimado: S/ '+(area*cost).toFixed(2)+' (no incluye partidas, mano de obra ni impuestos adicionales).'; }
+    document.getElementById('buildResult').textContent=result; increment();
+}
+function idBuild(id) { return document.getElementById('workspaceTitle').textContent === getName(id); }
+try { checkReset(); updateStats(); } catch(error) { console.error('Error al iniciar CONSTRUCALC:', error); notify('Error', 'No se pudo iniciar CONSTRUCALC'); }
+document.getElementById('loading').classList.add('hidden');
+console.log('%c CONSTRUCALC ', 'background:linear-gradient(45deg,#00E5FF,#00B8E6);color:#000;font-size:20px;font-weight:bold;padding:10px 20px;border-radius:5px;');
+</script>
+</body>
+</html>

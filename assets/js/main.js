@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initScrollAnimations();
     initBackToTop();
     initProjectsFilter();
+    initToolsFilter();
     initSmoothScroll();
     initLoadingScreen();
 });
@@ -18,19 +19,113 @@ function initLoadingScreen() {
     const loadingScreen = document.getElementById('loading-screen');
 
     if (!loadingScreen) return;
-    
-    window.addEventListener('load', function() {
-        setTimeout(() => {
-            loadingScreen.classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }, 1000);
-    });
-    
-    // Hide loading screen after 5 seconds even if page doesn't load
-    setTimeout(() => {
+
+    const canvas = document.getElementById('particle-sphere');
+    const skipButton = document.getElementById('skipIntro');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const startedAt = performance.now();
+    let animationFrame = 0;
+    let fallbackTimer;
+    let finished = false;
+    let pageLoaded = document.readyState === 'complete';
+
+    document.body.classList.add('intro-active');
+
+    function finishIntro() {
+        if (finished) return;
+        finished = true;
+        window.cancelAnimationFrame(animationFrame);
+        window.clearTimeout(fallbackTimer);
+        window.removeEventListener('resize', resizeSphere);
         loadingScreen.classList.add('hidden');
-        document.body.style.overflow = 'auto';
-    }, 5000);
+        document.body.classList.remove('intro-active');
+        document.body.style.overflow = '';
+    }
+
+    function onPageLoaded() {
+        pageLoaded = true;
+        const minimumDuration = reducedMotion ? 0 : 1800;
+        const remaining = Math.max(0, minimumDuration - (performance.now() - startedAt));
+        window.setTimeout(finishIntro, remaining);
+    }
+
+    function resizeSphere() {
+        if (!canvas) return;
+        const context = canvas.getContext('2d');
+        if (!context) return;
+
+        const bounds = canvas.getBoundingClientRect();
+        const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(bounds.width * scale);
+        canvas.height = Math.round(bounds.height * scale);
+        context.setTransform(scale, 0, 0, scale, 0, 0);
+    }
+
+    function drawSphere(timestamp) {
+        if (!canvas || finished) return;
+        const context = canvas.getContext('2d');
+        if (!context) return;
+
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        if (!width || !height) {
+            animationFrame = window.requestAnimationFrame(drawSphere);
+            return;
+        }
+
+        context.clearRect(0, 0, width, height);
+        const centerX = width / 2;
+        const centerY = height / 2;
+        const radius = Math.min(width, height) * 0.35;
+        const rotation = timestamp * 0.00018;
+        const glow = context.createRadialGradient(centerX, centerY, radius * 0.08, centerX, centerY, radius * 1.2);
+        glow.addColorStop(0, 'rgba(49, 93, 145, 0.2)');
+        glow.addColorStop(1, 'rgba(49, 93, 145, 0)');
+        context.fillStyle = glow;
+        context.fillRect(0, 0, width, height);
+
+        spherePoints.forEach((point) => {
+            const reveal = reducedMotion
+                ? 1
+                : Math.min(1, Math.max(0, (timestamp - startedAt - point.order * 4) / 650));
+            if (!reveal) return;
+
+            const rotatedX = point.x * Math.cos(rotation) + point.z * Math.sin(rotation);
+            const rotatedZ = -point.x * Math.sin(rotation) + point.z * Math.cos(rotation);
+            const depth = 1.05 + rotatedZ * 0.2;
+            const x = centerX + rotatedX * radius * depth;
+            const y = centerY + point.y * radius * depth;
+            const alpha = (0.18 + (rotatedZ + 1) * 0.36) * reveal;
+            const dotRadius = 0.8 + (rotatedZ + 1) * 1.05;
+
+            context.beginPath();
+            context.fillStyle = rotatedZ > 0.15
+                ? `rgba(226, 198, 129, ${alpha})`
+                : `rgba(125, 172, 221, ${alpha})`;
+            context.arc(x, y, dotRadius, 0, Math.PI * 2);
+            context.fill();
+        });
+
+        if (!reducedMotion) animationFrame = window.requestAnimationFrame(drawSphere);
+    }
+
+    const spherePoints = Array.from({ length: 190 }, (_, order) => {
+        const y = 1 - (order / 189) * 2;
+        const ringRadius = Math.sqrt(1 - y * y);
+        const angle = Math.PI * (3 - Math.sqrt(5)) * order;
+        return { x: Math.cos(angle) * ringRadius, y, z: Math.sin(angle) * ringRadius, order };
+    });
+
+    resizeSphere();
+    if (reducedMotion) drawSphere(startedAt);
+    else animationFrame = window.requestAnimationFrame(drawSphere);
+    window.addEventListener('resize', resizeSphere);
+    window.addEventListener('load', onPageLoaded, { once: true });
+    if (pageLoaded) onPageLoaded();
+
+    skipButton?.addEventListener('click', finishIntro);
+
+    fallbackTimer = window.setTimeout(finishIntro, 5000);
 }
 
 // ========== HEADER ==========
@@ -142,8 +237,8 @@ function initBackToTop() {
 
 // ========== PROJECTS FILTER ==========
 function initProjectsFilter() {
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
+    const filterButtons = document.querySelectorAll('.projects-filter .filter-btn');
+    const projectCards = document.querySelectorAll('.projects-grid .project-card');
     
     if (!filterButtons.length || !projectCards.length) return;
     
@@ -167,6 +262,33 @@ function initProjectsFilter() {
     });
 }
 
+// ========== TOOLS FILTER ==========
+function initToolsFilter() {
+    const filterButtons = document.querySelectorAll('.tools-filter .filter-btn');
+    const toolCards = document.querySelectorAll('.tools-grid .tool-card');
+
+    if (!filterButtons.length || !toolCards.length) return;
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Update active button
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+
+            const filter = this.getAttribute('data-filter');
+
+            // Filter tool cards
+            toolCards.forEach(card => {
+                if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    });
+}
+
 // ========== SMOOTH SCROLL ==========
 function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -174,6 +296,10 @@ function initSmoothScroll() {
             e.preventDefault();
             
             const targetId = this.getAttribute('href');
+            if (targetId === '#') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
             const targetElement = document.querySelector(targetId);
             
             if (targetElement) {

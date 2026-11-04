@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initLoadingScreen();
     checkUserPlan();
     loadBusinessInfo();
+    updateDocumentUsageNotice();
     showNotification('info', 'Bienvenido a DOCUPRO', 'Selecciona un tipo de documento para empezar.');
 });
 
@@ -67,18 +68,27 @@ function showNotification(type, title, message, duration = 5000) {
         info: 'fa-info-circle'
     };
     
-    notification.innerHTML = `
-        <i class="fas ${iconMap[type]} notification-icon"></i>
-        <div class="notification-message">
-            <div class="notification-title">${title}</div>
-            <div class="notification-text">${message}</div>
-        </div>
-        <button class="notification-close">&times;</button>
-    `;
+    const icon = document.createElement('i');
+    icon.className = `fas ${iconMap[type]} notification-icon`;
+    const content = document.createElement('div');
+    content.className = 'notification-message';
+    const titleNode = document.createElement('div');
+    titleNode.className = 'notification-title';
+    titleNode.textContent = title;
+    const messageNode = document.createElement('div');
+    messageNode.className = 'notification-text';
+    messageNode.textContent = message;
+    content.append(titleNode, messageNode);
+    const dismiss = document.createElement('button');
+    dismiss.className = 'notification-close';
+    dismiss.type = 'button';
+    dismiss.setAttribute('aria-label', 'Cerrar notificación');
+    dismiss.textContent = '×';
+    notification.append(icon, content, dismiss);
     
     container.appendChild(notification);
     
-    const closeBtn = notification.querySelector('.notification-close');
+    const closeBtn = dismiss;
     closeBtn.addEventListener('click', function() {
         notification.style.animation = 'slideInRight 0.3s ease reverse';
         setTimeout(() => notification.remove(), 300);
@@ -92,11 +102,9 @@ function showNotification(type, title, message, duration = 5000) {
 
 // ========== USER PLAN CHECK ==========
 function checkUserPlan() {
-    const storedPlan = localStorage.getItem('docupro_plan');
-    if (storedPlan) {
-        userPlan = storedPlan;
-    }
+    // Las suscripciones aún no están conectadas; no otorgar acceso desde localStorage.
     userPlan = 'free';
+    try { localStorage.setItem('docupro_plan', 'free'); } catch (error) { /* La app sigue disponible sin persistencia. */ }
     lockPremiumFeatures();
 }
 
@@ -106,10 +114,12 @@ function lockPremiumFeatures() {
     if (userPlan === 'free') {
         premiumOptions.forEach(option => {
             option.classList.add('premium-locked');
-            option.innerHTML += '<div class="premium-lock-icon"><i class="fas fa-lock"></i></div>';
+            if (!option.querySelector('.premium-lock-icon')) {
+                option.insertAdjacentHTML('beforeend', '<div class="premium-lock-icon"><i class="fas fa-lock"></i></div>');
+            }
             option.onclick = function(e) {
                 e.preventDefault();
-                showNotification('warning', 'Función Premium', 'Actualiza a un plan de pago para desbloquear este tipo de documento.');
+                showNotification('info', 'Función aún no disponible', 'Los planes de pago todavía no están habilitados.');
             };
         });
     } else {
@@ -123,31 +133,60 @@ function lockPremiumFeatures() {
 
 // ========== PLAN SELECTION ==========
 function selectPlan(plan) {
-    userPlan = plan;
-    localStorage.setItem('docupro_plan', plan);
-    lockPremiumFeatures();
-    
     if (plan === 'free') {
-        showNotification('success', 'Plan Gratis', 'Ahora estás en el plan Gratis. Puedes crear hasta 3 documentos este mes.');
-    } else {
-        showNotification('success', `Plan ${plan.charAt(0).toUpperCase() + plan.slice(1)}`, `Ahora estás en el plan ${plan}. ¡Crea documentos ilimitados!`);
+        userPlan = 'free';
+        try { localStorage.setItem('docupro_plan', 'free'); } catch (error) { /* No bloquea el uso gratuito. */ }
+        lockPremiumFeatures();
+        showNotification('info', 'Plan Gratis', 'Puedes crear cotizaciones, proformas y órdenes de servicio.');
+        return;
     }
+    showNotification('info', 'Pagos no habilitados', 'Las suscripciones todavía no están conectadas. Escríbenos para consultar disponibilidad.');
 }
 
 // ========== BUSINESS INFO ==========
 function loadBusinessInfo() {
-    const savedInfo = localStorage.getItem('docupro_business_info');
-    if (savedInfo) {
-        try {
+    try {
+        const savedInfo = localStorage.getItem('docupro_business_info');
+        if (savedInfo) {
             businessInfo = JSON.parse(savedInfo);
-        } catch (e) {
-            console.error('Error loading business info:', e);
         }
+    } catch (e) {
+        console.warn('No se pudo cargar la información guardada localmente:', e);
     }
 }
 
 function saveBusinessInfo() {
-    localStorage.setItem('docupro_business_info', JSON.stringify(businessInfo));
+    try { localStorage.setItem('docupro_business_info', JSON.stringify(businessInfo)); }
+    catch (error) { console.warn('No se pudo guardar la información localmente:', error); }
+}
+
+function getDocumentUsage() {
+    const now = new Date();
+    const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    try {
+        const saved = JSON.parse(localStorage.getItem('docupro_usage') || '{}');
+        return saved.month === month ? { month, count: Number(saved.count) || 0 } : { month, count: 0 };
+    } catch (error) {
+        return { month, count: 0 };
+    }
+}
+
+function updateDocumentUsageNotice() {
+    const notice = document.getElementById('documentUsageNotice');
+    if (!notice) return;
+    const { count } = getDocumentUsage();
+    const remaining = Math.max(0, 3 - count);
+    notice.textContent = remaining
+        ? `Plan Gratis: te quedan ${remaining} de 3 documentos este mes.`
+        : 'Has usado tus 3 documentos gratis este mes. Contáctanos para consultar los planes.';
+}
+
+function recordDocumentUsage() {
+    const usage = getDocumentUsage();
+    usage.count += 1;
+    try { localStorage.setItem('docupro_usage', JSON.stringify(usage)); }
+    catch (error) { console.warn('No se pudo guardar el contador local:', error); }
+    updateDocumentUsageNotice();
 }
 
 // ========== DOCUMENT TYPE SELECTION ==========
@@ -864,6 +903,11 @@ function generateDocument(docType) {
         showNotification('warning', 'Selecciona un documento', 'Por favor selecciona un tipo de documento primero.');
         return;
     }
+
+    if (userPlan === 'free' && getDocumentUsage().count >= 3) {
+        showNotification('Límite mensual alcanzado', 'Has usado tus 3 documentos gratis de este mes. Contáctanos para consultar los planes disponibles.');
+        return;
+    }
     
     // Get form data based on document type
     let formData = {};
@@ -1031,6 +1075,9 @@ function generatePDF(docType, formData, template) {
                 break;
         }
         
+        // Count only successfully generated documents.
+        if (userPlan === 'free') recordDocumentUsage();
+
         // Show preview
         showPDFPreview(doc, docType, formData);
         
@@ -1395,9 +1442,9 @@ function generateCertificatePDF(doc, formData, colors) {
     doc.text('HACE CONSTAR QUE:', pageWidth / 2, currentY, { align: 'center' });
     currentY += 15;
     
-    const recipientText = 'El(la) señor(a) ' + (formData.recipient || '') + 
-                          (formData.recipientId ? ' con DNI/RUC ' + formData.recipientId : '') + '
-                          ' + (formData.description || '');
+    const recipientText = 'El(la) señor(a) ' + (formData.recipient || '') +
+                          (formData.recipientId ? ' con DNI/RUC ' + formData.recipientId : '') +
+                          '. ' + (formData.description || '');
     const splitText = doc.splitTextToSize(recipientText, pageWidth - 2 * margin);
     doc.text(splitText, margin + 10, currentY);
     currentY += doc.getTextDimensions(splitText).h + 10;

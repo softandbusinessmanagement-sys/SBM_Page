@@ -3,50 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EXCELPRO | Herramientas Inteligentes para Excel y CSV</title>
-    
-    <!-- CSS Local -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    
-    <!-- Font Awesome Local -->
-    <link rel="stylesheet" href="assets/vendor/fontawesome/all.min.css">
-    
-    <!-- SheetJS Local -->
-    <script src="assets/vendor/xlsx/xlsx.full.min.js"></script>
-    
+    <title>EXCELPRO | SBM TECH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/tools.css">
     <style>
-        /* Fallback para fuentes si no se cargan */
-        @font-face {
-            font-family: 'InterFallback';
-            src: local('Segoe UI'), local('Roboto'), local('Helvetica Neue'), local('Arial'), sans-serif;
+        /* EXCELPRO Specific Styles */
+        :root {
+            --tool-primary: #00E5FF;
+        }
+
+        .loading-screen .loader-icon {
+            color: var(--tool-primary);
+        }
+
+        .tool-logo i {
+            color: var(--tool-primary);
+        }
+
+        /* Categories Grid */
+        .categories-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .category-card {
+            padding: 10px 18px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .category-card:hover,
+        .category-card.active {
+            border-color: var(--primary);
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        .category-count {
+            color: var(--text2);
+            font-size: 12px;
+        }
+
+        /* Tool Actions */
+        .tool-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Animation for tool cards */
+        .tool-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .tool-card:nth-child(1) { animation-delay: 0.05s; }
+        .tool-card:nth-child(2) { animation-delay: 0.1s; }
+        .tool-card:nth-child(3) { animation-delay: 0.15s; }
+        .tool-card:nth-child(4) { animation-delay: 0.2s; }
+        .tool-card:nth-child(5) { animation-delay: 0.25s; }
+        .tool-card:nth-child(6) { animation-delay: 0.3s; }
+        .tool-card:nth-child(7) { animation-delay: 0.35s; }
+        .tool-card:nth-child(8) { animation-delay: 0.4s; }
+        .tool-card:nth-child(9) { animation-delay: 0.45s; }
+        .tool-card:nth-child(10) { animation-delay: 0.5s; }
+        .tool-card:nth-child(11) { animation-delay: 0.55s; }
+        .tool-card:nth-child(12) { animation-delay: 0.6s; }
+
+        /* Category colors for tool icons */
+        .tool-card:nth-child(4n+1) .tool-icon { background: rgba(0, 229, 255, 0.1); }
+        .tool-card:nth-child(4n+2) .tool-icon { background: rgba(138, 43, 226, 0.1); }
+        .tool-card:nth-child(4n+3) .tool-icon { background: rgba(40, 200, 64, 0.1); }
+        .tool-card:nth-child(4n+4) .tool-icon { background: rgba(255, 159, 28, 0.1); }
+
+        .tool-card:nth-child(4n+1) .tool-icon i { color: var(--primary); }
+        .tool-card:nth-child(4n+2) .tool-icon i { color: var(--accent-purple); }
+        .tool-card:nth-child(4n+3) .tool-icon i { color: var(--accent-green); }
+        .tool-card:nth-child(4n+4) .tool-icon i { color: var(--accent-orange); }
+
+        /* Workspace height */
+        .workspace-content {
+            max-height: 85vh;
+        }
+
+        /* File list in workspace */
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+        }
+
+        .file-icon {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-name {
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .file-size {
+            color: var(--text3);
+            font-size: 12px;
+        }
+
+        .file-remove {
+            color: var(--text3);
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .file-remove:hover {
+            color: var(--accent-red);
         }
     </style>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2300E5FF'/><text y='.9em' font-size='80' text-anchor='middle' fill='white'>E</text></svg>">
 </head>
 <body>
     <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
+    <div id="loading" class="loading-screen">
         <div class="loader">
-            <div class="loader-icon">
-                <i class="fas fa-file-excel fa-3x"></i>
-            </div>
-            <div class="loader-text">EXCELPRO</div>
-            <div class="loader-bar">
-                <div class="loader-progress"></div>
-            </div>
+            <div class="loader-icon"><i class="fas fa-chart-bar"></i></div>
+            <div class="loader-title">EXCELPRO</div>
             <div class="loader-status">Inicializando herramientas...</div>
         </div>
     </div>
 
     <!-- Header -->
-    <header class="tool-header">
+    <header class="excelpro-header">
         <div class="container">
             <div class="header-content">
-                <a href="/" class="back-link">
+                <a href="../../index.html" class="back-link">
                     <i class="fas fa-arrow-left"></i>
-                    <span>Volver a SBM Tools</span>
+                    <span>Volver a SBM TECH</span>
                 </a>
                 <div class="header-brand">
                     <div class="tool-logo">
@@ -55,13 +164,14 @@
                     </div>
                     <p class="tool-tagline">Suite de Herramientas para Excel y CSV</p>
                 </div>
-                <div class="header-actions">
-                    <div class="user-plan" id="userPlanIndicator">
+                <div class="header-plans">
+                    <div class="user-plan">
                         <i class="fas fa-user"></i>
                         <span class="plan-name" id="currentPlan">Gratis</span>
                     </div>
-                    <button class="btn btn-ghost btn-sm" id="changePlanBtn">
-                        <i class="fas fa-exchange-alt"></i> Cambiar Plan
+                    <button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')">
+                        <i class="fas fa-crown"></i>
+                        <span>Planes</span>
                     </button>
                 </div>
             </div>
@@ -69,539 +179,872 @@
     </header>
 
     <!-- Plan Selection Modal -->
-    <div id="planModal" class="modal">
-        <div class="modal-content glass-card">
-            <div class="modal-header">
-                <h3><i class="fas fa-crown"></i> Planes de Suscripción</h3>
-                <button class="modal-close" onclick="closePlanModal()">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="plans-grid">
-                    <!-- Free Plan -->
-                    <div class="plan-card" onclick="selectPlan('free')">
-                        <div class="plan-header">
-                            <h4>Gratis</h4>
-                            <div class="plan-price">S/ 0.00</div>
-                        </div>
-                        <ul class="plan-features">
-                            <li><i class="fas fa-check"></i> 5 operaciones/día</li>
-                            <li><i class="fas fa-check"></i> 1 archivo a la vez</li>
-                            <li><i class="fas fa-check"></i> Tamaño máximo: 5MB</li>
-                            <li><i class="fas fa-check"></i> Herramientas básicas</li>
-                        </ul>
-                        <button class="btn btn-ghost btn-sm">Seleccionar</button>
-                    </div>
-                    
-                    <!-- Basic Plan -->
-                    <div class="plan-card premium" onclick="selectPlan('basic')">
-                        <div class="plan-header">
-                            <h4>Básico</h4>
-                            <div class="plan-price">S/ 6.90 <span>/mes</span></div>
-                        </div>
-                        <ul class="plan-features">
-                            <li><i class="fas fa-check"></i> 50 operaciones/día</li>
-                            <li><i class="fas fa-check"></i> 3 archivos a la vez</li>
-                            <li><i class="fas fa-check"></i> Tamaño máximo: 15MB</li>
-                            <li><i class="fas fa-check"></i> Todas las herramientas</li>
-                            <li><i class="fas fa-check"></i> Soporte prioritario</li>
-                        </ul>
-                        <button class="btn btn-primary btn-sm">Seleccionar</button>
-                    </div>
-                    
-                    <!-- Premium Plan -->
-                    <div class="plan-card premium" onclick="selectPlan('premium')">
-                        <div class="plan-header">
-                            <h4>Premium</h4>
-                            <div class="plan-price">S/ 11.90 <span>/mes</span></div>
-                        </div>
-                        <ul class="plan-features">
-                            <li><i class="fas fa-check"></i> Operaciones ilimitadas</li>
-                            <li><i class="fas fa-check"></i> 10 archivos a la vez</li>
-                            <li><i class="fas fa-check"></i> Tamaño máximo: 50MB</li>
-                            <li><i class="fas fa-check"></i> Todas las herramientas</li>
-                            <li><i class="fas fa-check"></i> Procesamiento rápido</li>
-                            <li><i class="fas fa-check"></i> Soporte prioritario</li>
-                        </ul>
-                        <button class="btn btn-primary btn-sm">Seleccionar</button>
-                    </div>
-                    
-                    <!-- Pro Plan -->
-                    <div class="plan-card premium" onclick="selectPlan('pro')">
-                        <div class="plan-header">
-                            <h4>Profesional</h4>
-                            <div class="plan-price">S/ 19.90 <span>/mes</span></div>
-                        </div>
-                        <ul class="plan-features">
-                            <li><i class="fas fa-check"></i> Operaciones ilimitadas</li>
-                            <li><i class="fas fa-check"></i> 20 archivos a la vez</li>
-                            <li><i class="fas fa-check"></i> Tamaño máximo: 100MB</li>
-                            <li><i class="fas fa-check"></i> Todas las herramientas</li>
-                            <li><i class="fas fa-check"></i> Herramientas avanzadas</li>
-                            <li><i class="fas fa-check"></i> Soporte 24/7</li>
-                        </ul>
-                        <button class="btn btn-primary btn-sm">Seleccionar</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="excelpro-plans-title">
+<div class="modal-content plan-modal-content">
+<div class="modal-header"><h2 class="modal-title" id="excelpro-plans-title">Planes de EXCELPRO</h2>
+<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+<div class="modal-body">
+<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
+<div class="plans-grid">
+<article class="plan-card-new plan-free">
+<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
+<p class="plan-subtitle-new">Para probar la suite y procesar hojas de cálculo en este navegador.</p><div class="plan-divider"></div>
+<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 5 operaciones al día</li><li><i class="fas fa-check" aria-hidden="true"></i> Archivos de hasta 5 MB</li><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 2 archivos en operaciones por lote</li><li><i class="fas fa-check" aria-hidden="true"></i> Procesamiento local de archivos</li></ul>
+<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
+<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
+</article>
+<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">6.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">11.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">19.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+</div>
+<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Los archivos se procesan en el navegador. Los contadores se guardan solo en este equipo.</span></div>
+</div></div></div>
 
     <!-- Main Content -->
-    <main class="main-content">
+    <main class="container">
         <!-- Hero Section -->
         <section class="hero-section">
-            <div class="container">
-                <div class="hero-content">
-                    <span class="section-tag">
-                        <i class="fas fa-cog"></i> Herramienta #1
-                    </span>
-                    <h1 class="hero-title">
-                        Domina tus datos con <span class="accent">EXCELPRO</span>
-                    </h1>
-                    <p class="hero-description">
-                        Suite completa de herramientas para procesar, transformar y analizar archivos Excel y CSV 
-                        directamente en tu navegador. Sin instalaciones, sin límites, sin complicaciones.
-                    </p>
-                    <div class="hero-stats">
-                        <div class="stat-item">
-                            <i class="fas fa-chart-line"></i>
-                            <div class="stat-info">
-                                <span class="stat-number">12+</span>
-                                <span class="stat-label">Herramientas</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <i class="fas fa-clock"></i>
-                            <div class="stat-info">
-                                <span class="stat-number">0s</span>
-                                <span class="stat-label">Carga</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <i class="fas fa-download"></i>
-                            <div class="stat-info">
-                                <span class="stat-number">50MB</span>
-                                <span class="stat-label">Máximo</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <i class="fas fa-lock"></i>
-                            <div class="stat-info">
-                                <span class="stat-number">100%</span>
-                                <span class="stat-label">Privado</span>
-                            </div>
-                        </div>
-                    </div>
+            <h1 class="hero-title">
+                Organiza y transforma tus hojas con <span class="accent">EXCELPRO</span>
+            </h1>
+            <p class="hero-description">
+                Procesa archivos Excel y CSV directamente en tu navegador: limpia datos, compara tablas
+                y convierte formatos. Tus archivos no se cargan a un servidor.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+                    <div class="stat-number">12+</div>
+                    <div class="stat-label">Herramientas</div>
                 </div>
-                <div class="hero-visual">
-                    <div class="file-icons">
-                        <div class="file-icon file-excel"><i class="fas fa-file-excel"></i></div>
-                        <div class="file-icon file-csv"><i class="fas fa-file-csv"></i></div>
-                        <div class="file-icon file-chart"><i class="fas fa-chart-bar"></i></div>
-                        <div class="file-icon file-table"><i class="fas fa-table"></i></div>
-                    </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="stat-number">5 MB</div>
+                    <div class="stat-label">Límite del plan Gratis</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-lock"></i></div>
+                    <div class="stat-number">Privado</div>
+                    <div class="stat-label">Archivos en tu navegador</div>
                 </div>
             </div>
         </section>
 
-        <!-- Tool Categories -->
-        <section class="tool-categories-section">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">
-                        <i class="fas fa-tools"></i> Categorías de Herramientas
-                    </h2>
-                    <p class="section-description">
-                        Organizadas para que encuentres rápidamente lo que necesitas
-                    </p>
-                </div>
-                <div class="categories-grid">
-                    <button class="category-card active" data-category="todos">
-                        <i class="fas fa-th"></i>
-                        <span>Todas</span>
-                        <span class="category-count">12</span>
-                    </button>
-                    <button class="category-card" data-category="fusion">
-                        <i class="fas fa-merge"></i>
-                        <span>Fusión</span>
-                        <span class="category-count">2</span>
-                    </button>
-                    <button class="category-card" data-category="division">
-                        <i class="fas fa-split"></i>
-                        <span>División</span>
-                        <span class="category-count">2</span>
-                    </button>
-                    <button class="category-card" data-category="conversion">
-                        <i class="fas fa-exchange-alt"></i>
-                        <span>Conversión</span>
-                        <span class="category-count">2</span>
-                    </button>
-                    <button class="category-card" data-category="limpieza">
-                        <i class="fas fa-broom"></i>
-                        <span>Limpieza</span>
-                        <span class="category-count">3</span>
-                    </button>
-                    <button class="category-card" data-category="analisis">
-                        <i class="fas fa-chart-pie"></i>
-                        <span>Análisis</span>
-                        <span class="category-count">3</span>
-                    </button>
-                </div>
+        <!-- Categories Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Categorías de Herramientas</span>
+                </h2>
+                <p class="section-description">Organizadas para que encuentres rápidamente lo que necesitas</p>
             </div>
-        </section>
-
-        <!-- Tools Grid -->
-        <section class="tools-section">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">
-                        <i class="fas fa-wrench"></i> Herramientas Disponibles
-                    </h2>
-                    <p class="section-description">
-                        Procesamiento 100% local. Tus archivos nunca salen de tu computadora.
-                    </p>
-                </div>
-                
-                <div class="tools-grid" id="toolsGrid">
-                    <!-- Tool 1: Unir Excel -->
-                    <div class="tool-card" data-category="fusion" data-priority="1">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #00E5FF, #00B8E6);">
-                            <i class="fas fa-file-excel"></i>
-                            <i class="fas fa-plus"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>Unir Excel</h3>
-                            <p>Combina múltiples archivos Excel en uno solo, manteniendo el formato original</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> Fusión</span>
-                                <span class="tool-limit"><i class="fas fa-file"></i> Hasta 20 archivos</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openTool('unir-excel')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Tool 2: Unir CSV -->
-                    <div class="tool-card" data-category="fusion" data-priority="1">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #28C840, #1FA32F);">
-                            <i class="fas fa-file-csv"></i>
-                            <i class="fas fa-plus"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>Unir CSV</h3>
-                            <p>Fusiona archivos CSV manteniendo los encabezados y el formato</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> Fusión</span>
-                                <span class="tool-limit"><i class="fas fa-file"></i> Hasta 20 archivos</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openTool('unir-csv')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Tool 3: Dividir Excel -->
-                    <div class="tool-card" data-category="division" data-priority="1">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #FF9F1C, #E68A00);">
-                            <i class="fas fa-file-excel"></i>
-                            <i class="fas fa-arrows-alt-v"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>Dividir Excel</h3>
-                            <p>Divide un archivo Excel grande en múltiples archivos más pequeños</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> División</span>
-                                <span class="tool-limit"><i class="fas fa-file"></i> Por hojas o filas</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openTool('dividir-excel')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Tool 4: Dividir CSV -->
-                    <div class="tool-card" data-category="division" data-priority="1">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #FF5F57, #E04A42);">
-                            <i class="fas fa-file-csv"></i>
-                            <i class="fas fa-arrows-alt-v"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>Dividir CSV</h3>
-                            <p>Separa archivos CSV grandes en partes más manejables</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> División</span>
-                                <span class="tool-limit"><i class="fas fa-file"></i> Por número de filas</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openTool('dividir-csv')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Tool 5: Excel a CSV -->
-                    <div class="tool-card" data-category="conversion" data-priority="1">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #8A2BE2, #6A1BBE);">
-                            <i class="fas fa-file-excel"></i>
-                            <i class="fas fa-arrow-right"></i>
-                            <i class="fas fa-file-csv"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>Excel a CSV</h3>
-                            <p>Convierte archivos Excel (.xlsx, .xls) a formato CSV</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> Conversión</span>
-                                <span class="tool-limit"><i class="fas fa-file"></i> 1 o múltiples hojas</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openTool('excel-a-csv')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Tool 6: CSV a Excel -->
-                    <div class="tool-card" data-category="conversion" data-priority="1">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #FEBE2E, #E0A800);">
-                            <i class="fas fa-file-csv"></i>
-                            <i class="fas fa-arrow-right"></i>
-                            <i class="fas fa-file-excel"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>CSV a Excel</h3>
-                            <p>Transforma archivos CSV en hojas de cálculo Excel profesionales</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> Conversión</span>
-                                <span class="tool-limit"><i class="fas fa-file"></i> 1 archivo a la vez</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openTool('csv-a-excel')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Tool 7: Deduplicar -->
-                    <div class="tool-card" data-category="limpieza" data-priority="1">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #00D4FF, #0099CC);">
-                            <i class="fas fa-copy"></i>
-                            <i class="fas fa-times"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>Deduplicar</h3>
-                            <p>Elimina registros duplicados de tus archivos Excel o CSV</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> Limpieza</span>
-                                <span class="tool-limit"><i class="fas fa-file"></i> Por columna(s) clave</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openTool('deduplicar')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Tool 8: Comparar Excel -->
-                    <div class="tool-card" data-category="analisis" data-priority="1">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #FF6B6B, #FF4757);">
-                            <i class="fas fa-file-excel"></i>
-                            <i class="fas fa-exchange-alt"></i>
-                            <i class="fas fa-file-excel"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>Comparar Excel</h3>
-                            <p>Identifica diferencias entre dos archivos Excel</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> Análisis</span>
-                                <span class="tool-limit"><i class="fas fa-file"></i> 2 archivos</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openTool('comparar-excel')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Tool 9: Comparar CSV -->
-                    <div class="tool-card" data-category="analisis" data-priority="1">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #4834D4, #3023AE);">
-                            <i class="fas fa-file-csv"></i>
-                            <i class="fas fa-exchange-alt"></i>
-                            <i class="fas fa-file-csv"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>Comparar CSV</h3>
-                            <p>Encuentra diferencias entre dos archivos CSV</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> Análisis</span>
-                                <span class="tool-limit"><i class="fas fa-file"></i> 2 archivos</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openTool('comparar-csv')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Tool 10: Limpiar Datos -->
-                    <div class="tool-card" data-category="limpieza" data-priority="1">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #FFD93D, #FFC900);">
-                            <i class="fas fa-broom"></i>
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>Limpiar Datos</h3>
-                            <p>Normaliza, corrige y limpia datos en tus archivos</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> Limpieza</span>
-                                <span class="tool-limit"><i class="fas fa-file"></i> Excel o CSV</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openTool('limpiar-datos')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Tool 11: Estadísticas -->
-                    <div class="tool-card" data-category="analisis" data-priority="1">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #6FCF97, #55B87D);">
-                            <i class="fas fa-chart-bar"></i>
-                            <i class="fas fa-calculator"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>Estadísticas</h3>
-                            <p>Genera estadísticas básicas de tus datos: sumas, promedios, conteos</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> Análisis</span>
-                                <span class="tool-limit"><i class="fas fa-file"></i> Por columna</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openTool('estadisticas')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- Tool 12: Validar RUC/DNI -->
-                    <div class="tool-card premium" data-category="limpieza" data-priority="2">
-                        <div class="tool-icon" style="background: linear-gradient(135deg, #8A2BE2, #6A1BBE);">
-                            <i class="fas fa-id-card"></i>
-                            <i class="fas fa-check"></i>
-                        </div>
-                        <div class="tool-content">
-                            <h3>Validar RUC/DNI</h3>
-                            <p>Valida números de RUC y DNI en tus archivos</p>
-                            <div class="tool-meta">
-                                <span class="tool-type"><i class="fas fa-tag"></i> Limpieza</span>
-                                <span class="tool-limit"><i class="fas fa-crown"></i> Premium</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="checkPremium('validar-ruc-dni')">
-                                <i class="fas fa-rocket"></i> Usar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Usage Stats -->
-        <section class="usage-section" id="usageStats">
-            <div class="container">
-                <h2 class="section-title"><i class="fas fa-chart-line"></i> Mis Estadísticas</h2>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <i class="fas fa-calendar-day"></i>
-                        <div class="stat-info">
-                            <span class="stat-number" id="dailyOperations">0</span>
-                            <span class="stat-label">Operaciones hoy</span>
-                        </div>
-                        <span class="stat-limit">/ 5 en Gratis</span>
-                    </div>
-                    <div class="stat-card">
-                        <i class="fas fa-calendar-week"></i>
-                        <div class="stat-info">
-                            <span class="stat-number" id="weeklyOperations">0</span>
-                            <span class="stat-label">Operaciones esta semana</span>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <i class="fas fa-calendar-alt"></i>
-                        <div class="stat-info">
-                            <span class="stat-number" id="monthlyOperations">0</span>
-                            <span class="stat-label">Operaciones este mes</span>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <i class="fas fa-clock"></i>
-                        <div class="stat-info">
-                            <span class="stat-number" id="lastReset">Nunca</span>
-                            <span class="stat-label">Último reset</span>
-                        </div>
-                    </div>
-                </div>
-                <button class="btn btn-ghost" onclick="resetStats()">
-                    <i class="fas fa-redo"></i> Reiniciar Contador
+            <div class="categories-grid">
+                <button class="category-card active tool-btn" data-cat="todos" onclick="showTools('todos')">
+                    <i class="fas fa-th"></i>
+                    <span>Todas</span>
+                    <span class="category-count">(12)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="fusion" onclick="showTools('fusion')">
+                    <i class="fas fa-merge"></i>
+                    <span>Fusión</span>
+                    <span class="category-count">(2)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="division" onclick="showTools('division')">
+                    <i class="fas fa-cut"></i>
+                    <span>División</span>
+                    <span class="category-count">(2)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="conversion" onclick="showTools('conversion')">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Conversión</span>
+                    <span class="category-count">(2)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="limpieza" onclick="showTools('limpieza')">
+                    <i class="fas fa-broom"></i>
+                    <span>Limpieza</span>
+                    <span class="category-count">(2)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="analisis" onclick="showTools('analisis')">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Análisis</span>
+                    <span class="category-count">(3)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="validacion" onclick="showTools('validacion')">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Validación</span>
+                    <span class="category-count">(1)</span>
                 </button>
             </div>
+        </section>
+
+        <!-- Tools Grid Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-tools"></i>
+                    <span>Herramientas Disponibles</span>
+                </h2>
+                <p class="section-description">Los archivos se procesan en el navegador; no se envían a un servidor.</p>
+            </div>
+            <div class="grid">
+                <!-- Fusion Tools -->
+                <div class="tool-card card" data-cat="fusion" onclick="openTool('unir-excel')">
+                    <h3 class="card-title">Unir Excel</h3>
+                    <p class="card-description">Combina múltiples archivos Excel en uno solo, manteniendo el formato original</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+
+                <div class="tool-card card" data-cat="fusion" onclick="openTool('unir-csv')">
+                    <h3 class="card-title">Unir CSV</h3>
+                    <p class="card-description">Fusiona archivos CSV manteniendo los encabezados y el formato</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+
+                <!-- Division Tools -->
+                <div class="tool-card card" data-cat="division" onclick="openTool('dividir-excel')">
+                    <h3 class="card-title">Dividir Excel</h3>
+                    <p class="card-description">Divide un archivo Excel grande en múltiples archivos más pequeños</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+
+                <div class="tool-card card" data-cat="division" onclick="openTool('dividir-csv')">
+                    <h3 class="card-title">Dividir CSV</h3>
+                    <p class="card-description">Separa archivos CSV grandes en partes más manejables</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+
+                <!-- Conversion Tools -->
+                <div class="tool-card card" data-cat="conversion" onclick="openTool('excel-a-csv')">
+                    <h3 class="card-title">Excel a CSV</h3>
+                    <p class="card-description">Convierte archivos Excel (.xlsx, .xls) a formato CSV</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+
+                <div class="tool-card card" data-cat="conversion" onclick="openTool('csv-a-excel')">
+                    <h3 class="card-title">CSV a Excel</h3>
+                    <p class="card-description">Transforma archivos CSV en hojas de cálculo Excel profesionales</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+
+                <!-- Cleaning Tools -->
+                <div class="tool-card card" data-cat="limpieza" onclick="openTool('deduplicar')">
+                    <h3 class="card-title">Deduplicar</h3>
+                    <p class="card-description">Elimina registros duplicados de tus archivos Excel o CSV</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+
+                <div class="tool-card card" data-cat="limpieza" onclick="openTool('limpiar')">
+                    <h3 class="card-title">Limpiar Datos</h3>
+                    <p class="card-description">Normaliza, corrige y limpia datos en tus archivos</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+
+                <!-- Analysis Tools -->
+                <div class="tool-card card" data-cat="analisis" onclick="openTool('comparar-excel')">
+                    <h3 class="card-title">Comparar Excel</h3>
+                    <p class="card-description">Identifica diferencias entre dos archivos Excel</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+
+                <div class="tool-card card" data-cat="analisis" onclick="openTool('comparar-csv')">
+                    <h3 class="card-title">Comparar CSV</h3>
+                    <p class="card-description">Encuentra diferencias entre dos archivos CSV</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+
+                <div class="tool-card card" data-cat="analisis" onclick="openTool('estadisticas')">
+                    <h3 class="card-title">Estadísticas</h3>
+                    <p class="card-description">Genera estadísticas básicas de tus datos: sumas, promedios, conteos</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+
+                <!-- Validation Tools -->
+                <div class="tool-card card" data-cat="validacion" onclick="openTool('validar-ruc-dni')">
+                    <h3 class="card-title">Validar RUC/DNI</h3>
+                    <p class="card-description">Valida números de RUC y DNI en tus archivos</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Usage Stats Section -->
+        <section class="stats-section">
+            <h2 class="section-title">
+                <i class="fas fa-chart-line"></i>
+                <span>Mis Estadísticas</span>
+            </h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="dailyOps">0</div>
+                        <div class="stat-label">Operaciones hoy</div>
+                    </div>
+                    <div class="stat-limit" id="dailyLimit">/ 5 Gratis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-week"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="weeklyOps">0</div>
+                        <div class="stat-label">Operaciones esta semana</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="monthlyOps">0</div>
+                        <div class="stat-label">Operaciones este mes</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number"><span id="currentPlan2">Gratis</span></div>
+                        <div class="stat-label">Plan actual</div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="resetStats()" class="btn btn-ghost">
+                <i class="fas fa-redo"></i> Reiniciar Contador
+            </button>
         </section>
     </main>
 
-    <!-- Tool Workspace Modal -->
-    <div id="toolWorkspace" class="workspace-modal">
-        <div class="workspace-content glass-card">
+    <!-- Workspace Modal -->
+    <div id="workspace" class="workspace">
+        <div class="workspace-content">
             <div class="workspace-header">
-                <h2 id="workspaceTitle"><i class="fas fa-cog"></i> Herramienta</h2>
-                <button class="workspace-close" onclick="closeTool()">
+                <h2 class="workspace-title" id="workspaceTitle">
+                    <i class="fas fa-cog"></i>
+                    <span>Herramienta</span>
+                </h2>
+                <button class="btn-close" onclick="closeWorkspace()" aria-label="Cerrar">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <div class="workspace-body" id="workspaceBody">
-                <!-- Tool content will be loaded here -->
-            </div>
+            <div class="workspace-body" id="workspaceBody"></div>
         </div>
     </div>
 
-    <!-- Results Modal -->
-    <div id="resultsModal" class="results-modal">
-        <div class="results-content glass-card">
-            <div class="results-header">
-                <h2><i class="fas fa-check-circle"></i> Resultado</h2>
-                <button class="results-close" onclick="closeResults()">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="results-body">
-                <div id="resultsPreview"></div>
-                <div class="results-actions" id="resultsActions"></div>
-            </div>
-        </div>
-    </div>
+    <!-- Notifications Container -->
+    <div class="notification-container" id="notifications"></div>
 
-    <!-- Footer -->
-    <footer class="tool-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="tool-logo">
-                        <i class="fas fa-file-excel"></i>
-                        <span class="tool-name">EXCELPRO</span>
-                    </div>
-                    <p>Herramienta #1 de SBM Tools</p>
-                </div>
-                <div class="footer-links">
-                    <a href="/tools/docupro/">DOCUPRO</a>
-                    <a href="#">PDFMASTER</a>
-                    <a href="#">COTIZAPRO</a>
-                    <a href="#">CALCULAPRO</a>
-                </div>
-                <div class="footer-info">
-                    <p>&copy; 2024 SBM TECH E.I.R.L.</p>
-                    <p>Todos los derechos reservados</p>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <!-- SheetJS Library -->
+    <script src="assets/js/xlsx.full.min.js"></script>
 
-    <!-- Notification Container -->
-    <div class="notification-container"></div>
+    <!-- Application JavaScript -->
+    <script>
+// EXCELPRO State
+const S = { plan: 'free', daily:0, weekly:0, monthly:0, lastDate:null, files:[] };
+const Plans = {
+    free: {name:'Gratis',daily:5,weekly:35,monthly:150,maxSize:5*1024*1024,maxFiles:2},
+    basic: {name:'Básico',daily:50,weekly:350,monthly:1500,maxSize:15*1024*1024,maxFiles:3},
+    premium: {name:'Premium',daily:Infinity,weekly:Infinity,monthly:Infinity,maxSize:50*1024*1024,maxFiles:10},
+    pro: {name:'Profesional',daily:Infinity,weekly:Infinity,monthly:Infinity,maxSize:100*1024*1024,maxFiles:20}
+};
 
-    <!-- Main JavaScript -->
-    <script src="assets/js/app.js"></script>
+// Load state
+try{ Object.assign(S, JSON.parse(localStorage.getItem('excelpro_state')||'{}')); }catch(e){}
+// Los pagos aún no están conectados; localStorage no debe otorgar acceso Premium.
+S.plan='free'; S.files=[];
+
+// Save state
+function saveState(){ try{ const {files, ...persisted}=S; localStorage.setItem('excelpro_state', JSON.stringify(persisted)); }catch(e){ console.warn('No se pudo guardar el estado local.',e); } }
+
+// Check reset
+function checkReset(){
+    const now=new Date();
+    const today=now.toDateString();
+    const monthKey=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+    const weekStart=new Date(now); weekStart.setHours(0,0,0,0); weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+    const weekKey=`${weekStart.getFullYear()}-${String(weekStart.getMonth()+1).padStart(2,'0')}-${String(weekStart.getDate()).padStart(2,'0')}`;
+    if(S.lastDate!==today){ S.daily=0; S.lastDate=today; }
+    if(S.weekKey!==weekKey){ S.weekly=0; S.weekKey=weekKey; }
+    if(S.monthKey!==monthKey){ S.monthly=0; S.monthKey=monthKey; }
+    saveState();
+}
+
+// Increment
+function increment(){ S.daily++; S.weekly++; S.monthly++; S.lastDate=new Date().toDateString(); saveState(); updateStats(); }
+
+// Update stats display
+function updateStats(){
+    document.getElementById('dailyOps').textContent=S.daily;
+    document.getElementById('weeklyOps').textContent=S.weekly;
+    document.getElementById('monthlyOps').textContent=S.monthly;
+    document.getElementById('currentPlan').textContent=Plans[S.plan].name;
+    document.getElementById('dailyLimit').textContent=Plans[S.plan].daily===Infinity?'/Ilimitado':`/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
+}
+
+// Reset
+function resetStats(){ if(!confirm('¿Reiniciar?'))return; S.daily=0;S.weekly=0;S.monthly=0;S.lastResetDate=new Date().toISOString(); saveState(); updateStats(); notify('Reiniciado','Contadores a cero'); }
+
+// Select plan
+function selectPlan(p){
+    if(!Plans[p]) return;
+    if(p!=='free'){
+        notify('Suscripciones no habilitadas','Los pagos todavía no están conectados. Puedes usar el plan Gratis.');
+        return;
+    }
+    S.plan='free'; saveState(); updateStats(); closeModal('planModal'); notify('Plan','Estás usando el plan Gratis.');
+}
+
+// Close modals
+function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+function closeWorkspace(){ document.getElementById('workspace').classList.remove('active'); S.files=[]; document.body.style.overflow='auto'; }
+
+// Show tools
+function showTools(cat){
+    document.querySelectorAll('.tool-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+    document.querySelectorAll('.tool-card').forEach(c=>{ c.style.display=(cat==='todos'||c.dataset.cat===cat)?'block':'none'; });
+}
+
+// Notify
+function notify(title,msg,duration=5000){
+    const n=document.createElement('div');
+    n.style.cssText='background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:15px 20px;animation:slideIn .3s ease';
+    const heading=document.createElement('strong'); heading.textContent=title;
+    const detail=document.createElement('span'); detail.style.cssText='color:var(--text2);font-size:14px'; detail.textContent=msg;
+    n.append(heading,document.createElement('br'),detail);
+    document.getElementById('notifications').appendChild(n);
+    setTimeout(()=>{ n.style.animation='slideIn .3s ease reverse'; setTimeout(()=>n.remove(),300); },duration);
+}
+
+// Check limits
+function canPerform(){ const p=Plans[S.plan]; if(S.daily>=p.daily){ notify('Límite','Máximo: '+p.daily+' ops/día'); return false; } if(S.weekly>=p.weekly){ notify('Límite','Máximo: '+p.weekly+' ops/semana'); return false; } if(S.monthly>=p.monthly){ notify('Límite','Máximo: '+p.monthly+' ops/mes'); return false; } return true; }
+
+// Format size
+function formatSize(b){ if(b===0)return'0 Bytes'; const k=1024,s=['B','KB','MB','GB'],i=Math.floor(Math.log(b)/Math.log(k)); return (b/Math.pow(k,i)).toFixed(2)+' '+s[i]; }
+
+// Load workbook
+function loadWB(file){ return new Promise((resolve,reject)=>{ try{ const r=new FileReader(); r.onload=e=>{ const d=new Uint8Array(e.target.result); resolve(XLSX.read(d,{type:'array'})); }; r.onerror=reject; r.readAsArrayBuffer(file); }catch(e){ reject(e); } }); }
+
+// Get sheet JSON
+function getJSON(wb,name){ return XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1}); }
+
+// Download workbook
+function downloadWB(wb,name){ if(!canPerform()) return false; XLSX.writeFile(wb,name); increment(); return true; }
+
+function downloadBlob(blob,name){
+    if(!canPerform()) return false;
+    const url=URL.createObjectURL(blob); const link=document.createElement('a');
+    link.href=url; link.download=name; link.style.display='none'; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000); increment(); return true;
+}
+
+function crc32(bytes){
+    if(!crc32.table){
+        crc32.table=new Uint32Array(256);
+        for(let n=0;n<256;n++){ let value=n; for(let bit=0;bit<8;bit++) value=(value>>>1)^((value&1)?0xEDB88320:0); crc32.table[n]=value>>>0; }
+    }
+    let crc=0xFFFFFFFF;
+    for(const byte of bytes) crc=(crc>>>8)^crc32.table[(crc^byte)&0xFF];
+    return (crc^0xFFFFFFFF)>>>0;
+}
+
+function safeFileName(name){ return String(name).replace(/[\\/:*?"<>|\u0000-\u001F]/g,'_').replace(/\s+/g,' ').trim()||'resultado'; }
+
+function uniqueSheetName(filename,index,used){
+    const base=safeFileName(filename.replace(/\.csv$/i,'')).replace(/[\[\]:*?/\\]/g,' ').trim().slice(0,31)||`Hoja ${index+1}`;
+    let name=base; let suffix=2;
+    while(used.has(name.toLowerCase())){ const ending=` (${suffix++})`; name=`${base.slice(0,31-ending.length)}${ending}`; }
+    used.add(name.toLowerCase());
+    return name;
+}
+
+function toBytes(value,encoder){
+    if(value instanceof Uint8Array)return value;
+    if(value instanceof ArrayBuffer)return new Uint8Array(value);
+    if(ArrayBuffer.isView(value))return new Uint8Array(value.buffer,value.byteOffset,value.byteLength);
+    return encoder.encode(String(value));
+}
+
+function makeZip(files){
+    const encoder=new TextEncoder(); const localParts=[]; const centralParts=[]; let offset=0;
+    for(const file of files){
+        const name=encoder.encode(file.name);
+        const data=toBytes(file.data,encoder);
+        const checksum=crc32(data); const local=new Uint8Array(30+name.length); const lv=new DataView(local.buffer);
+        lv.setUint32(0,0x04034B50,true); lv.setUint16(4,20,true); lv.setUint16(6,0x0800,true); lv.setUint16(8,0,true);
+        lv.setUint16(10,0,true); lv.setUint16(12,0x21,true); lv.setUint32(14,checksum,true); lv.setUint32(18,data.length,true); lv.setUint32(22,data.length,true);
+        lv.setUint16(26,name.length,true); lv.setUint16(28,0,true); local.set(name,30);
+        localParts.push(local,data);
+        const central=new Uint8Array(46+name.length); const cv=new DataView(central.buffer);
+        cv.setUint32(0,0x02014B50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true); cv.setUint16(8,0x0800,true); cv.setUint16(10,0,true);
+        cv.setUint16(12,0,true); cv.setUint16(14,0x21,true); cv.setUint32(16,checksum,true); cv.setUint32(20,data.length,true); cv.setUint32(24,data.length,true);
+        cv.setUint16(28,name.length,true); cv.setUint16(30,0,true); cv.setUint16(32,0,true); cv.setUint16(34,0,true); cv.setUint16(36,0,true);
+        cv.setUint32(38,0,true); cv.setUint32(42,offset,true); central.set(name,46); centralParts.push(central);
+        offset+=local.length+data.length;
+    }
+    const centralSize=centralParts.reduce((size,part)=>size+part.length,0); const end=new Uint8Array(22); const ev=new DataView(end.buffer);
+    ev.setUint32(0,0x06054B50,true); ev.setUint16(4,0,true); ev.setUint16(6,0,true); ev.setUint16(8,files.length,true); ev.setUint16(10,files.length,true);
+    ev.setUint32(12,centralSize,true); ev.setUint32(16,offset,true); ev.setUint16(20,0,true);
+    return new Blob([...localParts,...centralParts,end],{type:'application/zip'});
+}
+
+function downloadZip(files,name){
+    if(!files.length){ notify('Error','No hay archivos para descargar.'); return; }
+    downloadBlob(makeZip(files),name);
+}
+
+// Download CSV
+function downloadCSV(data,name,delim=','){
+    const csv=makeCSV(data,delim);
+    downloadBlob(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}),name);
+}
+
+function makeCSV(data,delim=','){
+    const sanitizeCell=value=>{
+        const text=String(value ?? '');
+        const normalized = text.replace(/^\s+/, '');
+        const isFormulaLike = /^[=+\-@]/.test(normalized) || /^(?:\u0000|\u0001|\u0002|\u0003|\u0004|\u0005|\u0006|\u0007|\u0008|\u0009|\u000A|\u000B|\u000C|\u000D|\u000E|\u000F|\u0010|\u0011|\u0012|\u0013|\u0014|\u0015|\u0016|\u0017|\u0018|\u0019|\u001A|\u001B|\u001C|\u001D|\u001E|\u001F)/.test(text);
+        return isFormulaLike ? "'" + text : text;
+    };
+    const escapeCell=value=>{
+        const text=sanitizeCell(value);
+        return /[\"\r\n]/.test(text)||text.includes(delim) ? '"'+text.replace(/"/g,'""')+'"' : text;
+    };
+    return data.map(row=>row.map(escapeCell).join(delim)).join('\r\n');
+}
+
+function parseCSV(text,delim=','){
+    const rows=[]; let row=[]; let cell=''; let quoted=false;
+    text=String(text).replace(/^\uFEFF/,'');
+    for(let i=0;i<text.length;i++){
+        const ch=text[i];
+        if(ch==='"'){
+            if(quoted&&text[i+1]==='"'){ cell+='"'; i++; }
+            else quoted=!quoted;
+        } else if(ch===delim&&!quoted){ row.push(cell.trim()); cell=''; }
+        else if((ch==='\n'||ch==='\r')&&!quoted){
+            if(ch==='\r'&&text[i+1]==='\n') i++;
+            row.push(cell.trim()); cell='';
+            if(row.some(value=>value!=='')) rows.push(row);
+            row=[];
+        } else cell+=ch;
+    }
+    row.push(cell.trim());
+    if(row.some(value=>value!=='')) rows.push(row);
+    return rows;
+}
+
+// Read file as text
+function readText(file){ return new Promise((resolve,reject)=>{ const r=new FileReader(); r.onload=e=>resolve(e.target.result); r.onerror=reject; r.readAsText(file); }); }
+
+// Create file upload
+function createUpload(parent,opts={}){
+    const area=document.createElement('div');
+    area.style.cssText='border:2px dashed var(--border);border-radius:var(--radius);padding:40px;text-align:center;cursor:pointer';
+    const id='up'+Date.now();
+    area.innerHTML=`<div style="font-size:40px"><i class="fas fa-folder-open"></i></div><h3 style="margin:10px 0">Arrastrar archivos aquí</h3><p style="color:var(--text2);margin-bottom:10px">Excel (.xlsx, .xls) o CSV (.csv)</p><p style="color:var(--text2);font-size:12px">Máximo: ${formatSize(Plans[S.plan].maxSize)}</p><input type="file" id="${id}" accept="${opts.accept||'.xlsx,.xls,.csv'}" ${opts.multiple?'multiple':''} style="display:none"><button onclick="document.getElementById('${id}').click()" class="btn btn-ghost"><i class="fas fa-folder"></i> Seleccionar</button>`;
+    parent.appendChild(area);
+    const input=document.getElementById(id);
+    const handle=files=>{
+        const valid=[]; const plan=Plans[S.plan]; const maxAllowed=opts.multiple?plan.maxFiles:1;
+        for(const f of files){
+            if(f.size>plan.maxSize){ notify('Error',`"${f.name}" excede ${formatSize(plan.maxSize)}`); continue; }
+            const ext=f.name.split('.').pop().toLowerCase();
+            if(!['xlsx','xls','csv'].includes(ext)){ notify('Error',`Formato no compatible: ${f.name}`); continue; }
+            if(S.files.length+valid.length>=maxAllowed){ notify('Límite de archivos',opts.multiple?`El plan ${plan.name} admite hasta ${plan.maxFiles} archivos por operación.`:'Esta herramienta procesa un archivo por operación.'); break; }
+            valid.push(f);
+        }
+        if(valid.length){ S.files=[...S.files,...valid]; if(opts.onFiles) opts.onFiles(valid); notify('Éxito',valid.length+' archivo(s) cargado(s)'); }
+        input.value='';
+    };
+    area.addEventListener('dragover',e=>{e.preventDefault();area.style.borderColor='var(--primary)'});
+    area.addEventListener('dragleave',()=>area.style.borderColor='var(--border)');
+    area.addEventListener('drop',e=>{e.preventDefault();area.style.borderColor='var(--border)';handle(e.dataTransfer.files);});
+    input.addEventListener('change',e=>handle(e.target.files));
+    return area;
+}
+
+// Create file list
+function createFileList(parent){ const fl=document.createElement('div'); fl.id='fileList'; parent.appendChild(fl); return fl; }
+
+// Update file list
+function updateFileList(){
+    const fl=document.getElementById('fileList'); if(!fl)return; fl.replaceChildren();
+    S.files.forEach((f,i)=>{
+        const item=document.createElement('div'); item.style.cssText='display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:8px;margin-top:10px';
+        const icon=document.createElement('span'); icon.textContent='📄';
+        const details=document.createElement('div'); details.style.flex='1';
+        const filename=document.createElement('div'); filename.textContent=f.name;
+        const size=document.createElement('div'); size.style.cssText='color:var(--text2);font-size:12px'; size.textContent=formatSize(f.size);
+        details.append(filename,size);
+        const remove=document.createElement('button'); remove.type='button'; remove.textContent='×'; remove.setAttribute('aria-label',`Quitar ${f.name}`); remove.style.cssText='background:none;border:none;color:#ff5f57;cursor:pointer'; remove.addEventListener('click',()=>removeFile(i));
+        item.append(icon,details,remove); fl.appendChild(item);
+    });
+}
+
+// Remove file
+function removeFile(i){ S.files.splice(i,1); updateFileList(); }
+
+// Open tool
+function openTool(id){
+    document.getElementById('workspace').classList.add('active'); document.body.style.overflow='hidden';
+    document.getElementById('workspaceTitle').innerHTML=getIcon(id)+' '+getName(id);
+    const body=document.getElementById('workspaceBody'); body.innerHTML='';
+
+    switch(id){
+        case 'unir-excel': loadUnirExcel(body); break;
+        case 'unir-csv': loadUnirCSV(body); break;
+        case 'dividir-excel': loadDividirExcel(body); break;
+        case 'dividir-csv': loadDividirCSV(body); break;
+        case 'excel-a-csv': loadExcelToCSV(body); break;
+        case 'csv-a-excel': loadCSVToExcel(body); break;
+        case 'deduplicar': loadDeduplicar(body); break;
+        case 'limpiar': loadLimpiar(body); break;
+        case 'comparar-excel': loadCompararExcel(body); break;
+        case 'comparar-csv': loadCompararCSV(body); break;
+        case 'estadisticas': loadEstadisticas(body); break;
+        case 'validar-ruc-dni': loadValidar(body); break;
+    }
+}
+
+// Close workspace
+function closeWorkspace(){ document.getElementById('workspace').classList.remove('active'); document.body.style.overflow='auto'; S.files=[]; }
+
+// Get icon and name
+function getIcon(id){ const icons={unir:'<i class="fas fa-layer-group"></i>',dividir:'<i class="fas fa-box-open"></i>',convertir:'<i class="fas fa-sync-alt"></i>',deduplicar:'<i class="fas fa-broom"></i>',comparar:'<i class="fas fa-search"></i>',limpiar:'<i class="fas fa-tint"></i>',estadisticas:'<i class="fas fa-chart-bar"></i>',validar:'<i class="fas fa-check-circle"></i>'}; return icons[id.split('-')[0]]||'<i class="fas fa-cog"></i>'; }
+function getName(id){ const names={'unir-excel':'Unir Excel','unir-csv':'Unir CSV','dividir-excel':'Dividir Excel','dividir-csv':'Dividir CSV','excel-a-csv':'Excel a CSV','csv-a-excel':'CSV a Excel','deduplicar':'Deduplicar','limpiar':'Limpiar Datos','comparar-excel':'Comparar Excel','comparar-csv':'Comparar CSV','estadisticas':'Estadísticas','validar-ruc-dni':'Validar RUC/DNI'}; return names[id]||id; }
+
+// ===== TOOL LOADERS =====
+function loadUnirExcel(parent){
+    parent.innerHTML=`<h3><i class="fas fa-chart-bar"></i> Archivos Excel</h3><p style="color:var(--text2);margin-bottom:20px">Combina múltiples archivos en uno solo.</p><div id="upUnir"></div><div id="filesUnir" style="margin-top:20px"></div><div style="margin-top:20px"><label class="checkbox"><input type="checkbox" id="unirHeaders" checked> Incluir encabezados en todos</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doUnirExcel()" class="btn btn-primary"><i class="fas fa-layer-group"></i> Unir</button></div>`;
+    createUpload(document.getElementById('upUnir'),{accept:'.xlsx,.xls',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesUnir'));
+}
+
+async function doUnirExcel(){
+    if(S.files.length===0){ notify('Error','Selecciona archivos'); return; }
+    const headers=document.getElementById('unirHeaders').checked;
+    try{
+        const allData=[];
+        for(const f of S.files){ const wb=await loadWB(f); const data=getJSON(wb,wb.SheetNames[0]); if(!headers&&allData.length>0&&data.length>0) allData.push(...data.slice(1)); else allData.push(...data); }
+        const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(allData),'Resultado'); downloadWB(wb,`unidos_${S.files.length}.xlsx`); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadUnirCSV(parent){
+    parent.innerHTML=`<h3>📄 Archivos CSV</h3><p style="color:var(--text2);margin-bottom:20px">Combina múltiples CSV en uno solo.</p><div id="upUnirCSV"></div><div id="filesUnirCSV" style="margin-top:20px"></div><div style="margin-top:20px"><label>Delimitador: <select id="csvDelim"><option value=",">Coma (,)</option><option value=";">Punto y coma (;)</option><option value="\t">Tabulador</option></select></label><br><label class="checkbox" style="margin-top:10px"><input type="checkbox" id="csvHeaders" checked> Incluir encabezados</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doUnirCSV()" class="btn btn-primary">📄 Unir CSV</button></div>`;
+    createUpload(document.getElementById('upUnirCSV'),{accept:'.csv',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesUnirCSV'));
+}
+
+async function doUnirCSV(){
+    if(S.files.length===0){ notify('Error','Selecciona CSV'); return; }
+    const delim=document.getElementById('csvDelim').value; const headers=document.getElementById('csvHeaders').checked;
+    try{
+        const allData=[];
+        for(const f of S.files){ const content=await readText(f); const rows=parseCSV(content,delim); if(!headers&&allData.length>0&&rows.length>0) allData.push(...rows.slice(1)); else allData.push(...rows); }
+        downloadCSV(allData,`unidos_${S.files.length}.csv`,delim); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadDividirExcel(parent){
+    parent.innerHTML=`<h3><i class="fas fa-box-open"></i> Archivo Excel</h3><p style="color:var(--text2);margin-bottom:20px">Divide un archivo en múltiples.</p><div id="upDiv"></div><div id="filesDiv" style="margin-top:20px"></div><div style="margin-top:20px"><label>Método: <select id="divMethod" onchange="showDivOptions()"><option value="sheets">Por hojas</option><option value="rows">Por filas</option></select></label><div id="divOptions" style="margin-top:10px"><label>Filas por archivo: <input type="number" id="rowsPerFile" value="1000"></label></div></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doDividirExcel()" class="btn btn-primary"><i class="fas fa-box-open"></i> Dividir</button></div>`;
+    createUpload(document.getElementById('upDiv'),{accept:'.xlsx,.xls',multiple:false,onFiles:async()=>{
+        updateFileList();
+        if(!S.files.length)return;
+        try{
+            const wb=await loadWB(S.files[0]); const sc=document.getElementById('divOptions');
+            sc.innerHTML='<label>Hojas: </label><div id="sheetList" style="margin-top:10px"></div>';
+            const sl=document.getElementById('sheetList');
+            wb.SheetNames.forEach((sn,index)=>{
+                const d=document.createElement('div'); d.className='checkbox';
+                const checkbox=document.createElement('input'); checkbox.type='checkbox'; checkbox.id=`sh_${index}`; checkbox.dataset.sheet=sn; checkbox.checked=true;
+                const label=document.createElement('label'); label.htmlFor=checkbox.id; label.textContent=sn;
+                d.append(checkbox,label); sl.appendChild(d);
+            });
+        }catch(error){ notify('Error al leer el libro',error.message||'No se pudo abrir el archivo.'); }
+    }}); createFileList(document.getElementById('filesDiv'));
+}
+
+function showDivOptions(){ const m=document.getElementById('divMethod').value; document.getElementById('divOptions').style.display=m==='sheets'?'block':'none'; }
+
+async function doDividirExcel(){
+    if(S.files.length===0){ notify('Error','Selecciona archivo'); return; }
+    const method=document.getElementById('divMethod').value;
+    try{
+        const wb=await loadWB(S.files[0]);
+        const outputs=[];
+        if(method==='sheets'){
+            const sheets=[...document.querySelectorAll('#sheetList input:checked')].map(cb=>cb.dataset.sheet);
+            if(sheets.length===0){ notify('Error','Selecciona hojas'); return; }
+            for(const name of sheets){
+                const part=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(part,wb.Sheets[name],name);
+                outputs.push({name:`${safeFileName(name)}.xlsx`,data:XLSX.write(part,{bookType:'xlsx',type:'array'})});
+            }
+        } else {
+            const rows=Number.parseInt(document.getElementById('rowsPerFile').value,10);
+            if(!Number.isInteger(rows)||rows<1){ notify('Error','Indica una cantidad de filas mayor que cero.'); return; }
+            const data=getJSON(wb,wb.SheetNames[0]); if(data.length===0){ notify('Error','No hay datos'); return; }
+            const header=data[0]; const rowsData=data.slice(1); const chunks=[];
+            for(let i=0;i<rowsData.length;i+=rows) chunks.push([header,...rowsData.slice(i,i+rows)]);
+            if(!chunks.length)chunks.push([header]);
+            chunks.forEach((part,index)=>{ const book=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet(part),wb.SheetNames[0]); outputs.push({name:`Parte_${index+1}.xlsx`,data:XLSX.write(book,{bookType:'xlsx',type:'array'})}); });
+        }
+        downloadZip(outputs,`dividido_${safeFileName(S.files[0].name.replace(/\.(xlsx|xls)$/i,''))}.zip`);
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadDividirCSV(parent){
+    parent.innerHTML=`<h3><i class="fas fa-box-open"></i> Archivo CSV</h3><p style="color:var(--text2);margin-bottom:20px">Divide un CSV en partes.</p><div id="upDivCSV"></div><div id="filesDivCSV" style="margin-top:20px"></div><div style="margin-top:20px"><label>Filas por archivo: <input type="number" id="csvRows" value="1000"></label><br><label class="checkbox" style="margin-top:10px"><input type="checkbox" id="csvIncHeaders" checked> Incluir encabezados</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doDividirCSV()" class="btn btn-primary"><i class="fas fa-box-open"></i> Dividir</button></div>`;
+    createUpload(document.getElementById('upDivCSV'),{accept:'.csv',multiple:false,onFiles:updateFileList}); createFileList(document.getElementById('filesDivCSV'));
+}
+
+async function doDividirCSV(){
+    if(S.files.length===0){ notify('Error','Selecciona CSV'); return; }
+    const rows=Number.parseInt(document.getElementById('csvRows').value,10); const headers=document.getElementById('csvIncHeaders').checked;
+    if(!Number.isInteger(rows)||rows<1){ notify('Error','Indica una cantidad de filas mayor que cero.'); return; }
+    try{
+        const f=S.files[0]; const content=await readText(f); const allRows=parseCSV(content,',');
+        if(allRows.length===0){ notify('Error','No hay datos'); return; }
+        const parts=[]; const header=headers?allRows[0]:null; const data=headers?allRows.slice(1):allRows;
+        for(let i=0;i<data.length;i+=rows){ const chunk=data.slice(i,i+rows); if(header)chunk.unshift(header); parts.push(chunk); }
+        if(!parts.length&&header)parts.push([header]);
+        const files=parts.map((part,index)=>({name:`Parte_${index+1}.csv`,data:`\uFEFF${makeCSV(part,',')}`}));
+        downloadZip(files,`partes_${safeFileName(f.name.replace(/\.csv$/i,''))}.zip`); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadExcelToCSV(parent){
+    parent.innerHTML=`<h3><i class="fas fa-sync-alt"></i> Excel a CSV</h3><p style="color:var(--text2);margin-bottom:20px">Convierte archivos Excel a CSV.</p><div id="upETC"></div><div id="filesETC" style="margin-top:20px"></div><div style="margin-top:20px"><label>Delimitador: <select id="etcDelim"><option value=",">Coma</option><option value=";">Punto y coma</option><option value="\t">Tabulador</option></select></label><br><label class="checkbox" style="margin-top:10px"><input type="checkbox" id="etcAllSheets" checked> Todas las hojas</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doExcelToCSV()" class="btn btn-primary"><i class="fas fa-sync-alt"></i> Convertir</button></div>`;
+    createUpload(document.getElementById('upETC'),{accept:'.xlsx,.xls',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesETC'));
+}
+
+async function doExcelToCSV(){
+    if(S.files.length===0){ notify('Error','Selecciona archivos'); return; }
+    const delim=document.getElementById('etcDelim').value; const allSheets=document.getElementById('etcAllSheets').checked;
+    try{
+        const files=[];
+        for(const f of S.files){
+            const wb=await loadWB(f); const base=safeFileName(f.name.replace(/\.(xlsx|xls)$/i,''));
+            const sheets=allSheets?wb.SheetNames:[wb.SheetNames[0]];
+            for(const sn of sheets){ const data=getJSON(wb,sn); files.push({name:`${base}_${safeFileName(sn)}.csv`,data:`\uFEFF${makeCSV(data,delim)}`}); }
+        }
+        if(files.length===1) downloadBlob(new Blob([files[0].data],{type:'text/csv;charset=utf-8'}),files[0].name);
+        else downloadZip(files,`convertidos_${S.files.length}.zip`);
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadCSVToExcel(parent){
+    parent.innerHTML=`<h3><i class="fas fa-sync-alt"></i> CSV a Excel</h3><p style="color:var(--text2);margin-bottom:20px">Convierte CSV a Excel.</p><div id="upCTE"></div><div id="filesCTE" style="margin-top:20px"></div><div style="margin-top:20px"><label>Delimitador: <select id="cteDelim"><option value=",">Coma</option><option value=";">Punto y coma</option><option value="\t">Tabulador</option></select></label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doCSVToExcel()" class="btn btn-primary"><i class="fas fa-sync-alt"></i> Convertir</button></div>`;
+    createUpload(document.getElementById('upCTE'),{accept:'.csv',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesCTE'));
+}
+
+async function doCSVToExcel(){
+    if(S.files.length===0){ notify('Error','Selecciona CSV'); return; }
+    const delim=document.getElementById('cteDelim').value;
+    try{
+        const sheets=[]; const names=[]; const usedNames=new Set();
+        for(const [index,f] of S.files.entries()){ const content=await readText(f); const rows=parseCSV(content,delim); sheets.push(rows); names.push(uniqueSheetName(f.name,index,usedNames)); }
+        const wb=XLSX.utils.book_new();
+        sheets.forEach((sheet,i)=>{ const ws=XLSX.utils.aoa_to_sheet(sheet); XLSX.utils.book_append_sheet(wb,ws,names[i]); });
+        downloadWB(wb,`convertidos_${S.files.length}.xlsx`); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadDeduplicar(parent){
+    parent.innerHTML=`<h3><i class="fas fa-broom"></i> Deduplicar</h3><p style="color:var(--text2);margin-bottom:20px">Elimina registros duplicados.</p><div id="upDed"></div><div id="filesDed" style="margin-top:20px"></div><div style="margin-top:20px"><label class="checkbox"><input type="checkbox" id="dedKeepFirst" checked> Mantener primera ocurrencia</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doDeduplicar()" class="btn btn-primary"><i class="fas fa-broom"></i> Deduplicar</button></div>`;
+    createUpload(document.getElementById('upDed'),{accept:'.xlsx,.xls,.csv',multiple:false,onFiles:updateFileList}); createFileList(document.getElementById('filesDed'));
+}
+
+async function doDeduplicar(){
+    if(S.files.length===0){ notify('Error','Selecciona archivo'); return; }
+    const keepFirst=document.getElementById('dedKeepFirst').checked;
+    try{
+        const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
+        let headers,data;
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
+        const uniqueMap=new Map(); const uniqueData=[];
+        for(const row of data){ const key=row.join('|'); if(!uniqueMap.has(key)){ uniqueMap.set(key,true); uniqueData.push(row); } else if(!keepFirst){ const idx=uniqueData.findIndex(r=>r.join('|')===key); if(idx!==-1) uniqueData[idx]=row; } }
+        const result=[headers,...uniqueData];
+        if(ext==='csv') downloadCSV(result,`deduplicado_${f.name}`); else{ const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(result),'Deduplicado'); downloadWB(wb,`deduplicado_${f.name}`); }
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadLimpiar(parent){
+    parent.innerHTML=`<h3><i class="fas fa-tint"></i> Limpiar Datos</h3><p style="color:var(--text2);margin-bottom:20px">Limpia y normaliza.</p><div id="upClean"></div><div id="filesClean" style="margin-top:20px"></div><div style="margin-top:20px"><label class="checkbox"><input type="checkbox" id="cleanTrim" checked> Recortar espacios</label><br><label class="checkbox"><input type="checkbox" id="cleanEmpty"> Eliminar filas vacías</label><br><label>Normalizar: <select id="cleanCase"><option value="">No</option><option value="upper">MAYÚSCULAS</option><option value="lower">minúsculas</option><option value="title">Título</option></select></label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doLimpiar()" class="btn btn-primary"><i class="fas fa-tint"></i> Limpiar</button></div>`;
+    createUpload(document.getElementById('upClean'),{accept:'.xlsx,.xls,.csv',multiple:false,onFiles:updateFileList}); createFileList(document.getElementById('filesClean'));
+}
+
+async function doLimpiar(){
+    if(S.files.length===0){ notify('Error','Selecciona archivo'); return; }
+    const trim=document.getElementById('cleanTrim').checked; const empty=document.getElementById('cleanEmpty').checked; const caseOpt=document.getElementById('cleanCase').value;
+    try{
+        const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
+        let headers,data;
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
+        const cleanedData=data.map(row=>row.map(cell=>{ let c=cell; if(typeof c==='string'&&trim) c=c.trim(); if(typeof c==='string'&&caseOpt==='upper') c=c.toUpperCase(); else if(typeof c==='string'&&caseOpt==='lower') c=c.toLowerCase(); else if(typeof c==='string'&&caseOpt==='title') c=c.toLowerCase().replace(/\b\w/g,l=>l.toUpperCase()); return c; }))
+            .filter(row=>!empty||row.some(cell=>cell!==''&&cell!==null&&cell!==undefined));
+        const result=[headers,...cleanedData];
+        if(ext==='csv') downloadCSV(result,`limpio_${f.name}`); else{ const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(result),'Limpio'); downloadWB(wb,`limpio_${f.name}`); }
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadCompararExcel(parent){
+    parent.innerHTML=`<h3><i class="fas fa-search"></i> Comparar Excel</h3><p style="color:var(--text2);margin-bottom:20px">Encuentra diferencias entre dos archivos.</p><div id="upComp"></div><div id="filesComp" style="margin-top:20px"></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doCompararExcel()" class="btn btn-primary"><i class="fas fa-search"></i> Comparar</button></div>`;
+    createUpload(document.getElementById('upComp'),{accept:'.xlsx,.xls',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesComp'));
+}
+
+async function doCompararExcel(){
+    if(S.files.length<2){ notify('Error','Necesitas 2 archivos'); return; }
+    try{
+        const wb1=await loadWB(S.files[0]); const wb2=await loadWB(S.files[1]);
+        const d1=getJSON(wb1,wb1.SheetNames[0]); const d2=getJSON(wb2,wb2.SheetNames[0]);
+        const h1=d1[0]; const r1=d1.slice(1); const h2=d2[0]; const r2=d2.slice(1);
+        const resultData=[]; const s1=new Set(r1.map(r=>JSON.stringify(r))); const s2=new Set(r2.map(r=>JSON.stringify(r)));
+        r1.forEach(r=>{ if(!s2.has(JSON.stringify(r))) resultData.push([...r,'(Solo en '+S.files[0].name+')']); });
+        r2.forEach(r=>{ if(!s1.has(JSON.stringify(r))) resultData.push([...r,'(Solo en '+S.files[1].name+')']); });
+        resultData.unshift([...h1,'Estado']);
+        const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(resultData),'Comparación');
+        downloadWB(wb,`comparacion_${S.files[0].name}_vs_${S.files[1].name}.xlsx`); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadCompararCSV(parent){
+    parent.innerHTML=`<h3><i class="fas fa-search"></i> Comparar CSV</h3><p style="color:var(--text2);margin-bottom:20px">Encuentra diferencias.</p><div id="upCompCSV"></div><div id="filesCompCSV" style="margin-top:20px"></div><div style="margin-top:20px"><label>Delimitador: <select id="compDelim"><option value=",">Coma</option><option value=";">Punto y coma</option></select></label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doCompararCSV()" class="btn btn-primary"><i class="fas fa-search"></i> Comparar</button></div>`;
+    createUpload(document.getElementById('upCompCSV'),{accept:'.csv',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesCompCSV'));
+}
+
+async function doCompararCSV(){
+    if(S.files.length<2){ notify('Error','Necesitas 2 CSV'); return; }
+    const delim=document.getElementById('compDelim').value;
+    try{
+        const [c1,c2]=await Promise.all([readText(S.files[0]),readText(S.files[1])]);
+        const parse=content=>parseCSV(content,delim);
+        const d1=parse(c1); const d2=parse(c2); const h1=d1[0]; const r1=d1.slice(1); const h2=d2[0]; const r2=d2.slice(1);
+        const resultData=[]; const s1=new Set(r1.map(r=>JSON.stringify(r))); const s2=new Set(r2.map(r=>JSON.stringify(r)));
+        r1.forEach(r=>{ if(!s2.has(JSON.stringify(r))) resultData.push([...r,'(Solo en '+S.files[0].name+')']); });
+        r2.forEach(r=>{ if(!s1.has(JSON.stringify(r))) resultData.push([...r,'(Solo en '+S.files[1].name+')']); });
+        if(resultData.length>0){ resultData.unshift([...h1,'Estado']); downloadCSV(resultData,`comparacion_${safeFileName(S.files[0].name)}_vs_${safeFileName(S.files[1].name)}.csv`); } else { notify('Info','Los archivos son idénticos'); increment(); }
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadEstadisticas(parent){
+    parent.innerHTML=`<h3><i class="fas fa-chart-bar"></i> Estadísticas</h3><p style="color:var(--text2);margin-bottom:20px">Calcula estadísticas.</p><div id="upStats"></div><div id="filesStats" style="margin-top:20px"></div><div style="margin-top:20px"><label class="checkbox"><input type="checkbox" id="siSum" checked> Suma</label><br><label class="checkbox"><input type="checkbox" id="siAvg" checked> Promedio</label><br><label class="checkbox"><input type="checkbox" id="siCount" checked> Conteo</label><br><label class="checkbox"><input type="checkbox" id="siMin" checked> Mínimo</label><br><label class="checkbox"><input type="checkbox" id="siMax" checked> Máximo</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doEstadisticas()" class="btn btn-primary"><i class="fas fa-chart-bar"></i> Calcular</button></div>`;
+    createUpload(document.getElementById('upStats'),{accept:'.xlsx,.xls,.csv',multiple:false,onFiles:updateFileList}); createFileList(document.getElementById('filesStats'));
+}
+
+async function doEstadisticas(){
+    if(S.files.length===0){ notify('Error','Selecciona archivo'); return; }
+    try{
+        const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
+        let headers,data;
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
+        if(!headers?.length){ notify('Error','El archivo no contiene una fila de encabezados.'); return; }
+        const metrics=[
+            ['siSum','Suma',values=>values.length?values.reduce((sum,value)=>sum+value,0).toFixed(2):'N/A'],
+            ['siAvg','Promedio',values=>values.length?(values.reduce((sum,value)=>sum+value,0)/values.length).toFixed(2):'N/A'],
+            ['siCount','Conteo',values=>values.length],
+            ['siMin','Mínimo',values=>values.length?Math.min(...values).toFixed(2):'N/A'],
+            ['siMax','Máximo',values=>values.length?Math.max(...values).toFixed(2):'N/A']
+        ].filter(([id])=>document.getElementById(id).checked);
+        if(!metrics.length){ notify('Error','Selecciona al menos una estadística.'); return; }
+        const stats=headers.map((header,index)=>{
+            const numeric=data.map(row=>String(row[index]??'').trim()).filter(value=>value!=='').map(value=>Number(value.replace(',','.'))).filter(Number.isFinite);
+            return [header,...metrics.map(([, ,calculate])=>calculate(numeric))];
+        });
+        const rh=['Columna',...metrics.map(([,label])=>label)];
+        const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([rh,...stats]),'Estadísticas'); downloadWB(wb,`estadisticas_${f.name}`); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadValidar(parent){
+    parent.innerHTML=`<h3><i class="fas fa-check-circle"></i> Validar RUC/DNI</h3><p style="color:var(--text2);margin-bottom:20px">Valida formato de documentos peruanos.</p><div id="upValid"></div><div id="filesValid" style="margin-top:20px"></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doValidar()" class="btn btn-primary"><i class="fas fa-check-circle"></i> Validar</button></div>`;
+    createUpload(document.getElementById('upValid'),{accept:'.xlsx,.xls,.csv',multiple:false,onFiles:updateFileList}); createFileList(document.getElementById('filesValid'));
+}
+
+async function doValidar(){
+    if(S.files.length===0){ notify('Error','Selecciona archivo'); return; }
+    try{
+        const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
+        let headers,data;
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
+        if(!headers?.length){ notify('Error','El archivo no contiene una fila de encabezados.'); return; }
+        const docCols=[]; headers.forEach((h,i)=>{ const lh=String(h??'').toLowerCase(); if(lh.includes('ruc')||lh.includes('dni')||lh.includes('documento')) docCols.push(i); });
+        if(!docCols.length){ notify('Error','No encontré encabezados con RUC, DNI o documento.'); return; }
+        const extraHeaders=docCols.flatMap(ci=>[`${headers[ci]} - Estado`,`${headers[ci]} - Tipo`,`${headers[ci]} - Error`]);
+        const result=[[...headers,...extraHeaders]];
+        for(const row of data){
+            const checks=docCols.flatMap(ci=>{
+                const v=String(row[ci]??'').replace(/\D/g,'');
+                if(!v)return ['Vacío','','Sin valor'];
+                if(v.length===11)return ['Formato válido','RUC',''];
+                if(v.length===8)return ['Formato válido','DNI',''];
+                return ['Formato inválido','',`Longitud: ${v.length}`];
+            });
+            result.push([...row,...checks]);
+        }
+        if(ext==='csv') downloadCSV(result,`validado_${f.name}`); else{ const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(result),'Validado'); downloadWB(wb,`validado_${f.name}`); }
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+// Initialize the app and always release the loading overlay.
+function finishLoading(){
+    const loading=document.getElementById('loading');
+    if(loading) loading.classList.add('hidden');
+}
+try{
+    checkReset();
+    updateStats();
+    if(typeof XLSX==='undefined') notify('Excel desactivado','No se pudo cargar SheetJS. Las herramientas CSV siguen disponibles; sirve la carpeta por HTTP y recarga para reintentar.');
+}catch(error){
+    console.error('No se pudo iniciar EXCELPRO:',error);
+    notify('Error al iniciar EXCELPRO',error.message||'Recarga la página para intentarlo de nuevo.');
+}finally{
+    finishLoading();
+}
+console.log('%c EXCELPRO ','background:linear-gradient(45deg,#00E5FF,#00B8E6);color:#000;font-size:20px;font-weight:bold;padding:10px 20px;border-radius:5px;');
+    </script>
 </body>
 </html>

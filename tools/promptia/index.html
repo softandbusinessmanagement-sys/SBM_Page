@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROMPTIA | SBM TECH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/tools.css">
+    <style>
+        /* PROMPTIA Specific Styles */
+        :root {
+            --tool-primary: #00D4FF;
+        }
+
+        .loading-screen .loader-icon {
+            color: var(--tool-primary);
+        }
+
+        .tool-logo i {
+            color: var(--tool-primary);
+        }
+
+        .tool-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .tool-card:nth-child(1) { animation-delay: 0.1s; }
+        .tool-card:nth-child(2) { animation-delay: 0.2s; }
+        .tool-card:nth-child(3) { animation-delay: 0.3s; }
+        .tool-card:nth-child(4) { animation-delay: 0.4s; }
+        .tool-card:nth-child(5) { animation-delay: 0.5s; }
+        .tool-card:nth-child(6) { animation-delay: 0.6s; }
+        .tool-card:nth-child(7) { animation-delay: 0.7s; }
+        .tool-card:nth-child(8) { animation-delay: 0.8s; }
+
+        /* QR Preview Specific */
+        .qr-preview {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 2px dashed var(--border);
+        }
+
+        .qr-code-container {
+            display: inline-block;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+        }
+
+        .qr-code-img {
+            width: 200px;
+            height: 200px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="%23ffffff"/><rect x="10" y="10" width="30" height="30" fill="%23000"/><rect x="50" y="10" width="30" height="30" fill="%23000"/><rect x="90" y="10" width="30" height="30" fill="%23000"/><rect x="130" y="10" width="30" height="30" fill="%23000"/><rect x="170" y="10" width="10" height="10" fill="%23000"/><rect x="10" y="50" width="30" height="10" fill="%23000"/><rect x="50" y="50" width="30" height="30" fill="%23000"/><rect x="90" y="50" width="30" height="30" fill="%23000"/><rect x="130" y="50" width="10" height="10" fill="%23000"/><rect x="10" y="90" width="30" height="30" fill="%23000"/><rect x="50" y="90" width="10" height="30" fill="%23000"/><rect x="90" y="90" width="30" height="30" fill="%23000"/><rect x="130" y="90" width="30" height="10" fill="%23000"/><rect x="170" y="90" width="10" height="30" fill="%23000"/><rect x="10" y="130" width="10" height="10" fill="%23000"/><rect x="50" y="130" width="30" height="30" fill="%23000"/><rect x="90" y="130" width="10" height="30" fill="%23000"/><rect x="130" y="130" width="30" height="30" fill="%23000"/><rect x="170" y="130" width="10" height="30" fill="%23000"/><rect x="10" y="170" width="30" height="10" fill="%23000"/><rect x="50" y="170" width="10" height="10" fill="%23000"/><rect x="90" y="170" width="30" height="10" fill="%23000"/><rect x="130" y="170" width="30" height="10" fill="%23000"/><rect x="100" y="50" width="10" height="10" fill="%2300D4FF"/><rect x="50" y="100" width="10" height="10" fill="%2300D4FF"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+
+        /* Category Specific Colors */
+        .tool-card:nth-child(3n+1) .tool-icon { background: rgba(138, 43, 226, 0.1); }
+        .tool-card:nth-child(3n+2) .tool-icon { background: rgba(0, 212, 255, 0.1); }
+        .tool-card:nth-child(3n+3) .tool-icon { background: rgba(40, 200, 64, 0.1); }
+
+        .tool-card:nth-child(3n+1) .tool-icon i { color: var(--accent-purple); }
+        .tool-card:nth-child(3n+2) .tool-icon i { color: var(--accent-blue); }
+        .tool-card:nth-child(3n+3) .tool-icon i { color: var(--accent-green); }
+    </style>
+</head>
+<body>
+<div id="loading" class="loading-screen"><div><div><i class="fas fa-lightbulb fa-2x"></i></div><div>PROMPTIA</div><div>Inicializando generador de prompts...</div></div></div>
+<header class="header"><div class="container"><div class="header-content">
+<a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Volver a SBM TECH</span></a>
+<div class="header-brand"><div class="tool-logo"><i class="fas fa-lightbulb"></i><span class="tool-name">PROMPTIA</span></div><p class="tool-tagline">Plantillas para redactar mejores instrucciones</p></div>
+<div class="header-plans"><div class="user-plan"><i class="fas fa-user"></i><span class="plan-name" id="currentPlan">Gratis</span></div>
+<button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')"><i class="fas fa-crown"></i><span>Planes</span></button></div></div></div></header>
+<div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="promptia-plans-title">
+<div class="modal-content plan-modal-content">
+<div class="modal-header"><h2 class="modal-title" id="promptia-plans-title">Planes de PROMPTIA</h2>
+<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+<div class="modal-body">
+<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
+<div class="plans-grid">
+<article class="plan-card-new plan-free">
+<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
+<p class="plan-subtitle-new">Para redactar instrucciones que luego usarás en un asistente de IA.</p><div class="plan-divider"></div>
+<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 10 prompts al día</li><li><i class="fas fa-check" aria-hidden="true"></i> Plantillas para distintos tipos de contenido</li><li><i class="fas fa-check" aria-hidden="true"></i> Personalizar tema, estilo y detalles</li><li><i class="fas fa-check" aria-hidden="true"></i> Copiar el resultado al portapapeles</li></ul>
+<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
+<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
+</article>
+<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">7.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">15.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">29.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+</div>
+<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>PROMPTIA prepara texto y no ejecuta modelos de IA. Puedes pegar el prompt en el servicio que prefieras.</span></div>
+</div></div></div>
+<main class="container">
+<section class="hero"><h1 class="hero-title">Redacta instrucciones más claras con <span class="accent">PROMPTIA</span></h1>
+<p class="hero-desc">Combina una plantilla con tu objetivo y contexto para preparar un prompt. Copia el resultado y úsalo en el asistente de IA que prefieras; PROMPTIA no ejecuta modelos.</p>
+<div class="hero-stats"><div class="stat-item"><div class="stat-number">Plantillas</div><div class="stat-label">Por objetivo</div></div><div class="stat-item"><div class="stat-number">Local</div><div class="stat-label">Procesamiento</div></div></div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-lightbulb"></i><span>Generador de Prompts</span></h2>
+<p class="section-desc">Elige un punto de partida y ajusta la instrucción a tu necesidad.</p></div>
+<div class="grid">
+<div class="tool-card card" onclick="openTool('generador-prompts')"><div class="tool-icon"><i class="fas fa-robot"></i></div><h3>Generador de prompts</h3><p>Prepara instrucciones para usar en el asistente de IA que prefieras.</p><button class="btn btn-primary">Crear prompt</button></div>
+<div class="tool-card card" onclick="openTool('prompts-seo')"><div class="tool-icon"><i class="fas fa-search"></i></div><h3>Prompts para SEO</h3><p>Redacta instrucciones para revisar contenido con una herramienta externa.</p><button class="btn btn-primary">Crear prompt</button></div>
+<div class="tool-card card" onclick="openTool('prompts-marketing')"><div class="tool-icon"><i class="fas fa-bullhorn"></i></div><h3>Prompts para marketing</h3><p>Prepara instrucciones para campañas de marketing digital.</p><button class="btn btn-primary">Crear prompt</button></div>
+<div class="tool-card card" onclick="openTool('prompts-programacion')"><div class="tool-icon"><i class="fas fa-code"></i></div><h3>Prompts para programación</h3><p>Redacta instrucciones para desarrollar código y resolver tareas técnicas.</p><button class="btn btn-primary">Crear prompt</button></div>
+<div class="tool-card card" onclick="openTool('prompts-redes')"><div class="tool-icon"><i class="fas fa-share-alt"></i></div><h3>Prompts para redes sociales</h3><p>Prepara ideas para Facebook, Instagram, TikTok y otras plataformas.</p><button class="btn btn-primary">Crear prompt</button></div>
+<div class="tool-card card" onclick="openTool('prompts-negocios')"><div class="tool-icon"><i class="fas fa-briefcase"></i></div><h3>Prompts para negocios</h3><p>Prepara instrucciones para explorar ideas de negocio.</p><button class="btn btn-primary">Crear prompt</button></div>
+<div class="tool-card card" onclick="openTool('prompts-educacion')"><div class="tool-icon"><i class="fas fa-graduation-cap"></i></div><h3>Prompts para educación</h3><p>Prepara instrucciones para crear material de estudio.</p><button class="btn btn-primary">Crear prompt</button></div>
+<div class="tool-card card" onclick="openTool('prompts-personalizado')"><div class="tool-icon"><i class="fas fa-cog"></i></div><h3>Prompt personalizado</h3><p>Construye una instrucción desde el objetivo y el contexto que ingreses.</p><button class="btn btn-primary">Crear prompt</button></div>
+</div></section>
+<section class="stats-section"><h2 class="section-title">Tu actividad en este dispositivo</h2>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-lightbulb"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Prompts hoy</div></div><div class="stat-limit" id="dailyLimit">/ 10 Gratis</div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><div class="stat-number" id="weeklyOps">0</div><div class="stat-label">Prompts esta semana</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="stat-number" id="monthlyOps">0</div><div class="stat-label">Prompts este mes</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Gratis</span></div><div class="stat-label">Plan actual</div></div></div>
+</div><button onclick="resetStats()" class="btn btn-ghost"><i class="fas fa-redo"></i> Reiniciar Contador</button></section>
+</main>
+<div id="workspace" class="workspace"><div class="workspace-content"><div class="workspace-header"><h2 class="workspace-title" id="workspaceTitle">Herramienta</h2><button onclick="closeWorkspace()"><i class="fas fa-times"></i></button></div><div class="workspace-body" id="workspaceBody"></div></div></div>
+<div class="notification-container" id="notifications"></div>
+<script>
+const S = { plan: 'free', daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
+const Plans = { free: { name: 'Gratis', daily: 10, weekly: 70, monthly: 300 }, basic: { name: 'Basico', daily: 100, weekly: 700, monthly: 3000 }, premium: { name: 'Premium', daily: Infinity, weekly: Infinity, monthly: Infinity }, pro: { name: 'Profesional', daily: Infinity, weekly: Infinity, monthly: Infinity } };
+try { Object.assign(S, JSON.parse(localStorage.getItem('promptia_state') || '{}')); } catch(e) {}
+        S.plan = 'free';
+S.files = [];
+function saveState() { try { const { files, ...p } = S; localStorage.setItem('promptia_state', JSON.stringify(p)); } catch(e) {} }
+function checkReset() {
+    const now = new Date(); const today = now.toDateString(); const monthKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+    const weekStart = new Date(now); weekStart.setHours(0,0,0,0); weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+    const weekKey = `${weekStart.getFullYear()}-${String(weekStart.getMonth()+1).padStart(2,'0')}-${String(weekStart.getDate()).padStart(2,'0')}`;
+    if(S.lastDate !== today) { S.daily = 0; S.lastDate = today; }
+    if(S.weekKey !== weekKey) { S.weekly = 0; S.weekKey = weekKey; }
+    if(S.monthKey !== monthKey) { S.monthly = 0; S.monthKey = monthKey; }
+    saveState();
+}
+function increment() { S.daily++; S.weekly++; S.monthly++; S.lastDate = new Date().toDateString(); saveState(); updateStats(); }
+function updateStats() {
+    document.getElementById('dailyOps').textContent = S.daily;
+    document.getElementById('weeklyOps').textContent = S.weekly;
+    document.getElementById('monthlyOps').textContent = S.monthly;
+    document.getElementById('currentPlan').textContent = Plans[S.plan].name;
+    document.getElementById('currentPlan2').textContent = Plans[S.plan].name;
+    document.getElementById('dailyLimit').textContent = Plans[S.plan].daily === Infinity ? '/Ilimitado' : `/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
+}
+function resetStats() { if(!confirm('Reiniciar contadores?')) return; S.daily = 0; S.weekly = 0; S.monthly = 0; saveState(); updateStats(); notify('Reiniciado', 'Contadores puestos a cero'); }
+function selectPlan(p) { document.getElementById('planModal').classList.remove('active'); if(p !== 'free') { notify('Pagos no habilitados', 'Los planes pagados aún no están disponibles.'); return; } S.plan = 'free'; saveState(); updateStats(); notify('Plan', 'Plan gratis seleccionado.'); }
+function closeWorkspace() { document.getElementById('workspace').classList.remove('active'); document.body.style.overflow = 'auto'; S.files = []; }
+function notify(title, msg, duration = 5000) { const n = document.createElement('div'); n.className = 'notification'; n.innerHTML = `<div class="notification-title">${title}</div><div class="notification-message">${msg}</div>`; document.getElementById('notifications').appendChild(n); setTimeout(() => { n.remove(); }, duration); }
+function canPerform() { const p = Plans[S.plan]; if(S.daily >= p.daily) { notify('Límite alcanzado', `Máximo: ${p.daily} prompts por día`); return false; } if(S.weekly >= p.weekly) { notify('Límite alcanzado', `Máximo: ${p.weekly} prompts por semana`); return false; } if(S.monthly >= p.monthly) { notify('Límite alcanzado', `Máximo: ${p.monthly} prompts por mes`); return false; } return true; }
+function openTool(id) { document.getElementById('workspace').classList.add('active'); document.body.style.overflow = 'hidden'; document.getElementById('workspaceTitle').textContent = getName(id); loadTool(id); }
+function getName(id) { const names = {'generador-prompts':'Generador de prompts','prompts-seo':'Prompts para SEO','prompts-marketing':'Prompts para marketing','prompts-programacion':'Prompts para programación','prompts-redes':'Prompts para redes sociales','prompts-negocios':'Prompts para negocios','prompts-educacion':'Prompts para educación','prompts-personalizado':'Prompt personalizado'}; return names[id] || id; }
+function loadTool(id) {
+    const body = document.getElementById('workspaceBody');
+    body.innerHTML = '<h3>' + getName(id) + '</h3><p class="text-muted mb-20">Genera un prompt reutilizable en tu asistente de IA. Esta herramienta no ejecuta modelos de IA.</p><div class="form-group"><label class="form-label">Tema u objetivo</label><input type="text" id="promptTema" placeholder="Ej: Marketing digital"></div><div class="form-group"><label class="form-label">Tipo de contenido</label><select id="promptTipo"><option value="articulo">Artículo</option><option value="post">Publicación para redes</option><option value="email">Email</option><option value="guion">Guion de video</option><option value="codigo">Código de programación</option><option value="plan">Plan o estrategia</option></select></div><div class="form-group"><label class="form-label">Estilo</label><select id="promptEstilo"><option value="profesional">Profesional</option><option value="creativo">Creativo</option><option value="formal">Formal</option><option value="casual">Casual</option><option value="tecnico">Técnico</option></select></div><div class="form-group"><label class="form-label">Detalles adicionales</label><textarea id="promptDetalles" rows="3" placeholder="Audiencia, extensión, restricciones..."></textarea></div><div class="mt-20"><button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button><button onclick="generatePrompt()" class="btn btn-primary">Generar</button></div><div id="promptResult" class="form-group mt-20"></div>';
+}
+function generatePrompt() {
+    if(!canPerform()) return;
+    const tema = document.getElementById('promptTema').value.trim();
+    const tipo = document.getElementById('promptTipo').value;
+    const estilo = document.getElementById('promptEstilo').value;
+    const detalles = document.getElementById('promptDetalles').value || '';
+    if(!tema) { notify('Falta el tema', 'Escribe el tema u objetivo para crear el prompt.'); return; }
+    const result = 'Actúa como un especialista y crea ' + tipo + ' sobre: ' + tema + '.\n\nEstilo: ' + estilo + '.\nAudiencia: [describe la audiencia].\nFormato de respuesta: estructura clara, pasos concretos y ejemplos útiles.\n' + (detalles ? 'Requisitos adicionales: ' + detalles + '\n' : '') + 'Antes de responder, señala cualquier dato que necesites aclarar.';
+    document.getElementById('promptResult').innerHTML = '<label class="form-label" for="promptOutput">Prompt listo para copiar</label><textarea id="promptOutput" rows="8"></textarea><button class="btn btn-primary" onclick="copyPrompt()">Copiar prompt</button>';
+    document.getElementById('promptOutput').value = result; increment(); notify('Prompt generado', 'Cópialo en el asistente de IA que prefieras.');
+}
+function copyPrompt() { const el=document.getElementById('promptOutput');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(el.value).then(() => notify('Copiado', 'El prompt se copió al portapapeles.')).catch(() => { el.select(); document.execCommand('copy'); notify('Copiado', 'El prompt se copió al portapapeles.'); });else{el.select();document.execCommand('copy');notify('Copiado','El prompt se copió al portapapeles.');} }
+try { checkReset(); updateStats(); } catch(error) { console.error('Error al iniciar PROMPTIA:', error); notify('Error', 'No se pudo iniciar PROMPTIA'); }
+document.getElementById('loading').classList.add('hidden');
+console.log('%c PROMPTIA ', 'background:linear-gradient(45deg,#00E5FF,#00B8E6);color:#000;font-size:20px;font-weight:bold;padding:10px 20px;border-radius:5px;');
+</script>
+</body>
+</html>

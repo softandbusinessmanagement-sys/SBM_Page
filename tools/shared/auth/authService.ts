@@ -1,21 +1,30 @@
-import { 
-  getAuth, 
-  createUserWithEmailAndPassword, 
-  signInWithEmailAndPassword, 
-  signOut, 
-  onAuthStateChanged, 
-  GoogleAuthProvider, 
-  FacebookAuthProvider, 
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  GoogleAuthProvider,
+  FacebookAuthProvider,
   signInWithPopup,
   User as FirebaseUser,
   UserCredential,
 } from 'firebase/auth';
 import { initializeApp } from 'firebase/app';
-import { firebaseConfig } from '../config';
+import { firebaseConfig, isFirebaseConfigured } from '../config';
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const ensureFirebaseAuth = () => {
+  if (!isFirebaseConfigured()) {
+    throw new Error('Firebase no está configurado. Define las variables de entorno antes de activar la autenticación.');
+  }
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  return auth;
+};
+
+// Initialize Firebase only when the app has real credentials configured.
+const auth = isFirebaseConfigured() ? ensureFirebaseAuth() : null;
 
 // Providers
 const googleProvider = new GoogleAuthProvider();
@@ -58,6 +67,11 @@ export class AuthService {
   private listeners: ((user: User | null) => void)[] = [];
 
   private constructor() {
+    if (!auth) {
+      this.currentUser = null;
+      return;
+    }
+
     // Initialize auth state listener
     onAuthStateChanged(auth, (firebaseUser) => {
       this.currentUser = firebaseUser ? convertUser(firebaseUser) : null;
@@ -97,6 +111,10 @@ export class AuthService {
 
   // Sign up with email and password
   public async signUpWithEmail(email: string, password: string): Promise<User> {
+    if (!auth) {
+      throw new Error('La autenticación está deshabilitada porque Firebase no está configurado.');
+    }
+
     try {
       const userCredential: UserCredential = await createUserWithEmailAndPassword(
         auth,
@@ -118,6 +136,10 @@ export class AuthService {
 
   // Sign in with email and password
   public async signInWithEmail(email: string, password: string): Promise<User> {
+    if (!auth) {
+      throw new Error('La autenticación está deshabilitada porque Firebase no está configurado.');
+    }
+
     try {
       const userCredential: UserCredential = await signInWithEmailAndPassword(
         auth,
@@ -139,6 +161,10 @@ export class AuthService {
 
   // Sign in with Google
   public async signInWithGoogle(): Promise<User> {
+    if (!auth) {
+      throw new Error('La autenticación está deshabilitada porque Firebase no está configurado.');
+    }
+
     try {
       const userCredential: UserCredential = await signInWithPopup(
         auth,
@@ -153,6 +179,10 @@ export class AuthService {
 
   // Sign in with Facebook
   public async signInWithFacebook(): Promise<User> {
+    if (!auth) {
+      throw new Error('La autenticación está deshabilitada porque Firebase no está configurado.');
+    }
+
     try {
       const userCredential: UserCredential = await signInWithPopup(
         auth,
@@ -167,6 +197,10 @@ export class AuthService {
 
   // Sign out
   public async signOut(): Promise<void> {
+    if (!auth) {
+      return;
+    }
+
     try {
       await signOut(auth);
     } catch (error: any) {
@@ -177,6 +211,10 @@ export class AuthService {
 
   // Reset password
   public async resetPassword(email: string): Promise<void> {
+    if (!auth) {
+      throw new Error('La autenticación está deshabilitada porque Firebase no está configurado.');
+    }
+
     try {
       await auth.sendPasswordResetEmail(email);
     } catch (error: any) {
@@ -187,6 +225,10 @@ export class AuthService {
 
   // Update password
   public async updatePassword(currentPassword: string, newPassword: string): Promise<void> {
+    if (!auth) {
+      throw new Error('La autenticación está deshabilitada porque Firebase no está configurado.');
+    }
+
     if (!this.currentUser) {
       throw new Error('No hay usuario autenticado');
     }
@@ -210,6 +252,10 @@ export class AuthService {
 
   // Update profile
   public async updateProfile(profile: { displayName?: string; photoURL?: string }): Promise<void> {
+    if (!auth) {
+      throw new Error('La autenticación está deshabilitada porque Firebase no está configurado.');
+    }
+
     if (!this.currentUser) {
       throw new Error('No hay usuario autenticado');
     }
@@ -232,6 +278,10 @@ export class AuthService {
 
   // Verify email
   public async verifyEmail(): Promise<void> {
+    if (!auth) {
+      throw new Error('La autenticación está deshabilitada porque Firebase no está configurado.');
+    }
+
     if (!this.currentUser) {
       throw new Error('No hay usuario autenticado');
     }

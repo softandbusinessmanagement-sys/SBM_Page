@@ -113,12 +113,13 @@
     
     "export_formats": ["PDF"],
     "local_storage": true,
-    "offline_capable": true
+    "offline_capable": false
   },
   
   "subscription": {
     "model": "freemium",
     "currency": "PEN",
+    "payment_enabled": false,
     "plans": {
       "free": {
         "name": "Gratis",
@@ -139,10 +140,10 @@
       },
       "basic": {
         "name": "Básico",
-        "price": 4.90,
+        "price": 7.90,
         "billing_cycle": "monthly",
         "features": [
-          "10 documentos por mes",
+          "30 documentos por mes",
           "4 plantillas disponibles",
           "Todos los tipos de documentos",
           "Generación de PDF",
@@ -150,9 +151,9 @@
           "Soporte básico"
         ]
       },
-      "professional": {
+      "premium": {
         "name": "Profesional",
-        "price": 9.90,
+        "price": 12.90,
         "billing_cycle": "monthly",
         "features": [
           "Documentos ilimitados",
@@ -166,7 +167,7 @@
       },
       "enterprise": {
         "name": "Empresarial",
-        "price": 19.90,
+        "price": 24.90,
         "billing_cycle": "monthly",
         "features": [
           "Documentos ilimitados",

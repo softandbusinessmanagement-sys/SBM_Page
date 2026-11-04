@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR BUSINESS - Generador de Códigos QR Profesionales</title>
+    <link rel="stylesheet" href="../../assets/css/tools.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="assets/qrcode.min.js"></script>
+    <style>
+        :root {
+            --tool-primary: #00E5FF;
+            --accent-purple: #8A2BE2;
+            --accent-orange: #FF9F1C;
+            --accent-green: #28C840;
+            --accent-blue: #2196F3;
+        }
+        .tool-logo i { color: var(--tool-primary); }
+        .section-title i.fa-qrcode { color: var(--tool-primary); }
+        .section-title i.fa-layer-group { color: var(--accent-purple); }
+        .section-title i.fa-utensils { color: var(--accent-orange); }
+        .section-title i.fa-wifi { color: var(--accent-blue); }
+        .section-title i.fa-address-card { color: var(--accent-green); }
+        .tool-card:nth-child(4n+1) .tool-icon { background: rgba(0, 229, 255, 0.1); }
+        .tool-card:nth-child(4n+2) .tool-icon { background: rgba(138, 43, 226, 0.1); }
+        .tool-card:nth-child(4n+3) .tool-icon { background: rgba(255, 159, 28, 0.1); }
+        .tool-card:nth-child(4n+4) .tool-icon { background: rgba(40, 200, 64, 0.1); }
+        .tool-card:nth-child(4n+1) .tool-icon i { color: var(--primary); }
+        .tool-card:nth-child(4n+2) .tool-icon i { color: var(--accent-purple); }
+        .tool-card:nth-child(4n+3) .tool-icon i { color: var(--accent-orange); }
+        .tool-card:nth-child(4n+4) .tool-icon i { color: var(--accent-green); }
+        .workspace-content {max-width: 900px;margin: 0 auto;padding: 30px;}
+        .workspace-header {padding: 20px 30px;background: linear-gradient(135deg, var(--bg-darker), var(--bg-card));border-bottom: 1px solid var(--border-color);display: flex;justify-content: space-between;align-items: center;}
+        .workspace-title {color: var(--tool-primary);font-size: 1.4rem;margin: 0;}
+        .workspace-body {padding: 30px;max-height: 70vh;overflow-y: auto;}
+        .form-group {display: flex;flex-direction: column;gap: 8px;margin-bottom: 15px;}
+        .form-label {color: var(--text-secondary);font-size: 0.9rem;font-weight: 500;display: flex;align-items: center;gap: 8px;}
+        .form-input {background: var(--bg-darker);border: 1px solid var(--border-color);color: var(--text-primary);padding: 14px 16px;border-radius: 8px;font-size: 1rem;transition: all 0.3s ease;width: 100%;}
+        .form-input:focus {outline: none;border-color: var(--tool-primary);box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);}
+        textarea.form-input {resize: vertical;min-height: 100px;}
+        select.form-input, input[type="color"].form-input {padding: 10px 16px;}
+        .qr-preview {text-align: center;margin: 25px 0;padding: 25px;background: var(--bg-darker);border-radius: 12px;border: 1px solid var(--border-color);}
+        .qr-code-container {display: inline-block;padding: 20px;background: #fff;border-radius: 8px;box-shadow: var(--shadow);}
+        .qr-actions {display: flex;gap: 15px;justify-content: center;margin-top: 20px;flex-wrap: wrap;}
+        .btn-download {background: linear-gradient(135deg, var(--tool-primary), #00B8E6);color: #000;border: none;padding: 14px 24px;border-radius: 8px;font-weight: 600;font-size: 1rem;cursor: pointer;transition: all 0.3s ease;}
+        .btn-download:hover {transform: translateY(-2px);box-shadow: 0 8px 25px rgba(0, 229, 255, 0.3);}
+        .download-options {display: flex;gap: 10px;flex-wrap: wrap;justify-content: center;margin-top: 15px;}
+        .btn-format {background: rgba(0, 229, 255, 0.1);border: 1px solid var(--border-color);color: var(--tool-primary);padding: 8px 12px;border-radius: 6px;cursor: pointer;transition: all 0.3s ease;font-size: 0.85rem;}
+        .btn-format:hover {background: var(--tool-primary);color: #000;}
+        .btn-format.active {background: var(--tool-primary);color: #000;}
+        .color-preview {display: flex;align-items: center;gap: 10px;margin-top: 10px;}
+        .color-box {width: 30px;height: 30px;border-radius: 6px;border: 2px solid var(--border-color);}
+        .color-label {font-size: 0.85rem;color: var(--text-secondary);}
+        small {color: var(--text-secondary);font-size: 0.8rem;display: block;margin-top: 5px;}
+        .workspace-body::-webkit-scrollbar {width: 8px;}
+        .workspace-body::-webkit-scrollbar-track {background: var(--bg-darker);}
+        .workspace-body::-webkit-scrollbar-thumb {background: var(--border-color);border-radius: 4px;}
+        .workspace-body::-webkit-scrollbar-thumb:hover {background: var(--tool-primary);}
+        .tooltip {position: relative;display: inline-block;}
+        .tooltip .tooltiptext {visibility: hidden;background-color: var(--bg-card);color: var(--text-primary);text-align: center;border-radius: 6px;padding: 8px 12px;position: absolute;z-index: 1;bottom: 125%;left: 50%;transform: translateX(-50%);opacity: 0;transition: opacity 0.3s;font-size: 0.85rem;white-space: nowrap;}
+        .tooltip:hover .tooltiptext {visibility: visible;opacity: 1;}
+        @media (min-width: 768px) {.qr-preview {padding: 30px;}}
+    </style>
+</head>
+<body>
+<div id="loading" class="loading-screen"><div><div><i class="fas fa-qrcode fa-2x"></i></div><div>QR BUSINESS</div><div>Inicializando generador...</div></div></div>
+<script>
+// Nunca dejes la pantalla de carga bloqueando la herramienta por un recurso externo o error de inicio.
+(() => {
+ const hideLoader = () => document.getElementById('loading')?.classList.add('hidden');
+ window.addEventListener?.('error', hideLoader);
+ window.setTimeout(hideLoader, 7000);
+})();
+</script>
+<header class="header"><div class="container"><div class="header-content">
+<a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Volver a SBM TECH</span></a>
+<div class="header-brand"><div class="tool-logo"><i class="fas fa-qrcode"></i><span class="tool-name">QR BUSINESS</span></div><p class="tool-tagline">Crea y descarga códigos QR estáticos</p></div>
+<div class="header-plans"><div class="user-plan"><i class="fas fa-user"></i><span class="plan-name" id="currentPlan">Gratis</span></div>
+<button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')"><i class="fas fa-crown"></i><span>Planes</span></button></div></div></div></header>
+<div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="qrbusiness-plans-title">
+<div class="modal-content plan-modal-content">
+<div class="modal-header"><h2 class="modal-title" id="qrbusiness-plans-title">Planes de QRBUSINESS</h2>
+<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+<div class="modal-body">
+<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
+<div class="plans-grid">
+<article class="plan-card-new plan-free">
+<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
+<p class="plan-subtitle-new">Para crear y descargar códigos QR estáticos.</p><div class="plan-divider"></div>
+<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 10 operaciones al día</li><li><i class="fas fa-check" aria-hidden="true"></i> URL, texto, Wi-Fi y datos de contacto</li><li><i class="fas fa-check" aria-hidden="true"></i> Lotes de hasta 20 códigos por imagen</li><li><i class="fas fa-check" aria-hidden="true"></i> Descarga local en formato PNG</li></ul>
+<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
+<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
+</article>
+<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">8.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">17.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">34.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+</div>
+<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>La biblioteca QR se carga desde un CDN y requiere conexión. Los QR dinámicos necesitan un servicio de redirección y no están activos.</span></div>
+</div></div></div></div>
+<main class="container">
+<section class="hero"><h1 class="hero-title">Comparte información con códigos QR</h1>
+<p class="hero-desc">Genera códigos estáticos para enlaces, texto, Wi-Fi y datos de contacto. Personaliza el tamaño y descárgalos; prueba cada código con un teléfono antes de imprimirlo.</p>
+<div class="hero-stats"><div class="stat-item"><div class="stat-number">Hasta 20</div><div class="stat-label">Códigos por lote</div></div><div class="stat-item"><div class="stat-number">PNG / SVG</div><div class="stat-label">Formatos disponibles</div></div></div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-qrcode"></i><span>Generadores Básicos</span></h2><p class="section-desc">Códigos QR para necesidades fundamentales</p></div>
+<div class="grid">
+<div class="tool-card card" data-open-tool="generador-qr"><div class="tool-icon"><i class="fas fa-qrcode"></i></div><h3>Generador QR</h3><p>Crea códigos QR estándar para URLs, texto y otros datos</p><button type="button" class="btn btn-primary" onclick="event.stopPropagation(); window.openTool('generador-qr')">Usar</button></div>
+<div class="tool-card card" data-open-tool="qr-logo"><div class="tool-icon"><i class="fas fa-image"></i></div><h3>QR con Logo</h3><p>Agrega el logo de tu marca al centro del código QR</p><button type="button" class="btn btn-primary" onclick="event.stopPropagation(); window.openTool('qr-logo')">Usar</button></div>
+<div class="tool-card card" data-open-tool="qr-color"><div class="tool-icon"><i class="fas fa-palette"></i></div><h3>QR a Color</h3><p>Personaliza los colores del código QR para que coincidan con tu marca</p><button type="button" class="btn btn-primary" onclick="event.stopPropagation(); window.openTool('qr-color')">Usar</button></div>
+<div class="tool-card card" data-open-tool="qr-estatico"><div class="tool-icon"><i class="fas fa-link"></i></div><h3>QR Estático</h3><p>Genera un QR con destino fijo para URL</p><button type="button" class="btn btn-primary" onclick="event.stopPropagation(); window.openTool('qr-estatico')">Usar</button></div>
+</div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-layer-group"></i><span>QR por Lotes</span></h2><p class="section-desc">Genera múltiples códigos QR a la vez</p></div>
+<div class="grid">
+<div class="tool-card card" data-open-tool="qr-lotes"><div class="tool-icon"><i class="fas fa-copy"></i></div><h3>QR por Lotes</h3><p>Genera múltiples códigos QR desde una lista de URLs o datos</p><button type="button" class="btn btn-primary" onclick="event.stopPropagation(); window.openTool('qr-lotes')">Usar</button></div>
+</div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-utensils"></i><span>QR para Negocios</span></h2><p class="section-desc">Códigos QR especializados para restaurantes y comercios</p></div>
+<div class="grid">
+<div class="tool-card card" data-open-tool="qr-menu"><div class="tool-icon"><i class="fas fa-book"></i></div><h3>QR para Menú</h3><p>Crea códigos QR que direccionan a menús digitales</p><button type="button" class="btn btn-primary" onclick="event.stopPropagation(); window.openTool('qr-menu')">Usar</button></div>
+</div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-wifi"></i><span>QR para Redes</span></h2><p class="section-desc">Códigos QR para conexión a redes inalámbricas</p></div>
+<div class="grid">
+<div class="tool-card card" data-open-tool="qr-wifi"><div class="tool-icon"><i class="fas fa-wifi"></i></div><h3>QR para WiFi</h3><p>Genera códigos QR para compartir conexiones WiFi</p><button type="button" class="btn btn-primary" onclick="event.stopPropagation(); window.openTool('qr-wifi')">Usar</button></div>
+</div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-address-card"></i><span>QR para Contactos</span></h2><p class="section-desc">Códigos QR para información de contacto</p></div>
+<div class="grid">
+<div class="tool-card card" data-open-tool="qr-vcard"><div class="tool-icon"><i class="fas fa-user"></i></div><h3>QR para VCard</h3><p>Genera códigos QR con tu información de contacto (tarjeta de visita)</p><button type="button" class="btn btn-primary" onclick="event.stopPropagation(); window.openTool('qr-vcard')">Usar</button></div>
+</div></section>
+<section class="stats-section"><h2 class="section-title">Tu actividad en este dispositivo</h2>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-qrcode"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Códigos hoy</div></div><div class="stat-limit" id="dailyLimit">/ 10 Gratis</div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><div class="stat-number" id="weeklyOps">0</div><div class="stat-label">Códigos esta semana</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="stat-number" id="monthlyOps">0</div><div class="stat-label">Códigos este mes</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Gratis</span></div><div class="stat-label">Plan actual</div></div></div>
+</div><button onclick="resetStats()" class="btn btn-ghost"><i class="fas fa-redo"></i> Reiniciar Contador</button></section>
+</main>
+<div id="workspace" class="workspace"><div class="workspace-content"><div class="workspace-header"><h2 class="workspace-title" id="workspaceTitle">Herramienta</h2><button type="button" data-qr-action="close"><i class="fas fa-times"></i></button></div><div class="workspace-body" id="workspaceBody"></div></div></div>
+<div class="notification-container" id="notifications"></div>
+<script>
+const S = { plan: 'free', daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
+const Plans = { free: { name: 'Gratis', daily: 10, weekly: 70, monthly: 300 }, basic: { name: 'Básico', daily: 100, weekly: 700, monthly: 3000 }, premium: { name: 'Premium', daily: Infinity, weekly: Infinity, monthly: Infinity }, pro: { name: 'Profesional', daily: Infinity, weekly: Infinity, monthly: Infinity } };
+try { Object.assign(S, JSON.parse(localStorage.getItem('qrbusiness_state') || '{}')); } catch(e) {}
+S.plan = 'free'; S.files = [];
+function saveState() { try { const { files, ...p } = S; localStorage.setItem('qrbusiness_state', JSON.stringify(p)); } catch(e) {} }
+function checkReset() {
+ const now = new Date(); const today = now.toDateString(); const monthKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+ const weekStart = new Date(now); weekStart.setHours(0,0,0,0); weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+ const weekKey = `${weekStart.getFullYear()}-${String(weekStart.getMonth()+1).padStart(2,'0')}-${String(weekStart.getDate()).padStart(2,'0')}`;
+ if(S.lastDate !== today) { S.daily = 0; S.lastDate = today; }
+ if(S.weekKey !== weekKey) { S.weekly = 0; S.weekKey = weekKey; }
+ if(S.monthKey !== monthKey) { S.monthly = 0; S.monthKey = monthKey; }
+ saveState();
+}
+function increment() { S.daily++; S.weekly++; S.monthly++; S.lastDate = new Date().toDateString(); saveState(); updateStats(); }
+function updateStats() {
+ document.getElementById('dailyOps').textContent = S.daily;
+ document.getElementById('weeklyOps').textContent = S.weekly;
+ document.getElementById('monthlyOps').textContent = S.monthly;
+ document.getElementById('currentPlan').textContent = Plans[S.plan].name;
+ document.getElementById('currentPlan2').textContent = Plans[S.plan].name;
+ document.getElementById('dailyLimit').textContent = Plans[S.plan].daily === Infinity ? '/ Ilimitado' : `/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
+}
+function resetStats() { if(!confirm('¿Reiniciar contadores?')) return; S.daily = 0; S.weekly = 0; S.monthly = 0; saveState(); updateStats(); notify('Reiniciado', 'Contadores puestos a cero'); }
+function selectPlan(p) { document.getElementById('planModal').classList.remove('active'); if(p !== 'free') { notify('Pagos no habilitados', 'Los planes pagados aún no están disponibles.'); return; } S.plan = 'free'; saveState(); updateStats(); notify('Plan', 'Plan gratis seleccionado.'); }
+function closeWorkspace() { document.getElementById('workspace').classList.remove('active'); document.body.style.overflow = 'auto'; S.files = []; }
+function notify(title, msg, duration = 5000) { const n = document.createElement('div'); n.className = 'notification'; n.innerHTML = `<div class="notification-title">${title}</div><div class="notification-message">${msg}</div>`; document.getElementById('notifications').appendChild(n); setTimeout(() => { n.remove(); }, duration); }
+function canPerform() { const p = Plans[S.plan]; if(S.daily >= p.daily) { notify('Límite', `Máximo: ${p.daily} códigos/día`); return false; } if(S.weekly >= p.weekly) { notify('Límite', `Máximo: ${p.weekly} códigos/semana`); return false; } if(S.monthly >= p.monthly) { notify('Límite', `Máximo: ${p.monthly} códigos/mes`); return false; } return true; }
+function getName(id) { const names = {'generador-qr':'Generador QR','qr-logo':'QR con Logo','qr-color':'QR a Color','qr-estatico':'QR Estático','qr-lotes':'QR por Lotes','qr-menu':'QR para Menú','qr-wifi':'QR para WiFi','qr-vcard':'QR para VCard'}; return names[id] || id; }
+function openTool(id) { document.getElementById('workspace').classList.add('active'); document.body.style.overflow = 'hidden'; document.getElementById('workspaceTitle').textContent = getName(id); loadTool(id); }
+window.openTool = openTool;
+function loadTool(id) {
+ const body = document.getElementById('workspaceBody');
+ const descs = {'generador-qr':'Crea códigos QR estándar para URLs, texto, teléfono y SMS.','qr-logo':'Agrega el logo de tu marca al centro del código QR.','qr-color':'Personaliza los colores del código QR para que coincidan con tu marca.','qr-estatico':'Genera un QR estático con destino fijo para URL.','qr-lotes':'Genera múltiples códigos QR desde una lista de URLs o datos.','qr-menu':'Crea códigos QR para menús digitales.','qr-wifi':'Genera códigos QR para compartir conexiones WiFi.','qr-vcard':'Genera códigos QR con información de contacto.'};
+ let fields = '', formatOptions = '';
+ if(id === 'generador-qr') {
+ fields = `<div class="form-group"><label class="form-label"><i class="fas fa-tag"></i> Tipo</label><select id="qrType"  class="form-input"><option value="url">URL</option><option value="text">Texto</option><option value="phone">Teléfono</option><option value="sms">SMS</option><option value="email">Email</option></select></div><div id="qrDynamicForm"></div>`;
+ } else if(id === 'qr-wifi') {
+ fields = `<div class="form-group"><label class="form-label"><i class="fas fa-network-wired"></i> Nombre de red</label><input id="wifiName" class="form-input" placeholder="MiWifi"></div><div class="form-group"><label class="form-label"><i class="fas fa-lock"></i> Contraseña</label><input id="wifiPass" type="password" class="form-input"></div><div class="form-group"><label class="form-label"><i class="fas fa-shield-alt"></i> Seguridad</label><select id="wifiSecurity" class="form-input"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">Sin contraseña</option></select></div>`;
+ } else if(id === 'qr-vcard') {
+ fields = `<div class="form-group"><label class="form-label"><i class="fas fa-user"></i> Nombre</label><input id="vcName" class="form-input"></div><div class="form-group"><label class="form-label"><i class="fas fa-building"></i> Empresa</label><input id="vcCompany" class="form-input"></div><div class="form-group"><label class="form-label"><i class="fas fa-phone"></i> Teléfono</label><input id="vcPhone" class="form-input"></div><div class="form-group"><label class="form-label"><i class="fas fa-envelope"></i> Email</label><input id="vcEmail" class="form-input"></div><div class="form-group"><label class="form-label"><i class="fas fa-globe"></i> Sitio web</label><input id="vcWeb" class="form-input"></div>`;
+ } else if(id === 'qr-menu') {
+ fields = `<div class="form-group"><label class="form-label"><i class="fas fa-link"></i> URL del menú digital</label><input id="menuUrl" class="form-input" placeholder="https://"></div>`;
+ } else if(id === 'qr-lotes') {
+ fields = `<div class="form-group"><label class="form-label"><i class="fas fa-list"></i> Una URL por línea (máximo 20)</label><textarea id="qrBatch" class="form-input" rows="8" placeholder="https://sitio1.com\nhttps://sitio2.com"></textarea><small>Separar cada URL o texto con un salto de línea.</small></div>`;
+ } else {
+ fields = `<div class="form-group"><label class="form-label"><i class="fas fa-link"></i> Contenido</label><input id="qrPayload" class="form-input" placeholder="https://tu-sitio.com o texto"></div>`;
+ }
+ if(id === 'qr-color' || id === 'qr-logo' || id === 'qr-menu') {
+ fields += `<div class="form-group"><label class="form-label"><i class="fas fa-palette"></i> Color del QR</label><input id="qrDark" type="color" value="#111111" class="form-input">
+<div class="color-preview"><div class="color-box" id="colorDarkPreview" style="background:#111111"></div><span class="color-label">Color del código</span></div></div>
+<div class="form-group"><label class="form-label"><i class="fas fa-square"></i> Color de fondo</label><input id="qrLight" type="color" value="#ffffff" class="form-input">
+<div class="color-preview"><div class="color-box" id="colorLightPreview" style="background:#ffffff"></div><span class="color-label">Color de fondo</span></div></div>`;
+ }
+ if(id === 'qr-logo') {
+ fields += `<div class="form-group"><label class="form-label"><i class="fas fa-image"></i> Logo (opcional)</label><input type="file" id="qrLogoFile" accept="image/png,image/jpeg,image/webp" class="form-input"><small>Un logo puede dificultar el escaneo. Prueba el código antes de imprimirlo.</small></div>`;
+ }
+ formatOptions = `<div class="form-group"><label class="form-label"><i class="fas fa-ruler"></i> Tamaño (píxeles)</label><select id="qrSize" class="form-input"><option value="200">200 px</option><option value="300">300 px</option><option value="500">500 px</option><option value="800">800 px</option></select></div>`;
+ body.innerHTML = `<p class="text-muted mb-20">${descs[id] || ''}</p>${fields}${formatOptions}
+<div class="qr-preview"><h4><i class="fas fa-eye"></i> Vista previa</h4><div class="qr-code-container"><div id="qrOutput"></div></div></div>
+<div class="qr-actions"><button type="button" data-qr-action="close" class="btn btn-ghost"><i class="fas fa-times"></i> Cerrar</button><button type="button" data-qr-action="png" class="btn btn-primary"><i class="fas fa-download"></i> Descargar PNG</button></div>
+<div class="download-options"><button type="button" data-qr-action="svg" class="btn-format tooltip"><i class="fas fa-vector-square"></i> SVG<span class="tooltiptext">Descargar como SVG</span></button>
+<button type="button" data-qr-action="png" class="btn-format active tooltip"><i class="fas fa-file-image"></i> PNG<span class="tooltiptext">Descargar como PNG</span></button></div>`;
+ if(id === 'generador-qr') {
+ document.getElementById('qrType')?.addEventListener('change', updateQrForm);
+ updateQrForm();
+ }
+ body.querySelectorAll('input,textarea,select').forEach(el => el.addEventListener('input', updateQrPreview));
+ body.querySelectorAll('select').forEach(el => el.addEventListener('change', updateQrPreview));
+ if(id === 'qr-color' || id === 'qr-logo' || id === 'qr-menu') {
+ document.getElementById('qrDark')?.addEventListener('input', function() { document.getElementById('colorDarkPreview').style.background = this.value; updateQrPreview(); });
+ document.getElementById('qrLight')?.addEventListener('input', function() { document.getElementById('colorLightPreview').style.background = this.value; updateQrPreview(); });
+ }
+ updateQrPreview();
+}
+function updateQrForm() {
+ if(!document.getElementById('qrType')) return;
+ const type = document.getElementById('qrType').value;
+ const dynamicForm = document.getElementById('qrDynamicForm');
+ const fields = {
+ url: '<div class="form-group"><label class="form-label"><i class="fas fa-link"></i> URL</label><input id="qrUrlContent" class="form-input" placeholder="https://tu-sitio.com"></div>',
+ text: '<div class="form-group"><label class="form-label"><i class="fas fa-font"></i> Texto</label><textarea id="qrTextContent" class="form-input" rows="3" placeholder="Texto a codificar"></textarea></div>',
+ phone: '<div class="form-group"><label class="form-label"><i class="fas fa-phone"></i> Número de teléfono</label><input id="qrPhoneContent" class="form-input" placeholder="+51999999999"></div>',
+ sms: '<div class="form-group"><label class="form-label"><i class="fas fa-comment-sms"></i> Número</label><input id="qrSmsNumber" class="form-input" placeholder="+51999999999"></div><div class="form-group"><label class="form-label"><i class="fas fa-message"></i> Mensaje</label><textarea id="qrSmsText" class="form-input" rows="2" placeholder="Mensaje SMS"></textarea></div>',
+ email: '<div class="form-group"><label class="form-label"><i class="fas fa-envelope"></i> Email</label><input id="qrEmailTo" class="form-input" placeholder="destinatario@ejemplo.com"></div><div class="form-group"><label class="form-label"><i class="fas fa-paper-plane"></i> Asunto</label><input id="qrEmailSubject" class="form-input" placeholder="Asunto"></div><div class="form-group"><label class="form-label"><i class="fas fa-file-alt"></i> Cuerpo</label><textarea id="qrEmailBody" class="form-input" rows="3" placeholder="Cuerpo del email"></textarea></div>'
+ };
+ dynamicForm.innerHTML = fields[type] || '';
+ dynamicForm.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', updateQrPreview));
+ updateQrPreview();
+}
+function getQrContents() {
+ const val = id => document.getElementById(id)?.value.trim() || '';
+ const title = document.getElementById('workspaceTitle').textContent;
+ if(title === 'Generador QR') {
+ const t = document.getElementById('qrType').value;
+ if(t === 'url') return [val('qrUrlContent')];
+ if(t === 'text') return [val('qrTextContent')];
+ if(t === 'phone') return ['tel:' + val('qrPhoneContent')];
+ if(t === 'sms') return ['SMSTO:' + val('qrSmsNumber') + ':' + val('qrSmsText')];
+ if(t === 'email') return ['mailto:' + val('qrEmailTo') + '?subject=' + encodeURIComponent(val('qrEmailSubject')) + '&body=' + encodeURIComponent(val('qrEmailBody'))];
+ }
+ if(title === 'QR con Logo' || title === 'QR a Color' || title === 'QR Estático') return [val('qrPayload')];
+ if(title === 'QR para Menú') return [val('menuUrl') || val('qrPayload')];
+ if(title === 'QR por Lotes') return val('qrBatch').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+ if(title === 'QR para WiFi') {
+ const n = val('wifiName'), p = val('wifiPass'), t = val('wifiSecurity');
+ const esc = x => x.replace(/[\\;,:\"]/g, '\\$&');
+ return [n ? 'WIFI:T:' + t + ';S:' + esc(n) + ';P:' + esc(p) + ';;' : ''];
+ }
+ if(title === 'QR para VCard') {
+ return ['BEGIN:VCARD\nVERSION:3.0\nFN:' + val('vcName') + '\nORG:' + val('vcCompany') + '\nTEL:' + val('vcPhone') + '\nEMAIL:' + val('vcEmail') + '\nURL:' + val('vcWeb') + '\nEND:VCARD'];
+ }
+ return [val('qrPayload')];
+}
+async function updateQrPreview() {
+ const out = document.getElementById('qrOutput');
+ if(!out) return;
+ if(!window.QRCodeLib) {
+ out.innerHTML = '<p role="status">No se pudo iniciar el generador QR.</p>';
+ return;
+ }
+ const data = getQrContents()[0] || '';
+ out.innerHTML = '';
+ if(!data) return;
+ const requestId = String(Number(out.dataset.renderId || 0) + 1);
+ out.dataset.renderId = requestId;
+ try {
+ const canvas = await QRCodeLib.toCanvas(data, {
+ width: Number(document.getElementById('qrSize')?.value) || 200,
+ color: {
+ dark: document.getElementById('qrDark')?.value || '#111111',
+ light: document.getElementById('qrLight')?.value || '#ffffff'
+ },
+ errorCorrectionLevel: 'M'
+ });
+ if(out.dataset.renderId === requestId) out.replaceChildren(canvas);
+ } catch(error) {
+ console.error('Error al crear vista previa del QR:', error);
+ out.innerHTML = '<p role="status">No se pudo crear el QR. Revisa el contenido e inténtalo otra vez.</p>';
+ }
+}
+async function downloadPng() {
+ await downloadQr('png');
+}
+async function downloadSvg() {
+ await downloadQr('svg');
+}
+async function downloadQr(format = 'png') {
+ if(!window.QRCodeLib) { notify('Error', 'No se pudo iniciar el generador QR.'); return; }
+ const contents = getQrContents().filter(Boolean);
+ if(!contents.length) { notify('Falta contenido', 'Ingresa texto, URL o datos de contacto.'); return; }
+ if(contents.length > 1 && contents.length > 20) { notify('Demasiados códigos', 'El límite es 20 por lote.'); return; }
+ if(!canPerform()) return;
+ const size = Number(document.getElementById('qrSize').value);
+ const cols = contents.length === 1 ? 1 : 2;
+ const rows = Math.ceil(contents.length / cols);
+ if(format === 'png') {
+ const canvas = document.createElement('canvas');
+ canvas.width = cols * (size + 36);
+ canvas.height = rows * (size + 70);
+ const ctx = canvas.getContext('2d');
+ ctx.fillStyle = '#fff';
+ ctx.fillRect(0, 0, canvas.width, canvas.height);
+ ctx.fillStyle = '#111';
+ ctx.font = '16px sans-serif';
+ for(let i = 0; i < contents.length; i++) {
+ const qr = await QRCodeLib.toCanvas(contents[i], {
+ width: size,
+ color: {
+ dark: document.getElementById('qrDark')?.value || '#111111',
+ light: document.getElementById('qrLight')?.value || '#ffffff'
+ },
+ errorCorrectionLevel: 'M'
+ });
+ const x = 18 + (i % cols) * (size + 36),
+ y = 18 + Math.floor(i / cols) * (size + 70);
+ ctx.drawImage(qr, x, y, size, size);
+ if(contents.length > 1) ctx.fillText('Código ' + (i + 1), x, y + size + 24);
+ }
+ const logo = document.getElementById('qrLogoFile')?.files?.[0];
+ if(logo && document.getElementById('workspaceTitle').textContent === 'QR con Logo') {
+ try {
+ const img = await createImageBitmap(logo);
+ const box = Math.round(size * .22);
+ const x = (canvas.width - box) / 2,
+ y = (canvas.height - box) / 2;
+ ctx.fillStyle = '#fff';
+ ctx.fillRect(x - 6, y - 6, box + 12, box + 12);
+ ctx.drawImage(img, x, y, box, box);
+ } catch(e) { notify('Logo no compatible', 'Usa una imagen PNG, JPG o WebP.'); return; }
+ }
+ const a = document.createElement('a');
+ a.download = contents.length === 1 ? 'codigo-qr.png' : 'codigos-qr.png';
+ a.href = canvas.toDataURL('image/png');
+ a.click();
+ increment();
+ notify('Descarga lista', contents.length === 1 ? 'Se descargó el QR en PNG.' : 'Se descargó la hoja de QR en PNG.');
+ } else if(format === 'svg') {
+ const svgContent = await generateSvgQr(contents, size);
+ const blob = new Blob([svgContent], { type: 'image/svg+xml' });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement('a');
+ a.download = contents.length === 1 ? 'codigo-qr.svg' : 'codigos-qr.svg';
+ a.href = url;
+ a.click();
+ URL.revokeObjectURL(url);
+ increment();
+ notify('Descarga lista', contents.length === 1 ? 'Se descargó el QR en SVG.' : 'Se descargó la hoja de QR en SVG.');
+ }
+}
+async function generateSvgQr(contents, size) {
+ const cols = contents.length === 1 ? 1 : 2;
+ const rows = Math.ceil(contents.length / cols);
+ const cellWidth = size + 36;
+ const cellHeight = size + 70;
+ const totalWidth = cols * cellWidth;
+ const totalHeight = rows * cellHeight;
+ let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="${totalHeight}" viewBox="0 0 ${totalWidth} ${totalHeight}">`;
+ let svgContent = '';
+ for(let i = 0; i < contents.length; i++) {
+ const data = contents[i];
+ const x = 18 + (i % cols) * cellWidth;
+ const y = 18 + Math.floor(i / cols) * cellHeight;
+ const qrSvg = await QRCodeLib.toString(data, {
+ width: size,
+ color: {
+ dark: document.getElementById('qrDark')?.value || '#111111',
+ light: document.getElementById('qrLight')?.value || '#ffffff'
+ }
+ });
+ const viewBox = qrSvg.match(/viewBox="([^"]+)"/)?.[1] || `0 0 ${size} ${size}`;
+ const body = qrSvg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+ svgContent += `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${viewBox}">${body}</svg>`;
+ if(contents.length > 1) {
+ svgContent += `<text x="${x + size / 2}" y="${y + size + 24}" text-anchor="middle" font-size="16" fill="#111">Código ${i + 1}</text>`;
+ }
+ }
+ svg += svgContent + '</svg>';
+ return svg;
+}
+document.querySelectorAll('[data-open-tool]').forEach(card => {
+ card.addEventListener('click', () => openTool(card.dataset.openTool));
+ card.addEventListener('keydown', event => {
+ if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openTool(card.dataset.openTool); }
+ });
+ card.tabIndex = 0;
+ card.setAttribute('role', 'button');
+});
+document.getElementById('workspace')?.addEventListener('click', event => {
+ const button = event.target.closest('[data-qr-action]');
+ if(!button) return;
+ const action = button.dataset.qrAction;
+ if(action === 'close') closeWorkspace();
+ if(action === 'png') downloadQr('png');
+ if(action === 'svg') downloadQr('svg');
+});
+try { checkReset(); updateStats(); } catch(error) { console.error('Error al iniciar QR BUSINESS:', error); notify('Error', 'No se pudo iniciar QR BUSINESS'); }
+document.getElementById('loading').classList.add('hidden');
+console.log('%c QR BUSINESS ', 'background:linear-gradient(45deg,#00E5FF,#00B8E6);color:#000;font-size:20px;font-weight:bold;padding:10px 20px;border-radius:5px;');
+console.log('%c Versión mejorada con UX dinámica ', 'color:#00FF88;font-size:12px;');
+</script>

@@ -7,38 +7,45 @@
     <meta name="keywords" content="desarrollo software, SaaS, landing pages, automatización IA, Huancayo, Perú, Joseph Eduardo Huatuco Buendia">
     <meta name="author" content="SBM TECH">
     <title>SBM TECH | Software & Business Management Technologies E.I.R.L.</title>
-    
+
     <!-- Open Graph / Social Media -->
     <meta property="og:title" content="SBM TECH - Software & Business Management Technologies E.I.R.L.">
     <meta property="og:description" content="Software a medida, productos digitales y soluciones empresariales para negocios peruanos.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sbmtech.pe">
     <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop">
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
+
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/components.css">
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
 </head>
 <body>
     <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
+    <div id="loading-screen" class="loading-screen" aria-label="Cargando SBM TECH">
         <div class="loader">
-            <div class="loader-circle"></div>
+            <div class="loader-visual">
+                <canvas id="particle-sphere" aria-hidden="true"></canvas>
+                <span class="loader-orbit loader-orbit-one"></span>
+                <span class="loader-orbit loader-orbit-two"></span>
+            </div>
+            <p class="loader-wordmark">SBM<span>TECH</span></p>
+            <p class="loader-caption">Soluciones digitales con propósito</p>
             <div class="loader-bar">
                 <div class="loader-progress"></div>
             </div>
+            <button type="button" class="loader-skip" id="skipIntro">Omitir animación</button>
         </div>
     </div>
 
@@ -50,7 +57,7 @@
                     <span class="logo-icon"><i class="fas fa-code"></i></span>
                     <span class="logo-text">SBM<span class="accent">TECH</span></span>
                 </a>
-                
+
                 <ul class="nav-links" id="navLinks">
                     <li><a href="#home" class="nav-link">Inicio</a></li>
                     <li><a href="#services" class="nav-link">Servicios</a></li>
@@ -59,7 +66,7 @@
                     <li><a href="#about" class="nav-link">Sobre Nosotros</a></li>
                     <li><a href="#contact" class="nav-link">Contacto</a></li>
                 </ul>
-                
+
                 <div class="nav-actions">
                     <a href="#tools" class="btn btn-ghost btn-sm">
                         <i class="fas fa-tools"></i> Herramientas
@@ -83,51 +90,51 @@
             <div class="hero-bg-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1920&h=1080&fit=crop');"></div>
             <div class="hero-overlay"></div>
         </div>
-        
+
         <div class="container">
             <div class="hero-content">
                 <div class="hero-badge">
                     <i class="fas fa-check-circle"></i>
                     <span>Disponible para nuevos proyectos</span>
                 </div>
-                
+
                 <h1 class="hero-title">
-                    Tecnología útil para hacer crecer tu <span class="accent">negocio</span>: 
-                    <span class="typing-text"></span>
+                    Tecnología que impulsa tu <span class="accent">negocio</span>.
+                    <span class="hero-title-detail"><span class="typing-text"></span></span>
                 </h1>
-                
+
                 <p class="hero-description">
-                    SBM TECH E.I.R.L. crea soluciones digitales para empresas y desarrolla herramientas propias pensadas para resolver tareas reales.
+                    Diseñamos soluciones digitales para empresas y herramientas propias que ayudan a resolver tareas concretas.
                 </p>
-                
+
                 <div class="hero-buttons">
                     <a href="#projects" class="btn btn-primary">
-                        <i class="fas fa-layer-group"></i> Conoce nuestras líneas
+                        <i class="fas fa-layer-group"></i> Ver líneas de trabajo
                     </a>
                     <a href="#contact" class="btn btn-ghost">
-                        <i class="fas fa-calendar-alt"></i> Agendar Reunión
+                        <i class="fas fa-paper-plane"></i> Hablemos de tu proyecto
                     </a>
                 </div>
-                
+
             </div>
-            
+
             <div class="hero-visual">
                 <div class="hero-image-container">
-                    <img 
-                        src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=400&fit=crop" 
-                        alt="Desarrollo de Software" 
-                        class="hero-image" 
+                    <img
+                        src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=400&fit=crop"
+                        alt="Desarrollo de Software"
+                        class="hero-image"
                         loading="lazy"
                     >
                 </div>
             </div>
         </div>
-        
+
         <div class="scroll-indicator">
             <span>Desliza para explorar</span>
             <i class="fas fa-chevron-down"></i>
         </div>
-        
+
     </section>
 
     <!-- Services Section -->
@@ -136,14 +143,14 @@
             <div class="section-header text-center">
                     <span class="section-tag"><i class="fas fa-cog"></i> Capacidades</span>
                 <h2 class="section-title">
-                    Soluciones de <span class="accent">Software</span> 
+                    Soluciones de <span class="accent">Software</span>
                     <span class="section-highlight">Profesionales</span>
                 </h2>
                 <p class="section-description">
                     Acompañamos a negocios y organizaciones desde la identificación de una necesidad hasta la implementación de una solución digital.
                 </p>
             </div>
-            
+
             <div class="services-grid">
                 <!-- Service 1 - SaaS -->
                 <div class="service-card glass-card reveal">
@@ -152,7 +159,7 @@
                     </div>
                     <h3 class="service-title">Sistemas SaaS</h3>
                     <p class="service-description">
-                        Plataformas escalables en la nube con arquitectura moderna 
+                        Plataformas escalables en la nube con arquitectura moderna
                         y soporte multi-usuario para tu negocio.
                     </p>
                     <ul class="service-features">
@@ -165,7 +172,7 @@
                         Solicitar Cotización <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
-                
+
                 <!-- Service 2 - Custom Software -->
                 <div class="service-card glass-card reveal">
                     <div class="service-image">
@@ -173,7 +180,7 @@
                     </div>
                     <h3 class="service-title">Software a Medida</h3>
                     <p class="service-description">
-                        Soluciones personalizadas que se adaptan exactamente a tus 
+                        Soluciones personalizadas que se adaptan exactamente a tus
                         procesos y flujos de trabajo empresariales.
                     </p>
                     <ul class="service-features">
@@ -186,7 +193,7 @@
                         Solicitar Cotización <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
-                
+
                 <!-- Service 3 - Landing Pages -->
                 <div class="service-card glass-card reveal">
                     <div class="service-image">
@@ -206,7 +213,7 @@
                         Solicitar Cotización <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
-                
+
                 <!-- Service 4 - AI Automation -->
                 <div class="service-card glass-card reveal">
                     <div class="service-image">
@@ -236,27 +243,27 @@
             <div class="section-header text-center">
                 <span class="section-tag"><i class="fas fa-layer-group"></i> Qué hacemos</span>
                 <h2 class="section-title">Tres líneas para <span class="accent">resolver necesidades digitales</span></h2>
-                <p class="section-description">Combinamos servicios tecnológicos para empresas con el desarrollo gradual de productos digitales propios.</p>
+                <p class="section-description">Tres líneas de trabajo para diseñar, desarrollar y mejorar soluciones digitales con un alcance claro.</p>
             </div>
             <div class="projects-grid">
                 <article class="project-card glass-card reveal">
                     <span class="project-tag">SBM Solutions</span>
                     <h3>Software y servicios a medida</h3>
-                    <p>Desarrollo web y móvil, sistemas de gestión, comercio electrónico, automatización, integración y soporte tecnológico según las necesidades de cada organización.</p>
+                    <p>Diseñamos y desarrollamos sitios, aplicaciones y sistemas alineados con los procesos y objetivos de cada organización.</p>
                     <div class="tech-tags"><span class="tech-tag">Desarrollo</span><span class="tech-tag">Consultoría</span><span class="tech-tag">Soporte</span></div>
                     <a href="#contact" class="project-link">Conversemos sobre tu proyecto <i class="fas fa-arrow-right"></i></a>
                 </article>
                 <article class="project-card glass-card reveal">
                     <span class="project-tag">SBM Tools</span>
                     <h3>Herramientas digitales propias</h3>
-                    <p>Una suite de utilidades prácticas, con procesamiento local cuando sea posible. La hoja de ruta prioriza herramientas para documentos, hojas de cálculo, PDF, cotizaciones y cálculos.</p>
+                    <p>Desarrollamos herramientas web para documentos, archivos, cálculos, estudio y gestión. Varias procesan información directamente en el navegador.</p>
                     <div class="tech-tags"><span class="tech-tag">DOCUPRO</span><span class="tech-tag">EXCELPRO</span><span class="tech-tag">PDFMASTER</span></div>
-                    <span class="project-link">Línea en planificación <i class="fas fa-lightbulb"></i></span>
+                    <a href="#tools" class="project-link">Explorar las herramientas disponibles <i class="fas fa-arrow-right"></i></a>
                 </article>
                 <article class="project-card glass-card reveal">
                     <span class="project-tag">SBM Enterprise</span>
                     <h3>Soluciones empresariales</h3>
-                    <p>Plataformas y sistemas especializados para digitalizar operaciones, conectar procesos y acompañar a empresas en su transformación tecnológica.</p>
+                    <p>Integramos soluciones para ordenar procesos y facilitar la operación, con alcance y prioridades definidos junto con cada empresa.</p>
                     <div class="tech-tags"><span class="tech-tag">Sistemas de gestión</span><span class="tech-tag">Cloud</span><span class="tech-tag">Integraciones</span></div>
                     <a href="#contact" class="project-link">Cuéntanos qué necesitas <i class="fas fa-arrow-right"></i></a>
                 </article>
@@ -276,20 +283,20 @@
                 <span class="section-tag"><i class="fas fa-tools"></i> SBM Tools</span>
                 <h2 class="section-title">Catálogo de <span class="accent">Herramientas Digitales</span></h2>
                 <p class="section-description">
-                    Herramientas prácticas para resolver problemas cotidianos. Procesamiento local, sin necesidad de bases de datos propias. 
-                    <strong>Modelo de suscripción:</strong> Ingresos recurrentes desde S/ 4.90 mensuales.
+                    Herramientas prácticas para resolver problemas cotidianos. Procesamiento local, sin necesidad de bases de datos propias.
+                    <strong>Modelo de suscripción:</strong> Precios referenciales; las suscripciones y cobros aún no están habilitados.
                 </p>
             </div>
-            
+
             <div class="tools-filter">
                 <button class="filter-btn active" data-filter="all">Todas</button>
                 <button class="filter-btn" data-filter="productividad">Productividad</button>
                 <button class="filter-btn" data-filter="documentos">Documentos</button>
                 <button class="filter-btn" data-filter="calculos">Cálculos</button>
-                <button class="filter-btn" data-filter="ia">Inteligencia Artificial</button>
+                <button class="filter-btn" data-filter="ia">Contenido y prompts</button>
                 <button class="filter-btn" data-filter="negocios">Negocios</button>
             </div>
-            
+
             <div class="tools-grid">
                 <!-- EXCELPRO - Prioridad 1 -->
                 <article class="tool-card glass-card reveal" data-category="productividad" data-priority="1">
@@ -302,7 +309,7 @@
                     </div>
                     <h3 class="tool-title">EXCELPRO</h3>
                     <p class="tool-description">
-                        Suite de 12 herramientas profesionales para trabajar con archivos Excel y CSV sin instalar programas adicionales. 
+                        Suite de 12 herramientas profesionales para trabajar con archivos Excel y CSV sin instalar programas adicionales.
                         Procesamiento 100% local en tu navegador, sin subir archivos a la nube.
                     </p>
                     <ul class="tool-features">
@@ -340,15 +347,15 @@
                         </div>
                     </div>
                     <div class="tool-actions">
-                        <a href="tools/excelpro/" class="btn btn-primary btn-sm">
+                        <a href="tools/excelpro/index.html" class="btn btn-primary btn-sm">
                             <i class="fas fa-rocket"></i> Probar EXCELPRO
                         </a>
-                        <a href="tools/excelpro/README.md" class="btn btn-ghost btn-sm">
-                            <i class="fas fa-book"></i> Documentación
+                        <a href="#contact" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-envelope"></i> Consultas
                         </a>
                     </div>
                 </article>
-                
+
                 <!-- DOCUPRO - Prioridad 2 -->
                 <article class="tool-card glass-card reveal" data-category="documentos" data-priority="2">
                     <div class="tool-header">
@@ -366,8 +373,8 @@
                         <li><i class="fas fa-check"></i> Cotizaciones profesionales</li>
                         <li><i class="fas fa-check"></i> Proformas detalladas</li>
                         <li><i class="fas fa-check"></i> Órdenes de servicio</li>
-                        <li><i class="fas fa-check"></i> Contratos personalizables</li>
-                        <li><i class="fas fa-check"></i> Cartas y certificados</li>
+                        <li><i class="fas fa-check"></i> Plantillas básicas de documentos comerciales</li>
+                        <li><i class="fas fa-check"></i> Otros formatos en planificación</li>
                     </ul>
                     <div class="tool-pricing">
                         <div class="pricing-plans">
@@ -378,28 +385,28 @@
                             </div>
                             <div class="plan premium">
                                 <span class="plan-name">Básico</span>
-                                <span class="plan-price">S/ 4.90</span>
+                                <span class="plan-price">S/ 7.90</span>
                                 <span class="plan-period">/mes</span>
-                                <span class="plan-features">10 documentos/mes</span>
+                                <span class="plan-features">30 documentos/mes</span>
                             </div>
                             <div class="plan premium">
-                                <span class="plan-name">Profesional</span>
-                                <span class="plan-price">S/ 9.90</span>
+                                <span class="plan-name">Premium</span>
+                                <span class="plan-price">S/ 12.90</span>
                                 <span class="plan-period">/mes</span>
                                 <span class="plan-features">Ilimitados + plantillas premium</span>
                             </div>
                         </div>
                     </div>
                     <div class="tool-actions">
-                        <a href="tools/docupro/" class="btn btn-primary btn-sm">
+                        <a href="tools/docupro/index.html" class="btn btn-primary btn-sm">
                             <i class="fas fa-rocket"></i> Probar DOCUPRO
                         </a>
-                        <a href="tools/docupro/README.md" class="btn btn-ghost btn-sm">
-                            <i class="fas fa-book"></i> Documentación
+                        <a href="#contact" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-envelope"></i> Consultas
                         </a>
                     </div>
                 </article>
-                
+
                 <!-- PDFMASTER - Prioridad 3 -->
                 <article class="tool-card glass-card reveal" data-category="documentos" data-priority="3">
                     <div class="tool-header">
@@ -411,14 +418,14 @@
                     </div>
                     <h3 class="tool-title">PDFMASTER</h3>
                     <p class="tool-description">
-                        Plataforma profesional de gestión y edición de PDF. Unir, dividir, comprimir, convertir y proteger documentos sin instalar software.
+                        Herramientas en el navegador para combinar, extraer y reordenar páginas, extraer texto, exportar una página a PNG y añadir una marca de firma visible.
                     </p>
                     <ul class="tool-features">
                         <li><i class="fas fa-check"></i> Unir y dividir PDF</li>
-                        <li><i class="fas fa-check"></i> Comprimir archivos</li>
-                        <li><i class="fas fa-check"></i> Convertir imágenes ↔ PDF</li>
-                        <li><i class="fas fa-check"></i> Añadir marcas de agua</li>
-                        <li><i class="fas fa-check"></i> Proteger con contraseña</li>
+                        <li><i class="fas fa-check"></i> Optimizar guardado de PDF</li>
+                        <li><i class="fas fa-check"></i> Exportar texto del PDF a documento Word-compatible</li>
+                        <li><i class="fas fa-check"></i> Añadir firma visible como texto</li>
+                        <li><i class="fas fa-check"></i> Operaciones locales en el navegador</li>
                     </ul>
                     <div class="tool-pricing">
                         <div class="pricing-plans">
@@ -440,15 +447,13 @@
                         </div>
                     </div>
                     <div class="tool-actions">
-                        <a href="tools/pdfmaster/" class="btn btn-primary btn-sm">
-                            <i class="fas fa-rocket"></i> Ir a PDFMASTER
-                        </a>
+                        <a href="tools/pdfmaster/index.html" class="btn btn-primary btn-sm"><i class="fas fa-rocket"></i> Probar PDFMASTER</a>
                         <a href="#contact" class="btn btn-ghost btn-sm">
                             <i class="fas fa-info-circle"></i> Más info
                         </a>
                     </div>
                 </article>
-                
+
                 <!-- COTIZAPRO - Prioridad 4 -->
                 <article class="tool-card glass-card reveal" data-category="negocios" data-priority="4">
                     <div class="tool-header">
@@ -460,13 +465,13 @@
                     </div>
                     <h3 class="tool-title">COTIZAPRO</h3>
                     <p class="tool-description">
-                        Generador de cotizaciones y presupuestos profesionales. Crea documentos comerciales en minutos con tu identidad corporativa.
+                        Crea cotizaciones imprimibles con datos del cliente, ítems, subtotales e IGV. La salida se prepara en una ventana de impresión.
                     </p>
                     <ul class="tool-features">
                         <li><i class="fas fa-check"></i> Generador de cotizaciones</li>
-                        <li><i class="fas fa-check"></i> Catálogo de productos</li>
+                        <li><i class="fas fa-check"></i> Ítems y cantidades editables</li>
                         <li><i class="fas fa-check"></i> Cálculo automático de impuestos</li>
-                        <li><i class="fas fa-check"></i> Plantillas corporativas</li>
+                        <li><i class="fas fa-check"></i> Salida imprimible en navegador</li>
                         <li><i class="fas fa-check"></i> Exportación a PDF</li>
                     </ul>
                     <div class="tool-pricing">
@@ -489,15 +494,13 @@
                         </div>
                     </div>
                     <div class="tool-actions">
-                        <a href="tools/cotizapro/" class="btn btn-primary btn-sm">
-                            <i class="fas fa-rocket"></i> Ir a COTIZAPRO
-                        </a>
+                        <a href="tools/cotizapro/index.html" class="btn btn-primary btn-sm"><i class="fas fa-rocket"></i> Probar COTIZAPRO</a>
                         <a href="#contact" class="btn btn-ghost btn-sm">
                             <i class="fas fa-info-circle"></i> Más info
                         </a>
                     </div>
                 </article>
-                
+
                 <!-- CALCULAPRO - Prioridad 5 -->
                 <article class="tool-card glass-card reveal" data-category="calculos" data-priority="5">
                     <div class="tool-header">
@@ -505,18 +508,18 @@
                             <i class="fas fa-calculator"></i>
                         </div>
                         <div class="tool-badge">Prioridad Media</div>
-                        <div class="tool-status coming">Próximamente</div>
+                        <div class="tool-status available">Disponible</div>
                     </div>
                     <h3 class="tool-title">CALCULAPRO</h3>
                     <p class="tool-description">
-                        Centro de calculadoras profesionales para el mercado peruano. IGV, márgenes, rentabilidad, costos y más.
+                        Calcula IGV, detracción estimada, interés compuesto, cuotas, rentabilidad, comisiones, una estimación simple de CTS y estadísticas.
                     </p>
                     <ul class="tool-features">
                         <li><i class="fas fa-check"></i> Calculadora de IGV</li>
-                        <li><i class="fas fa-check"></i> Cálculo de márgenes</li>
-                        <li><i class="fas fa-check"></i> Punto de equilibrio</li>
-                        <li><i class="fas fa-check"></i> Costos de proyectos</li>
-                        <li><i class="fas fa-check"></i> Presupuestos</li>
+                        <li><i class="fas fa-check"></i> Rentabilidad y comisiones</li>
+                        <li><i class="fas fa-check"></i> Cuotas de préstamo</li>
+                        <li><i class="fas fa-check"></i> Interés compuesto y estadísticas</li>
+                        <li><i class="fas fa-check"></i> Estimación de CTS simple</li>
                     </ul>
                     <div class="tool-pricing">
                         <div class="pricing-plans">
@@ -533,15 +536,10 @@
                         </div>
                     </div>
                     <div class="tool-actions">
-                        <a href="tools/calculapro/" class="btn btn-primary btn-sm">
-                            <i class="fas fa-rocket"></i> Ir a CALCULAPRO
-                        </a>
-                        <span class="btn btn-ghost btn-sm coming-soon">
-                            <i class="fas fa-clock"></i> Próximamente
-                        </span>
+                        <a href="tools/calculapro/index.html" class="btn btn-primary btn-sm"><i class="fas fa-rocket"></i> Probar CALCULAPRO</a>
                     </div>
                 </article>
-                
+
                 <!-- CONSTRUCALC - Prioridad 6 -->
                 <article class="tool-card glass-card reveal" data-category="calculos" data-priority="6">
                     <div class="tool-header">
@@ -549,18 +547,18 @@
                             <i class="fas fa-hard-hat"></i>
                         </div>
                         <div class="tool-badge">Prioridad Media</div>
-                        <div class="tool-status coming">Próximamente</div>
+                        <div class="tool-status available">Disponible</div>
                     </div>
                     <h3 class="tool-title">CONSTRUCALC</h3>
                     <p class="tool-description">
-                        Herramientas para construcción y presupuestos de obra. Cálculo de materiales, concreto, ladrillos, pintura y más.
+                        Calcula estimaciones orientativas de mortero, concreto, ladrillos, pintura, pisos y presupuesto por metro cuadrado.
                     </p>
                     <ul class="tool-features">
                         <li><i class="fas fa-check"></i> Calculadora de concreto</li>
                         <li><i class="fas fa-check"></i> Cálculo de ladrillos</li>
                         <li><i class="fas fa-check"></i> Cemento y agregados</li>
                         <li><i class="fas fa-check"></i> Pintura y cerámicos</li>
-                        <li><i class="fas fa-check"></i> Presupuestos básicos</li>
+                        <li><i class="fas fa-check"></i> Estimación de CTS simple básicos</li>
                     </ul>
                     <div class="tool-pricing">
                         <div class="pricing-plans">
@@ -576,15 +574,10 @@
                         </div>
                     </div>
                     <div class="tool-actions">
-                        <a href="tools/construcalc/" class="btn btn-primary btn-sm">
-                            <i class="fas fa-rocket"></i> Ir a CONSTRUCALC
-                        </a>
-                        <span class="btn btn-ghost btn-sm coming-soon">
-                            <i class="fas fa-clock"></i> Próximamente
-                        </span>
+                        <a href="tools/construcalc/index.html" class="btn btn-primary btn-sm"><i class="fas fa-rocket"></i> Probar CONSTRUCALC</a>
                     </div>
                 </article>
-                
+
                 <!-- PROMPTIA - Prioridad 7 -->
                 <article class="tool-card glass-card reveal" data-category="ia" data-priority="7">
                     <div class="tool-header">
@@ -592,18 +585,18 @@
                             <i class="fas fa-lightbulb"></i>
                         </div>
                         <div class="tool-badge">Prioridad Media</div>
-                        <div class="tool-status coming">Próximamente</div>
+                        <div class="tool-status available">Disponible</div>
                     </div>
                     <h3 class="tool-title">PROMPTIA</h3>
                     <p class="tool-description">
-                        Biblioteca y generador inteligente de prompts para IA. Optimiza tus instrucciones para ChatGPT, imágenes, programación y más.
+                        Construye prompts estructurados para copiar en el asistente de IA que elijas. No ejecuta modelos ni evalúa respuestas.
                     </p>
                     <ul class="tool-features">
                         <li><i class="fas fa-check"></i> Generador de prompts</li>
                         <li><i class="fas fa-check"></i> Para programación y marketing</li>
-                        <li><i class="fas fa-check"></i> Optimizador de instrucciones</li>
-                        <li><i class="fas fa-check"></i> Biblioteca especializada</li>
-                        <li><i class="fas fa-check"></i> Evaluador de calidad</li>
+                        <li><i class="fas fa-check"></i> Prompt estructurado para copiar</li>
+                        <li><i class="fas fa-check"></i> Tipos para contenido y programación</li>
+                        <li><i class="fas fa-check"></i> Detalles de audiencia y estilo</li>
                     </ul>
                     <div class="tool-pricing">
                         <div class="pricing-plans">
@@ -619,15 +612,13 @@
                         </div>
                     </div>
                     <div class="tool-actions">
-                        <a href="tools/promptia/" class="btn btn-primary btn-sm">
-                            <i class="fas fa-rocket"></i> Ir a PROMPTIA
+                        <a href="tools/promptia/index.html" class="btn btn-primary btn-sm"><i class="fas fa-rocket"></i> Probar PROMPTIA</a>
+                        <a href="#contact" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-envelope"></i> Consultas
                         </a>
-                        <span class="btn btn-ghost btn-sm coming-soon">
-                            <i class="fas fa-clock"></i> Próximamente
-                        </span>
                     </div>
                 </article>
-                
+
                 <!-- MARKETINGAI - Prioridad 8 -->
                 <article class="tool-card glass-card reveal" data-category="ia" data-priority="8">
                     <div class="tool-header">
@@ -635,18 +626,18 @@
                             <i class="fas fa-bullhorn"></i>
                         </div>
                         <div class="tool-badge">Prioridad Media</div>
-                        <div class="tool-status coming">Próximamente</div>
+                        <div class="tool-status available">Disponible</div>
                     </div>
                     <h3 class="tool-title">MARKETINGAI</h3>
                     <p class="tool-description">
-                        Generador de publicidad y contenido comercial para redes sociales y canales de venta. Crea publicaciones, anuncios y promociones automáticamente.
+                        Prepara borradores de publicaciones a partir de los datos que ingreses. No publica en redes ni llama a un modelo de IA.
                     </p>
                     <ul class="tool-features">
                         <li><i class="fas fa-check"></i> Publicaciones para Facebook</li>
                         <li><i class="fas fa-check"></i> Contenido para Instagram</li>
                         <li><i class="fas fa-check"></i> Descripciones de productos</li>
-                        <li><i class="fas fa-check"></i> Generador de hashtags</li>
-                        <li><i class="fas fa-check"></i> Calendario de contenido</li>
+                        <li><i class="fas fa-check"></i> Borradores con hashtags básicos</li>
+                        <li><i class="fas fa-check"></i> Borrador para canal seleccionado</li>
                     </ul>
                     <div class="tool-pricing">
                         <div class="pricing-plans">
@@ -663,15 +654,13 @@
                         </div>
                     </div>
                     <div class="tool-actions">
-                        <a href="tools/marketingai/" class="btn btn-primary btn-sm">
-                            <i class="fas fa-rocket"></i> Ir a MARKETINGAI
+                        <a href="tools/marketingai/index.html" class="btn btn-primary btn-sm"><i class="fas fa-rocket"></i> Probar MARKETINGAI</a>
+                        <a href="#contact" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-envelope"></i> Consultas
                         </a>
-                        <span class="btn btn-ghost btn-sm coming-soon">
-                            <i class="fas fa-clock"></i> Próximamente
-                        </span>
                     </div>
                 </article>
-                
+
                 <!-- QRBUSINESS - Prioridad 9 -->
                 <article class="tool-card glass-card reveal" data-category="negocios" data-priority="9">
                     <div class="tool-header">
@@ -679,18 +668,18 @@
                             <i class="fas fa-qrcode"></i>
                         </div>
                         <div class="tool-badge">Prioridad Baja</div>
-                        <div class="tool-status coming">Próximamente</div>
+                        <div class="tool-status available">Disponible</div>
                     </div>
                     <h3 class="tool-title">QRBUSINESS</h3>
                     <p class="tool-description">
-                        Generador profesional de códigos QR para empresas. Crea códigos para WhatsApp, páginas web, menús digitales, redes sociales y más.
+                        Genera y descarga QR estáticos de texto, enlaces, Wi-Fi y contacto. Los QR estáticos; redirección dinámica no activa necesitan un servicio de redirección y no están activos.
                     </p>
                     <ul class="tool-features">
                         <li><i class="fas fa-check"></i> QR para WhatsApp</li>
                         <li><i class="fas fa-check"></i> QR para páginas web</li>
                         <li><i class="fas fa-check"></i> QR para catálogos</li>
                         <li><i class="fas fa-check"></i> QR para restaurantes</li>
-                        <li><i class="fas fa-check"></i> Códigos personalizados</li>
+                        <li><i class="fas fa-check"></i> Texto, URL, Wi-Fi, contacto y color</li>
                     </ul>
                     <div class="tool-pricing">
                         <div class="pricing-plans">
@@ -707,16 +696,25 @@
                         </div>
                     </div>
                     <div class="tool-actions">
-                        <a href="tools/qrbusiness/" class="btn btn-primary btn-sm">
-                            <i class="fas fa-rocket"></i> Ir a QRBUSINESS
+                        <a href="tools/qrbusiness/index.html" class="btn btn-primary btn-sm"><i class="fas fa-rocket"></i> Probar QRBUSINESS</a>
+                        <a href="#contact" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-envelope"></i> Consultas
                         </a>
-                        <span class="btn btn-ghost btn-sm coming-soon">
-                            <i class="fas fa-clock"></i> Próximamente
-                        </span>
                     </div>
                 </article>
+                <article class="tool-card glass-card reveal" data-category="productividad" data-priority="10"><div class="tool-header"><div class="tool-icon"><i class="fas fa-id-card"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">CVPRO</h3><p class="tool-description">Organiza experiencia, educación y habilidades en un currículum imprimible.</p><ul class="tool-features"><li><i class="fas fa-check"></i> Vista previa y guardado como PDF</li><li><i class="fas fa-check"></i> Datos procesados en el navegador</li></ul><div class="tool-actions"><a href="tools/cvpro/index.html" class="btn btn-primary btn-sm">Abrir CVPRO</a></div></article>
+                <article class="tool-card glass-card reveal" data-category="productividad" data-priority="11"><div class="tool-header"><div class="tool-icon"><i class="fas fa-code"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">CODERAI</h3><p class="tool-description">Valida JSON, prueba regex, crea SQL y transforma texto de código localmente.</p><ul class="tool-features"><li><i class="fas fa-check"></i> No ejecuta código pegado</li><li><i class="fas fa-check"></i> Sin conexión a modelos de IA</li></ul><div class="tool-actions"><a href="tools/coderai/index.html" class="btn btn-primary btn-sm">Abrir CODERAI</a></div></article>
+                <article class="tool-card glass-card reveal" data-category="productividad" data-priority="12"><div class="tool-header"><div class="tool-icon"><i class="fas fa-graduation-cap"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">ESTUDIAI</h3><p class="tool-description">Convierte tus preguntas y respuestas en tarjetas y una práctica de estudio.</p><ul class="tool-features"><li><i class="fas fa-check"></i> Tarjetas plegables</li><li><i class="fas fa-check"></i> Preguntas basadas en tu material</li></ul><div class="tool-actions"><a href="tools/estudiai/index.html" class="btn btn-primary btn-sm">Abrir ESTUDIAI</a></div></article>
+                <article class="tool-card glass-card reveal" data-category="negocios" data-priority="13"><div class="tool-header"><div class="tool-icon"><i class="fas fa-lightbulb"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">NEGOCIAI</h3><p class="tool-description">Estructura una idea de negocio y estima ventas para cubrir costos fijos.</p><ul class="tool-features"><li><i class="fas fa-check"></i> Lista de validación comercial</li><li><i class="fas fa-check"></i> Cálculo de punto de equilibrio</li></ul><div class="tool-actions"><a href="tools/negociai/index.html" class="btn btn-primary btn-sm">Abrir NEGOCIAI</a></div></article>
+                <article class="tool-card glass-card reveal" data-category="calculos" data-priority="14"><div class="tool-header"><div class="tool-icon"><i class="fas fa-boxes-stacked"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">STOCKCALC</h3><p class="tool-description">Estima punto de reposición, cobertura, rotación y compra sugerida.</p><ul class="tool-features"><li><i class="fas fa-check"></i> Stock mínimo y objetivo</li><li><i class="fas fa-check"></i> Valor aproximado de existencias</li></ul><div class="tool-actions"><a href="tools/stockcalc/index.html" class="btn btn-primary btn-sm">Abrir STOCKCALC</a></div></article>
+                <article class="tool-card glass-card reveal" data-category="calculos" data-priority="15"><div class="tool-header"><div class="tool-icon"><i class="fas fa-tags"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">PRECIOPRO</h3><p class="tool-description">Calcula precio de venta, utilidad, margen e IGV estimado desde tus costos.</p><ul class="tool-features"><li><i class="fas fa-check"></i> Costos directos e indirectos</li><li><i class="fas fa-check"></i> Precio antes y después del IGV</li></ul><div class="tool-actions"><a href="tools/preciopro/index.html" class="btn btn-primary btn-sm">Abrir PRECIOPRO</a></div></article>
+                <article class="tool-card glass-card reveal" data-category="documentos" data-priority="16"><div class="tool-header"><div class="tool-icon"><i class="fas fa-file-signature"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">LEGALDOC</h3><p class="tool-description">Prepara borradores de cartas, constancias, actas y comunicaciones internas.</p><ul class="tool-features"><li><i class="fas fa-check"></i> Vista imprimible</li><li><i class="fas fa-check"></i> Requiere revisión antes de usar</li></ul><div class="tool-actions"><a href="tools/legaldoc/index.html" class="btn btn-primary btn-sm">Abrir LEGALDOC</a></div></article>
+                <article class="tool-card glass-card reveal" data-category="negocios" data-priority="17"><div class="tool-header"><div class="tool-icon"><i class="fas fa-link"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">LINKPRO</h3><p class="tool-description">Crea enlaces de WhatsApp, correo, sitios y redes para compartir con clientes.</p><ul class="tool-features"><li><i class="fas fa-check"></i> Mensaje predefinido de WhatsApp</li><li><i class="fas fa-check"></i> QR estático del enlace</li></ul><div class="tool-actions"><a href="tools/linkpro/index.html" class="btn btn-primary btn-sm">Abrir LINKPRO</a></div></article>
+                <article class="tool-card glass-card reveal" data-category="negocios" data-priority="18"><div class="tool-header"><div class="tool-icon"><i class="fas fa-utensils"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">MENUPRO</h3><p class="tool-description">Diseña y descarga una carta digital HTML para alojarla en tu propio sitio.</p><ul class="tool-features"><li><i class="fas fa-check"></i> Categorías, platos y precios</li><li><i class="fas fa-check"></i> Borrador guardado en este navegador</li></ul><div class="tool-actions"><a href="tools/menupro/index.html" class="btn btn-primary btn-sm">Abrir MENUPRO</a></div></article>
+                <article class="tool-card glass-card reveal" data-category="negocios" data-priority="19"><div class="tool-header"><div class="tool-icon"><i class="fas fa-address-card"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">BIOPRO</h3><p class="tool-description">Crea y descarga una tarjeta profesional HTML con tus enlaces de contacto.</p><ul class="tool-features"><li><i class="fas fa-check"></i> Perfil y enlaces</li><li><i class="fas fa-check"></i> El alojamiento web se configura aparte</li></ul><div class="tool-actions"><a href="tools/biopro/index.html" class="btn btn-primary btn-sm">Abrir BIOPRO</a></div></article>
+                <article class="tool-card glass-card reveal" data-category="productividad" data-priority="20"><div class="tool-header"><div class="tool-icon"><i class="fas fa-screwdriver-wrench"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">WEBTOOLS PRO</h3><p class="tool-description">Valida JSON, convierte URL/Base64, cuenta palabras, genera claves y procesa colores.</p><ul class="tool-features"><li><i class="fas fa-check"></i> Herramientas de navegador</li><li><i class="fas fa-check"></i> Sin subir tus datos</li></ul><div class="tool-actions"><a href="tools/webtools/index.html" class="btn btn-primary btn-sm">Abrir WEBTOOLS PRO</a></div></article>
             </div>
-            
+
             <div class="tools-cta text-center">
                 <p><strong>¿Buscas una herramienta específica que no está en la lista?</strong> Tenemos 200+ ideas adicionales. Contáctanos y podemos desarrollarla para ti.</p>
                 <a href="#contact" class="btn btn-primary btn-lg">
@@ -732,22 +730,16 @@
                 <div class="about-image reveal">
                     <div class="glass-card about-card">
                         <div class="avatar-container">
-                            <img 
-                                src="assets/images/hero/Perfil.jpeg" 
-                                alt="Joseph Eduardo Huatuco Buendia" 
-                                class="avatar-image" 
-                                loading="lazy"
-                            >
-                            <div class="avatar-status online"></div>
+                            <div class="avatar-image avatar-placeholder" aria-label="SBM TECH">SBM</div>
                         </div>
                         <h3 class="avatar-name">Joseph Eduardo</h3>
                         <p class="avatar-title">Fundador & Desarrollador</p>
                         <div class="social-links">
-                            <a href="https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399" 
+                            <a href="https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399"
                                target="_blank" class="social-link">
                                 <i class="fab fa-linkedin-in"></i>
                             </a>
-                            <a href="https://www.instagram.com/softandbusinessmanagement" 
+                            <a href="https://www.instagram.com/softandbusinessmanagement"
                                target="_blank" class="social-link">
                                 <i class="fab fa-instagram"></i>
                             </a>
@@ -760,13 +752,13 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="about-content reveal">
                     <span class="section-tag"><i class="fas fa-building"></i> La empresa</span>
                     <h2 class="section-title">
                         Detrás de <span class="accent">SBM TECH</span>
                     </h2>
-                    
+
                     <p class="about-text">
                         <strong>SOFTWARE &amp; BUSINESS MANAGEMENT TECHNOLOGIES E.I.R.L. (SBM TECH)</strong> es una empresa tecnológica peruana enfocada en crear software y acompañar a organizaciones en la mejora de sus procesos.
                     </p>
@@ -776,7 +768,7 @@
                     <p class="about-text">
                         Desarrollamos cada iniciativa por etapas, priorizando problemas concretos, facilidad de uso y un crecimiento sostenible.
                     </p>
-                    
+
                     <div class="about-skills">
                         <h4><i class="fas fa-rocket"></i> Áreas de trabajo</h4>
                         <ul class="skills-list">
@@ -788,7 +780,7 @@
                             <li><i class="fas fa-check-circle"></i> Diseño de productos digitales propios</li>
                         </ul>
                     </div>
-                    
+
                     <div class="about-cta">
                         <a href="#services" class="btn btn-primary">
                             <i class="fas fa-laptop-code"></i> Explorar servicios
@@ -809,14 +801,14 @@
                 <div class="contact-info reveal">
                     <span class="section-tag"><i class="fas fa-envelope-open"></i> Contáctanos</span>
                     <h2 class="section-title">
-                        ¿Listo para <span class="accent">Digitalizar</span> 
+                        ¿Listo para <span class="accent">Digitalizar</span>
                         tu Negocio?
                     </h2>
-                    
+
                     <p class="contact-description">
                         Cuéntanos tu idea o necesidad. Coordinaremos una conversación para entender el alcance y evaluar los siguientes pasos.
                     </p>
-                    
+
                     <div class="contact-details">
                         <div class="contact-item reveal">
                             <div class="contact-icon">
@@ -829,7 +821,7 @@
                                 </a>
                             </div>
                         </div>
-                        
+
                         <div class="contact-item reveal">
                             <div class="contact-icon">
                                 <i class="fas fa-phone-alt"></i>
@@ -841,7 +833,7 @@
                                 </a>
                             </div>
                         </div>
-                        
+
                         <div class="contact-item reveal">
                             <div class="contact-icon">
                                 <i class="fas fa-map-marker-alt"></i>
@@ -851,7 +843,7 @@
                                 <span class="contact-value">Huancayo, Junín, Perú</span>
                             </div>
                         </div>
-                        
+
                         <div class="contact-item reveal">
                             <div class="contact-icon">
                                 <i class="fas fa-clock"></i>
@@ -862,13 +854,13 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="social-links-contact">
-                        <a href="https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399" 
+                        <a href="https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399"
                            target="_blank" class="social-link-large">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://www.instagram.com/softandbusinessmanagement" 
+                        <a href="https://www.instagram.com/softandbusinessmanagement"
                            target="_blank" class="social-link-large">
                             <i class="fab fa-instagram"></i>
                         </a>
@@ -880,55 +872,56 @@
                         </a>
                     </div>
                 </div>
-                
+
                 <div class="contact-form-container reveal">
                     <div class="glass-card contact-form-card">
                         <h3 class="form-title">
-                            <i class="fas fa-paper-plane"></i> Envíanos un Mensaje
+                            <i class="fas fa-paper-plane"></i> Cuéntanos sobre tu proyecto
                         </h3>
-                        
+
                         <form id="contactForm" class="contact-form">
                             <div class="form-grid">
                                 <div class="form-group">
-                                    <label for="nombre" class="form-label">Nombre Completo</label>
-                                    <input type="text" id="nombre" name="nombre" 
-                                           class="form-input" placeholder="Ej: Juan Pérez" required>
+                                    <label for="nombre" class="form-label">Nombre completo</label>
+                                    <input type="text" id="nombre" name="nombre"
+                                           class="form-input" placeholder="Ej.: Juan Pérez" autocomplete="name" required>
                                 </div>
-                                
+
                                 <div class="form-group">
                                     <label for="email" class="form-label">Email</label>
-                                    <input type="email" id="email" name="email" 
-                                           class="form-input" placeholder="Ej: juan@email.com" required>
+                                    <input type="email" id="email" name="email"
+                                           class="form-input" placeholder="Ej.: juan@empresa.com" autocomplete="email" required>
                                 </div>
                             </div>
-                            
+
                             <div class="form-group">
-                                <label for="phone" class="form-label">Teléfono (Opcional)</label>
-                                <input type="tel" id="phone" name="phone" 
-                                       class="form-input" placeholder="Ej: +51 987 654 321">
+                                <label for="phone" class="form-label">Teléfono (opcional)</label>
+                                <input type="tel" id="phone" name="phone"
+                                       class="form-input" placeholder="Ej.: +51 987 654 321" autocomplete="tel">
                             </div>
-                            
+
                             <div class="form-group">
                                 <label for="subject" class="form-label">Asunto</label>
                                 <select id="subject" name="subject" class="form-input form-select" required>
                                     <option value="" disabled selected>Selecciona un asunto</option>
-                                    <option value="cotizacion">Solicitar Cotización</option>
-                                    <option value="consulta">Consulta General</option>
-                                    <option value="soporte">Soporte Técnico</option>
+                                    <option value="cotizacion">Solicitar cotización</option>
+                                    <option value="consulta">Consulta general</option>
+                                    <option value="soporte">Soporte técnico</option>
                                     <option value="colaboracion">Colaboración</option>
                                     <option value="otro">Otro</option>
                                 </select>
                             </div>
-                            
+
                             <div class="form-group">
                                 <label for="mensaje" class="form-label">Mensaje</label>
-                                <textarea id="mensaje" name="mensaje" class="form-input form-textarea" 
-                                          placeholder="Cuéntame sobre tu proyecto..." rows="5" required></textarea>
+                                <textarea id="mensaje" name="mensaje" class="form-input form-textarea"
+                                          placeholder="Cuéntanos qué necesitas resolver, qué resultado buscas y cualquier plazo o contexto relevante."
+                                          rows="5" required></textarea>
                             </div>
-                            
+
                             <div class="form-actions">
                                 <button type="submit" class="btn btn-primary btn-block">
-                                    <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                                    <i class="fas fa-paper-plane"></i> Enviar mensaje
                                 </button>
                             </div>
                         </form>
@@ -951,11 +944,11 @@
                         Software &amp; Business Management Technologies E.I.R.L. (SBM TECH). Software a medida, herramientas digitales y soluciones empresariales desde Huancayo, Perú.
                     </p>
                     <div class="footer-social">
-                        <a href="https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399" 
+                        <a href="https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399"
                            target="_blank" class="footer-social-link">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://www.instagram.com/softandbusinessmanagement" 
+                        <a href="https://www.instagram.com/softandbusinessmanagement"
                            target="_blank" class="footer-social-link">
                             <i class="fab fa-instagram"></i>
                         </a>
@@ -967,7 +960,7 @@
                         </a>
                     </div>
                 </div>
-                
+
                 <div class="footer-col">
                     <h4 class="footer-col-title">Servicios</h4>
                     <ul class="footer-links">
@@ -977,7 +970,7 @@
                         <li><a href="#services"><i class="fas fa-robot"></i> Automatización con IA</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="footer-col">
                     <h4 class="footer-col-title">Enlaces Rápidos</h4>
                     <ul class="footer-links">
@@ -988,7 +981,7 @@
                         <li><a href="#contact">Contacto</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="footer-col">
                     <h4 class="footer-col-title">Contacto</h4>
                     <ul class="footer-links">
@@ -1010,10 +1003,10 @@
                     </ul>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
                 <p class="copyright">
-                    &copy; 2026 SBM TECH - Software & Business Management Technologies E.I.R.L. 
+                    &copy; 2026 SBM TECH - Software & Business Management Technologies E.I.R.L.
                     Todos los derechos reservados.
                 </p>
                 <p class="footer-credit">
@@ -1024,7 +1017,7 @@
     </footer>
 
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/51973012326?text=Hola%20SBM%20TECH%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios" 
+    <a href="https://wa.me/51973012326?text=Hola%20SBM%20TECH%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios"
        target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>

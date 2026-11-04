@@ -1,13 +1,24 @@
 // Firebase Configuration
-export const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "YOUR_API_KEY",
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "YOUR_AUTH_DOMAIN",
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "YOUR_PROJECT_ID",
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "YOUR_STORAGE_BUCKET",
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "YOUR_SENDER_ID",
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || "YOUR_APP_ID",
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || "YOUR_MEASUREMENT_ID",
+// Keep values empty by default so the app does not silently connect to a placeholder project.
+const envOrEmpty = (value?: string) => {
+  if (!value) return '';
+  const normalized = value.trim();
+  return normalized && normalized.toLowerCase().startsWith('your_') ? '' : normalized;
 };
+
+export const firebaseConfig = {
+  apiKey: envOrEmpty(import.meta.env.VITE_FIREBASE_API_KEY),
+  authDomain: envOrEmpty(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN),
+  projectId: envOrEmpty(import.meta.env.VITE_FIREBASE_PROJECT_ID),
+  storageBucket: envOrEmpty(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET),
+  messagingSenderId: envOrEmpty(import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID),
+  appId: envOrEmpty(import.meta.env.VITE_FIREBASE_APP_ID),
+  measurementId: envOrEmpty(import.meta.env.VITE_FIREBASE_MEASUREMENT_ID),
+};
+
+export const isFirebaseConfigured = () => Object.values(firebaseConfig).every((value) => {
+  return typeof value === 'string' && value.length > 0;
+});
 
 // Application Configuration
 export const appConfig = {
@@ -21,17 +32,17 @@ export const appConfig = {
   // Pricing (in PEN - Peruvian Sol)
   pricing: {
     free: { id: 'free', name: 'Gratis', price: 0 },
-    basic: { id: 'basic', name: 'Básico', price: 7.90 },
+    basic: { id: 'basic', name: 'Básico', price: 6.90 },
     premium: { id: 'premium', name: 'Premium', price: 11.90 },
     professional: { id: 'professional', name: 'Profesional', price: 19.90 },
   },
   
   // File Limits (in bytes)
   fileLimits: {
-    free: 10 * 1024 * 1024, // 10MB
-    basic: 50 * 1024 * 1024, // 50MB
-    premium: 100 * 1024 * 1024, // 100MB
-    professional: 500 * 1024 * 1024, // 500MB
+    free: 5 * 1024 * 1024, // 5MB
+    basic: 15 * 1024 * 1024, // 15MB
+    premium: 50 * 1024 * 1024, // 50MB
+    professional: 100 * 1024 * 1024, // 100MB
   },
   
   // Daily Operation Limits
@@ -54,7 +65,7 @@ export const appConfig = {
   
   // Culqi Configuration (for Peruvian payments)
   culqi: {
-    publicKey: import.meta.env.VITE_CULQI_PUBLIC_KEY || "YOUR_CULQI_PUBLIC_KEY",
+    publicKey: envOrEmpty(import.meta.env.VITE_CULQI_PUBLIC_KEY),
     baseUrl: 'https://api.culqi.com',
   },
   
@@ -67,11 +78,11 @@ export const appConfig = {
 
 // Feature Flags
 export const featureFlags = {
-  enableAnalytics: true,
-  enablePWA: true,
-  enableOfflineMode: true,
-  enableSocialLogin: true,
-  enablePeruvianPayments: true,
+  enableAnalytics: false,
+  enablePWA: false,
+  enableOfflineMode: false,
+  enableSocialLogin: false,
+  enablePeruvianPayments: false,
 };
 
 // Error Messages

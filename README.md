@@ -1,184 +1,41 @@
-# SBM TECH - Professional Landing Page
+# SBM TECH E.I.R.L.
 
-## 📁 Estructura del Proyecto
+Sitio web estático de SBM TECH y catálogo de herramientas digitales.
 
-```
-SBM_Tech/
-├── index.html                 # Página principal
-├── README.md                 # Documentación
-│
-├── assets/
-│   ├── css/
-│   │   ├── styles.css        # Estilos principales
-│   │   ├── animations.css    # Animaciones
-│   │   └── components.css     # Componentes reutilizables
-│   │
-│   ├── js/
-│   │   ├── main.js           # JavaScript principal
-│   │   ├── typing.js         # Efecto de escritura
-│   │   ├── counter.js         # Animación de contadores
-│   │   └── form.js           # Manejo de formularios
-│   │
-│   └── images/               # Imágenes del proyecto
-│
-└── components/               # Componentes HTML reutilizables
-```
+## Abrir el sitio
 
-## 🚀 Características
-
-### Diseño Profesional
-- ✅ **Glassmorphism**: Efectos de vidrio esmerilado en tarjetas
-- ✅ **Animaciones suaves**: Transiciones y scroll animations
-- ✅ **Responsive Design**: 100% compatible con móviles
-- ✅ **Diseño moderno**: Paleta de colores profesional
-- ✅ **UI/UX optimizado**: Experiencia de usuario mejorada
-
-### Funcionalidades
-- ✅ **Navegación fluida**: Menú móvil y desktop
-- ✅ **Efecto typing**: Texto animado en el hero
-- ✅ **Contadores animados**: Estadísticas con animación
-- ✅ **Filtro de proyectos**: Categorización dinámica
-- ✅ **Formulario funcional**: Validación y envío
-- ✅ **Scroll suave**: Navegación fluida
-- ✅ **Loading screen**: Pantalla de carga profesional
-
-### Secciones Incluidas
-1. **Hero**: Presentación con llamado a la acción
-2. **Servicios**: 4 servicios principales con detalles
-3. **Proyectos**: Portfolio con filtro de categorías
-4. **Sobre Nosotros**: Información profesional
-5. **Contacto**: Formulario y datos de contacto
-6. **Footer**: Información adicional y redes sociales
-
-## 🛠️ Tecnologías Utilizadas
-
-- **HTML5** (Estructura semántica)
-- **CSS3** (Flexbox, Grid, Glassmorphism)
-- **JavaScript ES6+** (Modular, sin dependencias)
-- **Font Awesome** (Iconos)
-- **Google Fonts - Inter** (Tipografía)
-
-## 🎨 Personalización
-
-### Colores
-Edita las variables CSS en `:root` dentro de `assets/css/styles.css`:
-```css
-:root {
-    --primary: #00E5FF;      /* Color principal */
-    --primary-dark: #00B8E6;
-    --bg-dark: #0a0a1a;      /* Fondo oscuro */
-    --text-primary: #ffffff; /* Texto principal */
-    /* ... más variables */
-}
-```
-
-### Información del Negocio
-Edita directamente en `index.html`:
-- Nombre de la empresa
-- Descripción
-- Servicios
-- Proyectos
-- Datos de contacto
-- Redes sociales
-
-### Agregar Proyectos
-En la sección de proyectos (línea ~200 en index.html):
-```html
-<div class="project-card glass-card" data-category="web">
-    <div class="project-image">
-        <div class="project-placeholder">
-            <i class="fas fa-code"></i>
-        </div>
-        <div class="project-badge">Categoría</div>
-    </div>
-    <div class="project-content">
-        <h3 class="project-title">Nombre del Proyecto</h3>
-        <p class="project-description">Descripción...</p>
-        <div class="project-meta">
-            <div class="tech-tags">
-                <span class="tech-tag">Tecnología</span>
-            </div>
-        </div>
-        <a href="#" class="project-link">Enlace <i class="fas fa-external-link-alt"></i></a>
-    </div>
-</div>
-```
-
-### Categorías de Proyectos
-- `web` - Proyectos web
-- `desktop` - Aplicaciones de escritorio
-- `iot` - Internet de las cosas
-- Agrega más según necesites
-
-## 📱 Vista Previa
-
-Abre `index.html` en tu navegador:
+Desde la raíz del proyecto, ejecuta:
 
 ```bash
-# Navega a la carpeta
-cd /home/joseph/Escritorio/SBM_Tech
-
-# Abre con tu navegador
-# En Linux/Mac:
-xdg-open index.html  # Linux
-open index.html      # Mac
-
-# En Windows:
-start index.html
+python3 -m http.server 8000
 ```
 
-## 🔧 Optimización
+Luego visita `http://localhost:8000`.
 
-### Imágenes
-Para mejor rendimiento:
-1. Coloca imágenes en `assets/images/`
-2. Usa formato WebP
-3. Optimiza con herramientas como TinyPNG
-4. Usa el atributo `loading="lazy"`
+## Estado de las herramientas
 
-### SEO
-- Ya incluye meta tags básicos
-- Añade más keywords en el `<head>` si es necesario
-- Considera agregar Google Analytics
+- **EXCELPRO** (`tools/excelpro/`): operaciones de Excel y CSV procesadas en el navegador.
+- **DOCUPRO** (`tools/docupro/`): generación local de PDFs para cotizaciones, proformas y órdenes de servicio.
+- **PDFMASTER, COTIZAPRO, CALCULAPRO, CONSTRUCALC, PROMPTIA, MARKETINGAI y QRBUSINESS**: herramientas web para editar PDFs, preparar cotizaciones, calcular, generar borradores y crear códigos QR.
 
-## 📊 Mejoras Futuras
+Los flujos gratuitos trabajan en el navegador. Consulta [el alcance y las limitaciones de cada herramienta](tools/README.md). Los planes de pago todavía no están conectados. El formulario de contacto prepara un correo usando la aplicación de correo configurada en el dispositivo; no hay un servidor que reciba formularios.
 
-- [ ] Conexión con backend (Node.js, PHP, etc.)
-- [ ] Base de datos para proyectos
-- [ ] Panel de administración
-- [ ] Blog integrado
-- [ ] SEO avanzado
-- [ ] PWA (Progressive Web App)
+## Estructura
 
-## 🎯 Requisitos
+```text
+index.html                 Sitio principal
+assets/css/                Estilos del sitio
+assets/js/                 Navegación, formulario y efectos
+tools/excelpro/            Herramienta Excel/CSV
+tools/docupro/             Generador de documentos PDF
+tools/pdfmaster/           Herramientas locales para PDF
+tools/cotizapro/           Generador de cotizaciones imprimibles
+tools/calculapro/          Calculadoras financieras y comerciales
+tools/construcalc/         Estimaciones de materiales
+tools/promptia/            Generador de prompts
+tools/marketingai/         Generador de borradores comerciales
+tools/qrbusiness/          Generador de códigos QR
+tools/shared/              Prototipo de autenticación y suscripciones
+```
 
-- Navegador moderno (Chrome, Firefox, Edge, Safari)
-- No requiere Node.js ni npm (solo HTML, CSS y JS puro)
-
-## 📝 Notas
-
-- El formulario actual abre el cliente de correo con los datos
-- Para un formulario funcional con backend, necesitarás implementar un servidor
-- El diseño está optimizado para velocidad y experiencia de usuario
-
-## 🌟 Funcionalidades Adicionales
-
-El proyecto incluye:
-- **Loading screen** animada
-- **Efecto glassmorphism** en tarjetas
-- **Animaciones de scroll** (reveal)
-- **Contadores animados** (stats)
-- **Filtro de proyectos** por categoría
-- **Efecto typing** en el título
-- **Botón de WhatsApp** flotante
-- **Volver al inicio** botón
-- **Menú móvil responsive**
-
-## 🔒 Licencia
-
-Este proyecto es propiedad de **SBM TECH - Software & Business Management Technologies**.
-
----
-
-**Hecho con ❤️ en Huancayo, Perú 🇵🇪**
-# SBM_Page
+`tools/shared/` requiere credenciales y una configuración de servicios antes de integrarse con las aplicaciones.

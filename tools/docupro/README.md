@@ -44,14 +44,16 @@ DOCUPRO es una herramienta profesional para crear documentos empresariales de ma
 | Plan | Precio | Documentos Mensuales | Plantillas | Tipos de Documentos |
 |------|--------|---------------------|------------|---------------------|
 | **Gratis** | S/ 0.00 | 3 | 2 | Cotización, Proforma, Orden de Servicio |
-| **Básico** | S/ 4.90/mes | Ilimitados | 4 | Todos excepto Certificado |
-| **Profesional** | S/ 9.90/mes | Ilimitados | 6 | Todos los tipos |
-| **Empresarial** | S/ 19.90/mes | Ilimitados | 8 | Todos + Plantillas personalizadas |
+| **Básico** | S/ 7.90/mes | 30 | 4 | Funciones sujetas al plan |
+| **Premium** | S/ 12.90/mes | Ilimitados | 6 | Todos los tipos |
+| **Empresarial** | S/ 24.90/mes | Ilimitados | 8 | Todos + Plantillas personalizadas |
+
+> Los precios son referenciales. El pago y la activación de planes Premium no están habilitados en esta versión. El plan Gratis permite hasta 3 documentos por mes en este navegador.
 
 ## 🛠️ Requisitos
 
 - Navegador web moderno (Chrome, Firefox, Edge, Safari)
-- Conexión a internet (opcional, para actualizaciones)
+- Conexión a internet para cargar jsPDF y sus complementos desde CDN
 - Espacio de almacenamiento local para guardar preferencias
 
 ## 📦 Instalación

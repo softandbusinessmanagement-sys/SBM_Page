@@ -3,612 +3,822 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="DOCUPRO - Generador Inteligente de Documentos Empresariales. Crea cotizaciones, proformas, órdenes de servicio y más en segundos.">
-    <meta name="keywords" content="generador de cotizaciones, proformas, ordenes de servicio, documentos empresariales, SBM TECH">
-    <meta name="author" content="SBM TECH">
-    <title>DOCUPRO - Generador de Documentos Empresariales | SBM TECH</title>
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="DOCUPRO - Generador Inteligente de Documentos">
-    <meta property="og:description" content="Crea cotizaciones, proformas, órdenes de servicio, contratos y más documentos profesionales en segundos.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://sbmtech.pe/tools/docupro/">
-    <meta property="og:image" content="https://sbmtech.pe/tools/docupro/assets/images/og-image.png">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
+    <title>DOCUPRO | SBM TECH</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- jsPDF for PDF generation -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
-    
-    <!-- SheetJS for Excel import -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.20.1/xlsx.full.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="../../assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/tools.css">
+    <style>
+        /* DOCUPRO Specific Styles */
+        :root {
+            --tool-primary: #8A2BE2;
+        }
+
+        .loading-screen .loader-icon {
+            color: var(--tool-primary);
+        }
+
+        .tool-logo i {
+            color: var(--tool-primary);
+        }
+
+        /* Animation for tool cards */
+        .tool-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .tool-card:nth-child(1) { animation-delay: 0.1s; }
+        .tool-card:nth-child(2) { animation-delay: 0.2s; }
+        .tool-card:nth-child(3) { animation-delay: 0.3s; }
+        .tool-card:nth-child(4) { animation-delay: 0.4s; }
+        .tool-card:nth-child(5) { animation-delay: 0.5s; }
+        .tool-card:nth-child(6) { animation-delay: 0.6s; }
+        .tool-card:nth-child(7) { animation-delay: 0.7s; }
+        .tool-card:nth-child(8) { animation-delay: 0.8s; }
+
+        /* Category colors for tool icons */
+        .tool-card:nth-child(4n+1) .tool-icon { background: rgba(138, 43, 226, 0.15); }
+        .tool-card:nth-child(4n+2) .tool-icon { background: rgba(0, 212, 255, 0.15); }
+        .tool-card:nth-child(4n+3) .tool-icon { background: rgba(40, 200, 64, 0.15); }
+        .tool-card:nth-child(4n+4) .tool-icon { background: rgba(255, 159, 28, 0.15); }
+
+        .tool-card:nth-child(4n+1) .tool-icon i { color: var(--accent-purple); }
+        .tool-card:nth-child(4n+2) .tool-icon i { color: var(--accent-blue); }
+        .tool-card:nth-child(4n+3) .tool-icon i { color: var(--accent-green); }
+        .tool-card:nth-child(4n+4) .tool-icon i { color: var(--accent-orange); }
+
+        /* Section headers */
+        .section-title i.fa-file-alt { color: var(--tool-primary); }
+        .section-title i.fa-file-invoice { color: var(--accent-purple); }
+        .section-title i.fa-file-contract { color: var(--accent-blue); }
+        .section-title i.fa-file-signature { color: var(--accent-green); }
+
+        /* Document Preview */
+        .document-preview {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 15px 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .document-preview-content {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--text2);
+            white-space: pre-wrap;
+        }
+    </style>
 </head>
 <body>
     <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
+    <div id="loading" class="loading-screen">
         <div class="loader">
-            <div class="loader-circle"></div>
-            <div class="loader-bar">
-                <div class="loader-progress"></div>
-            </div>
-            <div class="loader-text">Cargando DOCUPRO...</div>
+            <div class="loader-icon"><i class="fas fa-file-alt fa-2x"></i></div>
+            <div class="loader-title">DOCUPRO</div>
+            <div class="loader-status">Inicializando generador de documentos...</div>
         </div>
     </div>
 
     <!-- Header -->
-    <header id="header" class="header">
+    <header class="docupro-header">
         <div class="container">
-            <nav class="navbar">
-                <a href="#" class="logo">
-                    <span class="logo-icon" style="background: linear-gradient(135deg, #8A2BE2, #6A1BBE);">
-                        <i class="fas fa-file-alt"></i>
-                    </span>
-                    <span class="logo-text">DOCU<span class="accent">PRO</span></span>
+            <div class="header-content">
+                <a href="../../index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Volver a SBM TECH</span>
                 </a>
-                
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#features" class="nav-link">Documentos</a></li>
-                    <li><a href="#templates" class="nav-link">Plantillas</a></li>
-                    <li><a href="#pricing" class="nav-link">Precios</a></li>
-                    <li><a href="#how-to" class="nav-link">¿Cómo usar?</a></li>
-                </ul>
-                
-                <div class="nav-actions">
-                    <a href="../../#contact" class="btn btn-ghost btn-sm">
-                        <i class="fas fa-arrow-left"></i> Volver
-                    </a>
-                    <a href="#tool" class="btn btn-primary btn-sm">
-                        <i class="fas fa-plus"></i> Crear Documento
-                    </a>
-                    <button class="menu-toggle" id="menuToggle" aria-label="Menú">
-                        <span></span>
-                        <span></span>
-                        <span></span>
+                <div class="header-brand">
+                    <div class="tool-logo">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="tool-name">DOCUPRO</span>
+                    </div>
+                    <p class="tool-tagline">Documentos comerciales listos para revisar</p>
+                </div>
+                <div class="header-plans">
+                    <div class="user-plan">
+                        <i class="fas fa-user"></i>
+                        <span class="plan-name" id="currentPlan">Gratis</span>
+                    </div>
+                    <button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')">
+                        <i class="fas fa-crown"></i>
+                        <span>Planes</span>
                     </button>
                 </div>
-            </nav>
+            </div>
         </div>
     </header>
+    <!-- Plan Selection Modal -->
+    <div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="docupro-plans-title">
+<div class="modal-content plan-modal-content">
+<div class="modal-header"><h2 class="modal-title" id="docupro-plans-title">Planes de DOCUPRO</h2>
+<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+<div class="modal-body">
+<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
+<div class="plans-grid">
+<article class="plan-card-new plan-free">
+<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
+<p class="plan-subtitle-new">Para crear documentos comerciales de forma ocasional.</p><div class="plan-divider"></div>
+<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 5 operaciones al día</li><li><i class="fas fa-check" aria-hidden="true"></i> Generación de documentos en PDF</li><li><i class="fas fa-check" aria-hidden="true"></i> Datos guardados en este navegador</li><li><i class="fas fa-check" aria-hidden="true"></i> Acceso a los formularios gratuitos</li></ul>
+<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
+<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
+</article>
+<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">8.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">14.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">24.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+</div>
+<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Los documentos y el contador gratuito se guardan en este navegador. No hay cuenta ni sincronización.</span></div>
+</div></div></div>
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">
+                Crea documentos profesionales con <span class="accent">DOCUPRO</span>
+            </h1>
+            <p class="hero-description">
+                Completa formularios para preparar cotizaciones, proformas y órdenes de servicio.
+                Revisa cada documento antes de usarlo; los borradores no sustituyen asesoría legal
+                ni comprobantes tributarios.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">Formularios</div>
+                    <div class="stat-label">Tipos de documentos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">PDF</div>
+                    <div class="stat-label">Descarga o impresión</div>
+                </div>
+            </div>
+        </section>
+        <!-- Categories Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Categorías de documentos</span>
+                </h2>
+            </div>
+            <div class="categories-grid">
+                <button class="category-card active tool-btn" data-cat="todos" onclick="showTools('todos')">
+                    <i class="fas fa-th"></i>
+                    <span>Todos</span>
+                    <span>(8)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="comercial" onclick="showTools('comercial')">
+                    <i class="fas fa-handshake"></i>
+                    <span>Comercial</span>
+                    <span>(4)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="legal" onclick="showTools('legal')">
+                    <i class="fas fa-gavel"></i>
+                    <span>Legal</span>
+                    <span>(2)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="administrativo" onclick="showTools('administrativo')">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Administrativo</span>
+                    <span>(2)</span>
+                </button>
+            </div>
+        </section>
 
-    <!-- Hero Section -->
-    <section class="hero-section tool-hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Herramienta #2 de SBM TECH</span>
-                </div>
-                
-                <h1 class="hero-title">
-                    Crea documentos profesionales en <span class="accent">segundos</span>
-                </h1>
-                
-                <p class="hero-description">
-                    <strong>DOCUPRO</strong> es el generador inteligente de documentos empresariales. 
-                    Cotizaciones, proformas, órdenes de servicio, contratos y más, con tu identidad corporativa.
-                </p>
-                
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">10+</span>
-                        <span class="stat-label">Tipos de documentos</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">0</span>
-                        <span class="stat-label">Esfuerzo</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Profesional</span>
-                    </div>
-                </div>
-                
-                <div class="hero-buttons">
-                    <a href="#tool" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Crear Documento
-                    </a>
-                    <a href="#templates" class="btn btn-ghost">
-                        <i class="fas fa-file"></i> Ver Plantillas
-                    </a>
-                </div>
+        <!-- Tools Grid Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-tools"></i>
+                    <span>Generadores de Documentos</span>
+                </h2>
+                <p class="section-description">Los datos se procesan en este navegador. La generación de PDF requiere conexión para cargar la biblioteca externa.</p>
             </div>
-            
-            <div class="hero-visual">
-                <div class="hero-image-container">
-                    <img 
-                        src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&h=400&fit=crop" 
-                        alt="Documentos Empresariales" 
-                        class="hero-image" 
-                        loading="lazy"
-                    >
+            <div class="grid">
+                <!-- Comercial -->
+                <div class="tool-card card" data-cat="comercial" onclick="openTool('cotizacion')">
+                    <div class="tool-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3 class="card-title">Cotización</h3>
+                    <p class="card-description">Prepara una cotización con datos del cliente, conceptos e importes calculados.</p>
+                    <button class="btn btn-primary">Preparar documento</button>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Features Section -->
-    <section id="features" class="features-section">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-tag"><i class="fas fa-star"></i> Tipos de Documentos</span>
-                <h2 class="section-title">Documentos que puedes <span class="accent">generar</span></h2>
-                <p class="section-description">
-                    Desde documentos comerciales hasta administrativos, DOCUPRO tiene la solución para tu necesidad.
-                </p>
-            </div>
-            
-            <div class="features-grid">
-                <!-- Comerciales -->
-                <div class="feature-category">
-                    <h3><i class="fas fa-handshake"></i> Documentos Comerciales</h3>
-                    <div class="category-tools">
-                        <div class="tool-card-feature">
-                            <div class="tool-icon-feature"><i class="fas fa-file-invoice-dollar"></i></div>
-                            <h4>Cotizaciones</h4>
-                            <p>Ofrece precios a tus clientes de manera profesional</p>
-                            <span class="tool-badge">Gratis</span>
-                        </div>
-                        <div class="tool-card-feature">
-                            <div class="tool-icon-feature"><i class="fas fa-file-invoice"></i></div>
-                            <h4>Proformas</h4>
-                            <p>Documentos previos a la venta</p>
-                            <span class="tool-badge">Gratis</span>
-                        </div>
-                        <div class="tool-card-feature">
-                            <div class="tool-icon-feature"><i class="fas fa-shopping-cart"></i></div>
-                            <h4>Órdenes de Servicio</h4>
-                            <p>Detalla los servicios a prestar</p>
-                            <span class="tool-badge">Gratis</span>
-                        </div>
-                        <div class="tool-card-feature">
-                            <div class="tool-icon-feature"><i class="fas fa-file-contract"></i></div>
-                            <h4>Contratos Básicos</h4>
-                            <p>Acuerdos comerciales simples</p>
-                            <span class="tool-badge premium">Premium</span>
-                        </div>
-                    </div>
+                <div class="tool-card card" data-cat="comercial" onclick="openTool('proforma')">
+                    <div class="tool-icon"><i class="fas fa-file-invoice"></i></div>
+                    <h3 class="card-title">Proforma</h3>
+                    <p class="card-description">Crea proformas detalladas para presentar a tus clientes de forma profesional</p>
+                    <button class="btn btn-primary">Usar</button>
                 </div>
-                
-                <!-- Administrativos -->
-                <div class="feature-category">
-                    <h3><i class="fas fa-building"></i> Documentos Administrativos</h3>
-                    <div class="category-tools">
-                        <div class="tool-card-feature">
-                            <div class="tool-icon-feature"><i class="fas fa-envelope-open-text"></i></div>
-                            <h4>Cartas Comerciales</h4>
-                            <p>Comunicaciones formales</p>
-                            <span class="tool-badge premium">Premium</span>
-                        </div>
-                        <div class="tool-card-feature">
-                            <div class="tool-icon-feature"><i class="fas fa-certificate"></i></div>
-                            <h4>Certificados</h4>
-                            <p>Documentos de validación</p>
-                            <span class="tool-badge premium">Premium</span>
-                        </div>
-                        <div class="tool-card-feature">
-                            <div class="tool-icon-feature"><i class="fas fa-receipt"></i></div>
-                            <h4>Recibos Internos</h4>
-                            <p>Comprobantes de recepción</p>
-                            <span class="tool-badge premium">Premium</span>
-                        </div>
-                        <div class="tool-card-feature">
-                            <div class="tool-icon-feature"><i class="fas fa-file-alt"></i></div>
-                            <h4>Informes</h4>
-                            <p>Reportes y resúmenes</p>
-                            <span class="tool-badge premium">Premium</span>
-                        </div>
-                    </div>
+
+                <div class="tool-card card" data-cat="comercial" onclick="openTool('orden-servicio')">
+                    <div class="tool-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h3 class="card-title">Orden de servicio</h3>
+                    <p class="card-description">Documentos detallados para formalizar servicios con clientes</p>
+                    <button class="btn btn-primary">Usar</button>
                 </div>
-                
+
+                <div class="tool-card card" data-cat="comercial" onclick="openTool('boleta-venta')">
+                    <div class="tool-icon"><i class="fas fa-receipt"></i></div>
+                    <h3 class="card-title">Boleta de Venta</h3>
+                    <p class="card-description">Prepara un borrador imprimible de venta; no reemplaza un comprobante electrónico autorizado.</p>
+                    <button class="btn btn-primary">Usar</button>
+                </div>
+
                 <!-- Legal -->
-                <div class="feature-category">
-                    <h3><i class="fas fa-balance-scale"></i> Documentos Legales</h3>
-                    <div class="category-tools">
-                        <div class="tool-card-feature">
-                            <div class="tool-icon-feature"><i class="fas fa-file-signature"></i></div>
-                            <h4>Actas</h4>
-                            <p>Registros de reuniones</p>
-                            <span class="tool-badge premium">Premium</span>
-                        </div>
-                        <div class="tool-card-feature">
-                            <div class="tool-icon-feature"><i class="fas fa-gavel"></i></div>
-                            <h4>Declaraciones</h4>
-                            <p>Declaraciones simples</p>
-                            <span class="tool-badge premium">Premium</span>
-                        </div>
+                <div class="tool-card card" data-cat="legal" onclick="openTool('contrato-servicio')">
+                    <div class="tool-icon"><i class="fas fa-file-contract"></i></div>
+                    <h3 class="card-title">Borrador de contrato de servicio</h3>
+                    <p class="card-description">Prepara un borrador para revisión. No sustituye una revisión legal ni garantiza validez jurídica.</p>
+                    <button class="btn btn-primary">Preparar borrador</button>
+                </div>
+
+                <div class="tool-card card" data-cat="legal" onclick="openTool('contrato-compra-venta')">
+                    <div class="tool-icon"><i class="fas fa-file-signature"></i></div>
+                    <h3 class="card-title">Borrador de compraventa</h3>
+                    <p class="card-description">Organiza los datos de una operación para revisión antes de firmar.</p>
+                    <button class="btn btn-primary">Preparar borrador</button>
+                </div>
+
+                <!-- Administrativo -->
+                <div class="tool-card card" data-cat="administrativo" onclick="openTool('guia-remision')">
+                    <div class="tool-icon"><i class="fas fa-truck"></i></div>
+                    <h3 class="card-title">Guía de remisión (borrador)</h3>
+                    <p class="card-description">Prepara un borrador de traslado. No sustituye el documento exigido por la normativa vigente.</p>
+                    <button class="btn btn-primary">Usar</button>
+                </div>
+
+                <div class="tool-card card" data-cat="administrativo" onclick="openTool('acta-entrega')">
+                    <div class="tool-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3 class="card-title">Acta de entrega</h3>
+                    <p class="card-description">Documento para formalizar la entrega de productos o servicios</p>
+                    <button class="btn btn-primary">Usar</button>
+                </div>
+            </div>
+        </section>
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <h2 class="section-title">Tu actividad en este dispositivo</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="dailyOps">0</div>
+                        <div class="stat-label">Operaciones hoy</div>
+                    </div>
+                    <div class="stat-limit" id="dailyLimit">/ 5 Gratis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-week"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="weeklyOps">0</div>
+                        <div class="stat-label">Operaciones esta semana</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="monthlyOps">0</div>
+                        <div class="stat-label">Operaciones este mes</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number"><span id="currentPlan2">Gratis</span></div>
+                        <div class="stat-label">Plan actual</div>
                     </div>
                 </div>
             </div>
+            <button onclick="resetStats()" class="btn btn-ghost">
+                <i class="fas fa-redo"></i> Reiniciar Contador
+            </button>
+        </section>
+    </main>
+    <!-- Workspace Modal -->
+    <div id="workspace" class="workspace">
+        <div class="workspace-content">
+            <div class="workspace-header">
+                <h2 class="workspace-title" id="workspaceTitle">Herramienta</h2>
+                <button class="btn-close" onclick="closeWorkspace()" aria-label="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="workspace-body" id="workspaceBody"></div>
         </div>
-    </section>
+    </div>
 
-    <!-- Templates Section -->
-    <section id="templates" class="templates-section">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-tag"><i class="fas fa-palette"></i> Plantillas</span>
-                <h2 class="section-title">Diseños <span class="accent">Profesionales</span></h2>
-                <p class="section-description">
-                    Elige entre nuestras plantillas predefinidas o personaliza con tu propia identidad corporativa.
-                </p>
-            </div>
-            
-            <div class="templates-grid">
-                <div class="template-card glass-card">
-                    <div class="template-preview" style="background: linear-gradient(135deg, rgba(0, 229, 255, 0.3), rgba(138, 43, 226, 0.3));">
-                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=300&h=200&fit=crop" alt="Plantilla Clásica" loading="lazy">
-                    </div>
-                    <h3>Clásica</h3>
-                    <p>Diseño minimalista y profesional</p>
-                    <span class="template-badge">Gratis</span>
-                </div>
-                
-                <div class="template-card glass-card">
-                    <div class="template-preview" style="background: linear-gradient(135deg, rgba(40, 200, 64, 0.3), rgba(0, 229, 255, 0.3));">
-                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=300&h=200&fit=crop" alt="Plantilla Moderna" loading="lazy">
-                    </div>
-                    <h3>Moderna</h3>
-                    <p>Diseño actual con colores vibrantes</p>
-                    <span class="template-badge">Gratis</span>
-                </div>
-                
-                <div class="template-card glass-card">
-                    <div class="template-preview" style="background: linear-gradient(135deg, rgba(138, 43, 226, 0.3), rgba(255, 95, 87, 0.3));">
-                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=300&h=200&fit=crop" alt="Plantilla Ejecutiva" loading="lazy">
-                    </div>
-                    <h3>Ejecutiva</h3>
-                    <p>Diseño premium para empresas</p>
-                    <span class="template-badge premium">Premium</span>
-                </div>
-                
-                <div class="template-card glass-card">
-                    <div class="template-preview custom">
-                        <i class="fas fa-paint-brush"></i>
-                    </div>
-                    <h3>Personalizada</h3>
-                    <p>Carga tu propio diseño</p>
-                    <span class="template-badge premium">Premium</span>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Notifications Container -->
+    <div class="notification-container" id="notifications"></div>
+    <!-- Application JavaScript -->
+    <script>
+        // DOCUPRO State
+        const S = { plan: 'free', daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
+        const Plans = {
+            free: { name: 'Gratis', daily: 5, weekly: 35, monthly: 150, maxDocs: 5, features: ['basic'] },
+            basic: { name: 'Basico', daily: 50, weekly: 350, monthly: 1500, maxDocs: 50, features: ['all'] },
+            premium: { name: 'Premium', daily: Infinity, weekly: Infinity, monthly: Infinity, maxDocs: Infinity, features: ['all', 'premium'] },
+            pro: { name: 'Profesional', daily: Infinity, weekly: Infinity, monthly: Infinity, maxDocs: Infinity, features: ['all', 'custom'] }
+        };
 
-    <!-- Tool Section - Main Application -->
-    <section id="tool" class="tool-section">
-        <div class="container">
-            <div class="tool-container glass-card">
-                <div class="tool-header">
-                    <h2><i class="fas fa-plus"></i> Crear Documento</h2>
-                    <p>Selecciona el tipo de documento y completa los datos</p>
-                </div>
-                
-                <div class="document-selector">
-                    <h3><i class="fas fa-file"></i> Tipo de Documento</h3>
-                    <div class="doc-types">
-                        <button class="doc-type-card" data-doc="cotizacion" onclick="selectDocType('cotizacion')">
-                            <div class="doc-type-icon"><i class="fas fa-file-invoice-dollar"></i></div>
-                            <span>Cotización</span>
-                        </button>
-                        <button class="doc-type-card" data-doc="proforma" onclick="selectDocType('proforma')">
-                            <div class="doc-type-icon"><i class="fas fa-file-invoice"></div>
-                            <span>Proforma</span>
-                        </button>
-                        <button class="doc-type-card" data-doc="orden-servicio" onclick="selectDocType('orden-servicio')">
-                            <div class="doc-type-icon"><i class="fas fa-shopping-cart"></i></div>
-                            <span>Órden de Servicio</span>
-                        </button>
-                        <button class="doc-type-card premium" data-doc="contrato" onclick="selectDocType('contrato')">
-                            <div class="doc-type-icon"><i class="fas fa-file-contract"></i></div>
-                            <span>Contrato</span>
-                        </button>
-                        <button class="doc-type-card premium" data-doc="carta" onclick="selectDocType('carta')">
-                            <div class="doc-type-icon"><i class="fas fa-envelope-open-text"></i></div>
-                            <span>Carta Comercial</span>
-                        </button>
-                        <button class="doc-type-card premium" data-doc="certificado" onclick="selectDocType('certificado')">
-                            <div class="doc-type-icon"><i class="fas fa-certificate"></i></div>
-                            <span>Certificado</span>
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="document-form" id="documentForm">
-                    <!-- Form will be loaded here based on document type -->
-                    <p class="form-placeholder">Selecciona un tipo de documento para empezar.</p>
-                </div>
-                
-                <div class="tool-results" id="toolResults">
-                    <div class="results-preview" id="resultsPreview">
-                        <!-- Preview will be shown here -->
-                    </div>
-                    <div class="results-actions" id="resultsActions">
-                        <!-- Actions will be shown here -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        // Load state
+        try { Object.assign(S, JSON.parse(localStorage.getItem('docupro_state') || '{}')); } catch(e) {}
+        S.plan = 'free';
+        S.files = [];
 
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing-section">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-tag"><i class="fas fa-tag"></i> Planes</span>
-                <h2 class="section-title">Elige tu <span class="accent">plan</span></h2>
-                <p class="section-description">
-                    Todos los planes incluyen generación ilimitada de documentos. Los límites aplican al número de documentos por mes.
-                </p>
-            </div>
-            
-            <div class="pricing-grid">
-                <!-- Plan Gratis -->
-                <div class="pricing-card glass-card">
-                    <div class="pricing-header">
-                        <h3>Gratis</h3>
-                        <div class="pricing-price">
-                            <span class="price-currency">S/</span>
-                            <span class="price-value">0</span>
-                            <span class="price-period">/mes</span>
-                        </div>
-                    </div>
-                    <ul class="pricing-features">
-                        <li><i class="fas fa-check"></i> 3 documentos/mes</li>
-                        <li><i class="fas fa-check"></i> Plantillas básicas</li>
-                        <li><i class="fas fa-check"></i> Cotizaciones y proformas</li>
-                        <li><i class="fas fa-check"></i> Ordenes de servicio</li>
-                        <li><i class="fas fa-check"></i> Exportación a PDF</li>
-                        <li><i class="fas fa-times"></i> Sin marca de agua</li>
-                        <li><i class="fas fa-times"></i> Personalización limitada</li>
-                    </ul>
-                    <button class="btn btn-ghost btn-block" onclick="selectPlan('free')">
-                        <i class="fas fa-user"></i> Usar Gratis
-                    </button>
-                </div>
-                
-                <!-- Plan Básico -->
-                <div class="pricing-card glass-card popular">
-                    <div class="pricing-header">
-                        <div class="popular-badge">Popular</div>
-                        <h3>Básico</h3>
-                        <div class="pricing-price">
-                            <span class="price-currency">S/</span>
-                            <span class="price-value">7.90</span>
-                            <span class="price-period">/mes</span>
-                        </div>
-                    </div>
-                    <ul class="pricing-features">
-                        <li><i class="fas fa-check"></i> 30 documentos/mes</li>
-                        <li><i class="fas fa-check"></i> Todas las plantillas básicas</li>
-                        <li><i class="fas fa-check"></i> Todos los tipos de documentos</li>
-                        <li><i class="fas fa-check"></i> Personalización básica</li>
-                        <li><i class="fas fa-check"></i> Sin marca de agua</li>
-                        <li><i class="fas fa-check"></i> Exportación a PDF y Excel</li>
-                        <li><i class="fas fa-check"></i> Soporte por email</li>
-                    </ul>
-                    <button class="btn btn-primary btn-block" onclick="selectPlan('basic')">
-                        <i class="fas fa-rocket"></i> Empezar Ahora
-                    </button>
-                </div>
-                
-                <!-- Plan Premium -->
-                <div class="pricing-card glass-card">
-                    <div class="pricing-header">
-                        <h3>Premium</h3>
-                        <div class="pricing-price">
-                            <span class="price-currency">S/</span>
-                            <span class="price-value">12.90</span>
-                            <span class="price-period">/mes</span>
-                        </div>
-                    </div>
-                    <ul class="pricing-features">
-                        <li><i class="fas fa-check"></i> Documentos ilimitados</li>
-                        <li><i class="fas fa-check"></i> Todas las plantillas</li>
-                        <li><i class="fas fa-check"></i> Personalización completa</li>
-                        <li><i class="fas fa-check"></i> Plantillas personalizadas</li>
-                        <li><i class="fas fa-check"></i> Exportación a PDF, Excel, Word</li>
-                        <li><i class="fas fa-check"></i> Historial de documentos</li>
-                        <li><i class="fas fa-check"></i> Soporte prioritario</li>
-                    </ul>
-                    <button class="btn btn-primary btn-block" onclick="selectPlan('premium')">
-                        <i class="fas fa-crown"></i> Obtener Premium
-                    </button>
-                </div>
-                
-                <!-- Plan Empresarial -->
-                <div class="pricing-card glass-card enterprise">
-                    <div class="pricing-header">
-                        <h3>Empresarial</h3>
-                        <div class="pricing-price">
-                            <span class="price-currency">S/</span>
-                            <span class="price-value">24.90</span>
-                            <span class="price-period">/mes</span>
-                        </div>
-                    </div>
-                    <ul class="pricing-features">
-                        <li><i class="fas fa-check"></i> Documentos ilimitados</li>
-                        <li><i class="fas fa-check"></i> Todas las plantillas</li>
-                        <li><i class="fas fa-check"></i> Identidad corporativa completa</li>
-                        <li><i class="fas fa-check"></i> Logos y branding personalizado</li>
-                        <li><i class="fas fa-check"></i> Exportación a todos los formatos</li>
-                        <li><i class="fas fa-check"></i> Integración con tu base de datos</li>
-                        <li><i class="fas fa-check"></i> Soporte empresarial</li>
-                    </ul>
-                    <button class="btn btn-primary btn-block" onclick="selectPlan('enterprise')">
-                        <i class="fas fa-building"></i> Para Empresas
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
+        // Save state
+        function saveState() {
+            try {
+                const { files, ...persisted } = S;
+                localStorage.setItem('docupro_state', JSON.stringify(persisted));
+            } catch(e) { console.warn('No se pudo guardar el estado', e); }
+        }
 
-    <!-- How To Section -->
-    <section id="how-to" class="howto-section">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-tag"><i class="fas fa-graduation-cap"></i> Guía</span>
-                <h2 class="section-title">Cómo funciona <span class="accent">DOCUPRO</span></h2>
-                <p class="section-description">
-                    Sigue estos pasos para generar documentos profesionales en minutos.
-                </p>
-            </div>
-            
-            <div class="howto-steps">
-                <div class="howto-step">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <h3>Selecciona el documento</h3>
-                        <p>Elige entre cotización, proforma, orden de servicio, contrato u otros tipos de documentos disponibles.</p>
-                        <div class="step-image">
-                            <i class="fas fa-file"></i>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="howto-step">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <h3>Completa el formulario</h3>
-                        <p>Llena los datos requeridos como información de tu empresa, cliente, productos y términos.</p>
-                        <div class="step-image">
-                            <i class="fas fa-edit"></i>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="howto-step">
-                    <div class="step-number">3</div>
-                    <div class="step-content">
-                        <h3>Personaliza el diseño</h3>
-                        <p>Elige una plantilla profesional o personaliza con tu logo, colores y estilo de marca.</p>
-                        <div class="step-image">
-                            <i class="fas fa-paint-brush"></i>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="howto-step">
-                    <div class="step-number">4</div>
-                    <div class="step-content">
-                        <h3>Descarga tu documento</h3>
-                        <p>Genera y descarga el documento en PDF u otros formatos. ¡Listo para enviar a tu cliente!</p>
-                        <div class="step-image">
-                            <i class="fas fa-download"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        // Check reset
+        function checkReset() {
+            const now = new Date();
+            const today = now.toDateString();
+            const monthKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+            const weekStart = new Date(now);
+            weekStart.setHours(0,0,0,0);
+            weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+            const weekKey = `${weekStart.getFullYear()}-${String(weekStart.getMonth()+1).padStart(2,'0')}-${String(weekStart.getDate()).padStart(2,'0')}`;
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-content glass-card">
-                <div class="cta-text">
-                    <h2>Documentos profesionales en minutos, <span class="accent">no horas</span></h2>
-                    <p>DOCUPRO te ayuda a crear documentos comerciales y administrativos con un aspecto profesional, ahorrando tiempo y eliminando errores.</p>
-                </div>
-                <div class="cta-actions">
-                    <a href="#tool" class="btn btn-primary btn-lg">
-                        <i class="fas fa-rocket"></i> Crear Documento
-                    </a>
-                    <a href="../../#contact" class="btn btn-ghost btn-lg">
-                        <i class="fas fa-comments"></i> Hablar con Ventas
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+            if(S.lastDate !== today) { S.daily = 0; S.lastDate = today; }
+            if(S.weekKey !== weekKey) { S.weekly = 0; S.weekKey = weekKey; }
+            if(S.monthKey !== monthKey) { S.monthly = 0; S.monthKey = monthKey; }
+            saveState();
+        }
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="../../" class="logo">
-                        <span class="logo-icon" style="background: linear-gradient(135deg, #8A2BE2, #6A1BBE);">
-                            <i class="fas fa-file-alt"></i>
-                        </span>
-                        <span class="logo-text">DOCU<span class="accent">PRO</span></span>
-                    </a>
-                    <p class="footer-description">
-                        Generador Inteligente de Documentos Empresariales. Parte de SBM TECH E.I.R.L.
-                    </p>
-                </div>
-                
-                <div class="footer-col">
-                    <h4 class="footer-col-title">Herramienta</h4>
-                    <ul class="footer-links">
-                        <li><a href="#features">Documentos</a></li>
-                        <li><a href="#templates">Plantillas</a></li>
-                        <li><a href="#pricing">Precios</a></li>
-                        <li><a href="#how-to">¿Cómo usar?</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-col">
-                    <h4 class="footer-col-title">SBM TECH</h4>
-                    <ul class="footer-links">
-                        <li><a href="../../#home">Inicio</a></li>
-                        <li><a href="../../#tools">Herramientas</a></li>
-                        <li><a href="../../#about">Sobre Nosotros</a></li>
-                        <li><a href="../../#contact">Contacto</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-col">
-                    <h4 class="footer-col-title">Contacto</h4>
-                    <ul class="footer-links">
-                        <li>
-                            <a href="mailto:sbm.tech.eirl@gmail.com">
-                                <i class="fas fa-envelope"></i> sbm.tech.eirl@gmail.com
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://wa.me/51973012326" target="_blank">
-                                <i class="fas fa-phone-alt"></i> +51 973 012 326
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p class="copyright">
-                    &copy; 2026 SBM TECH - Software & Business Management Technologies E.I.R.L.
-                </p>
-                <p class="footer-credit">
-                    Hecho con <i class="fas fa-heart"></i> en Huancayo, Perú 🇵🇪
-                </p>
-            </div>
-        </div>
-    </footer>
+        // Increment
+        function increment() {
+            S.daily++; S.weekly++; S.monthly++;
+            S.lastDate = new Date().toDateString();
+            saveState(); updateStats();
+        }
 
-    <!-- Back to Top Button -->
-    <button id="backToTop" class="back-to-top" aria-label="Volver al inicio">
-        <i class="fas fa-chevron-up"></i>
-    </button>
+        // Update stats display
+        function updateStats() {
+            document.getElementById('dailyOps').textContent = S.daily;
+            document.getElementById('weeklyOps').textContent = S.weekly;
+            document.getElementById('monthlyOps').textContent = S.monthly;
+            document.getElementById('currentPlan').textContent = Plans[S.plan].name;
+            document.getElementById('currentPlan2').textContent = Plans[S.plan].name;
+            document.getElementById('dailyLimit').textContent = Plans[S.plan].daily === Infinity ? '/Ilimitado' : `/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
+        }
 
-    <!-- Notification Container -->
-    <div class="notification-container"></div>
+        // Reset
+        function resetStats() {
+            if(!confirm('Reiniciar contadores?')) return;
+            S.daily = 0; S.weekly = 0; S.monthly = 0;
+            S.lastResetDate = new Date().toISOString();
+            saveState(); updateStats();
+            notify('Reiniciado', 'Contadores puestos a cero');
+        }
 
-    <!-- Scripts -->
-    <script src="../../assets/js/main.js"></script>
-    <script src="assets/js/app.js"></script>
+        // Select plan
+        function selectPlan(p) {
+            closeModal('planModal');
+            if(p !== 'free') { notify('Pagos no habilitados', 'Los planes pagados aún no están disponibles.'); return; }
+            S.plan = 'free'; saveState(); updateStats(); notify('Plan', 'Plan gratis seleccionado.');
+        }
+
+        // Close modals
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function closeWorkspace() {
+            document.getElementById('workspace').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            S.files = [];
+        }
+        // Notify
+        function notify(title, msg, duration = 5000) {
+            const n = document.createElement('div');
+            n.className = 'notification';
+            n.innerHTML = `<div class="notification-title">${title}</div><div class="notification-message">${msg}</div>`;
+            document.getElementById('notifications').appendChild(n);
+            setTimeout(() => { n.remove(); }, duration);
+        }
+
+        // Check limits
+        function canPerform() {
+            const p = Plans[S.plan];
+            if(S.daily >= p.daily) { notify('Límite alcanzado', `Máximo: ${p.daily} documentos por día`); return false; }
+            if(S.weekly >= p.weekly) { notify('Límite alcanzado', `Máximo: ${p.weekly} documentos por semana`); return false; }
+            if(S.monthly >= p.monthly) { notify('Límite alcanzado', `Máximo: ${p.monthly} documentos por mes`); return false; }
+            return true;
+        }
+
+        // Open tool
+        function openTool(id) {
+            document.getElementById('workspace').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('workspaceTitle').textContent = getName(id);
+            const body = document.getElementById('workspaceBody');
+            body.innerHTML = '';
+
+            switch(id) {
+                case 'cotizacion': loadCotizacion(body); break;
+                case 'proforma': loadProforma(body); break;
+                case 'orden-servicio': loadOrdenServicio(body); break;
+                case 'boleta-venta': loadBoletaVenta(body); break;
+                case 'contrato-servicio': loadContratoServicio(body); break;
+                case 'contrato-compra-venta': loadContratoCompraVenta(body); break;
+                case 'guia-remision': loadGuiaRemision(body); break;
+                case 'acta-entrega': loadActaEntrega(body); break;
+            }
+        }
+
+        // Get name
+        function getName(id) {
+            const names = {
+                'cotizacion': 'Cotización',
+                'proforma': 'Proforma',
+                'orden-servicio': 'Orden de Servicio',
+                'boleta-venta': 'Boleta de Venta',
+                'contrato-servicio': 'Contrato de Servicio',
+                'contrato-compra-venta': 'Contrato de Compra-Venta',
+                'guia-remision': 'Guia de Remision',
+                'acta-entrega': 'Acta de Entrega'
+            };
+            return names[id] || id;
+        }
+
+        // Show tools
+        function showTools(cat) {
+            document.querySelectorAll('.tool-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+            document.querySelectorAll('.tool-card').forEach(c => {
+                c.style.display = (cat === 'todos' || c.dataset.cat === cat) ? 'block' : 'none';
+            });
+        }
+        // Tool loaders
+        function loadCotizacion(parent) {
+            parent.innerHTML = `
+                <h3>Generador de cotización</h3>
+                <p class="text-muted mb-20">Crea cotizaciones profesionales para tus clientes</p>
+                <div class="form-group">
+                    <label class="form-label">Nombre del Cliente</label>
+                    <input type="text" id="cotCliente" placeholder="Ej: Empresa XYZ S.A.C.">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">RUC/DNI</label>
+                    <input type="text" id="cotRuc" placeholder="Ej: 20600000001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Direccion</label>
+                    <input type="text" id="cotDireccion" placeholder="Ej: Av. Ejemplo 123, Lima">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Fecha de Validez (dias)</label>
+                    <input type="number" id="cotValidez" value="15" min="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Moneda</label>
+                    <select id="cotMoneda"><option value="PEN">Soles (S/)</option><option value="USD">Dolares ($)</option></select>
+                </div>
+                <div class="mt-20">
+                    <button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button>
+                    <button onclick="generateCotizacion()" class="btn btn-primary">Preparar cotización</button>
+                </div>
+            `;
+        }
+
+        function generateCotizacion() {
+            if(!canPerform()) return;
+            const cliente = document.getElementById('cotCliente').value || 'Cliente';
+            const ruc = document.getElementById('cotRuc').value || '00000000000';
+            const direccion = document.getElementById('cotDireccion').value || 'Direccion no especificada';
+            const validez = document.getElementById('cotValidez').value || '15';
+            const moneda = document.getElementById('cotMoneda').value || 'PEN';
+            notify('Cotización preparada', 'Puedes revisar e imprimir el documento.');
+            increment();
+            closeWorkspace();
+        }
+
+        function loadProforma(parent) {
+            parent.innerHTML = `
+                <h3>Generador de Proforma</h3>
+                <p class="text-muted mb-20">Crea proformas detalladas para tus clientes</p>
+                <div class="form-group">
+                    <label class="form-label">Razon Social</label>
+                    <input type="text" id="proRazon" placeholder="Ej: Empresa XYZ S.A.C.">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">RUC</label>
+                    <input type="text" id="proRuc" placeholder="Ej: 20600000001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Direccion</label>
+                    <input type="text" id="proDireccion" placeholder="Ej: Av. Ejemplo 123">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Valido hasta (dias)</label>
+                    <input type="number" id="proValidez" value="30" min="1">
+                </div>
+                <div class="mt-20">
+                    <button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button>
+                    <button onclick="generateProforma()" class="btn btn-primary">Generar Proforma</button>
+                </div>
+            `;
+        }
+
+        function generateProforma() {
+            if(!canPerform()) return;
+            notify('Proforma generada', 'Tu proforma ha sido generada.');
+            increment();
+            closeWorkspace();
+        }
+        function loadOrdenServicio(parent) {
+            parent.innerHTML = `
+                <h3>Generador de Orden de Servicio</h3>
+                <p class="text-muted mb-20">Documenta servicios prestados de forma profesional</p>
+                <div class="form-group">
+                    <label class="form-label">Numero de Orden</label>
+                    <input type="text" id="ordNumero" placeholder="Ej: OS-2024-001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Cliente</label>
+                    <input type="text" id="ordCliente" placeholder="Ej: Empresa XYZ">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Fecha de Inicio</label>
+                    <input type="date" id="ordFechaInicio">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Fecha de Finalizacion</label>
+                    <input type="date" id="ordFechaFin">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Descripcion del Servicio</label>
+                    <textarea id="ordDescripcion" rows="3" placeholder="Describe el servicio..."></textarea>
+                </div>
+                <div class="mt-20">
+                    <button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button>
+                    <button onclick="generateOrdenServicio()" class="btn btn-primary">Generar Orden</button>
+                </div>
+            `;
+        }
+
+        function generateOrdenServicio() {
+            if(!canPerform()) return;
+            notify('Orden generada', 'Tu orden de servicio ha sido generada.');
+            increment();
+            closeWorkspace();
+        }
+
+        function loadBoletaVenta(parent) {
+            parent.innerHTML = `
+                <h3>Generador de Boleta de Venta</h3>
+                <p class="text-muted mb-20">Genera boletas de venta con formato profesional</p>
+                <div class="form-group">
+                    <label class="form-label">Serie y Numero</label>
+                    <input type="text" id="bolSerie" placeholder="Ej: B001-12345">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Fecha</label>
+                    <input type="date" id="bolFecha">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Cliente</label>
+                    <input type="text" id="bolCliente" placeholder="Ej: Juan Perez">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">RUC/DNI</label>
+                    <input type="text" id="bolRuc" placeholder="Ej: 12345678">
+                </div>
+                <div class="checkbox">
+                    <input type="checkbox" id="bolConIGV" checked>
+                    <label for="bolConIGV">Incluir IGV (18%)</label>
+                </div>
+                <div class="mt-20">
+                    <button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button>
+                    <button onclick="generateBoletaVenta()" class="btn btn-primary">Generar Boleta</button>
+                </div>
+            `;
+        }
+
+        function generateBoletaVenta() {
+            if(!canPerform()) return;
+            notify('Boleta generada', 'Tu boleta de venta ha sido generada.');
+            increment();
+            closeWorkspace();
+        }
+        function loadContratoServicio(parent) {
+            parent.innerHTML = `
+                <h3>Generador de Contrato de Servicio</h3>
+                <p class="text-muted mb-20">Crea contratos de servicio con clausulas profesionales</p>
+                <div class="form-group">
+                    <label class="form-label">Titulo del Contrato</label>
+                    <input type="text" id="conTitulo" placeholder="Ej: Contrato de Servicios Profesionales">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Cliente/Proveedor</label>
+                    <input type="text" id="conCliente" placeholder="Ej: Empresa XYZ S.A.C.">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">RUC</label>
+                    <input type="text" id="conRuc" placeholder="Ej: 20600000001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Duracion (meses)</label>
+                    <input type="number" id="conDuracion" value="12" min="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Monto</label>
+                    <input type="number" id="conMonto" placeholder="0.00" step="0.01">
+                </div>
+                <div class="checkbox">
+                    <input type="checkbox" id="conIncluyeIGV" checked>
+                    <label for="conIncluyeIGV">Incluye IGV</label>
+                </div>
+                <div class="mt-20">
+                    <button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button>
+                    <button onclick="generateContratoServicio()" class="btn btn-primary">Generar Contrato</button>
+                </div>
+            `;
+        }
+
+        function generateContratoServicio() {
+            if(!canPerform()) return;
+            notify('Contrato generado', 'Tu contrato de servicio ha sido generado.');
+            increment();
+            closeWorkspace();
+        }
+
+        function loadContratoCompraVenta(parent) {
+            parent.innerHTML = `
+                <h3>Generador de Contrato de Compra-Venta</h3>
+                <p class="text-muted mb-20">Documentos legales para transacciones comerciales</p>
+                <div class="form-group">
+                    <label class="form-label">Vendedor</label>
+                    <input type="text" id="cvVendedor" placeholder="Ej: Empresa Vendedora S.A.C.">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Comprador</label>
+                    <input type="text" id="cvComprador" placeholder="Ej: Empresa Compradora S.A.C.">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Objeto de la Venta</label>
+                    <textarea id="cvObjeto" rows="3" placeholder="Describe el producto o servicio..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Monto Total</label>
+                    <input type="number" id="cvMonto" placeholder="0.00" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Forma de Pago</label>
+                    <select id="cvPago"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option><option value="credito">Credito</option></select>
+                </div>
+                <div class="mt-20">
+                    <button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button>
+                    <button onclick="generateContratoCompraVenta()" class="btn btn-primary">Generar Contrato</button>
+                </div>
+            `;
+        }
+
+        function generateContratoCompraVenta() {
+            if(!canPerform()) return;
+            notify('Contrato generado', 'Tu contrato de compra-venta ha sido generado.');
+            increment();
+            closeWorkspace();
+        }
+        function loadGuiaRemision(parent) {
+            parent.innerHTML = `
+                <h3>Generador de Guia de Remision</h3>
+                <p class="text-muted mb-20">Documentos para transporte de mercancias</p>
+                <div class="form-group">
+                    <label class="form-label">Numero de Guia</label>
+                    <input type="text" id="guiNumero" placeholder="Ej: GR-2024-001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Transportista</label>
+                    <input type="text" id="guiTransportista" placeholder="Ej: Transportes ABC S.A.C.">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Conductor</label>
+                    <input type="text" id="guiConductor" placeholder="Ej: Juan Perez Gomez">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Vehiculo (Placa)</label>
+                    <input type="text" id="guiVehiculo" placeholder="Ej: ABC-123">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Punto de Partida</label>
+                    <input type="text" id="guiOrigen" placeholder="Ej: Av. Industrial 123">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Punto de Llegada</label>
+                    <input type="text" id="guiDestino" placeholder="Ej: Calle Comercial 456">
+                </div>
+                <div class="mt-20">
+                    <button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button>
+                    <button onclick="generateGuiaRemision()" class="btn btn-primary">Generar Guia</button>
+                </div>
+            `;
+        }
+
+        function generateGuiaRemision() {
+            if(!canPerform()) return;
+            notify('Guia generada', 'Tu guia de remision ha sido generada.');
+            increment();
+            closeWorkspace();
+        }
+
+        function loadActaEntrega(parent) {
+            parent.innerHTML = `
+                <h3>Generador de Acta de Entrega</h3>
+                <p class="text-muted mb-20">Documenta la entrega de productos o servicios</p>
+                <div class="form-group">
+                    <label class="form-label">Titulo</label>
+                    <input type="text" id="actaTitulo" placeholder="Ej: Acta de Entrega de Productos">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Entregado por</label>
+                    <input type="text" id="actaEntregado" placeholder="Ej: Empresa Proveedora">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Recibido por</label>
+                    <input type="text" id="actaRecibido" placeholder="Ej: Empresa Cliente">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Fecha de Entrega</label>
+                    <input type="date" id="actaFecha">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Descripcion</label>
+                    <textarea id="actaDescripcion" rows="3" placeholder="Describe lo entregado..."></textarea>
+                </div>
+                <div class="checkbox">
+                    <input type="checkbox" id="actaConforme" checked>
+                    <label for="actaConforme">Conforme con lo recibido</label>
+                </div>
+                <div class="mt-20">
+                    <button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button>
+                    <button onclick="generateActaEntrega()" class="btn btn-primary">Generar Acta</button>
+                </div>
+            `;
+        }
+
+        function generateActaEntrega() {
+            if(!canPerform()) return;
+            notify('Acta generada', 'Tu acta de entrega ha sido generada.');
+            increment();
+            closeWorkspace();
+        }
+        function generatePrintableDocument(title) {
+            if(!canPerform()) return;
+            const form = document.getElementById('workspaceBody');
+            const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            const rows = [...form.querySelectorAll('.form-group')].flatMap(group => {
+                const label = group.querySelector('.form-label, label')?.textContent.trim() || 'Dato';
+                return [...group.querySelectorAll('input:not([type=file]), textarea, select')].map((field, index) => {
+                    const value = field.type === 'checkbox' ? (field.checked ? 'Sí' : 'No') : field.tagName === 'SELECT' ? field.selectedOptions[0]?.textContent || '' : field.value.trim();
+                    return value ? `<tr><th>${escape(index ? label + ' ' + (index + 1) : label)}</th><td>${escape(value).replace(/\n/g, '<br>')}</td></tr>` : '';
+                }).filter(Boolean);
+            });
+            if(!rows.length) { notify('Completa el documento', 'Ingresa al menos un dato antes de generar.'); return; }
+            const win = window.open('', '_blank');
+            if(!win) { notify('Permite ventanas emergentes', 'Habilita las ventanas emergentes para imprimir o guardar el documento como PDF.'); return; }
+            win.document.write(`<!doctype html><html lang="es"><meta charset="utf-8"><title>${escape(title)}</title><style>body{font:15px Arial;max-width:850px;margin:40px auto;color:#172033;line-height:1.55}header{border-bottom:2px solid #0e7490;margin-bottom:24px}h1{color:#0e7490}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #dbe2ea}th{width:30%;color:#34435a}.foot{margin-top:40px}button{padding:10px 18px}@media print{button{display:none}body{margin:15mm auto}}</style><header><h1>${escape(title)}</h1><p>Documento preparado con DOCUPRO · SBM TECH</p><p>Fecha: ${new Date().toLocaleDateString('es-PE')}</p></header><table>${rows.join('')}</table><p class="foot">Firma: ____________________________</p><button onclick="window.print()">Imprimir / Guardar como PDF</button></html>`);
+            win.document.close();
+            increment();
+            notify('Documento listo', 'Se abrió una versión imprimible; desde allí puedes guardarla como PDF.');
+        }
+        window.generateCotizacion = () => generatePrintableDocument('Cotización');
+        window.generateProforma = () => generatePrintableDocument('Proforma');
+        window.generateOrdenServicio = () => generatePrintableDocument('Orden de servicio');
+        window.generateBoletaVenta = () => generatePrintableDocument('Boleta de venta interna');
+        window.generateContratoServicio = () => generatePrintableDocument('Contrato básico de servicio');
+        window.generateContratoCompraVenta = () => generatePrintableDocument('Acuerdo básico de compra y venta');
+        window.generateGuiaRemision = () => generatePrintableDocument('Guía de remisión interna');
+        window.generateActaEntrega = () => generatePrintableDocument('Acta de entrega');
+        // Initialize
+        try {
+            checkReset();
+            updateStats();
+        } catch(error) {
+            console.error('Error al iniciar DOCUPRO:', error);
+            notify('Error', 'No se pudo iniciar DOCUPRO');
+        }
+
+        // Hide loading
+        document.getElementById('loading').classList.add('hidden');
+
+        console.log('%c DOCUPRO ', 'background:linear-gradient(45deg,#00E5FF,#00B8E6);color:#000;font-size:20px;font-weight:bold;padding:10px 20px;border-radius:5px;');
+        console.log('%c Generador Inteligente de Documentos Empresariales ', 'color:#00E5FF;font-size:12px;');
+    </script>
 </body>
 </html>

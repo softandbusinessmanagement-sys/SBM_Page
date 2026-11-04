@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALCULAPRO - Suite de Calculadoras Financieras</title>
+    <link rel="stylesheet" href="../../assets/css/tools.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00E5FF;--primary-dark: #00B8E6;--accent: #00FF88;
+            --accent-green: #4CAF50;--warning: #FF9800;--error: #F44336;
+            --bg-dark: #0a0a0f;--bg-darker: #050508;--bg-card: rgba(15, 15, 25, 0.95);
+            --text-primary: #ffffff;--text-secondary: #a0a0b0;
+            --border-color: rgba(0, 229, 255, 0.2);
+        }
+        .workspace-content {max-width: 900px;margin: 0 auto;padding: 30px;}
+        .workspace-header {padding: 20px 30px;background: linear-gradient(135deg, var(--bg-darker), var(--bg-card));border-bottom: 1px solid var(--border-color);display: flex;justify-content: space-between;align-items: center;}
+        .workspace-title {color: var(--primary);font-size: 1.4rem;margin: 0;}
+        .workspace-body {padding: 30px;max-height: 70vh;overflow-y: auto;}
+        .calc-form {display: grid;gap: 20px;margin-bottom: 30px;}
+        .form-group {display: flex;flex-direction: column;gap: 8px;}
+        .form-label {color: var(--text-secondary);font-size: 0.9rem;font-weight: 500;display: flex;align-items: center;gap: 8px;}
+        .form-input {background: var(--bg-darker);border: 1px solid var(--border-color);color: var(--text-primary);padding: 14px 16px;border-radius: 8px;font-size: 1rem;transition: all 0.3s ease;width: 100%;}
+        .form-input:focus {outline: none;border-color: var(--primary);box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);}
+        .result-card {background: var(--bg-darker);border: 1px solid var(--border-color);border-radius: 12px;padding: 25px;margin-top: 25px;animation: fadeIn 0.4s ease;}
+        @keyframes fadeIn {from {opacity: 0;transform: translateY(10px);} to {opacity: 1;transform: translateY(0);}}
+        .result-header {display: flex;justify-content: space-between;align-items: center;margin-bottom: 20px;padding-bottom: 15px;border-bottom: 1px solid var(--border-color);}
+        .result-title {color: var(--primary);font-size: 1.1rem;font-weight: 600;}
+        .result-actions {display: flex;gap: 10px;}
+        .btn-icon {background: rgba(0, 229, 255, 0.1);border: 1px solid var(--border-color);color: var(--primary);padding: 8px 12px;border-radius: 6px;cursor: pointer;transition: all 0.3s ease;font-size: 0.9rem;}
+        .btn-icon:hover {background: var(--primary);color: var(--bg-dark);}
+        .result-content {color: var(--text-primary);}
+        .result-item {display: flex;justify-content: space-between;padding: 12px 0;border-bottom: 1px solid rgba(255, 255, 255, 0.05);}
+        .result-item:last-child {border-bottom: none;}
+        .result-label {color: var(--text-secondary);font-size: 0.95rem;}
+        .result-value {color: var(--accent-green);font-weight: 600;font-family: 'Courier New', monospace;}
+        .result-total {background: rgba(0, 255, 136, 0.1);margin: 0 -25px -25px;padding: 20px 25px;border-radius: 0 0 12px 12px;}
+        .result-total .result-label {color: var(--text-primary);font-weight: 600;}
+        .result-total .result-value {font-size: 1.3rem;}
+        .calc-btn-container {display: flex;gap: 15px;margin-top: 10px;}
+        .btn-calculate {background: linear-gradient(135deg, var(--primary), var(--primary-dark));color: var(--bg-dark);border: none;padding: 14px 24px;border-radius: 8px;font-weight: 600;font-size: 1rem;cursor: pointer;transition: all 0.3s ease;flex: 1;}
+        .btn-calculate:hover {transform: translateY(-2px);box-shadow: 0 8px 25px rgba(0, 229, 255, 0.3);}
+        .auto-calc-indicator {display: inline-flex;align-items: center;gap: 6px;color: var(--accent-green);font-size: 0.8rem;margin-top: 5px;}
+        .amortization-table {width: 100%;border-collapse: collapse;margin-top: 20px;background: var(--bg-darker);border-radius: 8px;overflow: hidden;}
+        .amortization-table th,.amortization-table td {padding: 12px 15px;text-align: left;border-bottom: 1px solid var(--border-color);}
+        .amortization-table th {background: rgba(0, 229, 255, 0.1);color: var(--primary);font-weight: 600;}
+        .amortization-table tr:hover {background: rgba(255, 255, 255, 0.02);}
+        .workspace-body::-webkit-scrollbar {width: 8px;}
+        .workspace-body::-webkit-scrollbar-track {background: var(--bg-darker);}
+        .workspace-body::-webkit-scrollbar-thumb {background: var(--border-color);border-radius: 4px;}
+        .workspace-body::-webkit-scrollbar-thumb:hover {background: var(--primary);}
+        @media (min-width: 768px) {.calc-form {grid-template-columns: repeat(2, 1fr);}}
+        @media (min-width: 1024px) {.calc-form {grid-template-columns: repeat(3, 1fr);}}
+        .tooltip {position: relative;display: inline-block;}
+        .tooltip .tooltiptext {visibility: hidden;background-color: var(--bg-card);color: var(--text-primary);text-align: center;border-radius: 6px;padding: 8px 12px;position: absolute;z-index: 1;bottom: 125%;left: 50%;transform: translateX(-50%);opacity: 0;transition: opacity 0.3s;font-size: 0.85rem;white-space: nowrap;}
+        .tooltip:hover .tooltiptext {visibility: visible;opacity: 1;}
+    </style>
+</head>
+<body>
+<div id="loading" class="loading-screen"><div><div><i class="fas fa-calculator fa-2x"></i></div><div>CALCULAPRO</div><div>Inicializando...</div></div></div>
+<script>
+// Evita que un error de inicio deje la herramienta cubierta indefinidamente.
+(() => {
+ const hideLoader = () => document.getElementById('loading')?.classList.add('hidden');
+ window.addEventListener?.('error', hideLoader);
+ window.setTimeout(hideLoader, 7000);
+})();
+</script>
+<header class="header"><div class="container"><div class="header-content">
+<a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Volver a SBM TECH</span></a>
+<div class="header-brand"><div class="tool-logo"><i class="fas fa-calculator"></i><span class="tool-name">CALCULAPRO</span></div><p class="tool-tagline">Suite de Calculadoras Financieras</p></div>
+<div class="header-plans"><div class="user-plan"><i class="fas fa-user"></i><span class="plan-name" id="currentPlan">Gratis</span></div>
+<button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')"><i class="fas fa-crown"></i><span>Planes</span></button></div></div></div></header>
+<div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="calculapro-plans-title">
+<div class="modal-content plan-modal-content">
+<div class="modal-header"><h2 class="modal-title" id="calculapro-plans-title">Planes de CALCULAPRO</h2>
+<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+<div class="modal-body">
+<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
+<div class="plans-grid">
+<article class="plan-card-new plan-free">
+<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
+<p class="plan-subtitle-new">Para cálculos cotidianos de negocio y finanzas.</p><div class="plan-divider"></div>
+<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 10 cálculos al día</li><li><i class="fas fa-check" aria-hidden="true"></i> Calculadoras comerciales y financieras</li><li><i class="fas fa-check" aria-hidden="true"></i> Resultados inmediatos en el navegador</li><li><i class="fas fa-check" aria-hidden="true"></i> Uso local, sin crear una cuenta</li></ul>
+<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
+<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
+</article>
+<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">4.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">9.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">19.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+</div>
+<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Los resultados de detracciones y CTS son estimaciones. Confirma tasas y reglas aplicables antes de tomar decisiones.</span></div>
+</div></div></div>
+<main class="container">
+<section class="hero"><h1 class="hero-title">Resuelve cálculos cotidianos con <span class="accent">CALCULAPRO</span></h1>
+<p class="hero-desc">Calcula montos, cuotas y estimaciones comerciales en el navegador. Revisa los supuestos y confirma las tasas vigentes antes de tomar decisiones financieras o tributarias.</p>
+<div class="hero-stats"><div class="stat-item"><div class="stat-number">8</div><div class="stat-label">Calculadoras</div></div><div class="stat-item"><div class="stat-number">Local</div><div class="stat-label">Procesamiento</div></div><div class="stat-item"><div class="stat-number">Referencial</div><div class="stat-label">Resultados</div></div></div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-calculator"></i><span>Calculadoras Disponibles</span></h2><p class="section-desc">Selecciona la calculadora que necesitas</p></div>
+<div class="grid">
+<div class="tool-card card" onclick="openTool('calculadora-igv')"><div class="tool-icon"><i class="fas fa-percent"></i></div><h3>Calculadora de IGV</h3><p>Separa el neto y el IGV de un total que ya lo incluye</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-financiera')"><div class="tool-icon"><i class="fas fa-chart-line"></i></div><h3>Calculadora Financiera</h3><p>Estima el valor futuro con interés compuesto mensual</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-detraccion')"><div class="tool-icon"><i class="fas fa-file-invoice-dollar"></i></div><h3>Calculadora de Detracción</h3><p>Aplica la tasa que ingreses; confirma la tasa legal aplicable</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-rentabilidad')"><div class="tool-icon"><i class="fas fa-chart-bar"></i></div><h3>Calculadora de Rentabilidad</h3><p>Analiza la rentabilidad de tus inversiones y proyectos</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-amortizacion')"><div class="tool-icon"><i class="fas fa-table"></i></div><h3>Calculadora de Amortización</h3><p>Estima cuota fija, total pagado e intereses</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-comisiones')"><div class="tool-icon"><i class="fas fa-hand-holding-usd"></i></div><h3>Calculadora de Comisiones</h3><p>Calcula comisiones de ventas, servicios y afines</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-rh')"><div class="tool-icon"><i class="fas fa-users"></i></div><h3>Calculadora de RH</h3><p>Estimación simple de CTS</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('calculadora-estadistica')"><div class="tool-icon"><i class="fas fa-chart-pie"></i></div><h3>Calculadora Estadística</h3><p>Media, mediana, moda, desviación estándar y más</p><button class="btn btn-primary">Usar</button></div>
+</div></section>
+<section class="stats-section"><h2 class="section-title">Tu actividad en este dispositivo</h2>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calculator"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Cálculos hoy</div></div><div class="stat-limit" id="dailyLimit">/ 10 Gratis</div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><div class="stat-number" id="weeklyOps">0</div><div class="stat-label">Cálculos esta semana</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="stat-number" id="monthlyOps">0</div><div class="stat-label">Cálculos este mes</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Gratis</span></div><div class="stat-label">Plan actual</div></div></div>
+</div><button onclick="resetStats()" class="btn btn-ghost"><i class="fas fa-redo"></i> Reiniciar Contador</button></section>
+</main>
+<div id="workspace" class="workspace"><div class="workspace-content"><div class="workspace-header"><h2 class="workspace-title" id="workspaceTitle">Herramienta</h2><button onclick="closeWorkspace()"><i class="fas fa-times"></i></button></div><div class="workspace-body" id="workspaceBody"></div></div></div>
+<div class="notification-container" id="notifications"></div>
+<script>
+const S = { plan: 'free', daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
+const Plans = { free: { name: 'Gratis', daily: 10, weekly: 70, monthly: 300 }, basic: { name: 'Básico', daily: 100, weekly: 700, monthly: 3000 }, premium: { name: 'Premium', daily: Infinity, weekly: Infinity, monthly: Infinity }, pro: { name: 'Profesional', daily: Infinity, weekly: Infinity, monthly: Infinity } };
+try { Object.assign(S, JSON.parse(localStorage.getItem('calculapro_state') || '{}')); } catch(e) {}
+S.plan = 'free'; S.files = [];
+function saveState() { try { const { files, ...p } = S; localStorage.setItem('calculapro_state', JSON.stringify(p)); } catch(e) {} }
+function checkReset() {
+ const now = new Date(); const today = now.toDateString(); const monthKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+ const weekStart = new Date(now); weekStart.setHours(0,0,0,0); weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+ const weekKey = `${weekStart.getFullYear()}-${String(weekStart.getMonth()+1).padStart(2,'0')}-${String(weekStart.getDate()).padStart(2,'0')}`;
+ if(S.lastDate !== today) { S.daily = 0; S.lastDate = today; }
+ if(S.weekKey !== weekKey) { S.weekly = 0; S.weekKey = weekKey; }
+ if(S.monthKey !== monthKey) { S.monthly = 0; S.monthKey = monthKey; }
+ saveState();
+}
+function increment() { S.daily++; S.weekly++; S.monthly++; S.lastDate = new Date().toDateString(); saveState(); updateStats(); }
+function updateStats() {
+ document.getElementById('dailyOps').textContent = S.daily;
+ document.getElementById('weeklyOps').textContent = S.weekly;
+ document.getElementById('monthlyOps').textContent = S.monthly;
+ document.getElementById('currentPlan').textContent = Plans[S.plan].name;
+ document.getElementById('currentPlan2').textContent = Plans[S.plan].name;
+ document.getElementById('dailyLimit').textContent = Plans[S.plan].daily === Infinity ? '/ Ilimitado' : `/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
+}
+function resetStats() { if(!confirm('¿Reiniciar contadores?')) return; S.daily = 0; S.weekly = 0; S.monthly = 0; saveState(); updateStats(); notify('Reiniciado', 'Contadores puestos a cero'); }
+function selectPlan(p) { document.getElementById('planModal').classList.remove('active'); if(p !== 'free') { notify('Pagos no habilitados', 'Los planes pagados aún no están disponibles.'); return; } S.plan = 'free'; saveState(); updateStats(); notify('Plan', 'Plan gratis seleccionado.'); }
+function closeWorkspace() { document.getElementById('workspace').classList.remove('active'); document.body.style.overflow = 'auto'; S.files = []; }
+function notify(title, msg, duration = 5000) { const n = document.createElement('div'); n.className = 'notification'; n.innerHTML = `<div class="notification-title">${title}</div><div class="notification-message">${msg}</div>`; document.getElementById('notifications').appendChild(n); setTimeout(() => { n.remove(); }, duration); }
+function canPerform() { const p = Plans[S.plan]; if(S.daily >= p.daily) { notify('Límite', `Máximo: ${p.daily} cálculos/día`); return false; } if(S.weekly >= p.weekly) { notify('Límite', `Máximo: ${p.weekly} cálculos/semana`); return false; } if(S.monthly >= p.monthly) { notify('Límite', `Máximo: ${p.monthly} cálculos/mes`); return false; } return true; }
+function getName(id) { const names = {'calculadora-financiera':'Calculadora Financiera','calculadora-igv':'Calculadora de IGV','calculadora-detraccion':'Calculadora de Detracción','calculadora-rentabilidad':'Calculadora de Rentabilidad','calculadora-amortizacion':'Calculadora de Amortización','calculadora-comisiones':'Calculadora de Comisiones','calculadora-rh':'Calculadora de RH','calculadora-estadistica':'Calculadora Estadística'}; return names[id] || id; }
+function openTool(id) { document.getElementById('workspace').classList.add('active'); document.body.style.overflow = 'hidden'; document.getElementById('workspaceTitle').textContent = getName(id); loadTool(id); }
+function loadTool(id) {
+ const fields = {
+ 'calculadora-financiera': [['amount','Capital inicial (S/)','number','fas fa-money-bill-wave'],['rate','Tasa anual (%)','number','fas fa-percentage'],['months','Plazo (meses)','number','fas fa-calendar-alt']],
+ 'calculadora-igv': [['amount','Monto total con IGV (S/)','number','fas fa-money-bill-wave']],
+ 'calculadora-detraccion': [['amount','Monto de operación (S/)','number','fas fa-money-bill-wave'],['rate','Tasa de detracción (%)','number','fas fa-percentage']],
+ 'calculadora-rentabilidad': [['investment','Inversión inicial (S/)','number','fas fa-seedling'],['final','Valor final (S/)','number','fas fa-chart-line']],
+ 'calculadora-amortizacion': [['amount','Préstamo (S/)','number','fas fa-money-bill-wave'],['rate','Tasa anual (%)','number','fas fa-percentage'],['months','Plazo (meses)','number','fas fa-calendar-alt']],
+ 'calculadora-comisiones': [['amount','Ventas (S/)','number','fas fa-shopping-cart'],['rate','Comisión (%)','number','fas fa-percentage']],
+ 'calculadora-rh': [['amount','Sueldo mensual (S/)','number','fas fa-money-bill-wave'],['months','Meses computables','number','fas fa-calendar-alt']],
+ 'calculadora-estadistica': [['values','Valores (separados por coma)','text','fas fa-list']]
+ }[id];
+ const descs = {'calculadora-financiera':'Calcula el valor futuro de tu inversión con interés compuesto mensual.','calculadora-igv':'Separa automáticamente el neto y el IGV (18%) de un monto total.','calculadora-detraccion':'Calcula el monto de detracción según la tasa aplicable.','calculadora-rentabilidad':'Analiza el rendimiento de tu inversión.','calculadora-amortizacion':'Genera la tabla de amortización con cuota fija.','calculadora-comisiones':'Calcula el monto de comisión sobre ventas.','calculadora-rh':'Estima el monto de CTS (Compensación por Tiempo de Servicios).','calculadora-estadistica':'Calcula medidas estadísticas básicas de un conjunto de datos.'};
+ const body = document.getElementById('workspaceBody');
+ let html = `<p class="text-muted mb-20">${descs[id] || ''}</p>`;
+ if(id === 'calculadora-igv') {
+ html += `<div class="calc-form">${fields.map(([k,l,t,i])=>`<div class="form-group"><label class="form-label" for="calc_${k}"><i class="fas ${i}"></i>${l}</label><input id="calc_${k}" type="${t}" ${t==='number'?'min="0" step="any"':''} oninput="autoCalc('${id}')" placeholder="Ingresa el monto"></div>`).join('')}</div><div class="auto-calc-indicator"><i class="fas fa-sync-alt fa-spin"></i><span>Cálculo automático</span></div><div id="calcResult" class="result-card"></div>`;
+ } else if(id === 'calculadora-amortizacion') {
+ html += `<div class="calc-form">${fields.map(([k,l,t,i])=>`<div class="form-group"><label class="form-label" for="calc_${k}"><i class="fas ${i}"></i>${l}</label><input id="calc_${k}" type="${t}" ${t==='number'?'min="0" step="any"':''} oninput="autoCalc('${id}')" placeholder="Ingresa el valor"></div>`).join('')}</div><div class="calc-btn-container"><button onclick="generateAmortTable('${id}')" class="btn btn-primary"><i class="fas fa-table"></i> Generar Tabla</button></div><div id="calcResult" class="result-card"></div>`;
+ } else if(id === 'calculadora-estadistica') {
+ html += `<div class="calc-form">${fields.map(([k,l,t,i])=>`<div class="form-group"><label class="form-label" for="calc_${k}"><i class="fas ${i}"></i>${l}</label><textarea id="calc_${k}" oninput="autoCalc('${id}')" placeholder="Ejemplo: 10, 20, 30, 40, 50" rows="3"></textarea></div>`).join('')}</div><div class="auto-calc-indicator"><i class="fas fa-sync-alt fa-spin"></i><span>Cálculo automático</span></div><div id="calcResult" class="result-card"></div>`;
+ } else {
+ html += `<div class="calc-form">${fields.map(([k,l,t,i])=>`<div class="form-group"><label class="form-label" for="calc_${k}"><i class="fas ${i}"></i>${l}</label><input id="calc_${k}" type="${t}" ${t==='number'?'min="0" step="any"':''} oninput="autoCalc('${id}')" placeholder="Ingresa el valor"></div>`).join('')}</div><div class="calc-btn-container"><button onclick="doCalc('${id}')" class="btn btn-primary"><i class="fas fa-calculator"></i> Calcular</button></div><div id="calcResult" class="result-card"></div>`;
+ }
+ body.innerHTML = html;
+}
+function autoCalc(toolId) {
+ const n = k => Number(document.getElementById('calc_'+k)?.value);
+ const a = n('amount'), r = n('rate'), m = n('months'), inv = n('investment'), fin = n('final');
+ let result = '';
+ if(toolId === 'calculadora-igv' && Number.isFinite(a) && a >= 0) {
+ const net = a/1.18; const igv = a-net;
+ result = `<div class="result-header"><div class="result-title">Resultado del Cálculo de IGV</div><div class="result-actions"><button class="btn-icon tooltip" onclick="copyRes()"><i class="fas fa-copy"></i><span class="tooltiptext">Copiar</span></button></div></div><div class="result-content">
+<div class="result-item"><div class="result-label">Monto Total:</div><div class="result-value">S/ ${a.toFixed(2)}</div></div>
+<div class="result-item"><div class="result-label">Subtotal (Neto):</div><div class="result-value">S/ ${net.toFixed(2)}</div></div>
+<div class="result-item"><div class="result-label">IGV (18%):</div><div class="result-value">S/ ${igv.toFixed(2)}</div></div>
+<div class="result-item result-total"><div class="result-label">Verificación:</div><div class="result-value">Neto + IGV = S/ ${(net+igv).toFixed(2)}</div></div>
+</div><p style="margin-top:15px;color:var(--text-secondary);font-size:0.85rem;"><i class="fas fa-info-circle"></i> IGV Perú: 18% aplicado al neto</p>`;
+ document.getElementById('calcResult').innerHTML = result;
+ } else if(toolId === 'calculadora-estadistica') {
+ const valsInput = document.getElementById('calc_values');
+ if(valsInput) {
+ const a = valsInput.value.split(/[;,\s]+/).filter(Boolean).map(Number);
+ if(a.length > 0 && !a.some(x => !Number.isFinite(x))) {
+ const sorted = [...a].sort((x,y)=>x-y);
+ const mean = a.reduce((s,x)=>s+x,0)/a.length;
+ const median = sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
+ const freq = {}; a.forEach(x=>freq[x]=(freq[x]||0)+1);
+ const maxFreq = Math.max(...Object.values(freq));
+ const mode = Object.keys(freq).filter(k=>freq[k]===maxFreq).map(Number);
+ const variance = a.reduce((s,x)=>s+Math.pow(x-mean,2),0)/a.length;
+ const stdDev = Math.sqrt(variance);
+ const range = sorted.at(-1)-sorted[0];
+ result = `<div class="result-header"><div class="result-title">Estadísticas Descriptivas</div><div class="result-actions"><button class="btn-icon tooltip" onclick="copyRes()"><i class="fas fa-copy"></i><span class="tooltiptext">Copiar</span></button></div></div><div class="result-content">
+<div class="result-item"><div class="result-label">Cantidad:</div><div class="result-value">${a.length}</div></div>
+<div class="result-item"><div class="result-label">Media:</div><div class="result-value">${mean.toFixed(4)}</div></div>
+<div class="result-item"><div class="result-label">Mediana:</div><div class="result-value">${median.toFixed(4)}</div></div>
+<div class="result-item"><div class="result-label">Moda:</div><div class="result-value">${mode.length===1?mode[0].toFixed(4):mode.map(m=>m.toFixed(4)).join(', ')}</div></div>
+<div class="result-item"><div class="result-label">Mínimo:</div><div class="result-value">${sorted[0].toFixed(4)}</div></div>
+<div class="result-item"><div class="result-label">Máximo:</div><div class="result-value">${sorted.at(-1).toFixed(4)}</div></div>
+<div class="result-item"><div class="result-label">Rango:</div><div class="result-value">${range.toFixed(4)}</div></div>
+<div class="result-item"><div class="result-label">Varianza:</div><div class="result-value">${variance.toFixed(4)}</div></div>
+<div class="result-item result-total"><div class="result-label">Desv. Estándar:</div><div class="result-value">${stdDev.toFixed(4)}</div></div>
+</div><p style="margin-top:15px;color:var(--text-secondary);font-size:0.85rem;"><i class="fas fa-info-circle"></i> Datos: ${a.length} valores</p>`;
+ document.getElementById('calcResult').innerHTML = result;
+ } else document.getElementById('calcResult').innerHTML = '';
+ }
+ }
+}
+function doCalc() {
+ if(!canPerform()) return;
+ const toolId = getCurrentToolId();
+ const n = k => Number(document.getElementById('calc_'+k)?.value);
+ const a = n('amount'), r = n('rate'), m = n('months'), inv = n('investment'), fin = n('final');
+ let result = '';
+ if(toolId === 'calculadora-detraccion' && Number.isFinite(a) && a >= 0 && Number.isFinite(r) && r >= 0) {
+ const det = a*r/100; const saldo = a-det;
+ result = `<div class="result-header"><div class="result-title">Resultado de Detracción</div><div class="result-actions"><button class="btn-icon tooltip" onclick="copyRes()"><i class="fas fa-copy"></i><span class="tooltiptext">Copiar</span></button></div></div><div class="result-content">
+<div class="result-item"><div class="result-label">Monto de operación:</div><div class="result-value">S/ ${a.toFixed(2)}</div></div>
+<div class="result-item"><div class="result-label">Tasa de detracción:</div><div class="result-value">${r.toFixed(2)}%</div></div>
+<div class="result-item"><div class="result-label">Detracción:</div><div class="result-value">S/ ${det.toFixed(2)}</div></div>
+<div class="result-item result-total"><div class="result-label">Saldo:</div><div class="result-value">S/ ${saldo.toFixed(2)}</div></div>
+</div><p style="margin-top:15px;color:var(--warning);font-size:0.85rem;"><i class="fas fa-exclamation-triangle"></i> Confirma la tasa legal aplicable</p>`;
+ } else if(toolId === 'calculadora-rentabilidad' && inv > 0 && Number.isFinite(fin)) {
+ const ganancia = fin-inv; const rent = ((fin-inv)/inv)*100;
+ result = `<div class="result-header"><div class="result-title">Resultado de Rentabilidad</div><div class="result-actions"><button class="btn-icon tooltip" onclick="copyRes()"><i class="fas fa-copy"></i><span class="tooltiptext">Copiar</span></button></div></div><div class="result-content">
+<div class="result-item"><div class="result-label">Inversión inicial:</div><div class="result-value">S/ ${inv.toFixed(2)}</div></div>
+<div class="result-item"><div class="result-label">Valor final:</div><div class="result-value">S/ ${fin.toFixed(2)}</div></div>
+<div class="result-item"><div class="result-label">Ganancia:</div><div class="result-value">S/ ${ganancia.toFixed(2)}</div></div>
+<div class="result-item result-total"><div class="result-label">Rentabilidad:</div><div class="result-value">${rent.toFixed(2)}%</div></div>
+</div><p style="margin-top:15px;color:var(--text-secondary);font-size:0.85rem;"><i class="fas fa-info-circle"></i> Cálculo de rentabilidad simple</p>`;
+ } else if(toolId === 'calculadora-comisiones' && Number.isFinite(a) && Number.isFinite(r) && a >= 0 && r >= 0) {
+ const com = a*r/100;
+ result = `<div class="result-header"><div class="result-title">Resultado de Comisión</div><div class="result-actions"><button class="btn-icon tooltip" onclick="copyRes()"><i class="fas fa-copy"></i><span class="tooltiptext">Copiar</span></button></div></div><div class="result-content">
+<div class="result-item"><div class="result-label">Ventas:</div><div class="result-value">S/ ${a.toFixed(2)}</div></div>
+<div class="result-item"><div class="result-label">Porcentaje:</div><div class="result-value">${r.toFixed(2)}%</div></div>
+<div class="result-item result-total"><div class="result-label">Comisión:</div><div class="result-value">S/ ${com.toFixed(2)}</div></div>
+</div>`;
+ } else if(toolId === 'calculadora-rh' && Number.isFinite(a) && Number.isFinite(m) && a >= 0 && m >= 0) {
+ const cts = a*Math.min(m,12)/12;
+ result = `<div class="result-header"><div class="result-title">Resultado de CTS</div><div class="result-actions"><button class="btn-icon tooltip" onclick="copyRes()"><i class="fas fa-copy"></i><span class="tooltiptext">Copiar</span></button></div></div><div class="result-content">
+<div class="result-item"><div class="result-label">Sueldo mensual:</div><div class="result-value">S/ ${a.toFixed(2)}</div></div>
+<div class="result-item"><div class="result-label">Meses computables:</div><div class="result-value">${Math.min(m,12)} meses</div></div>
+<div class="result-item result-total"><div class="result-label">CTS estimada:</div><div class="result-value">S/ ${cts.toFixed(2)}</div></div>
+</div><p style="margin-top:15px;color:var(--warning);font-size:0.85rem;"><i class="fas fa-exclamation-triangle"></i> Estimación simple; no sustituye una liquidación laboral</p>`;
+ } else if(toolId === 'calculadora-financiera' && a >= 0 && r >= 0 && m >= 0 && Number.isFinite(a+r+m)) {
+ const vf = a*Math.pow(1+r/1200,m); const inter = a*(Math.pow(1+r/1200,m)-1);
+ result = `<div class="result-header"><div class="result-title">Resultado de Inversión</div><div class="result-actions"><button class="btn-icon tooltip" onclick="copyRes()"><i class="fas fa-copy"></i><span class="tooltiptext">Copiar</span></button></div></div><div class="result-content">
+<div class="result-item"><div class="result-label">Capital inicial:</div><div class="result-value">S/ ${a.toFixed(2)}</div></div>
+<div class="result-item"><div class="result-label">Tasa anual:</div><div class="result-value">${r.toFixed(2)}%</div></div>
+<div class="result-item"><div class="result-label">Plazo:</div><div class="result-value">${m} meses</div></div>
+<div class="result-item"><div class="result-label">Interés generado:</div><div class="result-value">S/ ${inter.toFixed(2)}</div></div>
+<div class="result-item result-total"><div class="result-label">Valor futuro:</div><div class="result-value">S/ ${vf.toFixed(2)}</div></div>
+</div><p style="margin-top:15px;color:var(--text-secondary);font-size:0.85rem;"><i class="fas fa-info-circle"></i> Interés compuesto mensual (estimación)</p>`;
+ }
+ if(result) { document.getElementById('calcResult').innerHTML = result; increment(); }
+}
+function generateAmortTable(toolId) {
+ if(!canPerform()) return;
+ const n = k => Number(document.getElementById('calc_'+k)?.value);
+ const a = n('amount'), r = n('rate'), m = n('months');
+ if(!(a>0) || !(m>0) || r<0 || !Number.isFinite(a+r+m)) { notify('Datos inválidos', 'Ingresa monto, tasa y plazo válidos.'); return; }
+ const rateM = r/1200; const cuota = rateM ? a*rateM/(1-Math.pow(1+rateM,-m)) : a/m;
+ const total = cuota*m; const interesT = total-a;
+ let tableHtml = `<div class="result-header"><div class="result-title">Tabla de Amortización</div><div class="result-actions"><button class="btn-icon tooltip" onclick="copyRes()"><i class="fas fa-copy"></i><span class="tooltiptext">Copiar</span></button></div></div><div class="result-content">
+<div class="result-item"><div class="result-label">Préstamo:</div><div class="result-value">S/ ${a.toFixed(2)}</div></div>
+<div class="result-item"><div class="result-label">Tasa anual:</div><div class="result-value">${r.toFixed(2)}%</div></div>
+<div class="result-item"><div class="result-label">Plazo:</div><div class="result-value">${m} meses</div></div>
+<div class="result-item"><div class="result-label">Cuota mensual:</div><div class="result-value">S/ ${cuota.toFixed(2)}</div></div>
+<div class="result-item"><div class="result-label">Total intereses:</div><div class="result-value">S/ ${interesT.toFixed(2)}</div></div>
+<div class="result-item result-total"><div class="result-label">Total pagado:</div><div class="result-value">S/ ${total.toFixed(2)}</div></div>
+</div><div style="margin-top:25px;"><table class="amortization-table"><thead><tr><th>N°</th><th>Cuota</th><th>Interés</th><th>Capital</th><th>Saldo</th></tr></thead><tbody>`;
+ let saldo = a; const rows = Math.min(m, 12);
+ for(let i=1;i<=rows;i++) {
+ const intM = saldo*rateM; const capM = cuota-intM; saldo -= capM;
+ tableHtml += `<tr ${i%2===0?'style="background:rgba(255,255,255,0.02)"':''}><td>${i}</td><td>S/ ${cuota.toFixed(2)}</td><td>S/ ${intM.toFixed(2)}</td><td>S/ ${capM.toFixed(2)}</td><td>S/ ${(saldo<0?0:saldo).toFixed(2)}</td></tr>`;
+ }
+ if(m>12) tableHtml += `<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">... (mostrando primeras 12 cuotas)</td></tr>`;
+ tableHtml += `</tbody></table></div><p style="margin-top:15px;color:var(--text-secondary);font-size:0.85rem;"><i class="fas fa-info-circle"></i> Cuota fija con tasa mensual equivalente</p>`;
+ document.getElementById('calcResult').innerHTML = tableHtml; increment();
+}
+function getCurrentToolId() {
+ const title = document.getElementById('workspaceTitle').textContent;
+ const reverseNames = {'Calculadora Financiera':'calculadora-financiera','Calculadora de IGV':'calculadora-igv','Calculadora de Detracción':'calculadora-detraccion','Calculadora de Rentabilidad':'calculadora-rentabilidad','Calculadora de Amortización':'calculadora-amortizacion','Calculadora de Comisiones':'calculadora-comisiones','Calculadora de RH':'calculadora-rh','Calculadora Estadística':'calculadora-estadistica'};
+ return reverseNames[title] || '';
+}
+function copyRes() {
+ const resultDiv = document.getElementById('calcResult');
+ if(!resultDiv || !resultDiv.textContent.trim()) { notify('Error', 'No hay resultado para copiar'); return; }
+ const resultItems = resultDiv.querySelectorAll('.result-item');
+ let textToCopy = '';
+ resultItems.forEach(item => {
+ const label = item.querySelector('.result-label')?.textContent || '';
+ const value = item.querySelector('.result-value')?.textContent || '';
+ if(label && value) textToCopy += `${label}: ${value}\n`;
+ });
+ if(!textToCopy.trim()) textToCopy = resultDiv.textContent.replace(/\s+/g, ' ').trim();
+ navigator.clipboard.writeText(textToCopy).then(() => notify('Copiado', 'Resultado copiado al portapapeles')).catch(() => {
+ const textarea = document.createElement('textarea'); textarea.value = textToCopy; document.body.appendChild(textarea); textarea.select(); document.execCommand('copy'); document.body.removeChild(textarea); notify('Copiado', 'Resultado copiado al portapapeles'); });
+}
+try { checkReset(); updateStats(); } catch(error) { console.error('Error al iniciar CALCULAPRO:', error); notify('Error', 'No se pudo iniciar CALCULAPRO'); }
+document.getElementById('loading').classList.add('hidden');
+console.log('%c CALCULAPRO ', 'background:linear-gradient(45deg,#00E5FF,#00B8E6);color:#000;font-size:20px;font-weight:bold;padding:10px 20px;border-radius:5px;');
+</script>

@@ -1,353 +1,56 @@
-# SBM Tools
+# Herramientas de SBM TECH
 
-> **Suite de Herramientas Digitales para Emprendedores**
-> Transformamos el trabajo pesado en productividad inteligente
+Las veinte herramientas del catálogo tienen un flujo de navegador local. No requieren cuenta y no sincronizan datos con un servidor. Las funciones que necesitan IA remota, alojamiento público, firma digital certificada, pagos o una base de datos multiempresa no se presentan como disponibles.
 
-## 🎯 Sobre SBM Tools
+| Herramienta | Ruta | Flujo principal |
+|---|---|---|
+| EXCELPRO | `excelpro/index.html` | Importa, limpia, compara y transforma archivos Excel/CSV. |
+| DOCUPRO | `docupro/index.html` | Genera documentos PDF empresariales desde formularios. |
+| PDFMASTER | `pdfmaster/index.html` | Une, extrae y reordena páginas; vuelve a guardar PDF sin garantizar menor tamaño, extrae texto o exporta una página a PNG; agrega una firma visible. |
+| COTIZAPRO | `cotizapro/index.html` | Calcula subtotales e IGV y prepara cotizaciones imprimibles. |
+| CALCULAPRO | `calculapro/index.html` | Calcula IGV, detracciones estimadas, cuotas, rentabilidad, comisiones y estadísticas. |
+| CONSTRUCALC | `construcalc/index.html` | Estima materiales, cobertura y presupuesto con supuestos visibles. |
+| PROMPTIA | `promptia/index.html` | Construye y copia prompts; no ejecuta modelos de IA. |
+| MARKETINGAI | `marketingai/index.html` | Genera borradores de publicaciones mediante plantillas; no publica ni llama a un modelo de IA. |
+| QRBUSINESS | `qrbusiness/index.html` | Genera y descarga códigos QR y hojas de hasta 20 códigos. |
+| CVPRO | `cvpro/index.html` | Organiza y prepara un CV imprimible o guardable como PDF desde el navegador. |
+| CODERAI | `coderai/index.html` | Formatea JSON, codifica URL/Base64, prueba regex y construye consultas SQL. No ejecuta código ni consulta IA. |
+| ESTUDIAI | `estudiai/index.html` | Convierte pares de preguntas y respuestas en tarjetas de estudio y práctica. |
+| NEGOCIAI | `negociai/index.html` | Estructura una idea, genera pasos de validación y estima punto de equilibrio. No utiliza un modelo de IA. |
+| STOCKCALC | `stockcalc/index.html` | Calcula reposición, cobertura, rotación estimada y valor de existencias. |
+| PRECIOPRO | `preciopro/index.html` | Desglosa costos, precio sugerido, margen e IGV ingresado. |
+| LEGALDOC | `legaldoc/index.html` | Genera borradores imprimibles de comunicaciones y documentos internos. |
+| LINKPRO | `linkpro/index.html` | Prepara enlaces de contacto y un QR estático de WhatsApp. |
+| MENUPRO | `menupro/index.html` | Guarda un borrador local y descarga una carta digital HTML. No publica una URL. |
+| BIOPRO | `biopro/index.html` | Crea una tarjeta profesional descargable como HTML local. No la aloja en internet. |
+| WEBTOOLS PRO | `webtools/index.html` | Valida JSON, transforma URL/Base64, cuenta palabras, crea contraseñas y convierte colores. |
 
-SBM Tools es una colección de **20 herramientas SaaS** diseñadas específicamente para emprendedores, pequeñas empresas y profesionales que buscan optimizar sus procesos de negocio sin invertir en costosos software o contratar personal adicional.
+## Diseño y organización
 
-## 🏆 Nuestra Misión
+Las páginas comparten un sistema visual azul noche, azul profundo, blanco cálido y oro como acento. Los estilos comunes están en `../assets/css/tools.css`; las once herramientas de formularios reutilizan `shared/tool-suite.css` y `shared/tool-suite.js`. Las otras nueve conservan sus flujos propios, pero usan la misma base visual.
 
-Proporcionar herramientas **accesibles, poderosas y fáciles de usar** que permitan a los emprendedores peruanos (y del mundo) digitalizar sus operaciones, ahorrar tiempo y recursos, y escalar sus negocios de manera inteligente.
+El lenguaje de cada pantalla describe el alcance real: las herramientas de IA basadas en plantillas no se presentan como modelos de IA, los documentos se identifican como borradores cuando corresponde y las estimaciones no se anuncian como resultados exactos. Los formularios compartidos incluyen validación nativa para los campos esenciales y límites no negativos en entradas numéricas.
 
-## 📊 Catálogo de Herramientas
+## Alcance y dependencias
 
-### 🟢 Disponibles (5/20)
+- Las operaciones y contadores son locales al navegador. No hay cuentas, sincronización, backend ni recuperación de datos entre dispositivos.
+- Los planes de pago son referenciales y no se pueden activar. Ninguna selección local otorga funciones Premium; no hay pasarela de pago conectada.
+- PDFMASTER usa PDF-Lib y PDF.js desde CDN. La protección con contraseña no está habilitada; su firma es una marca visible y no una firma digital certificada. La exportación a Word extrae texto, no reconstruye el diseño del PDF.
+- QRBUSINESS y LINKPRO usan una copia local de QRCode.js; generan QR estáticos. Los QR dinámicos requieren un backend de redirección.
+- CVPRO y LEGALDOC preparan documentos para imprimir o guardar como PDF desde el navegador.
+- MENUPRO y BIOPRO descargan sitios HTML estáticos. Para que otros los visiten hace falta alojar esos archivos y compartir una URL.
+- PROMPTIA y MARKETINGAI son generadores de plantillas, no servicios de IA.
+- Las calculadoras de construcción, detracción y beneficios laborales muestran aproximaciones. Confirma normas, tasas, medidas y especificaciones aplicables antes de tomar decisiones.
+- DOCUPRO usa jsPDF desde CDN. Sin conexión, las exportaciones que dependen de esa biblioteca no se pueden generar.
 
-| # | Herramienta | Tipo | Descripción | Estado | Precio |
-|---|-------------|------|-------------|--------|--------|
-| **1** | [EXCELPRO](excelpro) | Excel/CSV | Suite de 12 herramientas para hojas de cálculo | ✅ **100% Completo** | S/ 0-19.90 |
-| **2** | [DOCUPRO](docupro) | Documentos | Generador de documentos empresariales | ✅ **100% Completo** | S/ 0-24.90 |
-| **3** | PDFMASTER | PDF | Fusionar, dividir, comprimir y convertir PDFs | 🟡 En Desarrollo | S/ 0-17.90 |
-| **4** | COTIZAPRO | Cotizaciones | Generador de cotizaciones profesionales | ⏳ Pendiente | S/ 0-24.90 |
-| **5** | CALCULAPRO | Calculadoras | Centro de calculadoras profesionales | ⏳ Pendiente | S/ 0-14.90 |
+Los archivos de `shared/auth`, `shared/subscriptions` y `shared/config` son una base de integración Firebase que no está conectada. Para añadir cuentas reales, sincronización, pagos o prestaciones con IA hace falta configurar y desplegar servicios backend y sus credenciales.
 
-### 🟡 Próximas Herramientas (15 restantes)
+## Abrir localmente
 
-| # | Herramienta | Tipo | Descripción | Prioridad |
-|---|-------------|------|-------------|-----------|
-| **6** | INVOICEPRO | Facturación | Generador de facturas electrónicas | Alta |
-| **7** | BOLETAZOR | Comprobantes | Creación de boletas y facturas | Alta |
-| **8** | STOCKPRO | Inventario | Gestión de inventario y stock | Alta |
-| **9** | CLIENTPRO | CRM | Gestión de clientes y contactos | Media |
-| **10** | SENDERPRO | Email | Envío masivo de emails | Media |
-| **11** | SIGNPRO | Firmas | Firma digital de documentos | Media |
-| **12** | FLOWPRO | Workflows | Automatización de procesos | Media |
-| **13** | CHATPRO | Chat | Chat en vivo para sitios web | Media |
-| **14** | SCHEDULEPRO | Agenda | Gestión de citas y agenda | Media |
-| **15** | TASKPRO | Tareas | Gestor de tareas y proyectos | Media |
-| **16** | NOTEPRO | Notas | Notas y documentación colaborativa | Baja |
-| **17** | LEGALPRO | Legal | Asesoría legal básica | Baja |
-| **18** | MARKETPRO | Marketing | Herramientas de marketing digital | Baja |
-| **19** | ANALYTICSPRO | Analytics | Análisis de datos empresariales | Baja |
-| **20** | PAYPRO | Pagos | Procesamiento de pagos online | Baja |
-
-## 🌟 Características Comunes
-
-### ✅ Todo Incluido
-- **Sin servidor requerido**: Las herramientas funcionan 100% en el navegador (client-side)
-- **Sin registro obligatorio**: Prueba gratis sin crear cuenta
-- **Sin instalación**: Accede desde cualquier navegador
-- **Sin límites en el plan gratuito**: Funcionalidad completa con algunas restricciones
-
-### 🔐 Seguridad y Privacidad
-- **Datos locales**: Tus archivos y datos nunca salen de tu computadora
-- **Sin seguimiento**: No recolectamos información personal
-- **Cifrado**: Comunicaciones seguras cuando es necesario
-- **Cumplimiento**: 100% compatible con normativas peruanas
-
-### 💻 Tecnología
-- **JavaScript puro**: Sin dependencias de frameworks
-- **HTML5 y CSS3**: Estándares modernos
-- **jsPDF**: Generación de PDFs
-- **SheetJS**: Manejo de hojas de cálculo
-- **Responsive**: Funciona en desktop, tablet y móvil
-
-## 🎯 Herramientas Priorizadas
-
-### 1. EXCELPRO ✅ **100% COMPLETO**
-**Suite Profesional de Herramientas para Excel y CSV**
-
-✅ **Fusión de Archivos**
-- Unir múltiples archivos Excel en uno solo
-- Unir múltiples archivos CSV en uno solo
-- Opción para incluir/excluir encabezados
-
-✅ **División de Archivos**
-- Dividir Excel por hojas individuales
-- Dividir Excel por cantidad de filas
-- Dividir CSV en múltiples partes
-
-✅ **Conversión de Formatos**
-- Excel a CSV con delimitador configurable
-- CSV a Excel con nombre de hoja personalizable
-- Soporte para múltiples archivos simultáneamente
-
-✅ **Limpieza y Normalización**
-- Deduplicar registros basados en columnas clave
-- Recortar espacios (inicio/final)
-- Normalizar texto (MAYÚSCULAS, minúsculas, Título)
-- Eliminar celdas vacías
-
-✅ **Análisis y Comparación**
-- Comparar dos archivos Excel con columna clave
-- Comparar dos archivos CSV con delimitador configurable
-- Calcular estadísticas (suma, promedio, conteo, mínimo, máximo)
-
-✅ **Validación Peruana**
-- Validar formato de RUC (11 dígitos)
-- Validar formato de DNI (8 dígitos)
-- Generar reportes de validación
-
-**Aplica para**: Analistas de datos, contadores, administradores, emprendedores, estudiantes
-
-**Tecnología**: SheetJS (xlsx.js) CDN, procesamiento 100% local
-
-**Archivos**: 4 componentes (index.html, README.md, config.json, assets/)
-
-**Pruebas**: Todas las 12 herramientas verificadas y funcionales
-
----
-
-### 2. DOCUPRO ✅
-**Documentos profesionales en minutos**
-
-- ✅ Cotizaciones profesionales
-- ✅ Proformas detalladas
-- ✅ Órdenes de servicio
-- ✅ Contratos personalizados
-- ✅ Cartas formales
-- ✅ Certificados oficiales
-
-**Plantillas disponibles**: Clásica, Moderna, Ejecutiva, Legal, Formal, Elegante, Simple
-
-**Aplica para**: Todo tipo de negocios, consultores, profesionales independientes
-
----
-
-### 3. PDFMASTER 🟡 (En Desarrollo)
-**Domina tus documentos PDF**
-
-- 🔄 Fusionar PDFs
-- ✂️ Dividir PDFs
-- 📦 Comprimir PDFs
-- 🔄 Convertir PDF a otros formatos
-- 📷 Convertir imágenes a PDF
-- 🔤 OCR básico
-
-**Aplica para**: Oficinas, estudiantes, abogados, arquitectos
-
----
-
-## 💰 Modelos de Precios
-
-### Planes de Suscripción
-
-| Plan | Precio | Características | Recomendado para |
-|------|--------|-----------------|------------------|
-| **Gratis** | S/ 0.00 | Acceso básico, 3 docs/mes | Prueba inicial |
-| **Básico** | S/ 4.90/mes | 5 herramientas, 10 docs/mes | Emprendedores |
-| **Profesional** | S/ 9.90/mes | 10 herramientas, ilimitado | Pymes |
-| **Empresarial** | S/ 19.90/mes | Todas las herramientas, soporte prioritario | Empresas |
-
-### 🎁 Ofertas Especiales
-
-- **Primer mes gratis** en todos los planes
-- **Descuento del 20%** para suscripciones anuales
-- **Acceso de por vida** con pago único (opción disponible pronto)
-
-## 📁 Estructura del Proyecto
-
-```
-SBM_Tech/
-├── index.html                    # Landing page principal
-├── assets/
-│   ├── css/
-│   │   └── styles.css           # Estilos globales
-│   ├── js/
-│   │   └── main.js              # JavaScript global
-│   └── images/                  # Imágenes y assets
-│
-└── tools/
-    ├── README.md                # Este archivo
-    ├── excelpro/                # Herramienta #1
-    │   ├── index.html
-    │   ├── assets/
-    │   │   ├── css/
-    │   │   │   └── style.css
-    │   │   └── js/
-    │   │       └── app.js
-    │   └── README.md
-    │
-    ├── docupro/                 # Herramienta #2
-    │   ├── index.html
-    │   ├── assets/
-    │   │   ├── css/
-    │   │   │   └── style.css
-    │   │   └── js/
-    │   │       └── app.js
-    │   └── README.md
-    │
-    ├── pdfmaster/               # Herramienta #3 (En desarrollo)
-    │   └── README.md
-    │
-    ├── cotizapro/               # Herramienta #4
-    ├── calculapro/              # Herramienta #5
-    └── ... (15 herramientas más)
-```
-
-## 🚀 Cómo Usar
-
-### Localmente
-
-1. **Descargar**: Clona el repositorio o descarga el ZIP
-2. **Abrir**: Navega a la carpeta de la herramienta
-3. **Ejecutar**: Abre `index.html` en tu navegador
+Desde la raíz del proyecto ejecuta:
 
 ```bash
-# Clonar repositorio
-git clone https://github.com/SBM-Tech/SBM_Tech.git
-cd SBM_Tech
-
-# Abrir EXCELPRO
-open tools/excelpro/index.html
-
-# Abrir DOCUPRO
-open tools/docupro/index.html
+python3 -m http.server 8000
 ```
 
-### En Producción
-
-```bash
-# Copiar a servidor web
-scp -r tools/ usuario@servidor:/var/www/html/sbm-tools/
-
-# Acceder desde navegador
-# https://tudominio.com/sbm-tools/excelpro/
-# https://tudominio.com/sbm-tools/docupro/
-```
-
-## 🎓 Casos de Uso
-
-### Para Contadores y Asesores
-- ✅ EXCELPRO: Convertir y analizar datos financieros
-- ✅ DOCUPRO: Generar cotizaciones para clientes
-- ✅ PDFMASTER: Gestionar documentos fiscales
-
-### Para Emprendedores
-- ✅ EXCELPRO: Manejar listas de productos e inventario
-- ✅ DOCUPRO: Crear proformas y órdenes de servicio
-- ✅ COTIZAPRO: Sistema completo de cotizaciones
-
-### Para Estudiantes
-- ✅ EXCELPRO: Procesar datos para trabajos académicos
-- ✅ DOCUPRO: Crear informes y certificados
-- ✅ PDFMASTER: Comprimir y fusionar PDFs de investigación
-
-## 🤝 Contribución
-
-¡Tus aportes son bienvenidos!
-
-### Cómo Contribuir
-
-1. **Fork** el repositorio
-2. **Crea una rama** para tu funcionalidad (`git checkout -b feature/nueva-herramienta`)
-3. **Desarrolla** tu herramienta
-4. **Prueba** exhaustivamente
-5. **Commit** tus cambios (`git commit -m 'Añade nueva herramienta'`)
-6. **Push** a la rama (`git push origin feature/nueva-herramienta`)
-7. **Crea un Pull Request**
-
-### Pautas de Contribución
-
-- Usa **JavaScript vanilla** (sin frameworks)
-- Mantén el código **limpio y comentado**
-- Sigue la **estructura existente**
-- Asegúrate de que funcione **en todos los navegadores modernos**
-- Incluye **documentación** completa
-
-## 🐛 Reportar Problemas
-
-Si encuentras un error o tienes una sugerencia:
-
-1. **Revisa** si ya existe un issue similar
-2. **Crea un nuevo issue** con:
-   - Descripción clara del problema
-   - Pasos para reproducir
-   - Capturas de pantalla (si aplica)
-   - Navegador y versión
-
-## 📞 Soporte
-
-- **Correo**: soporte@sbmtech.pe
-- **Teléfono**: +51 973 012 326
-- **WhatsApp**: +51 973 012 326
-- **Sitio Web**: https://www.sbmtech.pe
-
-## 📜 Licencia
-
-MIT License - Copyright (c) 2024 SBM TECH E.I.R.L.
-
-> Permiso libre para usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y/o vender copias del software.
-
-## 🎖️ Reconocimientos
-
-- **SheetJS**: Para el manejo de hojas de cálculo
-- **jsPDF**: Para la generación de PDFs
-- **Font Awesome**: Para los iconos
-- **Google Fonts**: Para las tipografías
-
-## 📊 Estadísticas
-
-- **Herramientas Completas**: 2 (EXCELPRO ✅, DOCUPRO ✅)
-- **Herramientas en Desarrollo**: 1 (PDFMASTER 🟡)
-- **Herramientas Pendientes**: 17
-- **Líneas de Código**: 15,000+
-- **Tamaño del Proyecto**: 1MB+
-- **Tiempo de Carga**: < 3 segundos
-- **Herramientas EXCELPRO**: 12 funcionales
-- **Pruebas**: 100% operativas
-
-## 🎯 Roadmap 2024-2025
-
-### 🟢 Q4 2024
-- [x] EXCELPRO - **100% Completado** (12 herramientas)
-- [x] DOCUPRO - **100% Completado**
-- [ ] PDFMASTER - En desarrollo
-- [x] Landing page actualizada con EXCELPRO
-
-### 🟡 Q1 2025
-- [ ] COTIZAPRO
-- [ ] CALCULAPRO
-- [ ] INVOICEPRO
-- [ ] BOLETAZOR
-
-### 🔵 Q2 2025
-- [ ] STOCKPRO
-- [ ] CLIENTPRO
-- [ ] SENDERPRO
-- [ ] SIGNPRO
-
-### 🟣 Q3 2025
-- [ ] FLOWPRO
-- [ ] CHATPRO
-- [ ] SCHEDULEPRO
-- [ ] TASKPRO
-
-### ⚫ Q4 2025
-- [ ] NOTEPRO
-- [ ] LEGALPRO
-- [ ] MARKETPRO
-- [ ] ANALYTICSPRO
-- [ ] PAYPRO
-
----
-
-**SBM TECH E.I.R.L.**  
-📍 Huancayo, Perú  
-🌐 https://www.sbmtech.pe  
-📧 info@sbmtech.pe  
-📞 +51 973 012 326
-
-> *Transformando el trabajo pesado en productividad inteligente*
+Abre `http://localhost:8000` para el catálogo o las rutas indicadas en la tabla. Para las dependencias de CDN se necesita conexión a internet.

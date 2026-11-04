@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARKETING AI | SBM TECH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/tools.css">
+    <style>
+        /* MARKETINGAI Specific Styles */
+        :root {
+            --tool-primary: #8A2BE2;
+        }
+
+        .loading-screen .loader-icon {
+            color: var(--tool-primary);
+        }
+
+        .tool-logo i {
+            color: var(--tool-primary);
+        }
+
+        .tool-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .tool-card:nth-child(1) { animation-delay: 0.1s; }
+        .tool-card:nth-child(2) { animation-delay: 0.2s; }
+        .tool-card:nth-child(3) { animation-delay: 0.3s; }
+        .tool-card:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Category Specific Colors */
+        .tool-card:nth-child(4n+1) .tool-icon { background: rgba(138, 43, 226, 0.15); }
+        .tool-card:nth-child(4n+2) .tool-icon { background: rgba(0, 212, 255, 0.15); }
+        .tool-card:nth-child(4n+3) .tool-icon { background: rgba(255, 159, 28, 0.15); }
+        .tool-card:nth-child(4n+4) .tool-icon { background: rgba(40, 200, 64, 0.15); }
+
+        .tool-card:nth-child(4n+1) .tool-icon i { color: var(--accent-purple); }
+        .tool-card:nth-child(4n+2) .tool-icon i { color: var(--accent-blue); }
+        .tool-card:nth-child(4n+3) .tool-icon i { color: var(--accent-orange); }
+        .tool-card:nth-child(4n+4) .tool-icon i { color: var(--accent-green); }
+
+        /* Section headers with category colors */
+        .section-title i.fa-bullhorn { color: var(--accent-purple); }
+        .section-title i.fa-search { color: var(--accent-blue); }
+        .section-title i.fa-envelope { color: var(--accent-orange); }
+        .section-title i.fa-chart-pie { color: var(--accent-green); }
+        .section-title i.fa-bullseye { color: var(--accent-red); }
+        .section-title i.fa-palette { color: var(--accent-pink); }
+        .section-title i.fa-rocket { color: var(--accent-teal); }
+    </style>
+</head>
+<body>
+<div id="loading" class="loading-screen"><div><div><i class="fas fa-chart-line fa-2x"></i></div><div>MARKETING AI</div><div>Inicializando herramientas de marketing...</div></div></div>
+<header class="header"><div class="container"><div class="header-content">
+<a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Volver a SBM TECH</span></a>
+<div class="header-brand"><div class="tool-logo"><i class="fas fa-chart-line"></i><span class="tool-name">MARKETING AI</span></div><p class="tool-tagline">Plantillas y borradores para tu comunicación</p></div>
+<div class="header-plans"><div class="user-plan"><i class="fas fa-user"></i><span class="plan-name" id="currentPlan">Gratis</span></div>
+<button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')"><i class="fas fa-crown"></i><span>Planes</span></button></div></div></div></header>
+<div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="marketingai-plans-title">
+<div class="modal-content plan-modal-content">
+<div class="modal-header"><h2 class="modal-title" id="marketingai-plans-title">Planes de MARKETINGAI</h2>
+<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+<div class="modal-body">
+<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
+<div class="plans-grid">
+<article class="plan-card-new plan-free">
+<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
+<p class="plan-subtitle-new">Para preparar borradores de contenido y planes sencillos.</p><div class="plan-divider"></div>
+<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 5 operaciones al día</li><li><i class="fas fa-check" aria-hidden="true"></i> Borradores y calendarios de contenido</li><li><i class="fas fa-check" aria-hidden="true"></i> Ideas locales para SEO y campañas</li><li><i class="fas fa-check" aria-hidden="true"></i> Copiar el resultado y editarlo antes de usar</li></ul>
+<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
+<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
+</article>
+<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">9.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">19.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
+<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">39.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
+<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
+<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
+<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
+</article>
+</div>
+<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Los resultados usan plantillas locales. La herramienta no publica contenido ni consulta redes o servicios de IA.</span></div>
+</div></div></div>
+<main class="container">
+<section class="hero"><h1 class="hero-title">Organiza tus ideas de marketing con <span class="accent">MARKETING AI</span></h1>
+<p class="hero-desc">Prepara borradores y planes de contenido a partir de plantillas. Edita cada propuesta antes de publicarla: esta herramienta no usa IA, no consulta tendencias ni publica en tus redes.</p>
+<div class="hero-stats"><div class="stat-item"><div class="stat-number">Plantillas</div><div class="stat-label">Contenido y campañas</div></div><div class="stat-item"><div class="stat-number">Local</div><div class="stat-label">Procesamiento</div></div></div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-bullhorn"></i><span>Redes Sociales</span></h2>
+<p class="section-desc">Prepara textos e ideas para revisar y publicar por tu cuenta.</p></div>
+<div class="grid">
+<div class="tool-card card" onclick="openTool('gestor-redes')"><div class="tool-icon"><i class="fas fa-share-alt"></i></div><h3>Gestor de Redes Sociales</h3><p>Prepara un calendario de borradores; no publica</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('analitica-redes')"><div class="tool-icon"><i class="fas fa-chart-bar"></i></div><h3>Registro de métricas</h3><p>Organiza manualmente métricas que ya hayas recopilado; no conecta cuentas.</p><button class="btn btn-primary">Abrir plantilla</button></div>
+<div class="tool-card card" onclick="openTool('generador-contenido')"><div class="tool-icon"><i class="fas fa-edit"></i></div><h3>Borradores para redes</h3><p>Prepara ideas de publicaciones para adaptar a cada plataforma.</p><button class="btn btn-primary">Abrir herramienta</button></div>
+<div class="tool-card card" onclick="openTool('hashtag-generator')"><div class="tool-icon"><i class="fas fa-hashtag"></i></div><h3>Generador de Hashtags</h3><p>Sugiere hashtags desde el tema ingresado; no consulta tendencias</p><button class="btn btn-primary">Usar</button></div>
+</div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-search"></i><span>SEO y Posicionamiento</span></h2>
+<p class="section-desc">Revisa texto y prepara ideas localmente; no consulta buscadores ni métricas externas.</p></div>
+<div class="grid">
+<div class="tool-card card" onclick="openTool('analizador-seo')"><div class="tool-icon"><i class="fas fa-search-plus"></i></div><h3>Revisión SEO básica</h3><p>Cuenta palabras y caracteres del texto ingresado; no consulta buscadores.</p><button class="btn btn-primary">Abrir herramienta</button></div>
+<div class="tool-card card" onclick="openTool('generador-palabras')"><div class="tool-icon"><i class="fas fa-key"></i></div><h3>Ideas de palabras clave</h3><p>Sugiere variantes; no ofrece volúmenes ni datos de búsqueda.</p><button class="btn btn-primary">Abrir herramienta</button></div>
+<div class="tool-card card" onclick="openTool('auditoria-seo')"><div class="tool-icon"><i class="fas fa-clipboard-check"></i></div><h3>Lista de revisión SEO</h3><p>Consulta una lista orientativa; no rastrea sitios ni detecta errores automáticamente.</p><button class="btn btn-primary">Abrir herramienta</button></div>
+</div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-envelope"></i><span>Email Marketing</span></h2>
+<p class="section-desc">Prepara borradores y organiza ideas de segmentación; no envía correos.</p></div>
+<div class="grid">
+<div class="tool-card card" onclick="openTool('creador-campanas')"><div class="tool-icon"><i class="fas fa-paper-plane"></i></div><h3>Borrador de campaña</h3><p>Prepara un texto inicial para una campaña de email.</p><button class="btn btn-primary">Crear borrador</button></div>
+<div class="tool-card card" onclick="openTool('segmentador-emails')"><div class="tool-icon"><i class="fas fa-users"></i></div><h3>Ideas de segmentación</h3><p>Obtén ejemplos de segmentos; no procesa ni almacena contactos.</p><button class="btn btn-primary">Ver ideas</button></div>
+</div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-chart-pie"></i><span>Contenido</span></h2>
+<p class="section-desc">Organiza ideas y prepara borradores para desarrollar contenido.</p></div>
+<div class="grid">
+<div class="tool-card card" onclick="openTool('calendario-contenidos')"><div class="tool-icon"><i class="fas fa-calendar-alt"></i></div><h3>Calendario de contenido</h3><p>Prepara una propuesta semanal de temas; no programa publicaciones.</p><button class="btn btn-primary">Crear propuesta</button></div>
+<div class="tool-card card" onclick="openTool('generador-blog')"><div class="tool-icon"><i class="fas fa-blog"></i></div><h3>Esquema de artículo</h3><p>Organiza una estructura inicial para desarrollar en tu blog.</p><button class="btn btn-primary">Crear esquema</button></div>
+</div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-google-analytics"></i><span>Seguimiento manual</span></h2>
+<p class="section-desc">Organiza métricas que ingreses; no hay conexión con redes, campañas ni servicios externos.</p></div>
+<div class="grid">
+<div class="tool-card card" onclick="openTool('dashboard-marketing')"><div class="tool-icon"><i class="fas fa-tachometer-alt"></i></div><h3>Resumen de métricas</h3><p>Usa una plantilla para registrar y revisar los datos que hayas recopilado.</p><button class="btn btn-primary">Abrir plantilla</button></div>
+<div class="tool-card card" onclick="openTool('tracking-conversiones')"><div class="tool-icon"><i class="fas fa-chart-line"></i></div><h3>Plantilla de conversiones</h3><p>Organiza un registro manual; no mide ni registra conversiones.</p><button class="btn btn-primary">Abrir plantilla</button></div>
+</div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-bullseye"></i><span>Publicidad</span></h2>
+<p class="section-desc">Prepara borradores y listas de revisión; no administra ni publica anuncios.</p></div>
+<div class="grid">
+<div class="tool-card card" onclick="openTool('creador-ads')"><div class="tool-icon"><i class="fas fa-ad"></i></div><h3>Borrador de anuncio</h3><p>Redacta una propuesta inicial para revisar y adaptar.</p><button class="btn btn-primary">Crear borrador</button></div>
+<div class="tool-card card" onclick="openTool('optimizador-ads')"><div class="tool-icon"><i class="fas fa-cog"></i></div><h3>Lista de revisión de anuncios</h3><p>Consulta recomendaciones generales; no analiza campañas.</p><button class="btn btn-primary">Abrir lista</button></div>
+</div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-palette"></i><span>Branding</span></h2>
+<p class="section-desc">Construye y fortalece tu marca</p></div>
+<div class="grid">
+<div class="tool-card card" onclick="openTool('generador-nombres')"><div class="tool-icon"><i class="fas fa-font"></i></div><h3>Generador de Nombres</h3><p>Crea nombres creativos para tu marca o producto</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('identidad-visual')"><div class="tool-icon"><i class="fas fa-image"></i></div><h3>Identidad Visual</h3><p>Sugiere una paleta inicial de colores</p><button class="btn btn-primary">Usar</button></div>
+</div></section>
+<section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-rocket"></i><span>Growth Hacking</span></h2>
+<p class="section-desc">Estrategias para crecimiento rapido</p></div>
+<div class="grid">
+<div class="tool-card card" onclick="openTool('estrategias-growth')"><div class="tool-icon"><i class="fas fa-brain"></i></div><h3>Estrategias de Growth</h3><p>Encuentra estrategias de crecimiento para tu negocio</p><button class="btn btn-primary">Usar</button></div>
+<div class="tool-card card" onclick="openTool('analizador-competencia')"><div class="tool-icon"><i class="fas fa-users"></i></div><h3>Analizador de Competencia</h3><p>Analiza las estrategias de tu competencia</p><button class="btn btn-primary">Usar</button></div>
+</div></section>
+<section class="stats-section"><h2 class="section-title">Tu actividad en este dispositivo</h2>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Operaciones hoy</div></div><div class="stat-limit" id="dailyLimit">/ 5 Gratis</div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><div class="stat-number" id="weeklyOps">0</div><div class="stat-label">Operaciones esta semana</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="stat-number" id="monthlyOps">0</div><div class="stat-label">Operaciones este mes</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Gratis</span></div><div class="stat-label">Plan actual</div></div></div>
+</div><button onclick="resetStats()" class="btn btn-ghost"><i class="fas fa-redo"></i> Reiniciar Contador</button></section>
+</main>
+<div id="workspace" class="workspace"><div class="workspace-content"><div class="workspace-header"><h2 class="workspace-title" id="workspaceTitle">Herramienta</h2><button onclick="closeWorkspace()"><i class="fas fa-times"></i></button></div><div class="workspace-body" id="workspaceBody"></div></div></div>
+<div class="notification-container" id="notifications"></div>
+<script>
+const S = { plan: 'free', daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
+const Plans = { free: { name: 'Gratis', daily: 5, weekly: 35, monthly: 150 }, basic: { name: 'Basico', daily: 50, weekly: 350, monthly: 1500 }, premium: { name: 'Premium', daily: Infinity, weekly: Infinity, monthly: Infinity }, pro: { name: 'Profesional', daily: Infinity, weekly: Infinity, monthly: Infinity } };
+try { Object.assign(S, JSON.parse(localStorage.getItem('marketingai_state') || '{}')); } catch(e) {}
+        S.plan = 'free';
+S.files = [];
+function saveState() { try { const { files, ...p } = S; localStorage.setItem('marketingai_state', JSON.stringify(p)); } catch(e) {} }
+function checkReset() {
+    const now = new Date(); const today = now.toDateString(); const monthKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+    const weekStart = new Date(now); weekStart.setHours(0,0,0,0); weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+    const weekKey = `${weekStart.getFullYear()}-${String(weekStart.getMonth()+1).padStart(2,'0')}-${String(weekStart.getDate()).padStart(2,'0')}`;
+    if(S.lastDate !== today) { S.daily = 0; S.lastDate = today; }
+    if(S.weekKey !== weekKey) { S.weekly = 0; S.weekKey = weekKey; }
+    if(S.monthKey !== monthKey) { S.monthly = 0; S.monthKey = monthKey; }
+    saveState();
+}
+function increment() { S.daily++; S.weekly++; S.monthly++; S.lastDate = new Date().toDateString(); saveState(); updateStats(); }
+function updateStats() {
+    document.getElementById('dailyOps').textContent = S.daily;
+    document.getElementById('weeklyOps').textContent = S.weekly;
+    document.getElementById('monthlyOps').textContent = S.monthly;
+    document.getElementById('currentPlan').textContent = Plans[S.plan].name;
+    document.getElementById('currentPlan2').textContent = Plans[S.plan].name;
+    document.getElementById('dailyLimit').textContent = Plans[S.plan].daily === Infinity ? '/Ilimitado' : `/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
+}
+function resetStats() { if(!confirm('Reiniciar contadores?')) return; S.daily = 0; S.weekly = 0; S.monthly = 0; saveState(); updateStats(); notify('Reiniciado', 'Contadores puestos a cero'); }
+function selectPlan(p) { document.getElementById('planModal').classList.remove('active'); if(p !== 'free') { notify('Pagos no habilitados', 'Los planes pagados aún no están disponibles.'); return; } S.plan = 'free'; saveState(); updateStats(); notify('Plan', 'Plan gratis seleccionado.'); }
+function closeWorkspace() { document.getElementById('workspace').classList.remove('active'); document.body.style.overflow = 'auto'; S.files = []; }
+function notify(title, msg, duration = 5000) { const n = document.createElement('div'); n.className = 'notification'; n.innerHTML = `<div class="notification-title">${title}</div><div class="notification-message">${msg}</div>`; document.getElementById('notifications').appendChild(n); setTimeout(() => { n.remove(); }, duration); }
+function canPerform() { const p = Plans[S.plan]; if(S.daily >= p.daily) { notify('Límite alcanzado', `Máximo: ${p.daily} operaciones por día`); return false; } if(S.weekly >= p.weekly) { notify('Límite alcanzado', `Máximo: ${p.weekly} operaciones por semana`); return false; } if(S.monthly >= p.monthly) { notify('Límite alcanzado', `Máximo: ${p.monthly} operaciones por mes`); return false; } return true; }
+let marketingToolId = '';
+function openTool(id) { marketingToolId=id; document.getElementById('workspace').classList.add('active'); document.body.style.overflow = 'hidden'; document.getElementById('workspaceTitle').textContent = getName(id); loadTool(id); }
+function getName(id) { const names = {'gestor-redes':'Gestor de redes sociales','analitica-redes':'Registro de métricas','generador-contenido':'Generador de contenido','hashtag-generator':'Ideas de hashtags','analizador-seo':'Revisión SEO básica','generador-palabras':'Ideas de palabras clave','auditoria-seo':'Lista de revisión SEO','creador-campanas':'Borrador de campaña','segmentador-emails':'Ideas de segmentación','calendario-contenidos':'Calendario de contenido','generador-blog':'Esquema de artículo','dashboard-marketing':'Resumen de métricas','tracking-conversiones':'Plantilla de conversiones','creador-ads':'Borrador de anuncio','optimizador-ads':'Lista de revisión de anuncios','generador-nombres':'Ideas de nombres','identidad-visual':'Sugerencia de paleta','estrategias-growth':'Ideas de experimentos de crecimiento','analizador-competencia':'Ficha de análisis manual'}; return names[id] || id; }
+function loadTool(id) {
+    const body = document.getElementById('workspaceBody');
+    const isSeo=['analizador-seo','auditoria-seo'].includes(id);
+    body.innerHTML = '<h3>' + getName(id) + '</h3><p class="text-muted mb-20">Genera materiales y análisis preliminares localmente. No consulta ni publica en redes, buscadores o plataformas de anuncios.</p><div class="form-group"><label class="form-label">'+(isSeo?'Texto de página para revisar':'Producto, campaña o tema')+'</label><input type="text" id="marketingTitulo" placeholder="Ej: Servicio de soporte técnico"></div><div class="form-group"><label class="form-label">'+(isSeo?'Texto o detalles para analizar':'Beneficio, objetivo o notas')+'</label><textarea id="marketingDesc" rows="4" placeholder="Describe el producto, el objetivo o pega el texto que quieres revisar..."></textarea></div><div class="form-group"><label class="form-label">Canal (si aplica)</label><select id="marketingCanal"><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>WhatsApp</option><option>TikTok</option><option>Email</option><option>Blog</option></select></div><div class="form-group"><label class="form-label">Público o segmento</label><input type="text" id="marketingPublico" placeholder="Ej: pequeñas empresas de Lima"></div><div class="mt-20"><button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button><button onclick="generateMarketing()" class="btn btn-primary">Generar</button></div><div id="marketingResult" class="form-group mt-20"></div>';
+}
+function generateMarketing() {
+    if(!canPerform()) return;
+    const titulo = document.getElementById('marketingTitulo').value.trim(), desc = document.getElementById('marketingDesc').value.trim(), canal = document.getElementById('marketingCanal').value, publico = document.getElementById('marketingPublico').value.trim() || 'personas interesadas en mejorar su negocio';
+    if(!titulo || !desc) { notify('Completa los datos', 'Indica el producto y su principal beneficio.'); return; }
+    const slug = titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').trim().split(/\s+/).slice(0,4).map(x=>'#'+x).join(' ');
+    let output = 'Propuesta para '+canal+'\n\n'+'¿Buscas una mejor forma de resolver tus necesidades?\n\n'+titulo+': '+desc+'\n\nPensado para '+publico+'. Escríbenos para conocer más.\n\n'+slug+' #SBMTECH';
+    if(marketingToolId==='hashtag-generator') output='Hashtags sugeridos (ideas locales; no se consultan tendencias):\n'+slug+' #SBMTECH #'+canal.toLowerCase().replace(/\W/g,'');
+    else if(marketingToolId==='generador-palabras') output='Ideas de palabras clave (sin volumen ni datos de buscadores):\n'+[titulo,titulo+' precio', 'cómo elegir '+titulo, 'beneficios de '+titulo, titulo+' para '+publico].join('\n');
+    else if(marketingToolId==='calendario-contenidos'||marketingToolId==='gestor-redes') output='Calendario de borradores para '+canal+'\n'+['Lunes: presenta '+titulo,'Martes: explica el problema que resuelve','Miércoles: comparte un consejo práctico','Jueves: responde una pregunta frecuente','Viernes: muestra un beneficio: '+desc,'Sábado: comparte una historia o caso','Domingo: invita a conversar con '+publico].join('\n');
+    else if(marketingToolId==='generador-blog') output='Esquema de artículo: '+titulo+'\n\n1. Introducción al problema\n2. Qué debe saber '+publico+'\n3. Opciones y criterios de elección\n4. Recomendación práctica: '+desc+'\n5. Preguntas frecuentes\n6. Conclusión y siguiente paso';
+    else if(marketingToolId==='creador-campanas') output='Asunto: Una solución práctica para '+publico+'\nPreencabezado: Conoce '+titulo+'\n\nHola,\n\n'+desc+'\n\nSi quieres más información, responde a este mensaje.\n\nEquipo SBM TECH';
+    else if(marketingToolId==='segmentador-emails') output='Plan de segmentos (no procesa ni almacena contactos):\n• Nuevos interesados: mensaje de bienvenida sobre '+titulo+'\n• Interesados activos: ampliar detalles sobre '+desc+'\n• Clientes actuales: seguimiento y recomendaciones\n• Inactivos: campaña de reactivación con opción para dejar de recibir mensajes\nPúblico descrito: '+publico;
+    else if(['analitica-redes','dashboard-marketing','tracking-conversiones'].includes(marketingToolId)) output='Plantilla de medición (no conecta con cuentas ni importa métricas):\nObjetivo: '+titulo+'\nPúblico: '+publico+'\n\nRegistra por semana: alcance, clics, consultas, conversiones y costo.\nTasa de conversión = conversiones ÷ clics × 100.\nNotas del objetivo: '+desc;
+    else if(marketingToolId==='analizador-seo'||marketingToolId==='auditoria-seo') {const words=desc.trim().split(/\s+/).filter(Boolean).length;output='Revisión local de la descripción ingresada (no consulta Google):\nPalabras: '+words+'\nTítulo: '+titulo.length+' caracteres\n\nRevisa que la página tenga una intención clara, encabezados ordenados, enlaces útiles, texto alternativo en imágenes, buena velocidad y una descripción única.';}
+    else if(marketingToolId==='creador-ads') output='Anuncio sugerido para '+canal+'\n\n'+titulo+' para '+publico+'. '+desc+'\n\nLlamada a la acción: Escríbenos para conocer más.\n\nPrueba variantes y verifica las políticas de la plataforma.';
+    else if(marketingToolId==='optimizador-ads') output='Lista de revisión para la campaña '+titulo+'\n• Comprueba que anuncio y página de destino coincidan.\n• Mide costo por consulta y conversión.\n• Prueba una sola variable por vez.\n• Pausa anuncios con gasto sin resultados tras reunir datos suficientes.\nNotas: '+desc;
+    else if(marketingToolId==='generador-nombres') {const root=titulo.split(/\s+/)[0];output='Ideas de nombre (comprueba marca y dominio antes de usar):\n'+[root+' Pro',root+' Andina','Neo '+root,root+' Digital',root+' Plus'].join('\n');}
+    else if(marketingToolId==='identidad-visual') {let h=0;for(const c of titulo)h=(h*31+c.charCodeAt(0))>>>0;const colors=['#'+(h&0xffffff).toString(16).padStart(6,'0'),'#0EA5A4','#F4B942','#172554'];output='Paleta inicial para '+titulo+': '+colors.join(' · ')+'\n\nDefine también tipografía, voz de marca, usos del logo y contraste accesible. La paleta es una sugerencia, no un diseño final.';}
+    else if(marketingToolId==='estrategias-growth') output='Experimentos de crecimiento para '+titulo+'\n• Entrevista a cinco personas del público '+publico+'.\n• Prueba una oferta o llamada a la acción por canal.\n• Mide visitas → consultas → ventas cada semana.\n• Conserva solo cambios respaldados por resultados.\nHipótesis: '+desc;
+    else if(marketingToolId==='analizador-competencia') output='Ficha de análisis manual para '+titulo+'\nCompara públicamente: propuesta de valor, público, precios publicados, canales, mensajes y opiniones de clientes.\n\nNo se consultaron sitios externos.\nNotas: '+desc;
+    document.getElementById('marketingResult').innerHTML = '<label class="form-label" for="marketingOutput">Resultado local</label><textarea id="marketingOutput" rows="10"></textarea><button class="btn btn-primary" onclick="copyMarketing()">Copiar</button>';
+    document.getElementById('marketingOutput').value = output; increment(); notify('Resultado listo', 'Revísalo y adáptalo antes de usarlo.');
+}
+function copyMarketing() { const el=document.getElementById('marketingOutput');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(el.value).then(() => notify('Copiado','Borrador copiado.')).catch(() => { el.select(); document.execCommand('copy'); notify('Copiado','Borrador copiado.'); });else{el.select();document.execCommand('copy');notify('Copiado','Borrador copiado.');} }
+try { checkReset(); updateStats(); } catch(error) { console.error('Error al iniciar MARKETING AI:', error); notify('Error', 'No se pudo iniciar MARKETING AI'); }
+document.getElementById('loading').classList.add('hidden');
+console.log('%c MARKETING AI ', 'background:linear-gradient(45deg,#00E5FF,#00B8E6);color:#000;font-size:20px;font-weight:bold;padding:10px 20px;border-radius:5px;');
+</script>
+</body>
+</html>

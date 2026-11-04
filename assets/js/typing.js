@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const element = document.querySelector('.typing-text');
     if (!element) return;
 
-    const words = ['software', 'herramientas digitales', 'soluciones empresariales', 'automatización'];
+    const words = ['software a medida', 'herramientas digitales', 'soluciones empresariales', 'automatización práctica'];
     let wordIndex = 0;
     let characterIndex = 0;
     let deleting = false;

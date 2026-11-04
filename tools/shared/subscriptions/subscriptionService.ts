@@ -1,24 +1,34 @@
-import { 
-  doc, 
-  setDoc, 
-  getDoc, 
-  updateDoc, 
+import {
+  doc,
+  setDoc,
+  getDoc,
+  getDocs,
+  updateDoc,
   deleteDoc,
   collection,
   query,
   where,
   onSnapshot,
-  Timestamp,
 } from 'firebase/firestore';
 import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { initializeApp } from 'firebase/app';
-import { firebaseConfig, appConfig } from '../config';
+import { firebaseConfig, appConfig, isFirebaseConfigured } from '../config';
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
+const requireFirebaseRuntime = () => {
+  if (!isFirebaseConfigured()) {
+    throw new Error('Firebase no está configurado. Las suscripciones están deshabilitadas en esta build.');
+  }
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+  return { app, db, auth };
+};
+
+const firebaseRuntime = isFirebaseConfigured() ? requireFirebaseRuntime() : null;
+const db = firebaseRuntime?.db ?? null;
+const auth = firebaseRuntime?.auth ?? null;
 
 // Types
 export interface Subscription {
@@ -58,6 +68,10 @@ export class SubscriptionService {
   private listeners: ((subscription: Subscription | null) => void)[] = [];
 
   private constructor() {
+    if (!db || !auth) {
+      return;
+    }
+
     // Initialize subscription listener
     this.initializeListener();
   }
@@ -70,6 +84,10 @@ export class SubscriptionService {
   }
 
   private initializeListener() {
+    if (!auth || !db) {
+      return;
+    }
+
     const user = auth.currentUser;
     if (user) {
       this.setupSubscriptionListener(user.uid);
@@ -86,6 +104,10 @@ export class SubscriptionService {
   }
 
   private setupSubscriptionListener(userId: string) {
+    if (!db) {
+      return;
+    }
+
     const q = query(
       collection(db, 'subscriptions'),
       where('userId', '==', userId),
@@ -113,6 +135,11 @@ export class SubscriptionService {
   }
 
   private async getOrCreateFreeSubscription(userId: string) {
+    if (!db) {
+      this.currentSubscription = null;
+      return;
+    }
+
     const freeSubs = await this.getSubscriptionsByUser(userId);
     if (freeSubs.length > 0) {
       this.currentSubscription = freeSubs[0];
@@ -214,6 +241,10 @@ export class SubscriptionService {
     paymentMethodId?: string;
     customerId?: string;
   }): Promise<Subscription> {
+    if (!db) {
+      throw new Error('Firebase no está configurado. Las suscripciones están deshabilitadas en esta build.');
+    }
+
     try {
       const now = new Date();
       const endOfPeriod = new Date();
@@ -261,6 +292,10 @@ export class SubscriptionService {
     subscriptionId: string,
     updates: Partial<Omit<Subscription, 'id' | 'userId'>>
   ): Promise<Subscription> {
+    if (!db) {
+      throw new Error('Firebase no está configurado. Las suscripciones están deshabilitadas en esta build.');
+    }
+
     try {
       const docRef = doc(db, 'subscriptions', subscriptionId);
       await updateDoc(docRef, {
@@ -299,6 +334,10 @@ export class SubscriptionService {
 
   // Cancel subscription
   public async cancelSubscription(subscriptionId?: string): Promise<void> {
+    if (!db) {
+      throw new Error('Firebase no está configurado. Las suscripciones están deshabilitadas en esta build.');
+    }
+
     try {
       const subId = subscriptionId || this.currentSubscription?.id;
       if (!subId) {
@@ -329,6 +368,10 @@ export class SubscriptionService {
 
   // Delete subscription (for admin use only)
   public async deleteSubscription(subscriptionId: string): Promise<void> {
+    if (!db) {
+      throw new Error('Firebase no está configurado. Las suscripciones están deshabilitadas en esta build.');
+    }
+
     try {
       const docRef = doc(db, 'subscriptions', subscriptionId);
       await deleteDoc(docRef);
@@ -345,14 +388,16 @@ export class SubscriptionService {
 
   // Get all subscriptions for a user
   public async getSubscriptionsByUser(userId: string): Promise<Subscription[]> {
+    if (!db) {
+      return [];
+    }
+
     try {
       const q = query(
         collection(db, 'subscriptions'),
         where('userId', '==', userId)
       );
 
-      const querySnapshot = await getDoc(q);
-      // Note: getDoc is for single document, use getDocs for queries
       const docsSnapshot = await getDocs(q);
       
       return docsSnapshot.docs.map(doc => ({
@@ -370,6 +415,10 @@ export class SubscriptionService {
 
   // Get subscription history
   public async getSubscriptionHistory(userId: string): Promise<Subscription[]> {
+    if (!db) {
+      return [];
+    }
+
     try {
       const q = query(
         collection(db, 'subscriptions'),
@@ -422,6 +471,10 @@ export class SubscriptionService {
 
   // Change plan
   public async changePlan(newPlan: SubscriptionPlan): Promise<Subscription> {
+    if (!auth || !db) {
+      throw new Error('Firebase no está configurado. Las suscripciones están deshabilitadas en esta build.');
+    }
+
     try {
       const user = auth.currentUser;
       if (!user) {
