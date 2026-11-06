@@ -12,15 +12,15 @@ import {
 } from 'firebase/firestore';
 import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
-import { initializeApp } from 'firebase/app';
-import { firebaseConfig, appConfig, isFirebaseConfigured } from '../config';
+import { appConfig, isFirebaseConfigured } from '../config';
+import { getFirebaseApp } from '../firebase';
 
 const requireFirebaseRuntime = () => {
   if (!isFirebaseConfigured()) {
     throw new Error('Firebase no está configurado. Las suscripciones están deshabilitadas en esta build.');
   }
 
-  const app = initializeApp(firebaseConfig);
+  const app = getFirebaseApp();
   const db = getFirestore(app);
   const auth = getAuth(app);
   return { app, db, auth };

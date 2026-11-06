@@ -1,216 +1,170 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COTIZAPRO | SBM TECH</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Crea cotizaciones comerciales con productos, descuentos e impuestos configurables. Guarda y administra tus propuestas con CotizaPro de SBM TECH.">
+    <meta name="theme-color" content="#111a24">
+    <title>COTIZAPRO | Cotizaciones de SBM TECH</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/logos/sbmtech-logo-simple.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../../assets/css/tools.css">
-    <style>
-        /* COTIZAPRO Specific Styles */
-        :root {
-            --tool-primary: #28C840;
-        }
-
-        .loading-screen .loader-icon {
-            color: var(--tool-primary);
-        }
-
-        .tool-logo i {
-            color: var(--tool-primary);
-        }
-
-        /* Animation for tool cards */
-        .tool-card {
-            animation: fadeIn 0.5s ease forwards;
-        }
-
-        .tool-card:nth-child(1) { animation-delay: 0.1s; }
-        .tool-card:nth-child(2) { animation-delay: 0.2s; }
-        .tool-card:nth-child(3) { animation-delay: 0.3s; }
-        .tool-card:nth-child(4) { animation-delay: 0.4s; }
-
-        /* Category colors for tool icons */
-        .tool-card:nth-child(1) .tool-icon { background: rgba(40, 200, 64, 0.15); }
-        .tool-card:nth-child(2) .tool-icon { background: rgba(0, 212, 255, 0.15); }
-        .tool-card:nth-child(3) .tool-icon { background: rgba(255, 159, 28, 0.15); }
-        .tool-card:nth-child(4) .tool-icon { background: rgba(138, 43, 226, 0.15); }
-
-        .tool-card:nth-child(1) .tool-icon i { color: var(--accent-green); }
-        .tool-card:nth-child(2) .tool-icon i { color: var(--accent-blue); }
-        .tool-card:nth-child(3) .tool-icon i { color: var(--accent-orange); }
-        .tool-card:nth-child(4) .tool-icon i { color: var(--accent-purple); }
-
-        /* Section headers */
-        .section-title i.fa-file-invoice-dollar { color: var(--tool-primary); }
-
-        /* Quote Preview */
-        .quote-preview {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            margin: 15px 0;
-        }
-
-        .quote-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .quote-logo {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--accent-green);
-        }
-
-        .quote-number {
-            color: var(--text2);
-            font-size: 14px;
-        }
-    </style>
+    <link rel="stylesheet" href="cotizapro.css">
+    <script defer src="cotizapro-core.js?v=3"></script>
+    <script defer src="cotizapro.js?v=3"></script>
 </head>
-<body>
-    <div id="loading" class="loading-screen">
-        <div><div class="loader-icon"><i class="fas fa-file-invoice-dollar fa-2x"></i></div><div class="loader-title">COTIZAPRO</div><div class="loader-status">Inicializando generador de cotizaciones...</div></div>
+<body class="cotizapro">
+    <header class="cp-topbar">
+        <a class="cp-brand" href="../../index.html" aria-label="Volver a SBM TECH"><span class="cp-brand-mark"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i></span><span><strong>COTIZAPRO</strong><small>por SBM TECH</small></span></a>
+        <div class="cp-top-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Tus cotizaciones se guardan en este dispositivo</div>
+        <a class="cp-home-link" href="../../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> SBM TECH</a>
+    </header>
+
+    <div class="cp-layout">
+        <aside class="cp-sidebar">
+            <div class="cp-sidebar-title">GESTIÓN COMERCIAL</div>
+            <nav class="cp-nav" aria-label="Navegación CotizaPro">
+                <button class="cp-nav-item is-active" type="button" data-view="dashboard"><i class="fa-solid fa-house" aria-hidden="true"></i> Panel principal</button>
+                <button class="cp-nav-item" type="button" data-view="editor"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Nueva cotización</button>
+                <button class="cp-nav-item" type="button" data-view="history"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Historial <span id="cpHistoryCount" class="cp-nav-count">0</span></button>
+                <button class="cp-nav-item" type="button" data-view="catalog"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Productos y servicios</button>
+                <button class="cp-nav-item" type="button" data-view="company"><i class="fa-solid fa-building" aria-hidden="true"></i> Datos de empresa</button>
+            </nav>
+            <div class="cp-sidebar-bottom">
+                <div class="cp-privacy-note"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Sin cuenta ni servidor. La información permanece en este navegador.</span></div>
+                <a href="../../index.html" class="cp-back-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a SBM TECH</a>
+            </div>
+        </aside>
+
+        <main class="cp-main">
+            <section id="cpViewDashboard" class="cp-view">
+                <div class="cp-page-heading"><div><span class="cp-kicker">COTIZAPRO</span><h1>Panel principal</h1><p>Prepara propuestas comerciales claras y mantén tus borradores organizados.</p></div><button class="cp-primary-button" type="button" data-action="new-quote"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nueva cotización</button></div>
+                <div class="cp-stat-grid">
+                    <article class="cp-stat-card"><span class="cp-stat-icon"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span><div><span id="cpStatTotal" class="cp-stat-number">0</span><span class="cp-stat-label">Cotizaciones guardadas</span></div></article>
+                    <article class="cp-stat-card"><span class="cp-stat-icon cp-stat-icon-green"><i class="fa-solid fa-coins" aria-hidden="true"></i></span><div><span id="cpStatValue" class="cp-stat-number">S/ 0,00</span><span class="cp-stat-label">Importe cotizado</span></div></article>
+                    <article class="cp-stat-card"><span class="cp-stat-icon cp-stat-icon-gold"><i class="fa-solid fa-users" aria-hidden="true"></i></span><div><span id="cpStatClients" class="cp-stat-number">0</span><span class="cp-stat-label">Clientes guardados</span></div></article>
+                </div>
+                <section class="cp-section-card"><div class="cp-section-heading"><div><span class="cp-kicker">ACTIVIDAD RECIENTE</span><h2>Tus últimas cotizaciones</h2></div><button type="button" class="cp-text-button" data-view="history">Ver historial <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div><div id="cpRecentQuotes" class="cp-recent-list"></div></section>
+                <div class="cp-disclaimer"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Los importes y descuentos son cálculos referenciales. Configura el tratamiento tributario que corresponda a cada operación.</span></div>
+            </section>
+
+            <section id="cpViewEditor" class="cp-view" hidden>
+                <div class="cp-page-heading cp-editor-heading"><div><button type="button" class="cp-back-button" data-view="dashboard"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Panel principal</button><span class="cp-kicker">PROPUESTA COMERCIAL</span><h1 id="cpEditorTitle">Nueva cotización</h1><p>Completa los datos; los importes se calculan mientras escribes.</p></div><span class="cp-draft-badge"><span></span> Borrador local</span></div>
+                <form id="cpQuoteForm" novalidate>
+                    <section class="cp-section-card cp-form-section">
+                        <div class="cp-section-heading"><div><span class="cp-section-number">01</span><div><h2>Datos del cliente</h2><p>La información se utiliza únicamente en esta cotización.</p></div></div></div>
+                        <div class="cp-form-grid">
+                            <label class="cp-field cp-field-wide">Cliente o razón social <span class="cp-required">*</span><input name="clientName" list="cpClientSuggestions" required maxlength="120" autocomplete="organization" placeholder="Ej.: Comercial Los Andes S.A.C."><datalist id="cpClientSuggestions"></datalist></label>
+                            <label class="cp-field">RUC o DNI<input name="clientTaxId" maxlength="20" inputmode="numeric" placeholder="Número de identificación"></label>
+                            <label class="cp-field">Persona de contacto<input name="clientContact" maxlength="100" autocomplete="name" placeholder="Nombre de contacto"></label>
+                            <label class="cp-field">Correo electrónico<input name="clientEmail" type="email" maxlength="254" autocomplete="email" placeholder="cliente@empresa.com"></label>
+                            <label class="cp-field">Teléfono<input name="clientPhone" type="tel" maxlength="30" autocomplete="tel" placeholder="+51 999 999 999"></label>
+                            <label class="cp-field cp-field-wide">Dirección<input name="clientAddress" maxlength="180" autocomplete="street-address" placeholder="Dirección del cliente (opcional)"></label>
+                            <label class="cp-field cp-field-wide cp-inline-checkbox"><span><input name="saveClient" type="checkbox"> Guardar este cliente en mi catálogo local para próximas cotizaciones</span></label>
+                        </div>
+                    </section>
+
+                    <section class="cp-section-card cp-form-section">
+                        <div class="cp-section-heading"><div><span class="cp-section-number">02</span><div><h2>Productos y servicios</h2><p>Añade conceptos, cantidades, precios y descuentos por ítem.</p></div></div><button id="cpAddItem" class="cp-secondary-button" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir ítem</button></div>
+                        <div class="cp-item-table-wrap">
+                            <table class="cp-item-table">
+                                <thead><tr><th>Concepto</th><th>Unidad</th><th>Cantidad</th><th>Precio unitario</th><th>Desc. %</th><th>Importe</th><th><span class="cp-sr-only">Acciones</span></th></tr></thead>
+                                <tbody id="cpItems"></tbody>
+                            </table>
+                        </div>
+                        <datalist id="cpProductSuggestions"></datalist>
+                        <div class="cp-line-note">Puedes registrar notas y especificaciones para cada concepto.</div>
+                    </section>
+
+                    <section class="cp-section-card cp-form-section">
+                        <div class="cp-section-heading"><div><span class="cp-section-number">03</span><div><h2>Impuestos y descuentos</h2><p>El tratamiento tributario es configurable y no se asume automáticamente.</p></div></div></div>
+                        <div class="cp-tax-grid">
+                            <label class="cp-field">Moneda<select name="currency"><option value="PEN">Sol peruano · PEN (S/)</option><option value="USD">Dólar estadounidense · USD ($)</option><option value="EUR">Euro · EUR (€)</option><option value="CLP">Peso chileno · CLP ($)</option><option value="COP">Peso colombiano · COP ($)</option><option value="MXN">Peso mexicano · MXN ($)</option></select></label>
+                            <label class="cp-field">Impuesto aplicable (%)<input name="taxRate" type="number" min="0" max="100" step="0.01" value="0" inputmode="decimal"><span class="cp-field-hint">Editable; no se presupone una tasa tributaria.</span></label>
+                            <label class="cp-field">Descuento general (%)<input name="globalDiscount" type="number" min="0" max="100" step="0.01" value="0" inputmode="decimal"></label>
+                            <label class="cp-field cp-tax-toggle"><span class="cp-field-label">Tratamiento de precios</span><span><input name="pricesIncludeTax" type="checkbox"> Los precios ingresados incluyen el impuesto</span></label>
+                        </div>
+                        <div id="cpTaxSummary" class="cp-tax-summary"></div>
+                    </section>
+
+                    <section class="cp-section-card cp-form-section">
+                        <div class="cp-section-heading"><div><span class="cp-section-number">04</span><div><h2>Cargos adicionales</h2><p>Transporte, instalación, mano de obra u otros cargos.</p></div></div><button id="cpAddCharge" class="cp-secondary-button" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir cargo</button></div>
+                        <div id="cpCharges" class="cp-charge-list"></div>
+                    </section>
+
+                    <section class="cp-section-card cp-form-section">
+                        <div class="cp-section-heading"><div><span class="cp-section-number">05</span><div><h2>Vigencia y condiciones</h2><p>Indica plazos y acuerdos para evitar malentendidos.</p></div></div></div>
+                        <div class="cp-form-grid">
+                            <label class="cp-field">Fecha de emisión<input name="issueDate" type="date" required></label>
+                            <label class="cp-field">Vigencia (días)<input name="validityDays" type="number" min="1" max="365" value="15" step="1"></label>
+                            <label class="cp-field">Entrega estimada<input name="deliveryTime" maxlength="100" placeholder="Ej.: 10 días hábiles"></label>
+                            <label class="cp-field">Forma de pago<input name="paymentMethod" maxlength="120" placeholder="Ej.: 50% de adelanto y saldo contra entrega"></label>
+                            <label class="cp-field">Adelanto (%)<input name="advancePercent" type="number" min="0" max="100" value="0" step="0.01"></label>
+                            <label class="cp-field">Garantía<input name="warranty" maxlength="100" placeholder="Ej.: 6 meses"></label>
+                            <label class="cp-field cp-field-wide">Condiciones y observaciones<textarea name="terms" rows="3" maxlength="1500" placeholder="Alcance, entrega, condiciones de instalación u otros acuerdos."></textarea></label>
+                            <label class="cp-field cp-field-wide">Exclusiones (opcional)<textarea name="exclusions" rows="2" maxlength="800" placeholder="Conceptos que no están incluidos en esta propuesta."></textarea></label>
+                        </div>
+                    </section>
+
+                    <section class="cp-total-card">
+                        <div class="cp-total-heading"><div><span class="cp-kicker">RESUMEN DE LA COTIZACIÓN</span><h2>Totales calculados</h2></div><span id="cpCurrencyBadge" class="cp-currency-badge">PEN</span></div>
+                        <div id="cpTotals" class="cp-totals"></div>
+                        <div id="cpQuoteErrors" class="cp-form-error" role="alert" hidden></div>
+                    </section>
+
+                    <div class="cp-form-actions">
+                        <button class="cp-secondary-button" type="button" data-view="dashboard">Cancelar</button>
+                        <button id="cpSaveQuote" class="cp-primary-button" type="submit"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Guardar cotización</button>
+                        <button id="cpPreviewQuote" class="cp-primary-button cp-button-dark" type="button"><i class="fa-solid fa-eye" aria-hidden="true"></i> Vista previa e imprimir</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="cpViewHistory" class="cp-view" hidden>
+                <div class="cp-page-heading"><div><span class="cp-kicker">COTIZAPRO</span><h1>Historial de cotizaciones</h1><p>Las cotizaciones se guardan solo en este dispositivo.</p></div><button class="cp-primary-button" type="button" data-action="new-quote"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nueva cotización</button></div>
+                <div class="cp-history-toolbar"><label class="cp-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="cpHistorySearch" type="search" placeholder="Buscar por número o cliente"></label><label class="cp-status-filter"><span class="cp-sr-only">Filtrar por estado</span><select id="cpStatusFilter"><option value="all">Todos los estados</option><option value="draft">Borrador</option><option value="sent">Enviada</option><option value="accepted">Aceptada</option><option value="rejected">Rechazada</option><option value="cancelled">Cancelada</option></select></label></div>
+                <div class="cp-section-card cp-history-card"><div id="cpHistoryList"></div></div>
+            </section>
+
+            <section id="cpViewCatalog" class="cp-view" hidden>
+                <div class="cp-page-heading"><div><span class="cp-kicker">CATÁLOGO REUTILIZABLE</span><h1>Productos y servicios</h1><p>Guarda conceptos frecuentes para agregarlos más rápido a nuevas cotizaciones.</p></div></div>
+                <section class="cp-section-card">
+                    <form id="cpCatalogForm" class="cp-catalog-form">
+                        <label class="cp-field">Nombre o descripción<input name="name" maxlength="160" required placeholder="Ej.: Instalación de software"></label>
+                        <label class="cp-field">Unidad<input name="unit" maxlength="30" value="servicio" placeholder="unidad, hora, servicio"></label>
+                        <label class="cp-field">Precio unitario<input name="price" type="number" min="0" step="0.01" required inputmode="decimal" placeholder="0.00"></label>
+                        <button class="cp-primary-button" type="submit"><i class="fa-solid fa-plus" aria-hidden="true"></i> Guardar producto</button>
+                    </form>
+                    <div id="cpCatalogList" class="cp-catalog-list"></div>
+                </section>
+            </section>
+
+            <section id="cpViewCompany" class="cp-view" hidden>
+                <div class="cp-page-heading"><div><span class="cp-kicker">PERFIL COMERCIAL</span><h1>Datos de empresa</h1><p>Se insertarán automáticamente en las cotizaciones nuevas.</p></div></div>
+                <section class="cp-section-card">
+                    <form id="cpCompanyForm" class="cp-form-grid">
+                        <label class="cp-field">Nombre comercial<input name="businessName" maxlength="120" placeholder="Nombre de tu negocio"></label>
+                        <label class="cp-field">Razón social<input name="legalName" maxlength="160" placeholder="Razón social"></label>
+                        <label class="cp-field">RUC o identificación fiscal<input name="taxId" maxlength="24" placeholder="Número de identificación"></label>
+                        <label class="cp-field">Correo de contacto<input name="email" type="email" maxlength="254" placeholder="contacto@empresa.com"></label>
+                        <label class="cp-field">Teléfono<input name="phone" type="tel" maxlength="30" placeholder="+51 999 999 999"></label>
+                        <label class="cp-field">Sitio web<input name="website" type="url" maxlength="200" placeholder="https://empresa.com"></label>
+                        <label class="cp-field cp-field-wide">Dirección<input name="address" maxlength="180" placeholder="Dirección comercial"></label>
+                        <label class="cp-field">País<input name="country" maxlength="80" value="Perú"></label>
+                        <label class="cp-field">Moneda predeterminada<select name="currency"><option value="PEN">Sol peruano · PEN (S/)</option><option value="USD">Dólar estadounidense · USD ($)</option><option value="EUR">Euro · EUR (€)</option><option value="CLP">Peso chileno · CLP ($)</option><option value="COP">Peso colombiano · COP ($)</option><option value="MXN">Peso mexicano · MXN ($)</option></select></label>
+                        <label class="cp-field">Impuesto predeterminado (%)<input name="taxRate" type="number" min="0" max="100" step="0.01" value="0" inputmode="decimal"><span class="cp-field-hint">No se aplica una tasa automáticamente; configúrala según tu operación.</span></label>
+                        <label class="cp-field cp-field-wide">Datos bancarios opcionales<textarea name="bankDetails" maxlength="500" rows="3" placeholder="Cuenta, banco o medio de pago que deseas mostrar en la cotización."></textarea></label>
+                        <label class="cp-field cp-field-wide">Información adicional<textarea name="notes" maxlength="500" rows="2" placeholder="Información que deseas incluir al pie del documento."></textarea></label>
+                        <div class="cp-form-actions cp-field-wide"><button class="cp-primary-button" type="submit"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Guardar datos de empresa</button></div>
+                    </form>
+                </section>
+            </section>
+
+            <section id="cpViewPreview" class="cp-view cp-preview-view" hidden>
+                <div class="cp-preview-toolbar"><button class="cp-secondary-button" type="button" data-action="back-from-preview"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a editar</button><div><button id="cpShareQuote" class="cp-secondary-button" type="button"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Compartir</button><button id="cpPrintQuote" class="cp-primary-button" type="button"><i class="fa-solid fa-print" aria-hidden="true"></i> Imprimir / Guardar PDF</button></div></div>
+                <article id="cpPrintSheet" class="cp-print-sheet" aria-label="Vista previa de cotización"></article>
+            </section>
+            <div id="cpToastRegion" class="cp-toast-region" role="status" aria-live="polite"></div>
+        </main>
     </div>
-    <header class="header"><div class="container"><div class="header-content">
-        <a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Volver a SBM TECH</span></a>
-        <div class="header-brand"><div class="tool-logo"><i class="fas fa-file-invoice-dollar"></i><span class="tool-name">COTIZAPRO</span></div><p class="tool-tagline">Cotizaciones claras, listas para imprimir</p></div>
-        <div class="header-plans"><div class="user-plan"><i class="fas fa-user"></i><span class="plan-name" id="currentPlan">Gratis</span></div>
-        <button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')"><i class="fas fa-crown"></i><span>Planes</span></button></div></div></div></header>
-    <div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cotizapro-plans-title">
-<div class="modal-content plan-modal-content">
-<div class="modal-header"><h2 class="modal-title" id="cotizapro-plans-title">Planes de COTIZAPRO</h2>
-<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
-<div class="modal-body">
-<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
-<div class="plans-grid">
-<article class="plan-card-new plan-free">
-<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
-<p class="plan-subtitle-new">Para preparar e imprimir cotizaciones sencillas.</p><div class="plan-divider"></div>
-<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 5 cotizaciones al día</li><li><i class="fas fa-check" aria-hidden="true"></i> Agregar varios productos o servicios</li><li><i class="fas fa-check" aria-hidden="true"></i> Cálculo de subtotal e IGV</li><li><i class="fas fa-check" aria-hidden="true"></i> Impresión o guardado como PDF desde el navegador</li></ul>
-<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
-<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
-</article>
-<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">8.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">14.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">24.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-</div>
-<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Las cotizaciones se generan localmente y se imprimen desde el navegador. No se guardan en una cuenta.</span></div>
-</div></div></div>
-    <main class="container">
-        <section class="hero"><h1 class="hero-title">Prepara cotizaciones con <span class="accent">COTIZAPRO</span></h1>
-        <p class="hero-desc">Registra los datos del cliente y los conceptos de cobro. La herramienta calcula subtotales e IGV y prepara una vista imprimible o guardable como PDF.</p>
-        <div class="hero-stats"><div class="stat-item"><div class="stat-number">En tu equipo</div><div class="stat-label">Procesamiento local</div></div><div class="stat-item"><div class="stat-number">PDF</div><div class="stat-label">Imprimir o guardar</div></div></div></section>
-        <section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-file-invoice-dollar"></i><span>Generador de Cotizaciones</span></h2>
-        <p class="section-desc">Los datos se procesan en tu navegador y la cotización se prepara para imprimir.</p></div>
-        <div class="grid">
-            <div class="tool-card card" onclick="openTool('cotizacion-completa')"><div class="tool-icon"><i class="fas fa-file-invoice-dollar"></i></div><h3 class="card-title">Cotización detallada</h3><p class="card-description">Incluye datos del cliente, conceptos, cantidades, precios e IGV.</p><button class="btn btn-primary">Crear cotización</button></div>
-            <div class="tool-card card" onclick="openTool('cotizacion-rapida')"><div class="tool-icon"><i class="fas fa-bolt"></i></div><h3 class="card-title">Cotización rápida</h3><p class="card-description">Prepara una propuesta sencilla con los datos esenciales.</p><button class="btn btn-primary">Crear cotización</button></div>
-            <div class="tool-card card" onclick="openTool('cotizacion-por-item')"><div class="tool-icon"><i class="fas fa-list"></i></div><h3 class="card-title">Cotización por ítems</h3><p class="card-description">Agrega productos o servicios con cantidad y precio unitario.</p><button class="btn btn-primary">Crear cotización</button></div>
-            <div class="tool-card card" onclick="openTool('cotizacion-con-plantilla')"><div class="tool-icon"><i class="fas fa-file-alt"></i></div><h3 class="card-title">Cotización con formato</h3><p class="card-description">Usa una estructura predefinida y completa los datos de tu propuesta.</p><button class="btn btn-primary">Crear cotización</button></div>
-        </div></section>
-        <section class="stats-section"><h2 class="section-title">Tu actividad en este dispositivo</h2>
-        <div class="stats-grid">
-            <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-day"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Cotizaciones hoy</div></div><div class="stat-limit" id="dailyLimit">/ 5 Gratis</div></div>
-            <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><div class="stat-number" id="weeklyOps">0</div><div class="stat-label">Cotizaciones esta semana</div></div></div>
-            <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="stat-number" id="monthlyOps">0</div><div class="stat-label">Cotizaciones este mes</div></div></div>
-            <div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Gratis</span></div><div class="stat-label">Plan actual</div></div></div>
-        </div><button onclick="resetStats()" class="btn btn-ghost"><i class="fas fa-redo"></i> Reiniciar Contador</button></section>
-    </main>
-    <div id="workspace" class="workspace"><div class="workspace-content"><div class="workspace-header"><h2 class="workspace-title" id="workspaceTitle">Herramienta</h2><button class="btn-close" onclick="closeWorkspace()"><i class="fas fa-times"></i></button></div><div class="workspace-body" id="workspaceBody"></div></div></div>
-    <div class="notification-container" id="notifications"></div>
-    <script>
-        const S = { plan: 'free', daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
-        const Plans = {
-            free: { name: 'Gratis', daily: 5, weekly: 35, monthly: 150 },
-            basic: { name: 'Basico', daily: 50, weekly: 350, monthly: 1500 },
-            premium: { name: 'Premium', daily: Infinity, weekly: Infinity, monthly: Infinity },
-            pro: { name: 'Profesional', daily: Infinity, weekly: Infinity, monthly: Infinity }
-        };
-        try { Object.assign(S, JSON.parse(localStorage.getItem('cotizapro_state') || '{}')); } catch(e) {}
-        S.plan = 'free';
-        S.files = [];
-        function saveState() { try { const { files, ...p } = S; localStorage.setItem('cotizapro_state', JSON.stringify(p)); } catch(e) {} }
-        function checkReset() {
-            const now = new Date(); const today = now.toDateString(); const monthKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-            const weekStart = new Date(now); weekStart.setHours(0,0,0,0); weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
-            const weekKey = `${weekStart.getFullYear()}-${String(weekStart.getMonth()+1).padStart(2,'0')}-${String(weekStart.getDate()).padStart(2,'0')}`;
-            if(S.lastDate !== today) { S.daily = 0; S.lastDate = today; }
-            if(S.weekKey !== weekKey) { S.weekly = 0; S.weekKey = weekKey; }
-            if(S.monthKey !== monthKey) { S.monthly = 0; S.monthKey = monthKey; }
-            saveState();
-        }
-        function increment() { S.daily++; S.weekly++; S.monthly++; S.lastDate = new Date().toDateString(); saveState(); updateStats(); }
-        function updateStats() {
-            document.getElementById('dailyOps').textContent = S.daily;
-            document.getElementById('weeklyOps').textContent = S.weekly;
-            document.getElementById('monthlyOps').textContent = S.monthly;
-            document.getElementById('currentPlan').textContent = Plans[S.plan].name;
-            document.getElementById('currentPlan2').textContent = Plans[S.plan].name;
-            document.getElementById('dailyLimit').textContent = Plans[S.plan].daily === Infinity ? '/Ilimitado' : `/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
-        }
-        function resetStats() { if(!confirm('Reiniciar contadores?')) return; S.daily = 0; S.weekly = 0; S.monthly = 0; S.lastResetDate = new Date().toISOString(); saveState(); updateStats(); notify('Reiniciado', 'Contadores puestos a cero'); }
-        function selectPlan(p) { document.getElementById('planModal').classList.remove('active'); if(p !== 'free') { notify('Pagos no habilitados', 'Los planes pagados aún no están disponibles.'); return; } S.plan = 'free'; saveState(); updateStats(); notify('Plan', 'Plan gratis seleccionado.'); }
-        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-        function closeWorkspace() { document.getElementById('workspace').classList.remove('active'); document.body.style.overflow = 'auto'; S.files = []; }
-        function notify(title, msg, duration = 5000) { const n = document.createElement('div'); n.className = 'notification'; n.innerHTML = `<div class="notification-title">${title}</div><div class="notification-message">${msg}</div>`; document.getElementById('notifications').appendChild(n); setTimeout(() => { n.remove(); }, duration); }
-        function canPerform() { const p = Plans[S.plan]; if(S.daily >= p.daily) { notify('Limite', `Maximo: ${p.daily} cotizaciones/dia`); return false; } if(S.weekly >= p.weekly) { notify('Limite', `Maximo: ${p.weekly} cotizaciones/semana`); return false; } if(S.monthly >= p.monthly) { notify('Limite', `Maximo: ${p.monthly} cotizaciones/mes`); return false; } return true; }
-        function openTool(id) { document.getElementById('workspace').classList.add('active'); document.body.style.overflow = 'hidden'; document.getElementById('workspaceTitle').textContent = getName(id); const body = document.getElementById('workspaceBody'); body.innerHTML = ''; loadTool(id, body); }
-        function getName(id) { const names = {'cotizacion-completa':'Cotización detallada','cotizacion-rapida':'Cotización rápida','cotizacion-por-item':'Cotización por ítems','cotizacion-con-plantilla':'Cotización con formato'}; return names[id] || id; }
-        function loadTool(id, parent) {
-            const tools = {
-                'cotizacion-completa': '<h3>Cotización detallada</h3><p class="text-muted mb-20">Completa los datos del cliente y agrega los conceptos de cobro.</p>',
-                'cotizacion-rapida': '<h3>Cotización rápida</h3><p class="text-muted mb-20">Prepara una propuesta sencilla con los campos esenciales.</p>',
-                'cotizacion-por-item': '<h3>Cotización por ítems</h3><p class="text-muted mb-20">Agrega productos o servicios con cantidad y precio.</p>',
-                'cotizacion-con-plantilla': '<h3>Cotización con formato</h3><p class="text-muted mb-20">Usa una estructura predefinida y revisa los importes antes de imprimir.</p>'
-            };
-            parent.innerHTML = tools[id] + '<div class="form-group"><label class="form-label">Cliente</label><input id="quoteClient" type="text" placeholder="Nombre del cliente" required></div><div class="form-group"><label class="form-label">RUC/DNI</label><input id="quoteTaxId" type="text" placeholder="RUC o DNI"></div><div class="form-group"><label class="form-label">Descripción</label><textarea id="quoteDescription" rows="2" placeholder="Descripción general"></textarea></div><div class="form-group"><label class="form-label">Moneda</label><select id="quoteCurrency"><option value="S/">Soles (S/)</option><option value="$">Dólares ($)</option></select></div><div class="form-group"><label class="form-label">Ítems</label><div id="quoteItems"></div><button type="button" onclick="addQuoteItem()" class="btn btn-ghost">+ Agregar ítem</button></div><div class="checkbox"><input id="quoteIgv" type="checkbox" checked onchange="updateQuoteTotal()"><label for="quoteIgv">Incluir IGV (18%)</label></div><div id="quoteTotal" class="mt-20"></div><div class="mt-20"><button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button><button onclick="generateTool()" class="btn btn-primary">Generar e imprimir cotización</button></div>';
-            addQuoteItem();
-        }
-        function addQuoteItem() {
-            const row = document.createElement('div'); row.className = 'quote-item'; row.style.cssText = 'display:grid;grid-template-columns:2fr 90px 110px auto;gap:8px;margin:8px 0';
-            row.innerHTML = '<input class="quote-name" aria-label="Producto o servicio" placeholder="Producto o servicio"><input class="quote-qty" aria-label="Cantidad" type="number" min="0.01" step="0.01" value="1"><input class="quote-price" aria-label="Precio unitario" type="number" min="0" step="0.01" placeholder="Precio">';
-            const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn btn-ghost'; remove.textContent = '×'; remove.onclick = () => { row.remove(); updateQuoteTotal(); }; row.appendChild(remove);
-            row.querySelectorAll('input').forEach(input => input.addEventListener('input', updateQuoteTotal)); document.getElementById('quoteItems').appendChild(row); updateQuoteTotal();
-        }
-        function updateQuoteTotal() {
-            const subtotal = [...document.querySelectorAll('.quote-item')].reduce((sum, row) => sum + Math.max(0, Number(row.querySelector('.quote-qty').value) || 0) * Math.max(0, Number(row.querySelector('.quote-price').value) || 0), 0);
-            const tax = document.getElementById('quoteIgv').checked ? subtotal * 0.18 : 0, currency = document.getElementById('quoteCurrency').value;
-            document.getElementById('quoteTotal').textContent = 'Subtotal: ' + currency + subtotal.toFixed(2) + ' · IGV: ' + currency + tax.toFixed(2) + ' · Total: ' + currency + (subtotal + tax).toFixed(2);
-        }
-        function generateTool() {
-            if(!canPerform()) return;
-            const client = document.getElementById('quoteClient').value.trim(), items = [...document.querySelectorAll('.quote-item')];
-            if(!client || !items.some(row => row.querySelector('.quote-name').value.trim() && Number(row.querySelector('.quote-price').value) > 0)) { notify('Completa la cotización', 'Ingresa el cliente y al menos un ítem con descripción y precio.'); return; }
-            const currency = document.getElementById('quoteCurrency').value, subtotal = items.reduce((s,r) => s + (Number(r.querySelector('.quote-qty').value)||0)*(Number(r.querySelector('.quote-price').value)||0),0), tax = document.getElementById('quoteIgv').checked ? subtotal*.18 : 0;
-            const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-            const rows = items.filter(r => r.querySelector('.quote-name').value.trim()).map(r => '<tr><td>'+escape(r.querySelector('.quote-name').value)+'</td><td>'+Number(r.querySelector('.quote-qty').value)+'</td><td>'+currency+Number(r.querySelector('.quote-price').value).toFixed(2)+'</td></tr>').join('');
-            const win = window.open('', '_blank'); if(!win) { notify('Permite ventanas emergentes', 'Habilita las ventanas emergentes para imprimir la cotización.'); return; }
-            win.document.write('<!doctype html><html lang="es"><meta charset="utf-8"><title>Cotización</title><style>body{font:16px Arial;max-width:800px;margin:40px auto;color:#172033}table{width:100%;border-collapse:collapse;margin:24px 0}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}.total{text-align:right;font-size:20px}</style><h1>Cotización</h1><p><b>Cliente:</b> '+escape(client)+'<br><b>RUC/DNI:</b> '+escape(document.getElementById('quoteTaxId').value)+'<br><b>Fecha:</b> '+new Date().toLocaleDateString('es-PE')+'</p><p>'+escape(document.getElementById('quoteDescription').value)+'</p><table><tr><th>Descripción</th><th>Cantidad</th><th>Precio unitario</th></tr>'+rows+'</table><p class="total">Subtotal '+currency+subtotal.toFixed(2)+'<br>IGV '+currency+tax.toFixed(2)+'<br><b>Total '+currency+(subtotal+tax).toFixed(2)+'</b></p><script>window.onload=()=>window.print()<\/script></html>'); win.document.close(); increment();
-        }
-        try { checkReset(); updateStats(); } catch(error) { console.error('Error al iniciar COTIZAPRO:', error); notify('Error', 'No se pudo iniciar COTIZAPRO'); }
-        document.getElementById('loading').classList.add('hidden');
-        console.log('%c COTIZAPRO ', 'background:linear-gradient(45deg,#00E5FF,#00B8E6);color:#000;font-size:20px;font-weight:bold;padding:10px 20px;border-radius:5px;');
-    </script>
 </body>
 </html>

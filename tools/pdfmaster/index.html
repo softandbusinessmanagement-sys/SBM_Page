@@ -1,222 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDFMASTER | SBM TECH</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Organiza, convierte y edita archivos PDF de forma privada desde tu navegador con PDFMASTER de SBM TECH.">
+    <meta name="theme-color" content="#101522">
+    <title>PDFMASTER | Herramientas PDF de SBM TECH</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/logos/sbmtech-logo-simple.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../../assets/css/tools.css">
-    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
-    <style>
-        /* PDFMASTER Specific Styles */
-        :root {
-            --tool-primary: #FF5F57;
-        }
-
-        .loading-screen .loader-icon {
-            color: var(--tool-primary);
-        }
-
-        .tool-logo i {
-            color: var(--tool-primary);
-        }
-
-        /* Animation for tool cards */
-        .tool-card {
-            animation: fadeIn 0.5s ease forwards;
-        }
-
-        .tool-card:nth-child(1) { animation-delay: 0.1s; }
-        .tool-card:nth-child(2) { animation-delay: 0.2s; }
-        .tool-card:nth-child(3) { animation-delay: 0.3s; }
-        .tool-card:nth-child(4) { animation-delay: 0.4s; }
-        .tool-card:nth-child(5) { animation-delay: 0.5s; }
-        .tool-card:nth-child(6) { animation-delay: 0.6s; }
-        .tool-card:nth-child(7) { animation-delay: 0.7s; }
-        .tool-card:nth-child(8) { animation-delay: 0.8s; }
-
-        /* Category colors for tool icons */
-        .tool-card:nth-child(4n+1) .tool-icon { background: rgba(255, 95, 87, 0.15); }
-        .tool-card:nth-child(4n+2) .tool-icon { background: rgba(138, 43, 226, 0.15); }
-        .tool-card:nth-child(4n+3) .tool-icon { background: rgba(0, 212, 255, 0.15); }
-        .tool-card:nth-child(4n+4) .tool-icon { background: rgba(40, 200, 64, 0.15); }
-
-        .tool-card:nth-child(4n+1) .tool-icon i { color: var(--accent-red); }
-        .tool-card:nth-child(4n+2) .tool-icon i { color: var(--accent-purple); }
-        .tool-card:nth-child(4n+3) .tool-icon i { color: var(--accent-blue); }
-        .tool-card:nth-child(4n+4) .tool-icon i { color: var(--accent-green); }
-
-        /* Section headers */
-        .section-title i.fa-file-pdf { color: var(--tool-primary); }
-        .section-title i.fa-file-import { color: var(--accent-purple); }
-        .section-title i.fa-compress { color: var(--accent-blue); }
-
-        /* PDF Preview */
-        .pdf-preview {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            margin: 15px 0;
-            text-align: center;
-        }
-
-        .pdf-icon-large {
-            font-size: 80px;
-            color: var(--accent-red);
-            margin-bottom: 15px;
-        }
-
-        .pdf-preview-text {
-            color: var(--text3);
-            font-size: 14px;
-        }
-    </style>
+    <link rel="stylesheet" href="pdfmaster.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script defer src="pdfmaster-core.js"></script>
+    <script defer src="pdfmaster.js"></script>
 </head>
-<body>
-    <div id="loading" class="loading-screen">
-        <div><div class="loader-icon"><i class="fas fa-file-pdf fa-2x"></i></div><div class="loader-title">PDFMASTER</div><div class="loader-status">Inicializando herramientas PDF...</div></div>
+<body class="pdfmaster">
+    <header class="pm-topbar">
+        <a class="pm-brand" href="../../index.html" aria-label="Volver a SBM TECH">
+            <span class="pm-brand-mark"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></span>
+            <span><strong>PDFMASTER</strong><small>por SBM TECH</small></span>
+        </a>
+        <div class="pm-topbar-center"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Tus archivos se procesan en este dispositivo</div>
+        <div class="pm-topbar-right">
+            <button id="pmMobileMenu" class="pm-mobile-menu" type="button" aria-label="Abrir menú de herramientas"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+            <span class="pm-test-badge"><span></span> Todas las funciones habilitadas</span>
+            <a class="pm-home-link" href="../../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>SBM TECH</span></a>
+        </div>
+    </header>
+
+    <div class="pm-layout">
+        <aside class="pm-sidebar" aria-label="Herramientas PDF">
+            <div class="pm-sidebar-heading">
+                <span>ESPACIO DE TRABAJO</span>
+            </div>
+            <label class="pm-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="pmSearch" type="search" placeholder="Buscar herramienta" autocomplete="off">
+                <kbd>/</kbd>
+            </label>
+            <nav id="pmToolNav" class="pm-tool-nav"></nav>
+            <div class="pm-sidebar-bottom">
+                <div class="pm-privacy-card"><i class="fa-solid fa-lock" aria-hidden="true"></i><div><strong>Privacidad primero</strong><span>Los documentos no salen de tu navegador.</span></div></div>
+                <a class="pm-sidebar-home" href="../../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a SBM TECH</a>
+            </div>
+        </aside>
+
+        <main class="pm-main">
+            <section id="pmHome" class="pm-home">
+                <div class="pm-welcome">
+                    <div class="pm-welcome-copy">
+                        <div class="pm-eyebrow"><span class="pm-eyebrow-dot"></span> HERRAMIENTAS PARA TUS DOCUMENTOS</div>
+                        <h1>Tu espacio de trabajo para <span>PDF</span></h1>
+                        <p>Combina, organiza y transforma documentos desde un solo lugar. Simple, privado y directo.</p>
+                        <button class="pm-primary-button pm-welcome-button" type="button" data-open-tool="merge">
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i> Empezar con archivos
+                        </button>
+                    </div>
+                    <div class="pm-welcome-art" aria-hidden="true">
+                        <div class="pm-art-sheet pm-art-sheet-back"></div>
+                        <div class="pm-art-sheet pm-art-sheet-front"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></div>
+                        <span class="pm-art-spark pm-art-spark-one">✳</span><span class="pm-art-spark pm-art-spark-two">✦</span>
+                    </div>
+                </div>
+
+                <section class="pm-quick-section" aria-labelledby="pmQuickTitle">
+                    <div class="pm-section-heading"><div><span class="pm-section-kicker">PARA EMPEZAR</span><h2 id="pmQuickTitle">Accesos rápidos</h2></div><span class="pm-local-chip"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Sin subir archivos</span></div>
+                    <div id="pmQuickTools" class="pm-quick-grid"></div>
+                </section>
+
+                <section class="pm-all-section" aria-labelledby="pmAllTitle">
+                    <div class="pm-section-heading"><div><span class="pm-section-kicker">TODO EN UN SOLO LUGAR</span><h2 id="pmAllTitle">Todas las herramientas</h2></div><span id="pmToolCount" class="pm-tool-count"></span></div>
+                    <div id="pmAllTools" class="pm-tool-grid"></div>
+                    <p id="pmNoSearchResults" class="pm-empty-search" hidden>No encontramos herramientas con ese nombre. Prueba otra búsqueda.</p>
+                </section>
+
+                <footer class="pm-footer"><span>PDFMASTER <span aria-hidden="true">·</span> SBM TECH</span><span><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Esta versión de pruebas tiene todas las funciones disponibles.</span></footer>
+            </section>
+
+            <section id="pmStudio" class="pm-studio" hidden>
+                <div class="pm-studio-heading">
+                    <button id="pmBackHome" class="pm-back-button" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Todas las herramientas</button>
+                    <div class="pm-studio-title-row"><div id="pmStudioIcon" class="pm-studio-icon"></div><div><span id="pmStudioCategory" class="pm-section-kicker"></span><h1 id="pmStudioTitle"></h1></div></div>
+                    <p id="pmStudioDescription" class="pm-studio-description"></p>
+                </div>
+                <div class="pm-workspace-grid">
+                    <section class="pm-work-panel" aria-label="Configuración de la herramienta">
+                        <div id="pmToolForm"></div>
+                    </section>
+                    <aside class="pm-file-panel" aria-label="Archivos seleccionados">
+                        <div class="pm-file-panel-heading"><div><span class="pm-section-kicker">TU SESIÓN</span><h2>Archivos</h2></div><span id="pmFileCount" class="pm-file-count">0</span></div>
+                        <div id="pmDropzone" class="pm-dropzone" tabindex="0" role="button" aria-label="Seleccionar archivos">
+                            <input id="pmFileInput" type="file" accept=".pdf,application/pdf" multiple hidden>
+                            <span class="pm-drop-icon"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i></span>
+                            <strong>Arrastra archivos aquí</strong>
+                            <span>o <u>explora tu dispositivo</u></span>
+                            <small id="pmFileHint">PDF · hasta 100 MB en total</small>
+                        </div>
+                        <div id="pmFileList" class="pm-file-list"></div>
+                        <button id="pmClearFiles" class="pm-clear-files" type="button" hidden><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Quitar todos los archivos</button>
+                        <div class="pm-local-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>El procesamiento ocurre localmente. Tus archivos no se envían a nuestros servidores.</span></div>
+                    </aside>
+                </div>
+                <div id="pmStatus" class="pm-status" role="status" aria-live="polite" hidden></div>
+            </section>
+        </main>
     </div>
-    <header class="header"><div class="container"><div class="header-content">
-        <a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Volver a SBM TECH</span></a>
-        <div class="header-brand"><div class="tool-logo"><i class="fas fa-file-pdf"></i><span class="tool-name">PDFMASTER</span></div><p class="tool-tagline">Suite de Herramientas para PDF</p></div>
-        <div class="header-plans"><div class="user-plan"><i class="fas fa-user"></i><span class="plan-name" id="currentPlan">Gratis</span></div>
-        <button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')"><i class="fas fa-crown"></i><span>Planes</span></button></div></div></div></header>
-    <div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pdfmaster-plans-title">
-<div class="modal-content plan-modal-content">
-<div class="modal-header"><h2 class="modal-title" id="pdfmaster-plans-title">Planes de PDFMASTER</h2>
-<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
-<div class="modal-body">
-<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
-<div class="plans-grid">
-<article class="plan-card-new plan-free">
-<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
-<p class="plan-subtitle-new">Para realizar operaciones PDF de forma ocasional.</p><div class="plan-divider"></div>
-<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 5 operaciones al día</li><li><i class="fas fa-check" aria-hidden="true"></i> Archivos PDF de hasta 50 MB</li><li><i class="fas fa-check" aria-hidden="true"></i> Unir, extraer y reordenar páginas</li><li><i class="fas fa-check" aria-hidden="true"></i> Procesamiento de archivos en el navegador</li></ul>
-<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
-<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
-</article>
-<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">6.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">11.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">24.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-</div>
-<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Las bibliotecas PDF se cargan desde un CDN y necesitan conexión a internet. La protección con contraseña no está disponible.</span></div>
-</div></div></div>
-    <main class="container">
-        <section class="hero"><h1 class="hero-title">Trabaja con documentos PDF desde el navegador</h1>
-                <p class="hero-desc">Combina y organiza páginas, extrae texto o exporta páginas como imágenes. Los archivos se procesan en tu navegador; la marca de firma es visual y no constituye una firma digital certificada.</p>
-        <div class="hero-stats"><div class="stat-item"><div class="stat-number">7</div><div class="stat-label">Operaciones disponibles</div></div><div class="stat-item"><div class="stat-number">PDF</div><div class="stat-label">Formato admitido</div></div><div class="stat-item"><div class="stat-number">Local</div><div class="stat-label">Procesamiento de archivos</div></div><div class="stat-item"><div class="stat-number">5</div><div class="stat-label">Operaciones gratis al día</div></div></div></section>
-        <section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-folder-open"></i><span>Operaciones disponibles</span></h2></div>
-        <div class="categories-grid">
-            <button class="category-card active tool-btn" data-cat="todos" onclick="showTools('todos')"><i class="fas fa-th"></i><span>Catálogo</span><span>(7)</span></button>
-            <button class="category-card tool-btn" data-cat="gestion" onclick="showTools('gestion')"><i class="fas fa-file"></i><span>Gestión</span><span>(4)</span></button>
-            <button class="category-card tool-btn" data-cat="conversion" onclick="showTools('conversion')"><i class="fas fa-exchange-alt"></i><span>Conversión</span><span>(2)</span></button>
-            <button class="category-card tool-btn" data-cat="seguridad" onclick="showTools('seguridad')"><i class="fas fa-lock"></i><span>Seguridad</span><span>(2)</span></button>
-        </div></section>
-        <section class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-tools"></i><span>Herramientas PDF</span></h2>
-        <p class="section-desc">Las operaciones con PDF se realizan localmente en el navegador; se requiere conexión para cargar las bibliotecas externas.</p></div>
-        <div class="grid">
-            <div class="tool-card card" data-cat="gestion" onclick="openTool('comprimir-pdf')"><div class="tool-icon"><i class="fas fa-compress"></i></div><h3 class="card-title">Optimizar PDF</h3><p class="card-description">Vuelve a guardar el archivo; el tamaño final depende del contenido</p><button class="btn btn-primary">Usar</button></div>
-            <div class="tool-card card" data-cat="gestion" onclick="openTool('unir-pdf')"><div class="tool-icon"><i class="fas fa-file-pdf"></i></div><h3 class="card-title">Unir PDF</h3><p class="card-description">Combina multiples archivos PDF en uno solo</p><button class="btn btn-primary">Usar</button></div>
-            <div class="tool-card card" data-cat="gestion" onclick="openTool('dividir-pdf')"><div class="tool-icon"><i class="fas fa-cut"></i></div><h3 class="card-title">Dividir PDF</h3><p class="card-description">Extrae un rango de páginas a un PDF nuevo</p><button class="btn btn-primary">Usar</button></div>
-            <div class="tool-card card" data-cat="gestion" onclick="openTool('reordenar-pdf')"><div class="tool-icon"><i class="fas fa-sort"></i></div><h3 class="card-title">Reordenar PDF</h3><p class="card-description">Organiza y reordena las paginas de tu PDF</p><button class="btn btn-primary">Usar</button></div>
-            <div class="tool-card card" data-cat="conversion" onclick="openTool('pdf-a-word')"><div class="tool-icon"><i class="fas fa-file-word"></i></div><h3 class="card-title">PDF a Word</h3><p class="card-description">Exporta texto seleccionable a documento Word-compatible</p><button class="btn btn-primary">Usar</button></div>
-            <div class="tool-card card" data-cat="conversion" onclick="openTool('pdf-a-imagen')"><div class="tool-icon"><i class="fas fa-file-image"></i></div><h3 class="card-title">PDF a Imagen</h3><p class="card-description">Exporta una página elegida como PNG</p><button class="btn btn-primary">Usar</button></div>
-            <div class="tool-card card" data-cat="seguridad" onclick="openTool('firmar-pdf')"><div class="tool-icon"><i class="fas fa-signature"></i></div><h3 class="card-title">Firmar PDF</h3><p class="card-description">Añade el nombre como marca de texto visible; no certifica identidad</p><button class="btn btn-primary">Usar</button></div>
-            <div class="tool-card card" data-cat="seguridad" aria-disabled="true" style="opacity:.55"><div class="tool-icon"><i class="fas fa-shield-alt"></i></div><h3 class="card-title">Proteger PDF</h3><p class="card-description">Cifrado con contraseña no habilitado en esta versión</p><button class="btn btn-ghost" disabled>No disponible</button></div>
-        </div></section>
-        <section class="stats-section"><h2 class="section-title">Tu actividad en este dispositivo</h2>
-        <div class="stats-grid">
-            <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-day"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Operaciones hoy</div></div><div class="stat-limit" id="dailyLimit">/ 5 Gratis</div></div>
-            <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><div class="stat-number" id="weeklyOps">0</div><div class="stat-label">Operaciones esta semana</div></div></div>
-            <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="stat-number" id="monthlyOps">0</div><div class="stat-label">Operaciones este mes</div></div></div>
-            <div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Gratis</span></div><div class="stat-label">Plan actual</div></div></div>
-        </div><button onclick="resetStats()" class="btn btn-ghost"><i class="fas fa-redo"></i> Reiniciar Contador</button></section>
-    </main>
-    <div id="workspace" class="workspace"><div class="workspace-content"><div class="workspace-header"><h2 class="workspace-title" id="workspaceTitle">Herramienta</h2><button class="btn-close" onclick="closeWorkspace()"><i class="fas fa-times"></i></button></div><div class="workspace-body" id="workspaceBody"></div></div></div>
-    <div class="notification-container" id="notifications"></div>
-    <script>
-        const S = { plan: 'free', daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
-        const Plans = {
-            free: { name: 'Gratis', daily: 5, weekly: 35, monthly: 150, maxFiles: 5 },
-            basic: { name: 'Basico', daily: 50, weekly: 350, monthly: 1500, maxFiles: 50 },
-            premium: { name: 'Premium', daily: Infinity, weekly: Infinity, monthly: Infinity, maxFiles: Infinity },
-            pro: { name: 'Profesional', daily: Infinity, weekly: Infinity, monthly: Infinity, maxFiles: Infinity }
-        };
-        try { Object.assign(S, JSON.parse(localStorage.getItem('pdfmaster_state') || '{}')); } catch(e) {}
-        S.plan = 'free';
-        S.files = [];
-        function saveState() { try { const { files, ...p } = S; localStorage.setItem('pdfmaster_state', JSON.stringify(p)); } catch(e) {} }
-        function checkReset() {
-            const now = new Date(); const today = now.toDateString(); const monthKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-            const weekStart = new Date(now); weekStart.setHours(0,0,0,0); weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
-            const weekKey = `${weekStart.getFullYear()}-${String(weekStart.getMonth()+1).padStart(2,'0')}-${String(weekStart.getDate()).padStart(2,'0')}`;
-            if(S.lastDate !== today) { S.daily = 0; S.lastDate = today; }
-            if(S.weekKey !== weekKey) { S.weekly = 0; S.weekKey = weekKey; }
-            if(S.monthKey !== monthKey) { S.monthly = 0; S.monthKey = monthKey; }
-            saveState();
-        }
-        function increment() { S.daily++; S.weekly++; S.monthly++; S.lastDate = new Date().toDateString(); saveState(); updateStats(); }
-        function updateStats() {
-            document.getElementById('dailyOps').textContent = S.daily;
-            document.getElementById('weeklyOps').textContent = S.weekly;
-            document.getElementById('monthlyOps').textContent = S.monthly;
-            document.getElementById('currentPlan').textContent = Plans[S.plan].name;
-            document.getElementById('currentPlan2').textContent = Plans[S.plan].name;
-            document.getElementById('dailyLimit').textContent = Plans[S.plan].daily === Infinity ? '/Ilimitado' : `/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
-        }
-        function resetStats() { if(!confirm('Reiniciar contadores?')) return; S.daily = 0; S.weekly = 0; S.monthly = 0; S.lastResetDate = new Date().toISOString(); saveState(); updateStats(); notify('Reiniciado', 'Contadores puestos a cero'); }
-        function selectPlan(p) { document.getElementById('planModal').classList.remove('active'); if(p !== 'free') { notify('Pagos no habilitados', 'Los planes pagados aún no están disponibles.'); return; } S.plan = 'free'; saveState(); updateStats(); notify('Plan', 'Plan gratis seleccionado.'); }
-        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-        function closeWorkspace() { document.getElementById('workspace').classList.remove('active'); document.body.style.overflow = 'auto'; S.files = []; }
-        function notify(title, msg, duration = 5000) { const n = document.createElement('div'); n.className = 'notification'; n.innerHTML = `<div class="notification-title">${title}</div><div class="notification-message">${msg}</div>`; document.getElementById('notifications').appendChild(n); setTimeout(() => { n.remove(); }, duration); }
-        function canPerform() { const p = Plans[S.plan]; if(S.daily >= p.daily) { notify('Limite', `Maximo: ${p.daily} operaciones/dia`); return false; } if(S.weekly >= p.weekly) { notify('Limite', `Maximo: ${p.weekly} operaciones/semana`); return false; } if(S.monthly >= p.monthly) { notify('Limite', `Maximo: ${p.monthly} operaciones/mes`); return false; } return true; }
-        function openTool(id) { document.getElementById('workspace').classList.add('active'); document.body.style.overflow = 'hidden'; document.getElementById('workspaceTitle').textContent = getName(id); const body = document.getElementById('workspaceBody'); body.innerHTML = ''; switch(id) { case 'comprimir-pdf': loadComprimirPDF(body); break; case 'unir-pdf': loadUnirPDF(body); break; case 'dividir-pdf': loadDividirPDF(body); break; case 'reordenar-pdf': loadReordenarPDF(body); break; case 'pdf-a-word': loadPDFaWord(body); break; case 'pdf-a-imagen': loadPDFaImagen(body); break; case 'firmar-pdf': loadFirmarPDF(body); break; case 'proteger-pdf': loadProtegerPDF(body); break; } }
-        function getName(id) { const names = {'comprimir-pdf':'Optimizar PDF','unir-pdf':'Unir PDF','dividir-pdf':'Dividir PDF','reordenar-pdf':'Reordenar PDF','pdf-a-word':'PDF a Word','pdf-a-imagen':'PDF a Imagen','firmar-pdf':'Firmar PDF','proteger-pdf':'Proteger PDF'}; return names[id] || id; }
-        function showTools(cat) { document.querySelectorAll('.tool-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat)); document.querySelectorAll('.tool-card').forEach(c => { c.style.display = (cat === 'todos' || c.dataset.cat === cat) ? 'block' : 'none'; }); }
-        function loadComprimirPDF(parent) { parent.innerHTML = '<h3>Optimizar PDF</h3><p class="text-muted mb-20">Vuelve a guardar el PDF con estructura optimizada. El tamaño puede aumentar o disminuir según el archivo.</p><div class="form-group"><label class="form-label">Archivo PDF (máximo 50 MB)</label><input type="file" id="compFile" accept=".pdf,application/pdf"></div><div class="mt-20"><button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button><button onclick="generateComprimirPDF()" class="btn btn-primary">Optimizar y descargar</button></div>'; }
-        async function generateComprimirPDF() { if(!canPerform()) return; const f=await readPdf('compFile'); if(!f)return; try { const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer()); const bytes=await doc.save({useObjectStreams:true}); downloadPdf(bytes,f.name.replace(/\.pdf$/i,'-optimizado.pdf')); notify('PDF optimizado', 'Tamaño original: '+formatBytes(f.size)+'; resultado: '+formatBytes(bytes.length)+'. El guardado puede no reducir todos los PDF.'); increment(); } catch(e){notify('No se pudo procesar el PDF','El archivo puede estar dañado o protegido.');} }
-        function loadUnirPDF(parent) { parent.innerHTML = '<h3>Unir PDF</h3><p class="text-muted mb-20">Combina multiples archivos PDF en uno solo</p><div class="form-group"><label class="form-label">Archivos PDF</label><input type="file" id="unirFiles" accept=".pdf" multiple></div><div class="mt-20"><button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button><button onclick="generateUnirPDF()" class="btn btn-primary">Unir PDFs</button></div>'; }
-        async function generateUnirPDF() { if(!canPerform()) return; const files=[...document.getElementById('unirFiles').files]; if(files.length<2){notify('Selecciona archivos','Elige al menos dos PDF para unir.');return;} try{const out=await PDFLib.PDFDocument.create();for(const f of files){const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p));}downloadPdf(await out.save(), 'documentos-unidos.pdf');increment();notify('PDF unido','Se descargó el documento combinado.');}catch(e){notify('No se pudo unir','Revisa que todos los archivos sean PDF válidos y sin contraseña.');} }
-        function loadDividirPDF(parent) { parent.innerHTML = '<h3>Extraer páginas de PDF</h3><p class="text-muted mb-20">Crea un PDF nuevo con las páginas indicadas.</p><div class="form-group"><label class="form-label">Archivo PDF (máximo 50 MB)</label><input type="file" id="divFile" accept=".pdf,application/pdf"></div><div class="form-group"><label class="form-label">Páginas</label><input type="text" id="divPages" placeholder="Ejemplo: 1-5,7"></div><div class="mt-20"><button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button><button onclick="generateDividirPDF()" class="btn btn-primary">Descargar páginas</button></div>'; }
-        async function generateDividirPDF() { if(!canPerform()) return; const f=await readPdf('divFile');if(!f)return;try{const src=await PDFLib.PDFDocument.load(await f.arrayBuffer()), nums=parsePageRange(document.getElementById('divPages').value,src.getPageCount());if(!nums.length)throw Error();const out=await PDFLib.PDFDocument.create(),pages=await out.copyPages(src,nums.map(n=>n-1));pages.forEach(p=>out.addPage(p));downloadPdf(await out.save(),'paginas-seleccionadas.pdf');increment();notify('PDF dividido','Se descargaron '+nums.length+' páginas seleccionadas.');}catch(e){notify('Rango inválido','Usa, por ejemplo, 1-3,5. Revisa el total de páginas.');} }
-        function loadReordenarPDF(parent) { parent.innerHTML = '<h3>Reordenar PDF</h3><p class="text-muted mb-20">Organiza y reordena las paginas de tu PDF</p><div class="form-group"><label class="form-label">Archivo PDF</label><input type="file" id="reordFile" accept=".pdf"></div><div class="form-group"><label class="form-label">Orden de Paginas</label><input type="text" id="reordOrder" placeholder="Ej: 1,3,2,4-8"></div><div class="mt-20"><button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button><button onclick="generateReordenarPDF()" class="btn btn-primary">Reordenar PDF</button></div>'; }
-        async function generateReordenarPDF() { if(!canPerform()) return; const f=await readPdf('reordFile');if(!f)return;try{const src=await PDFLib.PDFDocument.load(await f.arrayBuffer()), nums=parsePageRange(document.getElementById('reordOrder').value,src.getPageCount());if(!nums.length)throw Error();const out=await PDFLib.PDFDocument.create(),pages=await out.copyPages(src,nums.map(n=>n-1));pages.forEach(p=>out.addPage(p));downloadPdf(await out.save(),'pdf-reordenado.pdf');increment();notify('PDF reordenado','Se descargaron '+nums.length+' páginas en el orden solicitado.');}catch(e){notify('Orden inválido','Ingresa el orden, por ejemplo: 1,3,2,4-6.');} }
-        function loadPDFaWord(parent) { parent.innerHTML = '<h3>Extraer texto para Word</h3><p class="text-muted mb-20">Exporta el texto seleccionable de un PDF a un archivo Word-compatible. No conserva el diseño original ni extrae texto de páginas escaneadas.</p><div class="form-group"><label class="form-label">Archivo PDF (máximo 50 MB)</label><input type="file" id="pdfWordFile" accept=".pdf,application/pdf"></div><div class="mt-20"><button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button><button onclick="generatePDFaWord()" class="btn btn-primary">Exportar texto</button></div>'; }
-        async function generatePDFaWord() { if(!canPerform()) return; const f=await readPdf('pdfWordFile');if(!f)return;if(!window.pdfjsLib){notify('Conversión no disponible','No se pudo cargar el lector PDF. Revisa tu conexión.');return;}try{const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,parts=[];for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i),content=await page.getTextContent();parts.push('<h2>Página '+i+'</h2><p>'+content.items.map(x=>escapeHtml(x.str)).join(' ')+'</p>');}const html='<!doctype html><meta charset="utf-8"><title>'+escapeHtml(f.name)+'</title>'+parts.join('');downloadBlob(new Blob([html],{type:'application/msword'}),f.name.replace(/\.pdf$/i,'.doc'));increment();notify('Documento Word listo','Se exportó el texto extraíble. El diseño y las imágenes originales pueden variar.');}catch(e){notify('No se pudo convertir','El PDF puede estar escaneado, protegido o dañado.');} }
-        function loadPDFaImagen(parent) { parent.innerHTML = '<h3>PDF a Imagen</h3><p class="text-muted mb-20">Exporta una página del PDF como PNG.</p><div class="form-group"><label class="form-label">Archivo PDF (máximo 50 MB)</label><input type="file" id="pdfImgFile" accept=".pdf,application/pdf"></div><div class="form-group"><label class="form-label">Número de página</label><input type="number" id="pdfImgPage" min="1" value="1"></div><div class="mt-20"><button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button><button onclick="generatePDFaImagen()" class="btn btn-primary">Descargar PNG</button></div>'; }
-        async function generatePDFaImagen() { if(!canPerform()) return; const f=await readPdf('pdfImgFile');if(!f)return;if(!window.pdfjsLib){notify('Conversión no disponible','No se pudo cargar el lector PDF.');return;}try{const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,pageNo=Number(document.getElementById('pdfImgPage')?.value)||1;if(pageNo<1||pageNo>pdf.numPages)throw Error();const page=await pdf.getPage(pageNo),viewport=page.getViewport({scale:2}),canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;const a=document.createElement('a');a.download=f.name.replace(/\.pdf$/i,'-pagina-'+pageNo+'.png');a.href=canvas.toDataURL('image/png');a.click();increment();notify('Imagen lista','Se descargó la página '+pageNo+' como PNG.');}catch(e){notify('No se pudo convertir','Verifica el número de página y el archivo.');} }
-        function loadFirmarPDF(parent) { parent.innerHTML = '<h3>Añadir firma visible</h3><p class="text-muted mb-20">Añade el nombre como texto al final de la última página. No es una firma digital certificada y no verifica identidad.</p><div class="form-group"><label class="form-label">Archivo PDF (máximo 50 MB)</label><input type="file" id="firFile" accept=".pdf,application/pdf"></div><div class="form-group"><label class="form-label">Nombre que aparecerá</label><input type="text" id="firName" placeholder="Tu nombre"></div><div class="mt-20"><button onclick="closeWorkspace()" class="btn btn-ghost">Cancelar</button><button onclick="generateFirmarPDF()" class="btn btn-primary">Añadir texto y descargar</button></div>'; }
-        async function generateFirmarPDF() { if(!canPerform()) return; const f=await readPdf('firFile'),name=document.getElementById('firName').value.trim();if(!f)return;if(!name){notify('Falta el nombre','Escribe el nombre que aparecerá como firma visible.');return;}try{const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer()),page=doc.getPages().at(-1),font=await doc.embedFont(PDFLib.StandardFonts.HelveticaOblique);page.drawText('Firmado electrónicamente por: '+name,{x:50,y:45,size:12,font,color:PDFLib.rgb(.08,.25,.5)});downloadPdf(await doc.save(),'firmado-'+f.name);increment();notify('Firma visible agregada','No es una firma digital certificada ni valida identidad.');}catch(e){notify('No se pudo firmar','El PDF puede estar protegido o dañado.');} }
-        function loadProtegerPDF(parent) { parent.innerHTML = '<h3>Proteger PDF con contraseña</h3><p class="text-muted mb-20">Esta función necesita una biblioteca de cifrado PDF que todavía no está integrada. No ingreses una contraseña: el sitio no puede cifrarla ni proteger el archivo.</p><button onclick="closeWorkspace()" class="btn btn-ghost">Volver</button>'; }
-        function generateProtegerPDF() { notify('Función no disponible','La biblioteca PDF integrada no cifra archivos con contraseña. No se modificó ni descargó el PDF.'); }
-        async function readPdf(id){const f=document.getElementById(id).files[0];if(!f){notify('Selecciona un archivo','Elige un PDF para continuar.');return null;}if(!f.name.toLowerCase().endsWith('.pdf')||f.size>50*1024*1024){notify('Archivo no válido','Selecciona un PDF de hasta 50 MB.');return null;}if(!window.PDFLib){notify('Herramientas PDF no disponibles','No se pudo cargar la biblioteca PDF. Revisa tu conexión.');return null;}return f;}
-        function downloadPdf(bytes,name){downloadBlob(new Blob([bytes],{type:'application/pdf'}),name);}
-        function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-        function formatBytes(bytes){return bytes<1048576?(bytes/1024).toFixed(1)+' KB':(bytes/1048576).toFixed(2)+' MB';}
-        function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-        function parsePageRange(text,total){const set=[];for(const part of text.split(',')){const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)throw Error();const a=Number(m[1]),b=Number(m[2]||m[1]);if(a<1||b<a||b>total)throw Error();for(let n=a;n<=b;n++)if(!set.includes(n))set.push(n);}return set;}
-        try { checkReset(); updateStats(); } catch(error) { console.error('Error al iniciar PDFMASTER:', error); notify('Error', 'No se pudo iniciar PDFMASTER'); }
-        document.getElementById('loading').classList.add('hidden');
-        console.log('%c PDFMASTER ', 'background:linear-gradient(45deg,#00E5FF,#00B8E6);color:#000;font-size:20px;font-weight:bold;padding:10px 20px;border-radius:5px;');
-        console.log('%c Suite de Herramientas para PDF ', 'color:#00E5FF;font-size:12px;');
-    </script>
+    <div id="pmToastRegion" class="pm-toast-region" role="status" aria-live="polite"></div>
 </body>
 </html>

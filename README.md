@@ -18,7 +18,23 @@ Luego visita `http://localhost:8000`.
 - **DOCUPRO** (`tools/docupro/`): generación local de PDFs para cotizaciones, proformas y órdenes de servicio.
 - **PDFMASTER, COTIZAPRO, CALCULAPRO, CONSTRUCALC, PROMPTIA, MARKETINGAI y QRBUSINESS**: herramientas web para editar PDFs, preparar cotizaciones, calcular, generar borradores y crear códigos QR.
 
-Los flujos gratuitos trabajan en el navegador. Consulta [el alcance y las limitaciones de cada herramienta](tools/README.md). Los planes de pago todavía no están conectados. El formulario de contacto prepara un correo usando la aplicación de correo configurada en el dispositivo; no hay un servidor que reciba formularios.
+Los flujos gratuitos trabajan en el navegador. Consulta [el alcance y las limitaciones de cada herramienta](tools/README.md). Los planes de pago todavía no están conectados. El formulario de contacto se procesa con una función de Vercel y envía el mensaje mediante Resend; requiere configurar las variables de entorno indicadas abajo.
+
+### Configuración del formulario de contacto (Vercel)
+
+Configura estas variables en Vercel antes de desplegar:
+
+- `RESEND_API_KEY`: clave privada de Resend.
+- `CONTACT_FROM_EMAIL`: remitente verificado en Resend.
+- `CONTACT_TO_EMAIL` (opcional): dirección destinataria; por defecto, `sbm.tech.eirl@gmail.com`.
+- `UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN`: credenciales REST de Upstash Redis para limitar a cinco envíos por IP cada 60 segundos. El servicio falla de forma cerrada si estas variables no están configuradas.
+- `CONTACT_ALLOWED_ORIGINS` (opcional): lista de orígenes permitidos separados por comas. Por defecto: `https://sbmtech.pe,https://www.sbmtech.pe`.
+
+El endpoint no guarda el contenido del mensaje: lo valida y lo entrega a Resend. Nunca publiques ni envíes las claves privadas al navegador o al repositorio.
+
+### Firebase
+
+El prototipo en `tools/shared/` no está integrado en el sitio estático y la autenticación permanece deshabilitada hasta configurar Firebase y un proceso de compilación que suministre `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID` y `VITE_FIREBASE_APP_ID`. `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID` y `VITE_FIREBASE_MEASUREMENT_ID` solo son necesarios para los servicios Firebase que los utilicen. No se deben incluir claves administrativas ni secretos de servidor en variables `VITE_*`.
 
 ## Estructura
 

@@ -10,17 +10,15 @@ import {
   User as FirebaseUser,
   UserCredential,
 } from 'firebase/auth';
-import { initializeApp } from 'firebase/app';
-import { firebaseConfig, isFirebaseConfigured } from '../config';
+import { isFirebaseConfigured } from '../config';
+import { getFirebaseApp } from '../firebase';
 
 const ensureFirebaseAuth = () => {
   if (!isFirebaseConfigured()) {
     throw new Error('Firebase no está configurado. Define las variables de entorno antes de activar la autenticación.');
   }
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  return auth;
+  return getAuth(getFirebaseApp());
 };
 
 // Initialize Firebase only when the app has real credentials configured.

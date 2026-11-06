@@ -16,9 +16,16 @@ export const firebaseConfig = {
   measurementId: envOrEmpty(import.meta.env.VITE_FIREBASE_MEASUREMENT_ID),
 };
 
-export const isFirebaseConfigured = () => Object.values(firebaseConfig).every((value) => {
-  return typeof value === 'string' && value.length > 0;
-});
+export const isFirebaseConfigured = () => {
+  const requiredKeys: Array<keyof typeof firebaseConfig> = [
+    'apiKey',
+    'authDomain',
+    'projectId',
+    'appId',
+  ];
+
+  return requiredKeys.every((key) => firebaseConfig[key].length > 0);
+};
 
 // Application Configuration
 export const appConfig = {

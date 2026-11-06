@@ -44,26 +44,55 @@ function initContactForm() {
     
     contactForm.addEventListener('submit', function(e) {
         e.preventDefault();
+        const form = this;
 
-        if (!validateForm(this)) {
+        if (!validateForm(form)) {
             showNotification('danger', 'Revisa el formulario', 'Completa los campos obligatorios y corrige los datos marcados.');
             return;
         }
 
-        const data = new FormData(this);
-        const nombre = sanitizeInput(data.get('nombre') || '', 'nombre').trim();
-        const email = sanitizeInput(data.get('email') || '', 'email').trim();
-        const phone = sanitizeInput(data.get('phone') || '', 'phone').trim();
-        const subject = data.get('subject');
-        const mensaje = sanitizeInput(data.get('mensaje') || '', 'mensaje').trim();
-        
-        const subjectEncoded = encodeURIComponent(`Contacto desde web SBM TECH - ${nombre}`);
-        const bodyEncoded = encodeURIComponent(
-            `Nombre: ${nombre}\nEmail: ${email}\nTeléfono: ${phone}\nAsunto: ${subject}\n\nMensaje:\n${mensaje}`
-        );
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalButtonContent = submitButton.innerHTML;
+        const payload = Object.fromEntries(new FormData(form).entries());
+        submitButton.disabled = true;
+        submitButton.setAttribute('aria-busy', 'true');
+        submitButton.textContent = 'Enviando…';
 
-        showNotification('info', 'Abriendo tu correo', 'Revisa el mensaje en tu aplicación de correo y envíalo para completar el contacto.');
-        window.location.href = `mailto:sbm.tech.eirl@gmail.com?subject=${subjectEncoded}&body=${bodyEncoded}`;
+        fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload),
+            credentials: 'same-origin'
+        })
+            .then(response => {
+                if (!response.ok) {
+                    const error = new Error('No se pudo enviar el formulario.');
+                    error.status = response.status;
+                    throw error;
+                }
+                return response.json();
+            })
+            .then(() => {
+                showNotification('success', 'Mensaje enviado', 'Gracias por escribirnos. Nos pondremos en contacto contigo.');
+                form.reset();
+            })
+            .catch(error => {
+                console.error('Error sending contact form:', error);
+                const message = error.status === 429
+                    ? 'Se alcanzó el límite temporal de envíos. Inténtalo de nuevo en un minuto.'
+                    : error.status === 503
+                        ? 'El servicio de contacto no está disponible por el momento. Inténtalo más tarde.'
+                        : 'No se pudo enviar tu mensaje. Inténtalo de nuevo más tarde.';
+                showNotification('danger', 'No se pudo enviar', message);
+            })
+            .finally(() => {
+                submitButton.disabled = false;
+                submitButton.removeAttribute('aria-busy');
+                submitButton.innerHTML = originalButtonContent;
+            });
     });
 }
 

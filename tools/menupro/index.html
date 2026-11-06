@@ -1,1 +1,70 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MENUPRO · SBM TECH</title><link rel="stylesheet" href="../../assets/css/tools.css"><link rel="stylesheet" href="../shared/tool-suite.css"></head><body><div id="toolApp" data-tool="menupro"></div><script defer src="../shared/tool-suite.js"></script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Diseña una carta digital responsive, administra productos y precios, y descarga un menú HTML para alojarlo.">
+    <meta name="theme-color" content="#111a24">
+    <title>MENUPRO | Carta digital de SBM TECH</title>
+    <link rel="stylesheet" href="menupro.css">
+    <script defer src="menupro.js"></script>
+</head>
+<body class="menupro">
+    <header class="mp-topbar">
+        <a class="mp-brand" href="../../index.html"><span class="mp-brand-mark" aria-hidden="true">M</span><span><strong>MENUPRO</strong><small>por SBM TECH</small></span></a>
+        <p>Tu carta se edita y guarda en este dispositivo.</p>
+        <a href="../../index.html" class="mp-back-link">Volver a SBM TECH</a>
+    </header>
+    <main class="mp-main">
+        <section class="mp-intro">
+            <div><span class="mp-eyebrow">CARTA DIGITAL</span><h1>Tu menú, listo para compartir</h1><p>Organiza productos, categorías y precios. Previsualiza la carta y descarga un archivo HTML para publicarlo en tu propio alojamiento.</p></div>
+            <div class="mp-status" id="mpSaveStatus" role="status" aria-live="polite">Borrador local</div>
+        </section>
+
+        <div class="mp-workspace">
+            <form id="mpForm" class="mp-editor" novalidate>
+                <section class="mp-card">
+                    <div class="mp-card-heading"><span>01</span><div><h2>Identidad del negocio</h2><p>Lo primero que verá tu cliente en la carta.</p></div></div>
+                    <div class="mp-fields">
+                        <label class="mp-field mp-wide">Nombre del restaurante o negocio<input name="restaurant" maxlength="100" required placeholder="Ej.: La Mesa de Casa"></label>
+                        <label class="mp-field">Frase o especialidad<input name="tagline" maxlength="140" placeholder="Comida casera con ingredientes locales"></label>
+                        <label class="mp-field">Moneda<select name="currency"><option value="PEN">Sol peruano · PEN</option><option value="USD">Dólar estadounidense · USD</option><option value="EUR">Euro · EUR</option><option value="CLP">Peso chileno · CLP</option><option value="COP">Peso colombiano · COP</option><option value="MXN">Peso mexicano · MXN</option></select></label>
+                        <label class="mp-field mp-wide">Descripción<textarea name="description" rows="3" maxlength="500" placeholder="Describe brevemente tu propuesta gastronómica."></textarea></label>
+                        <label class="mp-field mp-wide">Dirección o zona de atención<input name="address" maxlength="180" placeholder="Dirección, ciudad o zona de reparto"></label>
+                        <label class="mp-field">Teléfono de contacto<input name="phone" type="tel" maxlength="30" placeholder="+51 999 999 999"></label>
+                        <label class="mp-field">WhatsApp con código de país<input name="whatsapp" type="tel" maxlength="20" placeholder="51999999999"></label>
+                        <label class="mp-field">Horario de atención<input name="hours" maxlength="160" placeholder="Lun-Dom · 12:00–22:00"></label>
+                        <label class="mp-field">Enlace web o redes<input name="website" type="url" maxlength="300" placeholder="https://ejemplo.com"></label>
+                        <label class="mp-field">Estilo visual<select name="theme"><option value="costa">Costa · claro y cálido</option><option value="noche">Noche · oscuro elegante</option><option value="jardin">Jardín · verde natural</option></select></label>
+                    </div>
+                </section>
+
+                <section class="mp-card">
+                    <div class="mp-card-heading"><span>02</span><div><h2>Productos y categorías</h2><p>Agrega los platos, bebidas o servicios que quieras mostrar.</p></div><button id="mpAddItem" class="mp-button mp-button-secondary" type="button">+ Añadir producto</button></div>
+                    <div class="mp-items" id="mpItems"></div>
+                    <p class="mp-hint">Los productos marcados como no disponibles no aparecerán en la carta publicada.</p>
+                </section>
+
+                <div class="mp-actions">
+                    <button class="mp-button mp-button-secondary" type="button" id="mpClear">Limpiar borrador</button>
+                    <button class="mp-button mp-button-secondary" type="button" id="mpSave">Guardar borrador</button>
+                    <button class="mp-button mp-button-primary" type="submit">Actualizar vista previa</button>
+                </div>
+                <p class="mp-privacy">Los datos se guardan en localStorage de este navegador. No se envían a SBM TECH.</p>
+            </form>
+
+            <section class="mp-preview-panel" aria-label="Vista previa y exportación del menú">
+                <div class="mp-preview-tools">
+                    <div><span class="mp-eyebrow">VISTA PREVIA</span><h2>Así verá tu cliente</h2></div>
+                    <div class="mp-preview-actions"><button id="mpPrint" class="mp-button mp-button-secondary" type="button">Imprimir / Guardar PDF</button><button id="mpDownload" class="mp-button mp-button-primary" type="button">Descargar menú HTML</button></div>
+                </div>
+                <p class="mp-hosting-note">La descarga es un archivo web listo para alojar. Para tener una URL pública necesitas subirlo a un servicio de alojamiento.</p>
+                <div id="mpPreview" class="mp-preview" data-theme="costa">
+                    <p class="mp-preview-placeholder">Completa los datos y actualiza la vista previa para empezar a diseñar tu carta.</p>
+                </div>
+            </section>
+        </div>
+        <div id="mpToastRegion" class="mp-toast-region" role="status" aria-live="polite"></div>
+    </main>
+</body>
+</html>
