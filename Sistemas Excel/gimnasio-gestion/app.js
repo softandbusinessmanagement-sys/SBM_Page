@@ -1,0 +1,1424 @@
+(() => {
+  'use strict';
+
+  const CONNECTION_KEY = 'fuerza-gym-sheets-config-v1';
+  const viewTitles = {
+    dashboard: 'Dashboard',
+    reports: 'Reportes',
+    clients: 'Clientes',
+    plans: 'Planes',
+    memberships: 'Membresías',
+    payments: 'Pagos',
+    attendance: 'Asistencias',
+    products: 'Productos',
+    sales: 'Ventas',
+    inventory: 'Inventario',
+    suppliers: 'Proveedores',
+    purchases: 'Compras',
+    staff: 'Personal',
+    services: 'Servicios',
+    cash: 'Caja',
+    expenses: 'Gastos',
+    configuration: 'Configuración',
+  };
+
+  const stateKeys = [
+    'clients', 'plans', 'memberships', 'payments', 'attendances', 'products',
+    'sales', 'saleDetails', 'inventory', 'suppliers', 'purchases', 'staff',
+    'services', 'cash', 'expenses',
+  ];
+
+  const state = {};
+  let connection = { url: '', apiKey: '' };
+  let connectionMode = 'demo';
+  let revision = 0;
+  let currentView = 'dashboard';
+  let editingRecordId = '';
+  let draftCart = [];
+  let filters = {};
+
+  const modules = {
+    clients: {
+      title: 'Clientes',
+      description: 'Registra y consulta los datos básicos de las personas inscritas.',
+      fields: [
+        { name: 'dni', label: 'DNI', required: true, maxlength: 20 },
+        { name: 'names', label: 'Nombres', required: true, maxlength: 80 },
+        { name: 'surnames', label: 'Apellidos', required: true, maxlength: 100 },
+        { name: 'phone', label: 'Teléfono', maxlength: 30 },
+        { name: 'email', label: 'Correo', type: 'email', maxlength: 120 },
+        { name: 'joined', label: 'Fecha de registro', type: 'date', today: true, required: true },
+        { name: 'status', label: 'Estado', type: 'select', options: ['Activo', 'Inactivo'], defaultValue: 'Activo', required: true },
+        { name: 'notes', label: 'Notas', type: 'textarea', maxlength: 500 },
+      ],
+      columns: [
+        { key: 'dni', label: 'DNI' },
+        { key: 'names', label: 'Nombres' },
+        { key: 'surnames', label: 'Apellidos' },
+        { key: 'phone', label: 'Teléfono' },
+        { key: 'joined', label: 'Registro', type: 'date' },
+        { key: 'status', label: 'Estado', type: 'status' },
+      ],
+    },
+    plans: {
+      title: 'Planes',
+      description: 'Define tarifas editables y duración en días para las membresías.',
+      fields: [
+        { name: 'name', label: 'Nombre del plan', required: true, maxlength: 80 },
+        { name: 'durationDays', label: 'Duración (días)', type: 'number', min: 1, step: 1, required: true },
+        { name: 'price', label: 'Precio (S/)', type: 'number', min: 0, step: '.01', required: true },
+        { name: 'status', label: 'Estado', type: 'select', options: ['Activo', 'Inactivo'], defaultValue: 'Activo', required: true },
+      ],
+      columns: [
+        { key: 'name', label: 'Plan' },
+        { key: 'durationDays', label: 'Días' },
+        { key: 'price', label: 'Tarifa', type: 'money' },
+        { key: 'status', label: 'Estado', type: 'status' },
+      ],
+    },
+    products: {
+      title: 'Productos',
+      description: 'Administra artículos de tienda, precios de compra y venta, y mínimos de reposición.',
+      fields: [
+        { name: 'code', label: 'Código', required: true, maxlength: 40 },
+        { name: 'name', label: 'Producto', required: true, maxlength: 100 },
+        { name: 'category', label: 'Categoría', type: 'select', options: 'productCategories', required: true },
+        { name: 'cost', label: 'Costo unitario (S/)', type: 'number', min: 0, step: '.01', required: true },
+        { name: 'price', label: 'Precio de venta (S/)', type: 'number', min: 0, step: '.01', required: true },
+        { name: 'initialStock', label: 'Stock inicial', type: 'number', min: 0, step: 1, required: true },
+        { name: 'minimumStock', label: 'Stock mínimo', type: 'number', min: 0, step: 1, required: true },
+        { name: 'status', label: 'Estado', type: 'select', options: ['Activo', 'Inactivo'], defaultValue: 'Activo', required: true },
+      ],
+      columns: [
+        { key: 'code', label: 'Código' },
+        { key: 'name', label: 'Producto' },
+        { key: 'category', label: 'Categoría' },
+        { key: 'price', label: 'Precio', type: 'money' },
+        { key: 'stock', label: 'Stock', type: 'stock' },
+        { key: 'minimumStock', label: 'Mínimo' },
+      ],
+    },
+    suppliers: {
+      title: 'Proveedores',
+      description: 'Guarda los contactos para compras de productos y suministros.',
+      fields: [
+        { name: 'name', label: 'Razón social o nombre', required: true, maxlength: 120 },
+        { name: 'ruc', label: 'RUC', maxlength: 20 },
+        { name: 'phone', label: 'Teléfono', maxlength: 30 },
+        { name: 'email', label: 'Correo', type: 'email', maxlength: 120 },
+        { name: 'address', label: 'Dirección', maxlength: 180 },
+        { name: 'status', label: 'Estado', type: 'select', options: ['Activo', 'Inactivo'], defaultValue: 'Activo', required: true },
+      ],
+      columns: [
+        { key: 'name', label: 'Proveedor' },
+        { key: 'ruc', label: 'RUC' },
+        { key: 'phone', label: 'Teléfono' },
+        { key: 'email', label: 'Correo' },
+        { key: 'status', label: 'Estado', type: 'status' },
+      ],
+    },
+    staff: {
+      title: 'Personal',
+      description: 'Registra entrenadores y trabajadores del gimnasio.',
+      fields: [
+        { name: 'dni', label: 'DNI', required: true, maxlength: 20 },
+        { name: 'name', label: 'Nombres y apellidos', required: true, maxlength: 140 },
+        { name: 'role', label: 'Cargo', required: true, maxlength: 80 },
+        { name: 'phone', label: 'Teléfono', maxlength: 30 },
+        { name: 'email', label: 'Correo', type: 'email', maxlength: 120 },
+        { name: 'status', label: 'Estado', type: 'select', options: ['Activo', 'Inactivo'], defaultValue: 'Activo', required: true },
+      ],
+      columns: [
+        { key: 'dni', label: 'DNI' },
+        { key: 'name', label: 'Nombre' },
+        { key: 'role', label: 'Cargo' },
+        { key: 'phone', label: 'Teléfono' },
+        { key: 'status', label: 'Estado', type: 'status' },
+      ],
+    },
+    services: {
+      title: 'Servicios',
+      description: 'Configura entrenamientos personalizados y otros servicios adicionales.',
+      fields: [
+        { name: 'name', label: 'Servicio', required: true, maxlength: 100 },
+        { name: 'category', label: 'Categoría', required: true, maxlength: 60 },
+        { name: 'staffId', label: 'Personal a cargo', type: 'select', source: 'staff', optional: true },
+        { name: 'price', label: 'Precio (S/)', type: 'number', min: 0, step: '.01', required: true },
+        { name: 'description', label: 'Descripción', type: 'textarea', maxlength: 400 },
+        { name: 'status', label: 'Estado', type: 'select', options: ['Activo', 'Inactivo'], required: true },
+      ],
+      columns: [
+        { key: 'name', label: 'Servicio' },
+        { key: 'category', label: 'Categoría' },
+        { key: 'staffId', label: 'Personal', source: 'staff' },
+        { key: 'price', label: 'Precio', type: 'money' },
+        { key: 'status', label: 'Estado', type: 'status' },
+      ],
+    },
+    expenses: {
+      title: 'Gastos',
+      description: 'Registra egresos operativos; los gastos pagados también se reflejan en caja.',
+      fields: [
+        { name: 'date', label: 'Fecha', type: 'date', today: true, required: true },
+        { name: 'category', label: 'Categoría', type: 'select', options: 'expenseCategories', required: true },
+        { name: 'description', label: 'Detalle', required: true, maxlength: 180 },
+        { name: 'amount', label: 'Importe (S/)', type: 'number', min: '.01', step: '.01', required: true },
+        { name: 'supplierId', label: 'Proveedor', type: 'select', source: 'suppliers', optional: true },
+        { name: 'method', label: 'Método de pago', type: 'select', options: 'paymentMethods', required: true },
+        { name: 'status', label: 'Estado', type: 'select', options: ['Pagado', 'Pendiente'], required: true },
+      ],
+      columns: [
+        { key: 'date', label: 'Fecha', type: 'date' },
+        { key: 'category', label: 'Categoría' },
+        { key: 'description', label: 'Detalle' },
+        { key: 'amount', label: 'Importe', type: 'money' },
+        { key: 'method', label: 'Método' },
+        { key: 'status', label: 'Estado', type: 'status' },
+      ],
+    },
+    cash: {
+      title: 'Caja',
+      description: 'Consulta ingresos y egresos, además de registrar movimientos manuales.',
+      fields: [
+        { name: 'date', label: 'Fecha', type: 'date', today: true, required: true },
+        { name: 'type', label: 'Tipo', type: 'select', options: 'cashMovementTypes', required: true },
+        { name: 'concept', label: 'Concepto', required: true, maxlength: 140 },
+        { name: 'amount', label: 'Importe (S/)', type: 'number', min: '.01', step: '.01', required: true },
+        { name: 'method', label: 'Método', type: 'select', options: 'paymentMethods', required: true },
+        { name: 'reference', label: 'Referencia', maxlength: 80 },
+        { name: 'notes', label: 'Notas', type: 'textarea', maxlength: 300 },
+      ],
+      columns: [
+        { key: 'date', label: 'Fecha', type: 'date' },
+        { key: 'type', label: 'Tipo', type: 'status' },
+        { key: 'concept', label: 'Concepto' },
+        { key: 'amount', label: 'Importe', type: 'money' },
+        { key: 'method', label: 'Método' },
+        { key: 'reference', label: 'Referencia' },
+      ],
+    },
+  };
+
+  function localDate(offset = 0) {
+    const date = new Date();
+    date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+    date.setUTCDate(date.getUTCDate() + offset);
+    return date.toISOString().slice(0, 10);
+  }
+
+  function makeId(prefix) {
+    const suffix = typeof crypto !== 'undefined' && crypto.randomUUID
+      ? crypto.randomUUID().slice(0, 8).toUpperCase()
+      : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`.toUpperCase();
+    return `${prefix}-${suffix}`;
+  }
+
+  function blankState() {
+    return {
+      settings: {
+        gymName: 'Fuerza Gym',
+        address: 'Av. Los Atletas 125',
+        phone: '900 000 000',
+        email: 'contacto@fuerzagym.demo',
+        currency: 'PEN',
+        paymentMethods: 'Efectivo, Yape, Plin, Transferencia, Tarjeta',
+        productCategories: 'Suplementos, Bebidas, Accesorios',
+        expenseCategories: 'Alquiler, Servicios, Limpieza, Marketing',
+        cashMovementTypes: 'Ingreso, Egreso',
+      },
+      clients: [],
+      plans: [],
+      memberships: [],
+      payments: [],
+      attendances: [],
+      products: [],
+      sales: [],
+      saleDetails: [],
+      inventory: [],
+      suppliers: [],
+      purchases: [],
+      staff: [],
+      services: [],
+      cash: [],
+      expenses: [],
+    };
+  }
+
+  function sampleState() {
+    const data = blankState();
+    const today = localDate();
+    const shift = (days) => localDate(days);
+    data.clients = [
+      { id: 'CLI-0001', dni: 'DEMO-0001', names: 'Juan', surnames: 'Pérez', phone: '900 000 001', email: 'juan.demo@example.test', joined: shift(-120), status: 'Activo', notes: '' },
+      { id: 'CLI-0002', dni: 'DEMO-0002', names: 'María', surnames: 'López', phone: '900 000 002', email: 'maria.demo@example.test', joined: shift(-90), status: 'Activo', notes: '' },
+      { id: 'CLI-0003', dni: 'DEMO-0003', names: 'Carlos', surnames: 'Rojas', phone: '900 000 003', email: '', joined: shift(-63), status: 'Activo', notes: '' },
+      { id: 'CLI-0004', dni: 'DEMO-0004', names: 'Lucía', surnames: 'Torres', phone: '900 000 004', email: '', joined: shift(-42), status: 'Activo', notes: '' },
+      { id: 'CLI-0005', dni: 'DEMO-0005', names: 'Diego', surnames: 'Flores', phone: '900 000 005', email: '', joined: shift(-25), status: 'Activo', notes: '' },
+      { id: 'CLI-0006', dni: 'DEMO-0006', names: 'Ana', surnames: 'Vargas', phone: '900 000 006', email: '', joined: shift(-12), status: 'Activo', notes: '' },
+      { id: 'CLI-0007', dni: 'DEMO-0007', names: 'Mateo', surnames: 'Quispe', phone: '900 000 007', email: '', joined: shift(-4), status: 'Activo', notes: '' },
+      { id: 'CLI-0008', dni: 'DEMO-0008', names: 'Sofía', surnames: 'Castro', phone: '900 000 008', email: '', joined: shift(-2), status: 'Activo', notes: '' },
+    ];
+    data.plans = [
+      { id: 'PLA-0001', name: 'Diario', durationDays: 1, price: 10, status: 'Activo' },
+      { id: 'PLA-0002', name: 'Semanal', durationDays: 7, price: 35, status: 'Activo' },
+      { id: 'PLA-0003', name: 'Mensual', durationDays: 30, price: 80, status: 'Activo' },
+      { id: 'PLA-0004', name: 'Trimestral', durationDays: 90, price: 210, status: 'Activo' },
+      { id: 'PLA-0005', name: 'Anual', durationDays: 365, price: 700, status: 'Activo' },
+    ];
+    const membershipStarts = [-12, -20, -25, -5, -29, -7];
+    const membershipDays = [30, 30, 30, 30, 30, 30];
+    data.memberships = data.clients.slice(0, 6).map((client, index) => {
+      const start = shift(membershipStarts[index]);
+      const end = GymDomain.addDays(start, membershipDays[index]);
+      return {
+        id: `MEM-000${index + 1}`,
+        clientId: client.id,
+        planId: index === 1 ? 'PLA-0004' : 'PLA-0003',
+        start,
+        end,
+        amount: index === 1 ? 210 : 80,
+        paid: index === 4 ? 40 : (index === 5 ? 80 : (index === 2 ? 80 : (index === 1 ? 210 : 80))),
+        status: 'Activa',
+      };
+    });
+    data.payments = [
+      { id: 'PAG-0001', clientId: 'CLI-0001', membershipId: 'MEM-0001', concept: 'Mensualidad', amount: 80, paidAmount: 80, dueDate: '', date: shift(-12), method: 'Yape', status: 'Pagado' },
+      { id: 'PAG-0002', clientId: 'CLI-0002', membershipId: 'MEM-0002', concept: 'Plan trimestral', amount: 210, paidAmount: 210, dueDate: '', date: shift(-20), method: 'Efectivo', status: 'Pagado' },
+      { id: 'PAG-0003', clientId: 'CLI-0003', membershipId: 'MEM-0003', concept: 'Mensualidad', amount: 80, paidAmount: 80, dueDate: '', date: shift(-25), method: 'Yape', status: 'Pagado' },
+      { id: 'PAG-0004', clientId: 'CLI-0004', membershipId: 'MEM-0004', concept: 'Mensualidad', amount: 80, paidAmount: 80, dueDate: '', date: shift(-5), method: 'Efectivo', status: 'Pagado' },
+      { id: 'PAG-0005', clientId: 'CLI-0005', membershipId: 'MEM-0005', concept: 'Abono de mensualidad', amount: 80, paidAmount: 40, dueDate: shift(4), date: shift(-29), method: 'Plin', status: 'Parcial' },
+      { id: 'PAG-0006', clientId: 'CLI-0006', membershipId: 'MEM-0006', concept: 'Mensualidad', amount: 80, paidAmount: 80, dueDate: '', date: shift(-7), method: 'Tarjeta', status: 'Pagado' },
+    ];
+    data.staff = [
+      { id: 'PER-0001', dni: 'DEMO-P01', name: 'Alex Medina', role: 'Entrenador', phone: '900 000 101', email: '', status: 'Activo' },
+      { id: 'PER-0002', dni: 'DEMO-P02', name: 'Valeria Soto', role: 'Recepción', phone: '900 000 102', email: '', status: 'Activo' },
+    ];
+    data.services = [
+      { id: 'SER-0001', name: 'Entrenamiento personalizado', category: 'Entrenamiento', staffId: 'PER-0001', price: 25, description: 'Sesión individual de entrenamiento.', status: 'Activo' },
+      { id: 'SER-0002', name: 'Evaluación física', category: 'Evaluación', staffId: 'PER-0001', price: 15, description: 'Evaluación inicial de condición física.', status: 'Activo' },
+    ];
+    data.products = [
+      { id: 'PRO-0001', code: 'SUP-001', name: 'Proteína Whey', category: 'Suplementos', cost: 85, price: 120, initialStock: 15, minimumStock: 4, status: 'Activo' },
+      { id: 'PRO-0002', code: 'SUP-002', name: 'Creatina', category: 'Suplementos', cost: 48, price: 75, initialStock: 20, minimumStock: 5, status: 'Activo' },
+      { id: 'PRO-0003', code: 'BEB-001', name: 'Agua sin gas', category: 'Bebidas', cost: 1.2, price: 3, initialStock: 50, minimumStock: 10, status: 'Activo' },
+      { id: 'PRO-0004', code: 'ACC-001', name: 'Guantes de entrenamiento', category: 'Accesorios', cost: 20, price: 35, initialStock: 10, minimumStock: 3, status: 'Activo' },
+    ];
+    data.suppliers = [
+      { id: 'PROV-0001', name: 'Distribuidora Demo Fit', ruc: 'DEMO-201', phone: '900 100 001', email: 'ventas@example.test', address: 'Huancayo', status: 'Activo' },
+    ];
+    data.inventory = [
+      { id: 'INV-0001', productId: 'PRO-0001', date: shift(-3), type: 'Salida', quantity: 1, reference: 'Venta demo', notes: '' },
+      { id: 'INV-0002', productId: 'PRO-0002', date: shift(-1), type: 'Salida', quantity: 1, reference: 'Venta demo', notes: '' },
+      { id: 'INV-0003', productId: 'PRO-0003', date: today, type: 'Salida', quantity: 5, reference: 'Venta demo', notes: '' },
+      { id: 'INV-0004', productId: 'PRO-0004', date: shift(-2), type: 'Entrada', quantity: 4, reference: 'Compra demo', notes: '' },
+    ];
+    data.sales = [
+      { id: 'VEN-0001', clientId: 'CLI-0001', date: shift(-3), total: 123, method: 'Yape', status: 'Completada' },
+      { id: 'VEN-0002', clientId: 'CLI-0002', date: shift(-1), total: 78, method: 'Efectivo', status: 'Completada' },
+      { id: 'VEN-0003', clientId: 'CLI-0003', date: today, total: 15, method: 'Yape', status: 'Completada' },
+    ];
+    data.saleDetails = [
+      { id: 'DET-0001', saleId: 'VEN-0001', productId: 'PRO-0001', quantity: 1, unitPrice: 120, subtotal: 120 },
+      { id: 'DET-0002', saleId: 'VEN-0001', productId: 'PRO-0003', quantity: 1, unitPrice: 3, subtotal: 3 },
+      { id: 'DET-0003', saleId: 'VEN-0002', productId: 'PRO-0002', quantity: 1, unitPrice: 75, subtotal: 75 },
+      { id: 'DET-0004', saleId: 'VEN-0002', productId: 'PRO-0003', quantity: 1, unitPrice: 3, subtotal: 3 },
+      { id: 'DET-0005', saleId: 'VEN-0003', productId: 'PRO-0003', quantity: 5, unitPrice: 3, subtotal: 15 },
+    ];
+    data.purchases = [
+      { id: 'COM-0001', supplierId: 'PROV-0001', date: shift(-2), total: 80, method: 'Transferencia', status: 'Pagada', itemsJson: JSON.stringify([{ productId: 'PRO-0004', quantity: 4, unitCost: 20, subtotal: 80 }]) },
+    ];
+    data.attendances = [
+      { id: 'ASI-0001', clientId: 'CLI-0001', date: today, time: '08:00', result: 'Permitido', notes: '' },
+      { id: 'ASI-0002', clientId: 'CLI-0002', date: today, time: '09:15', result: 'Permitido', notes: '' },
+      { id: 'ASI-0003', clientId: 'CLI-0005', date: today, time: '10:00', result: 'Denegado', notes: 'Saldo pendiente de membresía.' },
+    ];
+    data.cash = [
+      ...data.payments.map((payment) => ({
+        id: `CAJ-${payment.id}`,
+        date: payment.date,
+        type: 'Ingreso',
+        concept: `Pago: ${payment.concept}`,
+        amount: payment.paidAmount,
+        method: payment.method,
+        reference: payment.id,
+        notes: '',
+      })),
+      ...data.sales.map((sale) => ({
+        id: `CAJ-${sale.id}`,
+        date: sale.date,
+        type: 'Ingreso',
+        concept: 'Venta de productos',
+        amount: sale.total,
+        method: sale.method,
+        reference: sale.id,
+        notes: '',
+      })),
+      { id: 'CAJ-COM-0001', date: shift(-2), type: 'Egreso', concept: 'Compra de productos', amount: 80, method: 'Transferencia', reference: 'COM-0001', notes: '' },
+    ];
+    data.expenses = [
+      { id: 'GAS-0001', date: shift(-2), category: 'Limpieza', description: 'Insumos de limpieza (demo)', amount: 24, supplierId: 'PROV-0001', method: 'Efectivo', status: 'Pagado' },
+    ];
+    return data;
+  }
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+  const money = (value) => new Intl.NumberFormat('es-PE', {
+    style: 'currency',
+    currency: state.settings?.currency || 'PEN',
+  }).format(Number(value) || 0);
+  const fullName = (client) => [client?.names, client?.surnames].filter(Boolean).join(' ') || client?.name || '';
+  const clientFor = (id) => state.clients.find((client) => client.id === id);
+  const planFor = (id) => state.plans.find((plan) => plan.id === id);
+  const productFor = (id) => state.products.find((product) => product.id === id);
+  const supplierFor = (id) => state.suppliers.find((supplier) => supplier.id === id);
+
+  function showStatus(message, type = 'info') {
+    const element = $('#status');
+    element.textContent = message;
+    element.className = `status visible ${type}`;
+  }
+
+  function setConnectionMode(mode) {
+    connectionMode = mode;
+    const badge = $('#connection-state');
+    badge.textContent = mode === 'connected'
+      ? 'Google Sheets conectado'
+      : mode === 'connection-error' ? 'Sin conexión' : 'Modo demo';
+    badge.classList.toggle('connected', mode === 'connected');
+    badge.classList.toggle('connection-error', mode === 'connection-error');
+
+    const notice = $('#mode-notice');
+    if (mode === 'demo') {
+      notice.textContent = 'Vista de demostración: los registros son ficticios y los cambios de esta sesión no se guardan al recargar. Configura Google Sheets para persistirlos.';
+      notice.className = 'mode-notice visible';
+    } else if (mode === 'connection-error') {
+      notice.textContent = 'No se pudo cargar Google Sheets. La información visible es solo de muestra; las operaciones están bloqueadas hasta restablecer la conexión.';
+      notice.className = 'mode-notice visible';
+    } else {
+      notice.textContent = '';
+      notice.className = 'mode-notice';
+    }
+  }
+
+  function readConnection() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CONNECTION_KEY) || '{}');
+      connection.url = String(saved.url || '');
+      connection.apiKey = String(saved.apiKey || '');
+    } catch (error) {
+      showStatus(`No se pudo leer la configuración local de conexión: ${error.message}`, 'error');
+    }
+  }
+
+  function saveConnection() {
+    localStorage.setItem(CONNECTION_KEY, JSON.stringify(connection));
+  }
+
+  async function api(action, params = {}) {
+    if (!connection.url || !connection.apiKey) {
+      throw new Error('Configura primero la URL de Apps Script y la clave de acceso.');
+    }
+    const response = await fetch(connection.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, apiKey: connection.apiKey, ...params }),
+    });
+    if (!response.ok) throw new Error(`Apps Script respondió HTTP ${response.status}.`);
+    const result = await response.json();
+    if (result.status !== 'success') throw new Error(result.message || 'Apps Script devolvió un error.');
+    return result.data;
+  }
+
+  function normaliseState(value) {
+    const result = blankState();
+    if (!value || typeof value !== 'object') return result;
+    result.settings = { ...result.settings, ...(value.settings || {}) };
+    stateKeys.forEach((key) => {
+      result[key] = Array.isArray(value[key]) ? value[key] : [];
+    });
+    return result;
+  }
+
+  function cloneState() {
+    return JSON.parse(JSON.stringify(state));
+  }
+
+  function assignState(value) {
+    const normalised = normaliseState(value);
+    Object.keys(state).forEach((key) => delete state[key]);
+    Object.assign(state, normalised);
+  }
+
+  function ensureState() {
+    if (!state.clients) assignState(sampleState());
+  }
+
+  function escapeAttr(value) {
+    return escapeHtml(value).replace(/`/g, '&#96;');
+  }
+
+  function formatDate(value) {
+    if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(String(value))) return value || '—';
+    const [year, month, day] = value.split('-');
+    return `${day}/${month}/${year}`;
+  }
+
+  function getStock(product) {
+    return GymDomain.stockOnHand(product, state.inventory);
+  }
+
+  function currentMembershipStatus(membership) {
+    return GymDomain.membershipStatus(membership, localDate());
+  }
+
+  function displayValue(column, record) {
+    const value = record[column.key];
+    if (column.source === 'clients') return fullName(clientFor(value)) || '—';
+    if (column.source === 'plans') return planFor(value)?.name || '—';
+    if (column.source === 'products') return productFor(value)?.name || '—';
+    if (column.source === 'suppliers') return supplierFor(value)?.name || '—';
+    if (column.source === 'staff') return state.staff.find((entry) => entry.id === value)?.name || '—';
+    if (column.type === 'money') return money(value);
+    if (column.type === 'date') return formatDate(value);
+    if (column.type === 'status') return statusPill(value);
+    if (column.type === 'stock') {
+      const stock = getStock(record);
+      return `<span class="${stock <= Number(record.minimumStock) ? 'stock-low' : ''}">${stock}</span>`;
+    }
+    return escapeHtml(value === 0 ? '0' : value || '—');
+  }
+
+  function statusPill(value) {
+    const text = String(value || '—');
+    const lower = text.toLocaleLowerCase();
+    let style = '';
+    if (['activo', 'activa', 'pagado', 'pagada', 'permitido', 'completada', 'ingreso'].includes(lower)) style = 'status-active';
+    else if (['por vencer', 'pago pendiente', 'parcial', 'pendiente'].includes(lower)) style = 'status-warning';
+    else if (['vencida', 'denegado', 'inactivo', 'inactiva', 'egreso', 'anulada'].includes(lower)) style = 'status-expired';
+    return `<span class="status-pill ${style}">${escapeHtml(text)}</span>`;
+  }
+
+  function fieldOptions(field) {
+    if (Array.isArray(field.options)) return field.options.map((option) => ({ value: option, label: option }));
+    if (typeof field.options === 'string') {
+      return String(state.settings[field.options] || '')
+        .split(',')
+        .map((option) => option.trim())
+        .filter(Boolean)
+        .map((option) => ({ value: option, label: option }));
+    }
+    const source = field.source;
+    let options = [];
+    if (source === 'clients') options = state.clients.map((item) => ({ value: item.id, label: `${item.dni} · ${fullName(item)}`, active: item.status === 'Activo' }));
+    if (source === 'plans') options = state.plans.map((item) => ({ value: item.id, label: `${item.name} · ${money(item.price)}`, active: item.status === 'Activo' }));
+    if (source === 'products') options = state.products.map((item) => ({ value: item.id, label: `${item.name} · ${getStock(item)} disponibles`, active: item.status === 'Activo' }));
+    if (source === 'suppliers') options = state.suppliers.map((item) => ({ value: item.id, label: item.name, active: item.status === 'Activo' }));
+    if (source === 'staff') options = state.staff.map((item) => ({ value: item.id, label: item.name, active: item.status === 'Activo' }));
+    return options.filter((item) => item.active !== false);
+  }
+
+  function configuredSelect(name, label, settingKey) {
+    const options = String(state.settings[settingKey] || '').split(',').map((item) => item.trim()).filter(Boolean);
+    return `<label>${escapeHtml(label)}<select name="${escapeAttr(name)}" required>${options.map((option) => `<option value="${escapeAttr(option)}">${escapeHtml(option)}</option>`).join('')}</select></label>`;
+  }
+
+  function renderField(field, value = '') {
+    const required = field.required && !field.optional ? ' required' : '';
+    const name = escapeAttr(field.name);
+    const label = escapeHtml(field.label);
+    if (field.type === 'select') {
+      const availableOptions = fieldOptions(field);
+      const selectedValue = value || field.defaultValue || (field.optional ? '' : availableOptions[0]?.value || '');
+      const options = availableOptions.map((option) => (
+        `<option value="${escapeAttr(option.value)}" ${String(option.value) === String(selectedValue) ? 'selected' : ''}>${escapeHtml(option.label)}</option>`
+      )).join('');
+      const emptyOption = field.optional ? '<option value="">Sin asignar</option>' : '<option value="">Selecciona...</option>';
+      return `<label>${label}<select name="${name}"${required}>${emptyOption}${options}</select></label>`;
+    }
+    if (field.type === 'textarea') {
+      return `<label>${label}<textarea name="${name}" maxlength="${field.maxlength || 1000}"${required}>${escapeHtml(value)}</textarea></label>`;
+    }
+    const type = field.type || 'text';
+    const defaultValue = value || (type === 'date' && field.today ? localDate() : (field.defaultValue || ''));
+    const numeric = type === 'number'
+      ? ` min="${field.min ?? 0}" step="${field.step || 'any'}"`
+      : '';
+    const maxLength = field.maxlength ? ` maxlength="${field.maxlength}"` : '';
+    return `<label>${label}<input name="${name}" type="${type}" value="${escapeAttr(defaultValue)}"${numeric}${maxLength}${required}></label>`;
+  }
+
+  function genericTable(key, records, columns, actions = true) {
+    const query = String(filters[key] || '').trim().toLocaleLowerCase();
+    const filtered = records.filter((record) => columns.some((column) => (
+      String(record[column.key] ?? '').toLocaleLowerCase().includes(query)
+      || (column.source === 'clients' && fullName(clientFor(record[column.key])).toLocaleLowerCase().includes(query))
+      || (column.source === 'plans' && String(planFor(record[column.key])?.name || '').toLocaleLowerCase().includes(query))
+    )));
+    const headings = columns.map((column) => `<th>${escapeHtml(column.label)}</th>`).join('');
+    const actionHeading = actions ? '<th>Acciones</th>' : '';
+    const rows = filtered.length ? filtered.map((record) => `
+      <tr>
+        ${columns.map((column) => `<td>${displayValue(column, record)}</td>`).join('')}
+        ${actions ? `<td><div class="actions-cell">
+          <button class="button button-quiet button-small" type="button" data-edit-record="${escapeAttr(key)}" data-record-id="${escapeAttr(record.id)}">Editar</button>
+          <button class="button button-danger button-small" type="button" data-archive-record="${escapeAttr(key)}" data-record-id="${escapeAttr(record.id)}">Archivar</button>
+        </div></td>` : ''}
+      </tr>`).join('') : `<tr><td class="empty" colspan="${columns.length + Number(actions)}">No hay registros para mostrar.</td></tr>`;
+    return `<label class="search-label">Buscar
+      <input type="search" data-search-key="${escapeAttr(key)}" value="${escapeAttr(filters[key] || '')}" placeholder="Filtrar registros...">
+    </label><div class="table-wrap"><table><thead><tr>${headings}${actionHeading}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  function renderEntityModule(key) {
+    const module = modules[key];
+    const record = state[key].find((item) => item.id === editingRecordId) || {};
+    const formFields = module.fields.map((field) => renderField(field, record[field.name])).join('');
+    const columns = module.columns.map((column) => ({ ...column }));
+    return `<div class="module-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>${escapeHtml(module.title)}</h2><p>${escapeHtml(module.description)}</p></div></div>
+      <div class="split-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">${editingRecordId ? 'EDICIÓN' : 'NUEVO REGISTRO'}</p><h3>${editingRecordId ? 'Actualizar información' : `Agregar ${escapeHtml(module.title.toLocaleLowerCase())}`}</h3></div></div>
+          <form class="form-grid" data-entity-form="${escapeAttr(key)}">
+            <div class="fields-grid">${formFields}</div>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">${editingRecordId ? 'Guardar cambios' : 'Guardar registro'}</button>
+              ${editingRecordId ? '<button class="button button-quiet" type="button" data-cancel-edit>Cancelar</button>' : ''}
+            </div>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">REGISTROS</p><h3>${escapeHtml(module.title)} registrados</h3></div><span class="status-pill">${state[key].length} total</span></div>
+          ${genericTable(key, state[key], columns)}
+        </section>
+      </div>`;
+  }
+
+  function renderDashboard() {
+    const today = localDate();
+    const currentMonth = today.slice(0, 7);
+    const monthCash = state.cash.filter((item) => String(item.date).startsWith(currentMonth));
+    const income = monthCash.filter((item) => item.type === 'Ingreso').reduce((sum, item) => sum + Number(item.amount), 0);
+    const expenses = state.expenses.filter((item) => String(item.date).startsWith(currentMonth)).reduce((sum, item) => sum + Number(item.amount), 0);
+    const activeMemberships = state.memberships.filter((item) => (
+      currentMembershipStatus(item) === 'Activa' && clientFor(item.clientId)?.status === 'Activo'
+    ));
+    const expired = state.memberships.filter((item) => currentMembershipStatus(item) === 'Vencida').length;
+    const upcoming = state.memberships.filter((item) => currentMembershipStatus(item) === 'Por vencer').length;
+    const activeClientIds = new Set(activeMemberships.map((item) => item.clientId));
+    const todayAttendance = state.attendances.filter((item) => item.date === today && item.result === 'Permitido').length;
+    const productSales = state.sales.filter((item) => String(item.date).startsWith(currentMonth)).reduce((sum, item) => sum + Number(item.total), 0);
+    const charts = monthlyChartData();
+    const maxChart = Math.max(1, ...charts.map((item) => item.income));
+    const recent = [...state.cash].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 6);
+    const renewalRecords = state.memberships
+      .filter((item) => ['Por vencer', 'Vencida', 'Pago pendiente'].includes(currentMembershipStatus(item)))
+      .slice(0, 6);
+    const gymName = state.settings.gymName || 'Tu gimnasio';
+    return `<section class="welcome-card">
+        <div><p class="eyebrow">PANEL DE CONTROL</p><h2>Hola, ${escapeHtml(gymName)}</h2><p>Un resumen de la operación y la actividad de tus clientes.</p></div>
+        <button class="button" type="button" data-view="attendance">Registrar asistencia</button>
+      </section>
+      <div class="metrics-grid">
+        <article class="metric-card"><span>Clientes activos</span><strong>${activeClientIds.size}</strong><small>Con membresía vigente y pagada</small></article>
+        <article class="metric-card metric-danger"><span>Membresías vencidas</span><strong>${expired}</strong><small>Revisar renovaciones</small></article>
+        <article class="metric-card metric-warning"><span>Por vencer</span><strong>${upcoming}</strong><small>Dentro de los próximos 7 días</small></article>
+        <article class="metric-card"><span>Asistencias de hoy</span><strong>${todayAttendance}</strong><small>Ingresos permitidos</small></article>
+        <article class="metric-card"><span>Ingresos de caja este mes</span><strong>${money(income)}</strong><small>Pagos, ventas y otros ingresos</small></article>
+        <article class="metric-card"><span>Ventas de productos</span><strong>${money(productSales)}</strong><small>Ventas registradas este mes</small></article>
+        <article class="metric-card"><span>Gastos del mes</span><strong>${money(expenses)}</strong><small>Según el módulo de gastos</small></article>
+        <article class="metric-card"><span>Resultado operativo</span><strong>${money(income - expenses)}</strong><small>Ingresos de caja menos gastos</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <section class="chart-card"><h3>Ingresos mensuales</h3><div class="chart-bars">${charts.map((item) => `<div class="chart-column" title="${escapeAttr(`${item.label}: ${money(item.income)}`)}"><div class="chart-bar-wrap"><div class="chart-bar" style="height:${Math.max(3, (item.income / maxChart) * 100)}%"></div></div><span>${escapeHtml(item.label)}</span></div>`).join('')}</div></section>
+        <section class="chart-card"><h3>Renovaciones por atender</h3><div class="activity-list">${renewalRecords.length ? renewalRecords.map((item) => `<div class="activity-item"><div><strong>${escapeHtml(fullName(clientFor(item.clientId)) || 'Cliente')}</strong><small>${escapeHtml(planFor(item.planId)?.name || 'Membresía')} · vence ${formatDate(item.end)}</small></div>${statusPill(currentMembershipStatus(item))}</div>`).join('') : '<p class="empty">No hay renovaciones próximas.</p>'}</div></section>
+        <section class="chart-card"><h3>Movimientos recientes de caja</h3><div class="activity-list">${recent.length ? recent.map((item) => `<div class="activity-item"><div><strong>${escapeHtml(item.concept)}</strong><small>${formatDate(item.date)} · ${escapeHtml(item.method || '—')}</small></div><b>${item.type === 'Egreso' ? '−' : '+'}${money(item.amount)}</b></div>`).join('') : '<p class="empty">Aún no hay movimientos.</p>'}</div></section>
+        <section class="chart-card"><h3>Accesos rápidos</h3><div class="form-actions">
+          <button class="button button-quiet" data-view="clients" type="button">Nuevo cliente</button>
+          <button class="button button-quiet" data-view="memberships" type="button">Nueva membresía</button>
+          <button class="button button-quiet" data-view="sales" type="button">Registrar venta</button>
+          <button class="button button-quiet" data-view="reports" type="button">Ver reportes</button>
+        </div></section>
+      </div>`;
+  }
+
+  function monthlyChartData() {
+    const list = [];
+    const date = new Date(`${localDate().slice(0, 7)}-01T00:00:00`);
+    date.setMonth(date.getMonth() - 5);
+    for (let index = 0; index < 6; index += 1) {
+      const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+      const income = state.cash.filter((item) => item.type === 'Ingreso' && String(item.date).startsWith(month))
+        .reduce((sum, item) => sum + Number(item.amount), 0);
+      list.push({ month, income, label: date.toLocaleDateString('es-PE', { month: 'short' }).replace('.', '') });
+      date.setMonth(date.getMonth() + 1);
+    }
+    return list;
+  }
+
+  function renderMemberships() {
+    const clients = state.clients.filter((item) => item.status === 'Activo');
+    const plans = state.plans.filter((item) => item.status === 'Activo');
+    const rows = state.memberships.map((item) => ({
+      ...item,
+      clientName: fullName(clientFor(item.clientId)),
+      planName: planFor(item.planId)?.name || '—',
+      balance: GymDomain.outstandingBalance(item),
+      computedStatus: currentMembershipStatus(item),
+    }));
+    const table = genericTable('memberships', rows, [
+      { key: 'clientName', label: 'Cliente' },
+      { key: 'planName', label: 'Plan' },
+      { key: 'start', label: 'Inicio', type: 'date' },
+      { key: 'end', label: 'Vencimiento', type: 'date' },
+      { key: 'amount', label: 'Importe', type: 'money' },
+      { key: 'paid', label: 'Pagado', type: 'money' },
+      { key: 'balance', label: 'Saldo', type: 'money' },
+      { key: 'computedStatus', label: 'Estado', type: 'status' },
+    ], false);
+    return `<div class="module-heading"><div><p class="eyebrow">CLIENTES Y PLANES</p><h2>Membresías</h2><p>Al contratar un plan se calcula el vencimiento; los abonos se registran en Pagos.</p></div></div>
+      <div class="split-grid">
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">NUEVA MEMBRESÍA</p><h3>Asignar plan</h3></div></div>
+          <form class="form-grid" data-action-form="membership">
+            <label>Cliente<select name="clientId" required><option value="">Selecciona cliente</option>${clients.map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(item.dni)} · ${escapeHtml(fullName(item))}</option>`).join('')}</select></label>
+            <label>Plan<select name="planId" required><option value="">Selecciona plan</option>${plans.map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(item.name)} · ${escapeHtml(money(item.price))}</option>`).join('')}</select></label>
+            <label>Fecha de inicio<input name="start" type="date" value="${localDate()}" required></label>
+            <label>Abono inicial (S/)<input name="paidAmount" type="number" min="0" step=".01" value="0" required></label>
+            ${configuredSelect('method', 'Método de pago', 'paymentMethods')}
+            <p class="form-hint">El vencimiento se calcula usando la duración del plan. La membresía habilita el ingreso cuando esté totalmente pagada.</p>
+            <div class="form-actions"><button class="button button-primary" type="submit">Crear membresía</button></div>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">CONTRATOS</p><h3>Membresías registradas</h3></div><span class="status-pill">${state.memberships.length} total</span></div>${table}</section>
+      </div>`;
+  }
+
+  function renderPayments() {
+    const clientOptions = state.clients.filter((item) => item.status === 'Activo');
+    const memberships = state.memberships.filter((item) => GymDomain.outstandingBalance(item) > 0);
+    const records = [...state.payments].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    return `<div class="module-heading"><div><p class="eyebrow">INGRESOS</p><h2>Pagos</h2><p>Registra pagos completos o parciales de membresías. Cada abono genera un ingreso de caja.</p></div></div>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">NUEVO PAGO</p><h3>Registrar abono</h3></div></div>
+        <form class="inline-form" data-action-form="payment">
+          <label class="grow">Membresía (opcional)<select name="membershipId"><option value="">Otro pago</option>${memberships.map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(fullName(clientFor(item.clientId)))} · ${escapeHtml(planFor(item.planId)?.name || '')} · saldo ${escapeHtml(money(GymDomain.outstandingBalance(item)))}</option>`).join('')}</select></label>
+          <label>Cliente<select name="clientId"><option value="">Sin cliente</option>${clientOptions.map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(fullName(item))}</option>`).join('')}</select></label>
+          <label>Concepto<input name="concept" maxlength="120" value="Abono de membresía" required></label>
+          <label>Importe (S/)<input name="amount" type="number" min=".01" step=".01" required></label>
+          <label>Fecha<input name="date" type="date" value="${localDate()}" required></label>
+          ${configuredSelect('method', 'Método', 'paymentMethods')}
+          <button class="button button-primary" type="submit">Guardar pago</button>
+        </form>
+      </section>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">HISTORIAL</p><h3>Pagos registrados</h3></div></div>
+        ${genericTable('payments', records, [
+          { key: 'date', label: 'Fecha', type: 'date' },
+          { key: 'clientId', label: 'Cliente', source: 'clients' },
+          { key: 'concept', label: 'Concepto' },
+          { key: 'paidAmount', label: 'Abono', type: 'money' },
+          { key: 'method', label: 'Método' },
+          { key: 'status', label: 'Estado', type: 'status' },
+        ], false)}
+      </section>`;
+  }
+
+  function renderAttendance() {
+    const records = [...state.attendances].sort((a, b) => `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`));
+    return `<div class="module-heading"><div><p class="eyebrow">CONTROL DE ACCESO</p><h2>Asistencias</h2><p>Busca por DNI o código. El sistema revisa el pago y las fechas de la membresía antes de autorizar.</p></div></div>
+      <section class="panel narrow-panel"><div class="panel-heading"><div><p class="eyebrow">INGRESO RÁPIDO</p><h3>Verificar cliente</h3></div></div>
+        <form class="inline-form" data-action-form="attendance">
+          <label class="grow">DNI o código del cliente<input name="clientRef" autocomplete="off" placeholder="Ej. DEMO-0001" required></label>
+          <label>Fecha<input name="date" type="date" value="${localDate()}" required></label>
+          <label>Hora<input name="time" type="time" value="${new Date().toTimeString().slice(0, 5)}" required></label>
+          <button class="button button-primary" type="submit">Verificar y registrar</button>
+        </form>
+        <p class="form-hint">La asistencia denegada también queda en el registro para su revisión.</p>
+      </section>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">REGISTRO</p><h3>Últimos accesos</h3></div></div>
+        ${genericTable('attendances', records, [
+          { key: 'date', label: 'Fecha', type: 'date' },
+          { key: 'time', label: 'Hora' },
+          { key: 'clientId', label: 'Cliente', source: 'clients' },
+          { key: 'result', label: 'Resultado', type: 'status' },
+          { key: 'notes', label: 'Detalle' },
+        ], false)}
+      </section>`;
+  }
+
+  function renderInventory() {
+    const products = [...state.products].sort((a, b) => a.name.localeCompare(b.name));
+    const movements = [...state.inventory].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    return `<div class="module-heading"><div><p class="eyebrow">ALMACÉN</p><h2>Inventario</h2><p>El stock actual se calcula desde el stock inicial y los movimientos de compras, ventas y ajustes.</p></div></div>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">AJUSTE MANUAL</p><h3>Registrar movimiento</h3></div></div>
+        <form class="inline-form" data-action-form="inventory">
+          <label class="grow">Producto<select name="productId" required><option value="">Selecciona producto</option>${state.products.filter((item) => item.status === 'Activo').map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(item.name)} · stock ${getStock(item)}</option>`).join('')}</select></label>
+          <label>Tipo<select name="type" required><option>Entrada</option><option>Salida</option><option>Ajuste</option></select></label>
+          <label>Cantidad<input name="quantity" type="number" step="1" required></label>
+          <label>Fecha<input name="date" type="date" value="${localDate()}" required></label>
+          <label>Nota<input name="notes" maxlength="180"></label>
+          <button class="button button-primary" type="submit">Guardar movimiento</button>
+        </form>
+        <p class="form-hint">En un ajuste, usa una cantidad positiva para sumar stock o negativa para restarlo.</p>
+      </section>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">EXISTENCIAS</p><h3>Stock actual</h3></div></div>
+        ${genericTable('inventory-products', products, [
+          { key: 'code', label: 'Código' }, { key: 'name', label: 'Producto' },
+          { key: 'category', label: 'Categoría' }, { key: 'stock', label: 'Disponible', type: 'stock' },
+          { key: 'minimumStock', label: 'Mínimo' }, { key: 'price', label: 'Precio venta', type: 'money' },
+        ], false)}
+      </section>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">TRAZABILIDAD</p><h3>Movimientos recientes</h3></div></div>
+        ${genericTable('inventory', movements, [
+          { key: 'date', label: 'Fecha', type: 'date' }, { key: 'productId', label: 'Producto', source: 'products' },
+          { key: 'type', label: 'Movimiento' }, { key: 'quantity', label: 'Cantidad' }, { key: 'reference', label: 'Referencia' },
+        ], false)}
+      </section>`;
+  }
+
+  function renderSales() {
+    const products = state.products.filter((item) => item.status === 'Activo' && getStock(item) > 0);
+    const rows = [...state.sales].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const total = draftCart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+    return `<div class="module-heading"><div><p class="eyebrow">PUNTO DE VENTA</p><h2>Ventas</h2><p>Una venta puede incluir varios artículos; el stock y la caja se actualizan juntos.</p></div></div>
+      <div class="split-grid">
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">NUEVA VENTA</p><h3>Agregar productos</h3></div></div>
+          <form class="inline-form" data-action-form="cart-item">
+            <label class="grow">Producto<select name="productId" required><option value="">Selecciona producto</option>${products.map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(item.name)} · stock ${getStock(item)} · ${escapeHtml(money(item.price))}</option>`).join('')}</select></label>
+            <label>Cantidad<input name="quantity" type="number" min="1" step="1" value="1" required></label>
+            <button class="button button-quiet" type="submit">Añadir</button>
+          </form>
+          <div class="cart-list">${draftCart.length ? draftCart.map((item, index) => `<div class="cart-item"><span>${escapeHtml(item.name)} × ${item.quantity}</span><strong>${money(item.unitPrice * item.quantity)}</strong><button class="button-link" type="button" data-remove-cart="${index}" aria-label="Quitar ${escapeAttr(item.name)}">Quitar</button></div>`).join('') : '<p class="empty">Agrega uno o más productos a la venta.</p>'}</div>
+          <div class="cart-total"><span>Total</span><strong>${money(total)}</strong></div>
+          <form class="form-grid" data-action-form="sale-checkout">
+            <div class="fields-grid">
+              <label>Cliente (opcional)<select name="clientId"><option value="">Venta sin cliente</option>${state.clients.filter((item) => item.status === 'Activo').map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(fullName(item))}</option>`).join('')}</select></label>
+              ${configuredSelect('method', 'Método de pago', 'paymentMethods')}
+              <label>Fecha<input name="date" type="date" value="${localDate()}" required></label>
+            </div>
+            <div class="form-actions"><button class="button button-primary" type="submit" ${draftCart.length ? '' : 'disabled'}>Confirmar venta</button></div>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">HISTORIAL</p><h3>Ventas recientes</h3></div></div>
+          ${genericTable('sales', rows, [
+            { key: 'date', label: 'Fecha', type: 'date' }, { key: 'id', label: 'N.º venta' },
+            { key: 'clientId', label: 'Cliente', source: 'clients' }, { key: 'total', label: 'Total', type: 'money' },
+            { key: 'method', label: 'Método' }, { key: 'status', label: 'Estado', type: 'status' },
+          ], false)}
+        </section>
+      </div>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">DETALLE_VENTAS</p><h3>Artículos vendidos</h3></div></div>
+        ${genericTable('saleDetails', state.saleDetails, [
+          { key: 'saleId', label: 'N.º venta' }, { key: 'productId', label: 'Producto', source: 'products' },
+          { key: 'quantity', label: 'Cantidad' }, { key: 'unitPrice', label: 'Precio', type: 'money' },
+          { key: 'subtotal', label: 'Subtotal', type: 'money' },
+        ], false)}
+      </section>`;
+  }
+
+  function renderPurchases() {
+    const products = state.products.filter((item) => item.status === 'Activo');
+    const suppliers = state.suppliers.filter((item) => item.status === 'Activo');
+    return `<div class="module-heading"><div><p class="eyebrow">ABASTECIMIENTO</p><h2>Compras</h2><p>Registra una adquisición de productos; las unidades se suman al inventario.</p></div></div>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">NUEVA COMPRA</p><h3>Registrar adquisición</h3></div></div>
+        <form class="inline-form" data-action-form="purchase">
+          <label class="grow">Proveedor<select name="supplierId" required><option value="">Selecciona proveedor</option>${suppliers.map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(item.name)}</option>`).join('')}</select></label>
+          <label>Producto<select name="productId" required><option value="">Selecciona producto</option>${products.map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(item.name)}</option>`).join('')}</select></label>
+          <label>Cantidad<input name="quantity" type="number" min="1" step="1" required></label>
+          <label>Costo unitario (S/)<input name="unitCost" type="number" min="0" step=".01" required></label>
+          <label>Fecha<input name="date" type="date" value="${localDate()}" required></label>
+          <label>¿Pagada?<select name="paid" required><option value="yes">Sí</option><option value="no">Pendiente</option></select></label>
+          ${configuredSelect('method', 'Método', 'paymentMethods')}
+          <button class="button button-primary" type="submit">Registrar compra</button>
+        </form>
+      </section>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">HISTORIAL</p><h3>Compras registradas</h3></div></div>
+        ${genericTable('purchases', [...state.purchases].sort((a, b) => String(b.date).localeCompare(String(a.date))), [
+          { key: 'date', label: 'Fecha', type: 'date' }, { key: 'id', label: 'N.º compra' },
+          { key: 'supplierId', label: 'Proveedor', source: 'suppliers' }, { key: 'total', label: 'Total', type: 'money' },
+          { key: 'status', label: 'Estado', type: 'status' },
+        ], false)}
+      </section>`;
+  }
+
+  function renderReports() {
+    const selectedMonth = filters.reportMonth || localDate().slice(0, 7);
+    const entries = state.cash.filter((item) => String(item.date).startsWith(selectedMonth));
+    const income = entries.filter((item) => item.type === 'Ingreso').reduce((sum, item) => sum + Number(item.amount), 0);
+    const cashOut = entries.filter((item) => item.type === 'Egreso').reduce((sum, item) => sum + Number(item.amount), 0);
+    const operatingExpenses = state.expenses.filter((item) => String(item.date).startsWith(selectedMonth)).reduce((sum, item) => sum + Number(item.amount), 0);
+    const newClients = state.clients.filter((item) => String(item.joined).startsWith(selectedMonth)).length;
+    const membershipSales = state.memberships.filter((item) => String(item.start).startsWith(selectedMonth)).length;
+    const monthly = monthlyChartData();
+    const rows = entries.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    return `<div class="module-heading"><div><p class="eyebrow">ANÁLISIS</p><h2>Reportes</h2><p>Consulta ingresos, egresos, nuevos clientes, membresías y movimientos del período.</p></div></div>
+      <section class="panel"><div class="panel-heading summary-heading"><div><p class="eyebrow">PERÍODO</p><h3>Resumen financiero</h3></div>
+        <label class="month-filter">Mes<input type="month" data-report-month value="${escapeAttr(selectedMonth)}"></label>
+      </div>
+      <div class="summary-cards">
+        <div class="summary-card"><span>Ingresos registrados en caja</span><strong>${money(income)}</strong></div>
+        <div class="summary-card"><span>Egresos de caja</span><strong>${money(cashOut)}</strong></div>
+        <div class="summary-card"><span>Flujo neto</span><strong>${money(income - cashOut)}</strong></div>
+        <div class="summary-card"><span>Gastos operativos</span><strong>${money(operatingExpenses)}</strong></div>
+        <div class="summary-card"><span>Clientes nuevos</span><strong>${newClients}</strong></div>
+        <div class="summary-card"><span>Membresías iniciadas</span><strong>${membershipSales}</strong></div>
+      </div>
+      <div class="form-actions"><button class="button button-quiet" type="button" data-export-report>Descargar movimientos CSV</button></div>
+      </section>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">DETALLE</p><h3>Movimientos de caja</h3></div></div>
+        ${genericTable('report-cash', rows, [
+          { key: 'date', label: 'Fecha', type: 'date' }, { key: 'type', label: 'Tipo', type: 'status' },
+          { key: 'concept', label: 'Concepto' }, { key: 'amount', label: 'Importe', type: 'money' },
+          { key: 'method', label: 'Método' }, { key: 'reference', label: 'Referencia' },
+        ], false)}
+      </section>
+      <section class="chart-card"><h3>Ingresos de los últimos seis meses</h3><div class="chart-bars">${monthly.map((item) => {
+        const maximum = Math.max(1, ...monthly.map((entry) => entry.income));
+        return `<div class="chart-column" title="${escapeAttr(`${item.label}: ${money(item.income)}`)}"><div class="chart-bar-wrap"><div class="chart-bar" style="height:${Math.max(3, (item.income / maximum) * 100)}%"></div></div><span>${escapeHtml(item.label)}</span></div>`;
+      }).join('')}</div></section>`;
+  }
+
+  function renderConfiguration() {
+    const values = state.settings;
+    const saved = connection;
+    return `<div class="module-heading"><div><p class="eyebrow">SISTEMA Y ALMACENAMIENTO</p><h2>Configuración</h2><p>Los registros operativos se guardan en Google Sheets; esta configuración de conexión queda en este navegador.</p></div></div>
+      <div class="split-grid">
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">DATOS DEL NEGOCIO</p><h3>Información general</h3></div></div>
+          <form class="form-grid" data-action-form="settings">
+            <label>Nombre del gimnasio<input name="gymName" maxlength="120" value="${escapeAttr(values.gymName || '')}" required></label>
+            <label>Dirección<input name="address" maxlength="180" value="${escapeAttr(values.address || '')}"></label>
+            <div class="fields-grid">
+              <label>Teléfono<input name="phone" maxlength="40" value="${escapeAttr(values.phone || '')}"></label>
+              <label>Correo<input name="email" type="email" maxlength="120" value="${escapeAttr(values.email || '')}"></label>
+            </div>
+            <label>Moneda<select name="currency"><option value="PEN" ${values.currency === 'PEN' ? 'selected' : ''}>Soles peruanos (PEN)</option><option value="USD" ${values.currency === 'USD' ? 'selected' : ''}>Dólares (USD)</option><option value="EUR" ${values.currency === 'EUR' ? 'selected' : ''}>Euros (EUR)</option></select></label>
+            <label>Métodos de pago disponibles<input name="paymentMethods" maxlength="250" value="${escapeAttr(values.paymentMethods || '')}"></label>
+            <label>Categorías de productos<input name="productCategories" maxlength="250" value="${escapeAttr(values.productCategories || '')}"></label>
+            <label>Categorías de gastos<input name="expenseCategories" maxlength="250" value="${escapeAttr(values.expenseCategories || '')}"></label>
+            <label>Tipos de movimiento de caja<input name="cashMovementTypes" maxlength="120" value="${escapeAttr(values.cashMovementTypes || '')}"></label>
+            <div class="form-actions"><button class="button button-primary" type="submit">Guardar datos del gimnasio</button></div>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">GOOGLE SHEETS</p><h3>Conexión de datos</h3></div></div>
+          <form class="form-grid" data-action-form="connection">
+            <label>URL de implementación de Apps Script<input name="url" type="url" inputmode="url" value="${escapeAttr(saved.url)}" placeholder="https://script.google.com/macros/s/.../exec" required></label>
+            <label>Clave de acceso<input name="apiKey" type="password" autocomplete="new-password" value="${escapeAttr(saved.apiKey)}" required></label>
+            <div class="config-actions">
+              <button class="button button-quiet" type="submit" name="operation" value="connect">Probar conexión y cargar datos</button>
+              <button class="button button-primary" type="submit" name="operation" value="setup">Crear hojas y cargar datos demo</button>
+            </div>
+          </form>
+          <div class="config-note"><p><strong>Modo de muestra:</strong> las modificaciones se conservan solo durante esta sesión. Para iniciar una hoja vacía, la demo propone cargar registros ficticios; la operación no reemplaza datos si ya hay información.</p></div>
+          <p class="disclaimer">La clave se guarda en el almacenamiento local de este navegador y se envía al Apps Script configurado. No uses una implementación pública con datos reales.</p>
+        </section>
+      </div>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">PESTAÑAS</p><h3>Estructura de la hoja</h3></div></div>
+        <p class="panel-description">Dashboard · Configuración · Clientes · Planes · Membresías · Pagos · Asistencias · Productos · Ventas · Detalle de ventas · Inventario · Proveedores · Compras · Personal · Servicios · Caja · Gastos · Reportes.</p>
+      </section>`;
+  }
+
+  function renderView(view = currentView) {
+    ensureState();
+    currentView = viewTitles[view] ? view : 'dashboard';
+    editingRecordId = modules[currentView] && editingRecordId
+      && state[currentView]?.some((item) => item.id === editingRecordId) ? editingRecordId : '';
+    $('#page-title').textContent = viewTitles[currentView];
+    $$('.nav-link').forEach((button) => button.classList.toggle('active', button.dataset.view === currentView));
+    let html;
+    if (currentView === 'dashboard') html = renderDashboard();
+    else if (currentView === 'memberships') html = renderMemberships();
+    else if (currentView === 'payments') html = renderPayments();
+    else if (currentView === 'attendance') html = renderAttendance();
+    else if (currentView === 'inventory') html = renderInventory();
+    else if (currentView === 'sales') html = renderSales();
+    else if (currentView === 'purchases') html = renderPurchases();
+    else if (currentView === 'reports') html = renderReports();
+    else if (currentView === 'configuration') html = renderConfiguration();
+    else if (modules[currentView]) html = renderEntityModule(currentView);
+    else html = renderDashboard();
+    $('#view-root').innerHTML = html;
+  }
+
+  async function commitChange(change, successMessage) {
+    if (connectionMode === 'connection-error') {
+      showStatus('No se guardó ningún cambio: restablece la conexión a Google Sheets antes de continuar.', 'error');
+      return false;
+    }
+    const previous = cloneState();
+    try {
+      change();
+      if (connectionMode === 'connected') {
+        const result = await api('saveState', { state: cloneState(), revision });
+        revision = Number(result.revision);
+      }
+      renderView();
+      showStatus(
+        connectionMode === 'connected'
+          ? successMessage
+          : `${successMessage} Solo en esta sesión de demostración; conecta Sheets para conservarlo.`,
+        connectionMode === 'connected' ? 'success' : 'info',
+      );
+      return true;
+    } catch (error) {
+      assignState(previous);
+      renderView();
+      showStatus(`No se guardó el cambio: ${error.message}`, 'error');
+      return false;
+    }
+  }
+
+  function formValues(form) {
+    const data = Object.fromEntries(new FormData(form).entries());
+    form.querySelectorAll('input[type="number"]').forEach((input) => {
+      data[input.name] = Number(data[input.name]);
+    });
+    return data;
+  }
+
+  function saveEntity(key, values) {
+    const module = modules[key];
+    const record = state[key].find((item) => item.id === editingRecordId);
+    if (key === 'clients') {
+      const duplicate = state.clients.some((item) => item.dni === values.dni && item.id !== record?.id);
+      if (duplicate) throw new Error('Ya existe un cliente con ese DNI.');
+    }
+    if (key === 'products') {
+      const duplicate = state.products.some((item) => item.code.toLocaleLowerCase() === values.code.toLocaleLowerCase() && item.id !== record?.id);
+      if (duplicate) throw new Error('Ya existe un producto con ese código.');
+    }
+    if (record) Object.assign(record, values);
+    else state[key].unshift({ ...values, id: makeId(key.slice(0, 3).toUpperCase()) });
+    editingRecordId = '';
+  }
+
+  function clientForMembershipRef(value) {
+    const reference = String(value || '').trim().toLocaleLowerCase();
+    return state.clients.find((client) => (
+      client.id.toLocaleLowerCase() === reference || client.dni.toLocaleLowerCase() === reference
+    ));
+  }
+
+  function addCashEntry({ type, concept, amount, date, method, reference, notes = '' }) {
+    state.cash.unshift({
+      id: makeId('CAJ'),
+      date,
+      type,
+      concept,
+      amount: Number(amount),
+      method: method || 'Otro',
+      reference: reference || '',
+      notes,
+    });
+  }
+
+  async function loadRemoteState() {
+    const remote = await api('loadState');
+    assignState(remote.state);
+    revision = Number(remote.revision) || 0;
+    setConnectionMode('connected');
+    renderView();
+  }
+
+  async function connectFromForm(form, operation) {
+    const values = formValues(form);
+    connection = {
+      url: values.url.trim().replace(/\/dev\/?$/, '/exec'),
+      apiKey: values.apiKey.trim(),
+    };
+    saveConnection();
+    setConnectionMode('connection-error');
+    try {
+      await api('ping');
+      if (operation === 'setup') {
+        const result = await api('setup', { demoState: sampleState() });
+        await loadRemoteState();
+        showStatus(result.seeded ? 'Pestañas creadas y datos de muestra cargados en Google Sheets.' : 'La estructura está lista; los registros existentes se conservaron.', 'success');
+      } else {
+        await loadRemoteState();
+        showStatus('Conexión correcta. Los datos se cargaron desde Google Sheets.', 'success');
+      }
+    } catch (error) {
+      setConnectionMode('connection-error');
+      renderView();
+      showStatus(`No se pudo conectar: ${error.message}`, 'error');
+    }
+  }
+
+  async function handleMembership(form) {
+    const values = formValues(form);
+    const client = clientFor(values.clientId);
+    const plan = planFor(values.planId);
+    if (!client || !plan) throw new Error('Selecciona un cliente y un plan disponibles.');
+    const amount = Number(plan.price);
+    const paid = Number(values.paidAmount);
+    if (paid < 0 || paid > amount) throw new Error('El abono inicial debe estar entre cero y el precio del plan.');
+    const end = GymDomain.addDays(values.start, Number(plan.durationDays));
+    const membership = {
+      id: makeId('MEM'),
+      clientId: client.id,
+      planId: plan.id,
+      start: values.start,
+      end,
+      amount,
+      paid,
+      status: paid >= amount ? 'Activa' : 'Pago pendiente',
+    };
+    state.memberships.unshift(membership);
+    if (paid > 0) {
+      const payment = {
+        id: makeId('PAG'),
+        clientId: client.id,
+        membershipId: membership.id,
+        concept: `Membresía ${plan.name}`,
+        amount,
+        paidAmount: paid,
+        dueDate: end,
+        date: localDate(),
+        method: values.method,
+        status: paid >= amount ? 'Pagado' : 'Parcial',
+      };
+      state.payments.unshift(payment);
+      addCashEntry({ type: 'Ingreso', concept: payment.concept, amount: paid, date: payment.date, method: payment.method, reference: payment.id });
+    }
+  }
+
+  async function handlePayment(form) {
+    const values = formValues(form);
+    const amount = Number(values.amount);
+    if (!Number.isFinite(amount) || amount <= 0) throw new Error('El importe debe ser mayor que cero.');
+    const membership = state.memberships.find((item) => item.id === values.membershipId);
+    const clientId = membership?.clientId || values.clientId;
+    if (membership) {
+      const balance = GymDomain.outstandingBalance(membership);
+      if (amount > balance) throw new Error(`El abono supera el saldo pendiente de ${money(balance)}.`);
+      membership.paid = Number(membership.paid) + amount;
+      membership.status = membership.paid >= Number(membership.amount) ? 'Activa' : 'Pago pendiente';
+    }
+    const payment = {
+      id: makeId('PAG'),
+      clientId: clientId || '',
+      membershipId: membership?.id || '',
+      concept: values.concept,
+      amount: membership?.amount || amount,
+      paidAmount: amount,
+      dueDate: membership?.end || '',
+      date: values.date,
+      method: values.method,
+      status: membership && membership.paid < membership.amount ? 'Parcial' : 'Pagado',
+    };
+    state.payments.unshift(payment);
+    addCashEntry({ type: 'Ingreso', concept: payment.concept, amount, date: payment.date, method: payment.method, reference: payment.id });
+  }
+
+  async function handleAttendance(form) {
+    const values = formValues(form);
+    const client = clientForMembershipRef(values.clientRef);
+    if (!client) throw new Error('No encontramos un cliente con ese DNI o código.');
+    const permitted = GymDomain.canClientEnter(client, state.memberships, values.date);
+    const membership = state.memberships.find((item) => (
+      item.clientId === client.id && item.start <= values.date && item.end >= values.date
+      && Number(item.paid) >= Number(item.amount)
+      && !['Inactiva', 'Anulada'].includes(item.status)
+    ));
+    state.attendances.unshift({
+      id: makeId('ASI'),
+      clientId: client.id,
+      date: values.date,
+      time: values.time,
+      result: permitted ? 'Permitido' : 'Denegado',
+      notes: permitted
+        ? `Membresía ${membership.id}`
+        : client.status !== 'Activo' ? 'Cliente inactivo.' : 'Sin membresía pagada y vigente.',
+    });
+    return permitted;
+  }
+
+  async function addCartItem(form) {
+    const values = formValues(form);
+    const product = productFor(values.productId);
+    const quantity = Number(values.quantity);
+    if (!product || product.status !== 'Activo') throw new Error('El producto seleccionado no está disponible.');
+    const alreadyInCart = draftCart.filter((item) => item.productId === product.id).reduce((sum, item) => sum + item.quantity, 0);
+    if (!Number.isInteger(quantity) || quantity < 1 || alreadyInCart + quantity > getStock(product)) {
+      throw new Error(`Stock insuficiente de ${product.name}. Disponible: ${Math.max(0, getStock(product) - alreadyInCart)}.`);
+    }
+    const existing = draftCart.find((item) => item.productId === product.id);
+    if (existing) existing.quantity += quantity;
+    else draftCart.push({ productId: product.id, name: product.name, quantity, unitPrice: Number(product.price) });
+    renderView('sales');
+    showStatus(`${product.name} agregado a la venta.`, 'success');
+  }
+
+  async function checkoutSale(form) {
+    if (!draftCart.length) throw new Error('Agrega por lo menos un producto a la venta.');
+    const values = formValues(form);
+    const total = draftCart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+    const saleId = makeId('VEN');
+    for (const item of draftCart) {
+      const product = productFor(item.productId);
+      if (!product || getStock(product) < item.quantity) throw new Error(`Stock insuficiente de ${item.name}. Actualiza el inventario antes de registrar.`);
+    }
+    state.sales.unshift({
+      id: saleId,
+      clientId: values.clientId || '',
+      date: values.date,
+      total: Math.round(total * 100) / 100,
+      method: values.method,
+      status: 'Completada',
+    });
+    draftCart.forEach((item) => {
+      state.saleDetails.unshift({
+        id: makeId('DET'),
+        saleId,
+        productId: item.productId,
+        quantity: item.quantity,
+        unitPrice: item.unitPrice,
+        subtotal: Math.round(item.unitPrice * item.quantity * 100) / 100,
+      });
+      state.inventory.unshift({
+        id: makeId('INV'),
+        productId: item.productId,
+        date: values.date,
+        type: 'Salida',
+        quantity: item.quantity,
+        reference: saleId,
+        notes: 'Venta de productos',
+      });
+    });
+    addCashEntry({ type: 'Ingreso', concept: 'Venta de productos', amount: total, date: values.date, method: values.method, reference: saleId });
+    draftCart = [];
+  }
+
+  async function handleInventory(form) {
+    const values = formValues(form);
+    const product = productFor(values.productId);
+    if (!product) throw new Error('Selecciona un producto válido.');
+    const quantity = Number(values.quantity);
+    if (!Number.isInteger(quantity) || quantity === 0) throw new Error('La cantidad debe ser un entero distinto de cero.');
+    if (values.type !== 'Ajuste' && quantity < 1) throw new Error('Entradas y salidas requieren una cantidad positiva.');
+    const signedQuantity = values.type === 'Salida' ? -quantity : quantity;
+    if (getStock(product) + signedQuantity < 0) throw new Error('El movimiento dejaría el stock por debajo de cero.');
+    state.inventory.unshift({
+      id: makeId('INV'),
+      productId: product.id,
+      date: values.date,
+      type: values.type,
+      quantity: values.type === 'Salida' ? Math.abs(quantity) : quantity,
+      reference: 'Ajuste manual',
+      notes: values.notes || '',
+    });
+  }
+
+  async function handlePurchase(form) {
+    const values = formValues(form);
+    const product = productFor(values.productId);
+    const supplier = supplierFor(values.supplierId);
+    const quantity = Number(values.quantity);
+    const unitCost = Number(values.unitCost);
+    if (!product || !supplier) throw new Error('Selecciona un producto y un proveedor válidos.');
+    if (!Number.isInteger(quantity) || quantity < 1 || unitCost < 0) throw new Error('Revisa la cantidad y el costo unitario.');
+    const total = Math.round(quantity * unitCost * 100) / 100;
+    const purchaseId = makeId('COM');
+    const paid = values.paid === 'yes';
+    state.purchases.unshift({
+      id: purchaseId,
+      supplierId: supplier.id,
+      date: values.date,
+      total,
+      method: values.method,
+      status: paid ? 'Pagada' : 'Pendiente',
+      itemsJson: JSON.stringify([{ productId: product.id, quantity, unitCost, subtotal: total }]),
+    });
+    state.inventory.unshift({
+      id: makeId('INV'),
+      productId: product.id,
+      date: values.date,
+      type: 'Entrada',
+      quantity,
+      reference: purchaseId,
+      notes: `Compra a ${supplier.name}`,
+    });
+    if (paid) addCashEntry({ type: 'Egreso', concept: 'Compra de productos', amount: total, date: values.date, method: values.method, reference: purchaseId });
+  }
+
+  async function handleSubmit(event) {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    event.preventDefault();
+    const action = form.dataset.actionForm;
+    if (form.dataset.entityForm) {
+      const key = form.dataset.entityForm;
+      const values = formValues(form);
+      await commitChange(() => {
+        saveEntity(key, values);
+        if (key === 'expenses' && values.status === 'Pagado') {
+          addCashEntry({ type: 'Egreso', concept: values.description, amount: values.amount, date: values.date, method: values.method, reference: '' });
+        }
+      }, `${modules[key].title} guardado.`);
+      return;
+    }
+    if (action === 'settings') {
+      const values = formValues(form);
+      await commitChange(() => { state.settings = { ...state.settings, ...values }; }, 'Datos del gimnasio guardados.');
+      return;
+    }
+    if (action === 'connection') {
+      const operation = event.submitter?.value || 'connect';
+      await connectFromForm(form, operation);
+      return;
+    }
+    const handlers = {
+      membership: handleMembership,
+      payment: handlePayment,
+      attendance: handleAttendance,
+      'cart-item': addCartItem,
+      'sale-checkout': checkoutSale,
+      inventory: handleInventory,
+      purchase: handlePurchase,
+    };
+    const handler = handlers[action];
+    if (!handler) return;
+    const isCartDraft = action === 'cart-item';
+    if (isCartDraft) {
+      try {
+        await handler(form);
+        form.reset();
+      } catch (error) {
+        showStatus(error.message, 'error');
+      }
+      return;
+    }
+    const previousCart = draftCart.map((item) => ({ ...item }));
+    const successMessages = {
+      membership: 'Membresía registrada.',
+      payment: 'Pago registrado.',
+      attendance: 'Asistencia verificada y registrada.',
+      'sale-checkout': 'Venta registrada; el inventario y la caja se actualizaron.',
+      inventory: 'Movimiento de inventario registrado.',
+      purchase: 'Compra registrada; el stock se actualizó.',
+    };
+    const saved = await commitChange(() => handler(form), successMessages[action]);
+    if (!saved) draftCart = previousCart;
+    else if (action === 'attendance' && state.attendances[0]?.result === 'Denegado') {
+      showStatus('Ingreso denegado: el cliente no tiene una membresía pagada y vigente o está inactivo.', 'error');
+    }
+  }
+
+  function resetEntityForm() {
+    editingRecordId = '';
+    renderView();
+  }
+
+  async function archiveRecord(key, id) {
+    const record = state[key]?.find((item) => item.id === id);
+    if (!record) return;
+    const name = record.name || fullName(record) || record.code || 'registro';
+    if (!window.confirm(`¿Archivar "${name}"? El registro se conservará en el historial.`)) return;
+    const saved = await commitChange(() => { record.status = 'Inactivo'; }, 'Registro archivado.');
+    if (saved) editingRecordId = '';
+  }
+
+  function editRecord(key, id) {
+    if (!modules[key]) return;
+    editingRecordId = id;
+    renderView(key);
+    $('#view-root').querySelector('[data-entity-form]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function exportReport() {
+    const month = filters.reportMonth || localDate().slice(0, 7);
+    const rows = state.cash.filter((item) => String(item.date).startsWith(month));
+    const csvRows = [
+      ['Fecha', 'Tipo', 'Concepto', 'Importe', 'Método', 'Referencia'],
+      ...rows.map((item) => [item.date, item.type, item.concept, item.amount, item.method, item.reference]),
+    ];
+    const csv = `\uFEFF${csvRows.map((row) => row.map(csvCell).join(';')).join('\r\n')}`;
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `reporte-caja-${month}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function csvCell(value) {
+    return `"${String(value ?? '').replace(/"/g, '""')}"`;
+  }
+
+  function bindEvents() {
+    document.addEventListener('click', async (event) => {
+      const button = event.target.closest('button, a');
+      if (!button) return;
+      if (button.dataset.view && viewTitles[button.dataset.view]) {
+        event.preventDefault();
+        editingRecordId = '';
+        renderView(button.dataset.view);
+        return;
+      }
+      if (button.hasAttribute('data-edit-record')) {
+        editRecord(button.dataset.editRecord, button.dataset.recordId);
+        return;
+      }
+      if (button.hasAttribute('data-archive-record')) {
+        await archiveRecord(button.dataset.archiveRecord, button.dataset.recordId);
+        return;
+      }
+      if (button.hasAttribute('data-cancel-edit')) {
+        resetEntityForm();
+        return;
+      }
+      if (button.hasAttribute('data-remove-cart')) {
+        draftCart.splice(Number(button.dataset.removeCart), 1);
+        renderView('sales');
+        return;
+      }
+      if (button.hasAttribute('data-export-report')) exportReport();
+    });
+
+    document.addEventListener('submit', handleSubmit);
+
+    document.addEventListener('input', (event) => {
+      const input = event.target.closest('[data-search-key]');
+      if (input) {
+        filters[input.dataset.searchKey] = input.value;
+        const key = input.dataset.searchKey;
+        const value = input.value;
+        renderView();
+        const next = $(`[data-search-key="${key}"]`);
+        next?.focus();
+        if (next) next.setSelectionRange(value.length, value.length);
+      }
+    });
+
+    document.addEventListener('change', (event) => {
+      const month = event.target.closest('[data-report-month]');
+      if (month) {
+        filters.reportMonth = month.value;
+        renderView('reports');
+      }
+    });
+  }
+
+  async function init() {
+    readConnection();
+    assignState(sampleState());
+    bindEvents();
+    setConnectionMode('demo');
+    renderView();
+    if (connection.url && connection.apiKey) {
+      setConnectionMode('connection-error');
+      try {
+        await api('ping');
+        await loadRemoteState();
+        showStatus('Conexión establecida: datos cargados desde Google Sheets.', 'success');
+      } catch (error) {
+        setConnectionMode('connection-error');
+        renderView();
+        showStatus(`No se pudo cargar Google Sheets: ${error.message}`, 'error');
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init, { once: true });
+})();

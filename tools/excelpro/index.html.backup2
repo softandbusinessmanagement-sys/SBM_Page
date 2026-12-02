@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXCELPRO | SBM TECH</title>
+    <style>
+        :root {
+            --primary: #00E5FF;
+            --primary-dark: #00B8E6;
+            --bg: #1a1a2e;
+            --bg2: #16213e;
+            --bg3: #0f1419;
+            --text: #ffffff;
+            --text2: #a0a0a0;
+            --text3: #707070;
+            --card: rgba(255, 255, 255, 0.05);
+            --card-hover: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.1);
+            --border2: rgba(255, 255, 255, 0.15);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font);
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: clamp(28px, 4vw, 40px); }
+        h2 { font-size: clamp(24px, 3vw, 32px); }
+        h3 { font-size: clamp(18px, 2.5vw, 24px); }
+        h4 { font-size: 16px; }
+
+        p {
+            color: var(--text2);
+            margin-bottom: 1rem;
+        }
+
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary); }
+        .text-muted { color: var(--text2); }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #000000;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-ghost {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-ghost:hover {
+            background: var(--card-hover);
+            border-color: var(--border2);
+        }
+
+        .btn-sm { padding: 8px 16px; font-size: 13px; }
+        .btn-lg { padding: 14px 28px; font-size: 16px; }
+        .btn-block { width: 100%; }
+        .btn-close {
+            background: none;
+            border: none;
+            color: var(--text2);
+            cursor: pointer;
+            font-size: 24px;
+            padding: 5px 10px;
+            line-height: 1;
+        }
+        .btn-close:hover { color: var(--text); }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .card-description {
+            color: var(--text2);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* ===== GRID LAYOUT ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+        .grid-4 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+
+        /* ===== LOADING SCREEN ===== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(4px);
+        }
+
+        .loading-screen.hidden { display: none; }
+
+        .loader {
+            text-align: center;
+        }
+
+        .loader-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .loader-title {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .loader-status {
+            color: var(--text2);
+            font-size: 14px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ===== HEADER ===== */
+        .excelpro-header {
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            background: var(--bg2);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .back-link {
+            color: var(--text2);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .header-brand {
+            text-align: center;
+        }
+
+        .tool-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .tool-name {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .tool-tagline {
+            color: var(--text2);
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .header-plans {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-plan {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: var(--card);
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .user-plan i { color: var(--primary); }
+        .plan-name { font-weight: 600; }
+
+        .btn-plans {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text2);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .btn-plans:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            padding: 40px 0 60px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: clamp(28px, 4vw, 42px);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-title .accent {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 16px;
+            color: var(--text2);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            color: var(--text2);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: clamp(22px, 3vw, 28px);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-description {
+            color: var(--text2);
+            font-size: 15px;
+        }
+
+        /* ===== CATEGORIES ===== */
+        .categories-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .category-card {
+            padding: 10px 18px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .category-card:hover,
+        .category-card.active {
+            border-color: var(--primary);
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        .category-count {
+            color: var(--text2);
+            font-size: 12px;
+        }
+
+        /* ===== TOOL CARDS ===== */
+        .tool-card {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tool-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .tool-card p {
+            font-size: 14px;
+            color: var(--text2);
+            margin-bottom: 15px;
+        }
+
+        .tool-card .btn {
+            margin-top: 10px;
+        }
+
+        /* ===== TOOL ACTIONS (inside cards) ===== */
+        .tool-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .stat-card .stat-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .stat-info {
+            margin-bottom: 8px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            color: var(--text2);
+            font-size: 13px;
+        }
+
+        .stat-limit {
+            color: var(--text3);
+            font-size: 12px;
+        }
+
+        /* ===== MODALS ===== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: 20px;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        /* ===== PLANS MODAL ===== */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .plan-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .plan-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .plan-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .plan-card.premium {
+            border-color: var(--primary);
+        }
+
+        .plan-card.premium::before {
+            transform: scaleX(1);
+        }
+
+        .plan-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .plan-header h4 {
+            font-size: 18px;
+            color: var(--text);
+        }
+
+        .plan-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .plan-price span {
+            font-size: 12px;
+            color: var(--text2);
+            font-weight: 400;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .plan-features i {
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--primary);
+            color: #000;
+            padding: 4px 30px;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 3px 0 0 3px;
+            transform: rotate(45deg);
+        }
+
+        /* ===== WORKSPACE ===== */
+        .workspace {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .workspace.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .workspace-content {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow: auto;
+            position: relative;
+        }
+
+        .workspace-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: var(--bg2);
+            z-index: 10;
+        }
+
+        .workspace-title {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .workspace-body {
+            padding: 25px;
+        }
+
+        /* ===== FILE UPLOAD ===== */
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+        }
+
+        .file-upload.dragover {
+            border-color: var(--primary);
+            background: rgba(0, 229, 255, 0.05);
+        }
+
+        .file-upload-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .file-upload-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-description {
+            color: var(--text2);
+            margin-bottom: 10px;
+        }
+
+        .file-upload-hint {
+            color: var(--text3);
+            font-size: 12px;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-btn {
+            margin-top: 15px;
+        }
+
+        /* ===== FILE LIST ===== */
+        .file-list {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-top: 10px;
+        }
+
+        .file-item-icon {
+            font-size: 20px;
+        }
+
+        .file-item-info {
+            flex: 1;
+        }
+
+        .file-item-name {
+            font-weight: 500;
+        }
+
+        .file-item-size {
+            color: var(--text2);
+            font-size: 12px;
+        }
+
+        .file-item-remove {
+            background: none;
+            border: none;
+            color: #ff5f57;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 2px;
+            line-height: 1;
+        }
+
+        .file-item-remove:hover {
+            color: #ff3d3d;
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* ===== NOTIFICATIONS ===== */
+        .notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .notification {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 15px 20px;
+            pointer-events: auto;
+            animation: slideIn 0.3s ease forwards;
+            box-shadow: var(--shadow);
+            max-width: 350px;
+        }
+
+        .notification.hidden {
+            animation: slideOut 0.3s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .notification-message {
+            color: var(--text2);
+            font-size: 14px;
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .mt-10 { margin-top: 10px; }
+        .mt-15 { margin-top: 15px; }
+        .mt-20 { margin-top: 20px; }
+        .mt-25 { margin-top: 25px; }
+        .mt-30 { margin-top: 30px; }
+        .mb-10 { margin-bottom: 10px; }
+        .mb-15 { margin-bottom: 15px; }
+        .mb-20 { margin-bottom: 20px; }
+
+        .flex { display: flex; }
+        .flex-wrap { flex-wrap: wrap; }
+        .justify-center { justify-content: center; }
+        .justify-end { justify-content: flex-end; }
+        .justify-between { justify-content: space-between; }
+        .align-center { align-items: center; }
+        .gap-10 { gap: 10px; }
+        .gap-15 { gap: 15px; }
+        .gap-20 { gap: 20px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-stats {
+                gap: 12px;
+            }
+            
+            .stat-item {
+                min-width: 100px;
+                padding: 15px;
+            }
+            
+            .categories-grid {
+                gap: 8px;
+            }
+            
+            .category-card {
+                font-size: 13px;
+                padding: 8px 14px;
+            }
+            
+            .modal-content,
+            .workspace-content {
+                max-width: 95vw;
+                margin: 0 10px;
+            }
+            
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .back-link {
+                order: 1;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .header-brand {
+                order: 2;
+            }
+            
+            .header-plans {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg3);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border2);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--border);
+        }
+
+        /* ===== SELECTION ===== */
+        ::selection {
+            background: var(--primary);
+            color: #000;
+        }
+
+/* ===== NEW PLANS STYLES ===== */
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.plan-card-new {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.plan-card-new::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: var(--transition);
+}
+
+.plan-card-new:hover::before {
+    transform: scaleX(1);
+}
+
+.plan-card-new:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.plan-card-new.recommended {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), var(--bg2));
+}
+
+.plan-card-new.recommended::before {
+    transform: scaleX(1);
+}
+
+.plan-badge {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text2);
+    margin-bottom: 15px;
+}
+
+.plan-badge-recommended {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.plan-price-new {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.plan-currency {
+    font-size: 20px;
+    color: var(--text2);
+    vertical-align: top;
+}
+
+.plan-amount {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0 5px;
+}
+
+.plan-period {
+    font-size: 16px;
+    color: var(--text2);
+}
+
+.plan-savings {
+    text-align: center;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.plan-description {
+    text-align: center;
+    color: var(--text2);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.plan-features-new {
+    list-style: none;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.plan-features-new li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--text2);
+}
+
+.plan-features-new i {
+    color: var(--primary);
+    font-size: 14px;
+    width: 16px;
+    text-align: center;
+}
+
+.plan-trial {
+    text-align: center;
+    color: var(--text3);
+    font-size: 11px;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.btn-premium {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+    color: #000 !important;
+    font-weight: 700 !important;
+}
+
+.plan-features-all {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.features-all-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text2);
+}
+
+.feature-item i.success {
+    color: #28c840;
+}
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading" class="loading-screen">
+        <div class="loader">
+            <div class="loader-icon">📊</div>
+            <div class="loader-title">EXCELPRO</div>
+            <div class="loader-status">Inicializando herramientas...</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="excelpro-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../../index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Volver a SBM TECH</span>
+                </a>
+                <div class="header-brand">
+                    <div class="tool-logo">
+                        <i class="fas fa-file-excel"></i>
+                        <span class="tool-name">EXCELPRO</span>
+                    </div>
+                    <p class="tool-tagline">Suite de Herramientas para Excel y CSV</p>
+                </div>
+                <div class="header-plans">
+                    <div class="user-plan">
+                        <i class="fas fa-user"></i>
+                        <span class="plan-name" id="currentPlan">Gratis</span>
+                    </div>
+                    <button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')">
+                        <i class="fas fa-crown"></i>
+                        <span>Planes</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Plan Selection Modal -->
+    <div id="planModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-crown"></i>
+                    <span>Planes de Suscripción</span>
+                </h2>
+                <button class="btn-close" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted mb-20 text-center">
+                    <strong>Nota:</strong> Los pagos no están habilitados en esta versión. Todos los planes están disponibles para prueba con las limitaciones del plan Gratis.
+                </p>
+                <div class="plans-grid">
+                    <!-- Free Plan -->
+                    <div class="plan-card-new" onclick="selectPlan('free')">
+                        <div class="plan-badge">Gratis</div>
+                        <div class="plan-price-new">
+                            <span class="plan-currency">S/</span>
+                            <span class="plan-amount">0.00</span>
+                            <span class="plan-period">/ mes</span>
+                        </div>
+                        <p class="plan-description">Prueba EXCELPRO sin costo</p>
+                        <ul class="plan-features-new">
+                            <li><i class="fas fa-check"></i> 5 operaciones/día</li>
+                            <li><i class="fas fa-check"></i> 1 archivo a la vez</li>
+                            <li><i class="fas fa-check"></i> Tamaño máximo: 5MB</li>
+                        </ul>
+                        <button class="btn btn-ghost btn-block">
+                            <i class="fas fa-rocket"></i> Empezar gratis
+                        </button>
+                        <p class="plan-trial">7 días gratis • Sin tarjeta</p>
+                    </div>
+                    
+                    <!-- Basic Plan -->
+                    <div class="plan-card-new" onclick="selectPlan('basic')">
+                        <div class="plan-badge">Básico</div>
+                        <div class="plan-price-new">
+                            <span class="plan-currency">S/</span>
+                            <span class="plan-amount">6.90</span>
+                            <span class="plan-period">/ mes</span>
+                        </div>
+                        <p class="plan-description">Para uso regular</p>
+                        <ul class="plan-features-new">
+                            <li><i class="fas fa-check"></i> 50 operaciones/día</li>
+                            <li><i class="fas fa-check"></i> 3 archivos a la vez</li>
+                            <li><i class="fas fa-check"></i> Tamaño máximo: 15MB</li>
+                            <li><i class="fas fa-check"></i> Soporte prioritario</li>
+                        </ul>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-rocket"></i> Empezar gratis
+                        </button>
+                        <p class="plan-trial">7 días gratis • Sin tarjeta</p>
+                    </div>
+                    
+                    <!-- Premium Plan (Recomendado) -->
+                    <div class="plan-card-new recommended" onclick="selectPlan('premium')">
+                        <div class="plan-badge-recommended">
+                            <i class="fas fa-crown"></i> RECOMENDADO
+                        </div>
+                        <div class="plan-price-new">
+                            <span class="plan-currency">S/</span>
+                            <span class="plan-amount">11.90</span>
+                            <span class="plan-period">/ mes</span>
+                        </div>
+                        <p class="plan-savings">¡Ahorra S/ 23.80 vs mensual!</p>
+                        <p class="plan-description">Para profesionales</p>
+                        <ul class="plan-features-new">
+                            <li><i class="fas fa-check"></i> Operaciones ilimitadas</li>
+                            <li><i class="fas fa-check"></i> 10 archivos a la vez</li>
+                            <li><i class="fas fa-check"></i> Tamaño máximo: 50MB</li>
+                            <li><i class="fas fa-check"></i> Procesamiento rápido</li>
+                            <li><i class="fas fa-check"></i> Soporte prioritario</li>
+                        </ul>
+                        <button class="btn btn-primary btn-block btn-premium">
+                            <i class="fas fa-rocket"></i> Empezar gratis
+                        </button>
+                        <p class="plan-trial">7 días gratis • Precio garantizado</p>
+                    </div>
+                    
+                    <!-- Pro Plan -->
+                    <div class="plan-card-new" onclick="selectPlan('pro')">
+                        <div class="plan-badge">Profesional</div>
+                        <div class="plan-price-new">
+                            <span class="plan-currency">S/</span>
+                            <span class="plan-amount">19.90</span>
+                            <span class="plan-period">/ mes</span>
+                        </div>
+                        <p class="plan-savings">¡Ahorra S/ 39.80 vs mensual!</p>
+                        <p class="plan-description">Para equipos</p>
+                        <ul class="plan-features-new">
+                            <li><i class="fas fa-check"></i> Operaciones ilimitadas</li>
+                            <li><i class="fas fa-check"></i> 20 archivos a la vez</li>
+                            <li><i class="fas fa-check"></i> Tamaño máximo: 100MB</li>
+                            <li><i class="fas fa-check"></i> Herramientas avanzadas</li>
+                            <li><i class="fas fa-check"></i> Soporte 24/7</li>
+                        </ul>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-rocket"></i> Empezar gratis
+                        </button>
+                        <p class="plan-trial">7 días gratis • Precio garantizado</p>
+                    </div>
+                </div>
+                <div class="plan-features-all">
+                    <h4 class="text-center mb-15"><i class="fas fa-info-circle"></i> TODOS LOS PLANES INCLUYEN</h4>
+                    <div class="features-all-grid">
+                        <div class="feature-item"><i class="fas fa-check success"></i> Procesamiento 100% local</div>
+                        <div class="feature-item"><i class="fas fa-check success"></i> Sin límites de tiempo</div>
+                        <div class="feature-item"><i class="fas fa-check success"></i> Todas las 12 herramientas</div>
+                        <div class="feature-item"><i class="fas fa-check success"></i> Sin publicidad</div>
+                        <div class="feature-item"><i class="fas fa-check success"></i> Actualizaciones incluidas</div>
+                        <div class="feature-item"><i class="fas fa-check success"></i> Soporte técnico</div>
+                    </div>
+                    <p class="text-muted text-center mt-15">
+                        <small>Los 7 días de prueba van antes de cualquier pago. No pedimos tarjeta: pagas por transferencia.</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">
+                Domina tus datos con <span class="accent">EXCELPRO</span>
+            </h1>
+            <p class="hero-description">
+                Suite completa de herramientas para procesar, transformar y analizar archivos Excel y CSV 
+                directamente en tu navegador. Sin instalaciones, sin servidores, 100% local.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-number">12+</div>
+                    <div class="stat-label">Herramientas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-number">0s</div>
+                    <div class="stat-label">Carga</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">📏</div>
+                    <div class="stat-number">50MB</div>
+                    <div class="stat-label">Máximo</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🔒</div>
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Local</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Categorías de Herramientas</span>
+                </h2>
+                <p class="section-description">Organizadas para que encuentres rápidamente lo que necesitas</p>
+            </div>
+            <div class="categories-grid">
+                <button class="category-card active tool-btn" data-cat="todos" onclick="showTools('todos')">
+                    <i class="fas fa-th"></i>
+                    <span>Todas</span>
+                    <span class="category-count">(12)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="fusion" onclick="showTools('fusion')">
+                    <i class="fas fa-merge"></i>
+                    <span>Fusión</span>
+                    <span class="category-count">(2)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="division" onclick="showTools('division')">
+                    <i class="fas fa-cut"></i>
+                    <span>División</span>
+                    <span class="category-count">(2)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="conversion" onclick="showTools('conversion')">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Conversión</span>
+                    <span class="category-count">(2)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="limpieza" onclick="showTools('limpieza')">
+                    <i class="fas fa-broom"></i>
+                    <span>Limpieza</span>
+                    <span class="category-count">(2)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="analisis" onclick="showTools('analisis')">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Análisis</span>
+                    <span class="category-count">(3)</span>
+                </button>
+                <button class="category-card tool-btn" data-cat="validacion" onclick="showTools('validacion')">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Validación</span>
+                    <span class="category-count">(1)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Tools Grid Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-tools"></i>
+                    <span>Herramientas Disponibles</span>
+                </h2>
+                <p class="section-description">Procesamiento 100% local. Tus archivos nunca salen de tu computadora.</p>
+            </div>
+            <div class="grid">
+                <!-- Fusion Tools -->
+                <div class="tool-card card" data-cat="fusion" onclick="openTool('unir-excel')">
+                    <h3 class="card-title">Unir Excel</h3>
+                    <p class="card-description">Combina múltiples archivos Excel en uno solo, manteniendo el formato original</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+                
+                <div class="tool-card card" data-cat="fusion" onclick="openTool('unir-csv')">
+                    <h3 class="card-title">Unir CSV</h3>
+                    <p class="card-description">Fusiona archivos CSV manteniendo los encabezados y el formato</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+                
+                <!-- Division Tools -->
+                <div class="tool-card card" data-cat="division" onclick="openTool('dividir-excel')">
+                    <h3 class="card-title">Dividir Excel</h3>
+                    <p class="card-description">Divide un archivo Excel grande en múltiples archivos más pequeños</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+                
+                <div class="tool-card card" data-cat="division" onclick="openTool('dividir-csv')">
+                    <h3 class="card-title">Dividir CSV</h3>
+                    <p class="card-description">Separa archivos CSV grandes en partes más manejables</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+                
+                <!-- Conversion Tools -->
+                <div class="tool-card card" data-cat="conversion" onclick="openTool('excel-a-csv')">
+                    <h3 class="card-title">Excel a CSV</h3>
+                    <p class="card-description">Convierte archivos Excel (.xlsx, .xls) a formato CSV</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+                
+                <div class="tool-card card" data-cat="conversion" onclick="openTool('csv-a-excel')">
+                    <h3 class="card-title">CSV a Excel</h3>
+                    <p class="card-description">Transforma archivos CSV en hojas de cálculo Excel profesionales</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+                
+                <!-- Cleaning Tools -->
+                <div class="tool-card card" data-cat="limpieza" onclick="openTool('deduplicar')">
+                    <h3 class="card-title">Deduplicar</h3>
+                    <p class="card-description">Elimina registros duplicados de tus archivos Excel o CSV</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+                
+                <div class="tool-card card" data-cat="limpieza" onclick="openTool('limpiar')">
+                    <h3 class="card-title">Limpiar Datos</h3>
+                    <p class="card-description">Normaliza, corrige y limpia datos en tus archivos</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+                
+                <!-- Analysis Tools -->
+                <div class="tool-card card" data-cat="analisis" onclick="openTool('comparar-excel')">
+                    <h3 class="card-title">Comparar Excel</h3>
+                    <p class="card-description">Identifica diferencias entre dos archivos Excel</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+                
+                <div class="tool-card card" data-cat="analisis" onclick="openTool('comparar-csv')">
+                    <h3 class="card-title">Comparar CSV</h3>
+                    <p class="card-description">Encuentra diferencias entre dos archivos CSV</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+                
+                <div class="tool-card card" data-cat="analisis" onclick="openTool('estadisticas')">
+                    <h3 class="card-title">Estadísticas</h3>
+                    <p class="card-description">Genera estadísticas básicas de tus datos: sumas, promedios, conteos</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+                
+                <!-- Validation Tools -->
+                <div class="tool-card card" data-cat="validacion" onclick="openTool('validar-ruc-dni')">
+                    <h3 class="card-title">Validar RUC/DNI</h3>
+                    <p class="card-description">Valida números de RUC y DNI en tus archivos</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Usar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Usage Stats Section -->
+        <section class="stats-section">
+            <h2 class="section-title">
+                <i class="fas fa-chart-line"></i>
+                <span>Mis Estadísticas</span>
+            </h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="dailyOps">0</div>
+                        <div class="stat-label">Operaciones hoy</div>
+                    </div>
+                    <div class="stat-limit" id="dailyLimit">/ 5 Gratis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📆</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="weeklyOps">0</div>
+                        <div class="stat-label">Operaciones esta semana</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🗓️</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="monthlyOps">0</div>
+                        <div class="stat-label">Operaciones este mes</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <div class="stat-number"><span id="currentPlan2">Gratis</span></div>
+                        <div class="stat-label">Plan actual</div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="resetStats()" class="btn btn-ghost">
+                <i class="fas fa-redo"></i> Reiniciar Contador
+            </button>
+        </section>
+    </main>
+
+    <!-- Workspace Modal -->
+    <div id="workspace" class="workspace">
+        <div class="workspace-content">
+            <div class="workspace-header">
+                <h2 class="workspace-title" id="workspaceTitle">
+                    <i class="fas fa-cog"></i>
+                    <span>Herramienta</span>
+                </h2>
+                <button class="btn-close" onclick="closeWorkspace()" aria-label="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="workspace-body" id="workspaceBody"></div>
+        </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div class="notification-container" id="notifications"></div>
+
+    <!-- SheetJS Library -->
+    <script src="assets/js/xlsx.full.min.js"></script>
+
+    <!-- Application JavaScript -->
+    <script>
+// EXCELPRO State
+const S = { plan: 'free', daily:0, weekly:0, monthly:0, lastDate:null, files:[] };
+const Plans = {
+    free: {name:'Gratis',daily:5,weekly:35,monthly:150,maxSize:5*1024*1024,maxFiles:2},
+    basic: {name:'Básico',daily:50,weekly:350,monthly:1500,maxSize:15*1024*1024,maxFiles:3},
+    premium: {name:'Premium',daily:Infinity,weekly:Infinity,monthly:Infinity,maxSize:50*1024*1024,maxFiles:10},
+    pro: {name:'Profesional',daily:Infinity,weekly:Infinity,monthly:Infinity,maxSize:100*1024*1024,maxFiles:20}
+};
+
+// Load state
+try{ Object.assign(S, JSON.parse(localStorage.getItem('excelpro_state')||'{}')); }catch(e){}
+// Los pagos aún no están conectados; localStorage no debe otorgar acceso Premium.
+S.plan='free'; S.files=[];
+
+// Save state
+function saveState(){ try{ const {files, ...persisted}=S; localStorage.setItem('excelpro_state', JSON.stringify(persisted)); }catch(e){ console.warn('No se pudo guardar el estado local.',e); } }
+
+// Check reset
+function checkReset(){
+    const now=new Date();
+    const today=now.toDateString();
+    const monthKey=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+    const weekStart=new Date(now); weekStart.setHours(0,0,0,0); weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+    const weekKey=`${weekStart.getFullYear()}-${String(weekStart.getMonth()+1).padStart(2,'0')}-${String(weekStart.getDate()).padStart(2,'0')}`;
+    if(S.lastDate!==today){ S.daily=0; S.lastDate=today; }
+    if(S.weekKey!==weekKey){ S.weekly=0; S.weekKey=weekKey; }
+    if(S.monthKey!==monthKey){ S.monthly=0; S.monthKey=monthKey; }
+    saveState();
+}
+
+// Increment
+function increment(){ S.daily++; S.weekly++; S.monthly++; S.lastDate=new Date().toDateString(); saveState(); updateStats(); }
+
+// Update stats display
+function updateStats(){
+    document.getElementById('dailyOps').textContent=S.daily;
+    document.getElementById('weeklyOps').textContent=S.weekly;
+    document.getElementById('monthlyOps').textContent=S.monthly;
+    document.getElementById('currentPlan').textContent=Plans[S.plan].name;
+    document.getElementById('dailyLimit').textContent=Plans[S.plan].daily===Infinity?'/Ilimitado':`/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
+}
+
+// Reset
+function resetStats(){ if(!confirm('¿Reiniciar?'))return; S.daily=0;S.weekly=0;S.monthly=0;S.lastResetDate=new Date().toISOString(); saveState(); updateStats(); notify('Reiniciado','Contadores a cero'); }
+
+// Select plan
+function selectPlan(p){
+    if(!Plans[p]) return;
+    if(p!=='free'){
+        notify('Suscripciones no habilitadas','Los pagos todavía no están conectados. Puedes usar el plan Gratis.');
+        return;
+    }
+    S.plan='free'; saveState(); updateStats(); closeModal('planModal'); notify('Plan','Estás usando el plan Gratis.');
+}
+
+// Close modals
+function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+function closeWorkspace(){ document.getElementById('workspace').classList.remove('active'); S.files=[]; document.body.style.overflow='auto'; }
+
+// Show tools
+function showTools(cat){
+    document.querySelectorAll('.tool-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+    document.querySelectorAll('.tool-card').forEach(c=>{ c.style.display=(cat==='todos'||c.dataset.cat===cat)?'block':'none'; });
+}
+
+// Notify
+function notify(title,msg,duration=5000){
+    const n=document.createElement('div');
+    n.style.cssText='background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:15px 20px;animation:slideIn .3s ease';
+    const heading=document.createElement('strong'); heading.textContent=title;
+    const detail=document.createElement('span'); detail.style.cssText='color:var(--text2);font-size:14px'; detail.textContent=msg;
+    n.append(heading,document.createElement('br'),detail);
+    document.getElementById('notifications').appendChild(n);
+    setTimeout(()=>{ n.style.animation='slideIn .3s ease reverse'; setTimeout(()=>n.remove(),300); },duration);
+}
+
+// Check limits
+function canPerform(){ const p=Plans[S.plan]; if(S.daily>=p.daily){ notify('Límite','Máximo: '+p.daily+' ops/día'); return false; } if(S.weekly>=p.weekly){ notify('Límite','Máximo: '+p.weekly+' ops/semana'); return false; } if(S.monthly>=p.monthly){ notify('Límite','Máximo: '+p.monthly+' ops/mes'); return false; } return true; }
+
+// Format size
+function formatSize(b){ if(b===0)return'0 Bytes'; const k=1024,s=['B','KB','MB','GB'],i=Math.floor(Math.log(b)/Math.log(k)); return (b/Math.pow(k,i)).toFixed(2)+' '+s[i]; }
+
+// Load workbook
+function loadWB(file){ return new Promise((resolve,reject)=>{ try{ const r=new FileReader(); r.onload=e=>{ const d=new Uint8Array(e.target.result); resolve(XLSX.read(d,{type:'array'})); }; r.onerror=reject; r.readAsArrayBuffer(file); }catch(e){ reject(e); } }); }
+
+// Get sheet JSON
+function getJSON(wb,name){ return XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1}); }
+
+// Download workbook
+function downloadWB(wb,name){ XLSX.writeFile(wb,name); increment(); }
+
+function downloadBlob(blob,name){
+    const url=URL.createObjectURL(blob); const link=document.createElement('a');
+    link.href=url; link.download=name; link.style.display='none'; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000); increment();
+}
+
+function crc32(bytes){
+    if(!crc32.table){
+        crc32.table=new Uint32Array(256);
+        for(let n=0;n<256;n++){ let value=n; for(let bit=0;bit<8;bit++) value=(value>>>1)^((value&1)?0xEDB88320:0); crc32.table[n]=value>>>0; }
+    }
+    let crc=0xFFFFFFFF;
+    for(const byte of bytes) crc=(crc>>>8)^crc32.table[(crc^byte)&0xFF];
+    return (crc^0xFFFFFFFF)>>>0;
+}
+
+function safeFileName(name){ return String(name).replace(/[\\/:*?"<>|\u0000-\u001F]/g,'_').replace(/\s+/g,' ').trim()||'resultado'; }
+
+function uniqueSheetName(filename,index,used){
+    const base=safeFileName(filename.replace(/\.csv$/i,'')).replace(/[\[\]:*?/\\]/g,' ').trim().slice(0,31)||`Hoja ${index+1}`;
+    let name=base; let suffix=2;
+    while(used.has(name.toLowerCase())){ const ending=` (${suffix++})`; name=`${base.slice(0,31-ending.length)}${ending}`; }
+    used.add(name.toLowerCase());
+    return name;
+}
+
+function toBytes(value,encoder){
+    if(value instanceof Uint8Array)return value;
+    if(value instanceof ArrayBuffer)return new Uint8Array(value);
+    if(ArrayBuffer.isView(value))return new Uint8Array(value.buffer,value.byteOffset,value.byteLength);
+    return encoder.encode(String(value));
+}
+
+function makeZip(files){
+    const encoder=new TextEncoder(); const localParts=[]; const centralParts=[]; let offset=0;
+    for(const file of files){
+        const name=encoder.encode(file.name);
+        const data=toBytes(file.data,encoder);
+        const checksum=crc32(data); const local=new Uint8Array(30+name.length); const lv=new DataView(local.buffer);
+        lv.setUint32(0,0x04034B50,true); lv.setUint16(4,20,true); lv.setUint16(6,0x0800,true); lv.setUint16(8,0,true);
+        lv.setUint16(10,0,true); lv.setUint16(12,0x21,true); lv.setUint32(14,checksum,true); lv.setUint32(18,data.length,true); lv.setUint32(22,data.length,true);
+        lv.setUint16(26,name.length,true); lv.setUint16(28,0,true); local.set(name,30);
+        localParts.push(local,data);
+        const central=new Uint8Array(46+name.length); const cv=new DataView(central.buffer);
+        cv.setUint32(0,0x02014B50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true); cv.setUint16(8,0x0800,true); cv.setUint16(10,0,true);
+        cv.setUint16(12,0,true); cv.setUint16(14,0x21,true); cv.setUint32(16,checksum,true); cv.setUint32(20,data.length,true); cv.setUint32(24,data.length,true);
+        cv.setUint16(28,name.length,true); cv.setUint16(30,0,true); cv.setUint16(32,0,true); cv.setUint16(34,0,true); cv.setUint16(36,0,true);
+        cv.setUint32(38,0,true); cv.setUint32(42,offset,true); central.set(name,46); centralParts.push(central);
+        offset+=local.length+data.length;
+    }
+    const centralSize=centralParts.reduce((size,part)=>size+part.length,0); const end=new Uint8Array(22); const ev=new DataView(end.buffer);
+    ev.setUint32(0,0x06054B50,true); ev.setUint16(4,0,true); ev.setUint16(6,0,true); ev.setUint16(8,files.length,true); ev.setUint16(10,files.length,true);
+    ev.setUint32(12,centralSize,true); ev.setUint32(16,offset,true); ev.setUint16(20,0,true);
+    return new Blob([...localParts,...centralParts,end],{type:'application/zip'});
+}
+
+function downloadZip(files,name){
+    if(!files.length){ notify('Error','No hay archivos para descargar.'); return; }
+    downloadBlob(makeZip(files),name);
+}
+
+// Download CSV
+function downloadCSV(data,name,delim=','){
+    const csv=makeCSV(data,delim);
+    downloadBlob(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}),name);
+}
+
+function makeCSV(data,delim=','){
+    const escapeCell=value=>{ const text=String(value??''); return /[\"\r\n]/.test(text)||text.includes(delim) ? '"'+text.replace(/"/g,'""')+'"' : text; };
+    return data.map(row=>row.map(escapeCell).join(delim)).join('\r\n');
+}
+
+function parseCSV(text,delim=','){
+    const rows=[]; let row=[]; let cell=''; let quoted=false;
+    text=String(text).replace(/^\uFEFF/,'');
+    for(let i=0;i<text.length;i++){
+        const ch=text[i];
+        if(ch==='"'){
+            if(quoted&&text[i+1]==='"'){ cell+='"'; i++; }
+            else quoted=!quoted;
+        } else if(ch===delim&&!quoted){ row.push(cell.trim()); cell=''; }
+        else if((ch==='\n'||ch==='\r')&&!quoted){
+            if(ch==='\r'&&text[i+1]==='\n') i++;
+            row.push(cell.trim()); cell='';
+            if(row.some(value=>value!=='')) rows.push(row);
+            row=[];
+        } else cell+=ch;
+    }
+    row.push(cell.trim());
+    if(row.some(value=>value!=='')) rows.push(row);
+    return rows;
+}
+
+// Read file as text
+function readText(file){ return new Promise((resolve,reject)=>{ const r=new FileReader(); r.onload=e=>resolve(e.target.result); r.onerror=reject; r.readAsText(file); }); }
+
+// Create file upload
+function createUpload(parent,opts={}){
+    const area=document.createElement('div');
+    area.style.cssText='border:2px dashed var(--border);border-radius:var(--radius);padding:40px;text-align:center;cursor:pointer';
+    const id='up'+Date.now();
+    area.innerHTML=`<div style="font-size:40px">📁</div><h3 style="margin:10px 0">Arrastrar archivos aquí</h3><p style="color:var(--text2);margin-bottom:10px">Excel (.xlsx, .xls) o CSV (.csv)</p><p style="color:var(--text2);font-size:12px">Máximo: ${formatSize(Plans[S.plan].maxSize)}</p><input type="file" id="${id}" accept="${opts.accept||'.xlsx,.xls,.csv'}" ${opts.multiple?'multiple':''} style="display:none"><button onclick="document.getElementById('${id}').click()" class="btn btn-ghost">📂 Seleccionar</button>`;
+    parent.appendChild(area);
+    const input=document.getElementById(id);
+    const handle=files=>{
+        const valid=[]; const plan=Plans[S.plan]; const maxAllowed=opts.multiple?plan.maxFiles:1;
+        for(const f of files){
+            if(f.size>plan.maxSize){ notify('Error',`"${f.name}" excede ${formatSize(plan.maxSize)}`); continue; }
+            const ext=f.name.split('.').pop().toLowerCase();
+            if(!['xlsx','xls','csv'].includes(ext)){ notify('Error',`Formato no compatible: ${f.name}`); continue; }
+            if(S.files.length+valid.length>=maxAllowed){ notify('Límite de archivos',opts.multiple?`El plan ${plan.name} admite hasta ${plan.maxFiles} archivos por operación.`:'Esta herramienta procesa un archivo por operación.'); break; }
+            valid.push(f);
+        }
+        if(valid.length){ S.files=[...S.files,...valid]; if(opts.onFiles) opts.onFiles(valid); notify('Éxito',valid.length+' archivo(s) cargado(s)'); }
+        input.value='';
+    };
+    area.addEventListener('dragover',e=>{e.preventDefault();area.style.borderColor='var(--primary)'});
+    area.addEventListener('dragleave',()=>area.style.borderColor='var(--border)');
+    area.addEventListener('drop',e=>{e.preventDefault();area.style.borderColor='var(--border)';handle(e.dataTransfer.files);});
+    input.addEventListener('change',e=>handle(e.target.files));
+    return area;
+}
+
+// Create file list
+function createFileList(parent){ const fl=document.createElement('div'); fl.id='fileList'; parent.appendChild(fl); return fl; }
+
+// Update file list
+function updateFileList(){
+    const fl=document.getElementById('fileList'); if(!fl)return; fl.replaceChildren();
+    S.files.forEach((f,i)=>{
+        const item=document.createElement('div'); item.style.cssText='display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:8px;margin-top:10px';
+        const icon=document.createElement('span'); icon.textContent='📄';
+        const details=document.createElement('div'); details.style.flex='1';
+        const filename=document.createElement('div'); filename.textContent=f.name;
+        const size=document.createElement('div'); size.style.cssText='color:var(--text2);font-size:12px'; size.textContent=formatSize(f.size);
+        details.append(filename,size);
+        const remove=document.createElement('button'); remove.type='button'; remove.textContent='×'; remove.setAttribute('aria-label',`Quitar ${f.name}`); remove.style.cssText='background:none;border:none;color:#ff5f57;cursor:pointer'; remove.addEventListener('click',()=>removeFile(i));
+        item.append(icon,details,remove); fl.appendChild(item);
+    });
+}
+
+// Remove file
+function removeFile(i){ S.files.splice(i,1); updateFileList(); }
+
+// Open tool
+function openTool(id){
+    if(!canPerform())return; document.getElementById('workspace').classList.add('active'); document.body.style.overflow='hidden';
+    document.getElementById('workspaceTitle').innerHTML=getIcon(id)+' '+getName(id);
+    const body=document.getElementById('workspaceBody'); body.innerHTML='';
+
+    switch(id){
+        case 'unir-excel': loadUnirExcel(body); break;
+        case 'unir-csv': loadUnirCSV(body); break;
+        case 'dividir-excel': loadDividirExcel(body); break;
+        case 'dividir-csv': loadDividirCSV(body); break;
+        case 'excel-a-csv': loadExcelToCSV(body); break;
+        case 'csv-a-excel': loadCSVToExcel(body); break;
+        case 'deduplicar': loadDeduplicar(body); break;
+        case 'limpiar': loadLimpiar(body); break;
+        case 'comparar-excel': loadCompararExcel(body); break;
+        case 'comparar-csv': loadCompararCSV(body); break;
+        case 'estadisticas': loadEstadisticas(body); break;
+        case 'validar-ruc-dni': loadValidar(body); break;
+    }
+}
+
+// Close workspace
+function closeWorkspace(){ document.getElementById('workspace').classList.remove('active'); document.body.style.overflow='auto'; S.files=[]; }
+
+// Get icon and name
+function getIcon(id){ const icons={unir:'🗂️',dividir:'📦',convertir:'🔄',deduplicar:'🧹',comparar:'🔍',limpiar:'🧼',estadisticas:'📊',validar:'✅'}; return icons[id.split('-')[0]]||'⚙️'; }
+function getName(id){ const names={'unir-excel':'Unir Excel','unir-csv':'Unir CSV','dividir-excel':'Dividir Excel','dividir-csv':'Dividir CSV','excel-a-csv':'Excel a CSV','csv-a-excel':'CSV a Excel','deduplicar':'Deduplicar','limpiar':'Limpiar Datos','comparar-excel':'Comparar Excel','comparar-csv':'Comparar CSV','estadisticas':'Estadísticas','validar-ruc-dni':'Validar RUC/DNI'}; return names[id]||id; }
+
+// ===== TOOL LOADERS =====
+function loadUnirExcel(parent){
+    parent.innerHTML=`<h3>📊 Archivos Excel</h3><p style="color:var(--text2);margin-bottom:20px">Combina múltiples archivos en uno solo.</p><div id="upUnir"></div><div id="filesUnir" style="margin-top:20px"></div><div style="margin-top:20px"><label class="checkbox"><input type="checkbox" id="unirHeaders" checked> Incluir encabezados en todos</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doUnirExcel()" class="btn btn-primary">🗂️ Unir</button></div>`;
+    createUpload(document.getElementById('upUnir'),{accept:'.xlsx,.xls',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesUnir'));
+}
+
+async function doUnirExcel(){
+    if(S.files.length===0){ notify('Error','Selecciona archivos'); return; }
+    const headers=document.getElementById('unirHeaders').checked;
+    try{
+        const allData=[];
+        for(const f of S.files){ const wb=await loadWB(f); const data=getJSON(wb,wb.SheetNames[0]); if(!headers&&allData.length>0&&data.length>0) allData.push(...data.slice(1)); else allData.push(...data); }
+        const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(allData),'Resultado'); downloadWB(wb,`unidos_${S.files.length}.xlsx`); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadUnirCSV(parent){
+    parent.innerHTML=`<h3>📄 Archivos CSV</h3><p style="color:var(--text2);margin-bottom:20px">Combina múltiples CSV en uno solo.</p><div id="upUnirCSV"></div><div id="filesUnirCSV" style="margin-top:20px"></div><div style="margin-top:20px"><label>Delimitador: <select id="csvDelim"><option value=",">Coma (,)</option><option value=";">Punto y coma (;)</option><option value="\t">Tabulador</option></select></label><br><label class="checkbox" style="margin-top:10px"><input type="checkbox" id="csvHeaders" checked> Incluir encabezados</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doUnirCSV()" class="btn btn-primary">📄 Unir CSV</button></div>`;
+    createUpload(document.getElementById('upUnirCSV'),{accept:'.csv',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesUnirCSV'));
+}
+
+async function doUnirCSV(){
+    if(S.files.length===0){ notify('Error','Selecciona CSV'); return; }
+    const delim=document.getElementById('csvDelim').value; const headers=document.getElementById('csvHeaders').checked;
+    try{
+        const allData=[];
+        for(const f of S.files){ const content=await readText(f); const rows=parseCSV(content,delim); if(!headers&&allData.length>0&&rows.length>0) allData.push(...rows.slice(1)); else allData.push(...rows); }
+        downloadCSV(allData,`unidos_${S.files.length}.csv`,delim); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadDividirExcel(parent){
+    parent.innerHTML=`<h3>📦 Archivo Excel</h3><p style="color:var(--text2);margin-bottom:20px">Divide un archivo en múltiples.</p><div id="upDiv"></div><div id="filesDiv" style="margin-top:20px"></div><div style="margin-top:20px"><label>Método: <select id="divMethod" onchange="showDivOptions()"><option value="sheets">Por hojas</option><option value="rows">Por filas</option></select></label><div id="divOptions" style="margin-top:10px"><label>Filas por archivo: <input type="number" id="rowsPerFile" value="1000"></label></div></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doDividirExcel()" class="btn btn-primary">📦 Dividir</button></div>`;
+    createUpload(document.getElementById('upDiv'),{accept:'.xlsx,.xls',multiple:false,onFiles:async()=>{
+        updateFileList();
+        if(!S.files.length)return;
+        try{
+            const wb=await loadWB(S.files[0]); const sc=document.getElementById('divOptions');
+            sc.innerHTML='<label>Hojas: </label><div id="sheetList" style="margin-top:10px"></div>';
+            const sl=document.getElementById('sheetList');
+            wb.SheetNames.forEach((sn,index)=>{
+                const d=document.createElement('div'); d.className='checkbox';
+                const checkbox=document.createElement('input'); checkbox.type='checkbox'; checkbox.id=`sh_${index}`; checkbox.dataset.sheet=sn; checkbox.checked=true;
+                const label=document.createElement('label'); label.htmlFor=checkbox.id; label.textContent=sn;
+                d.append(checkbox,label); sl.appendChild(d);
+            });
+        }catch(error){ notify('Error al leer el libro',error.message||'No se pudo abrir el archivo.'); }
+    }}); createFileList(document.getElementById('filesDiv'));
+}
+
+function showDivOptions(){ const m=document.getElementById('divMethod').value; document.getElementById('divOptions').style.display=m==='sheets'?'block':'none'; }
+
+async function doDividirExcel(){
+    if(S.files.length===0){ notify('Error','Selecciona archivo'); return; }
+    const method=document.getElementById('divMethod').value;
+    try{
+        const wb=await loadWB(S.files[0]);
+        const outputs=[];
+        if(method==='sheets'){
+            const sheets=[...document.querySelectorAll('#sheetList input:checked')].map(cb=>cb.dataset.sheet);
+            if(sheets.length===0){ notify('Error','Selecciona hojas'); return; }
+            for(const name of sheets){
+                const part=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(part,wb.Sheets[name],name);
+                outputs.push({name:`${safeFileName(name)}.xlsx`,data:XLSX.write(part,{bookType:'xlsx',type:'array'})});
+            }
+        } else {
+            const rows=Number.parseInt(document.getElementById('rowsPerFile').value,10);
+            if(!Number.isInteger(rows)||rows<1){ notify('Error','Indica una cantidad de filas mayor que cero.'); return; }
+            const data=getJSON(wb,wb.SheetNames[0]); if(data.length===0){ notify('Error','No hay datos'); return; }
+            const header=data[0]; const rowsData=data.slice(1); const chunks=[];
+            for(let i=0;i<rowsData.length;i+=rows) chunks.push([header,...rowsData.slice(i,i+rows)]);
+            if(!chunks.length)chunks.push([header]);
+            chunks.forEach((part,index)=>{ const book=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet(part),wb.SheetNames[0]); outputs.push({name:`Parte_${index+1}.xlsx`,data:XLSX.write(book,{bookType:'xlsx',type:'array'})}); });
+        }
+        downloadZip(outputs,`dividido_${safeFileName(S.files[0].name.replace(/\.(xlsx|xls)$/i,''))}.zip`);
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadDividirCSV(parent){
+    parent.innerHTML=`<h3>📦 Archivo CSV</h3><p style="color:var(--text2);margin-bottom:20px">Divide un CSV en partes.</p><div id="upDivCSV"></div><div id="filesDivCSV" style="margin-top:20px"></div><div style="margin-top:20px"><label>Filas por archivo: <input type="number" id="csvRows" value="1000"></label><br><label class="checkbox" style="margin-top:10px"><input type="checkbox" id="csvIncHeaders" checked> Incluir encabezados</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doDividirCSV()" class="btn btn-primary">📦 Dividir</button></div>`;
+    createUpload(document.getElementById('upDivCSV'),{accept:'.csv',multiple:false,onFiles:updateFileList}); createFileList(document.getElementById('filesDivCSV'));
+}
+
+async function doDividirCSV(){
+    if(S.files.length===0){ notify('Error','Selecciona CSV'); return; }
+    const rows=Number.parseInt(document.getElementById('csvRows').value,10); const headers=document.getElementById('csvIncHeaders').checked;
+    if(!Number.isInteger(rows)||rows<1){ notify('Error','Indica una cantidad de filas mayor que cero.'); return; }
+    try{
+        const f=S.files[0]; const content=await readText(f); const allRows=parseCSV(content,',');
+        if(allRows.length===0){ notify('Error','No hay datos'); return; }
+        const parts=[]; const header=headers?allRows[0]:null; const data=headers?allRows.slice(1):allRows;
+        for(let i=0;i<data.length;i+=rows){ const chunk=data.slice(i,i+rows); if(header)chunk.unshift(header); parts.push(chunk); }
+        if(!parts.length&&header)parts.push([header]);
+        const files=parts.map((part,index)=>({name:`Parte_${index+1}.csv`,data:`\uFEFF${makeCSV(part,',')}`}));
+        downloadZip(files,`partes_${safeFileName(f.name.replace(/\.csv$/i,''))}.zip`); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadExcelToCSV(parent){
+    parent.innerHTML=`<h3>🔄 Excel a CSV</h3><p style="color:var(--text2);margin-bottom:20px">Convierte archivos Excel a CSV.</p><div id="upETC"></div><div id="filesETC" style="margin-top:20px"></div><div style="margin-top:20px"><label>Delimitador: <select id="etcDelim"><option value=",">Coma</option><option value=";">Punto y coma</option><option value="\t">Tabulador</option></select></label><br><label class="checkbox" style="margin-top:10px"><input type="checkbox" id="etcAllSheets" checked> Todas las hojas</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doExcelToCSV()" class="btn btn-primary">🔄 Convertir</button></div>`;
+    createUpload(document.getElementById('upETC'),{accept:'.xlsx,.xls',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesETC'));
+}
+
+async function doExcelToCSV(){
+    if(S.files.length===0){ notify('Error','Selecciona archivos'); return; }
+    const delim=document.getElementById('etcDelim').value; const allSheets=document.getElementById('etcAllSheets').checked;
+    try{
+        const files=[];
+        for(const f of S.files){
+            const wb=await loadWB(f); const base=safeFileName(f.name.replace(/\.(xlsx|xls)$/i,''));
+            const sheets=allSheets?wb.SheetNames:[wb.SheetNames[0]];
+            for(const sn of sheets){ const data=getJSON(wb,sn); files.push({name:`${base}_${safeFileName(sn)}.csv`,data:`\uFEFF${makeCSV(data,delim)}`}); }
+        }
+        if(files.length===1) downloadBlob(new Blob([files[0].data],{type:'text/csv;charset=utf-8'}),files[0].name);
+        else downloadZip(files,`convertidos_${S.files.length}.zip`);
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadCSVToExcel(parent){
+    parent.innerHTML=`<h3>🔄 CSV a Excel</h3><p style="color:var(--text2);margin-bottom:20px">Convierte CSV a Excel.</p><div id="upCTE"></div><div id="filesCTE" style="margin-top:20px"></div><div style="margin-top:20px"><label>Delimitador: <select id="cteDelim"><option value=",">Coma</option><option value=";">Punto y coma</option><option value="\t">Tabulador</option></select></label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doCSVToExcel()" class="btn btn-primary">🔄 Convertir</button></div>`;
+    createUpload(document.getElementById('upCTE'),{accept:'.csv',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesCTE'));
+}
+
+async function doCSVToExcel(){
+    if(S.files.length===0){ notify('Error','Selecciona CSV'); return; }
+    const delim=document.getElementById('cteDelim').value;
+    try{
+        const sheets=[]; const names=[]; const usedNames=new Set();
+        for(const [index,f] of S.files.entries()){ const content=await readText(f); const rows=parseCSV(content,delim); sheets.push(rows); names.push(uniqueSheetName(f.name,index,usedNames)); }
+        const wb=XLSX.utils.book_new();
+        sheets.forEach((sheet,i)=>{ const ws=XLSX.utils.aoa_to_sheet(sheet); XLSX.utils.book_append_sheet(wb,ws,names[i]); });
+        downloadWB(wb,`convertidos_${S.files.length}.xlsx`); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadDeduplicar(parent){
+    parent.innerHTML=`<h3>🧹 Deduplicar</h3><p style="color:var(--text2);margin-bottom:20px">Elimina registros duplicados.</p><div id="upDed"></div><div id="filesDed" style="margin-top:20px"></div><div style="margin-top:20px"><label class="checkbox"><input type="checkbox" id="dedKeepFirst" checked> Mantener primera ocurrencia</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doDeduplicar()" class="btn btn-primary">🧹 Deduplicar</button></div>`;
+    createUpload(document.getElementById('upDed'),{accept:'.xlsx,.xls,.csv',multiple:false,onFiles:updateFileList}); createFileList(document.getElementById('filesDed'));
+}
+
+async function doDeduplicar(){
+    if(S.files.length===0){ notify('Error','Selecciona archivo'); return; }
+    const keepFirst=document.getElementById('dedKeepFirst').checked;
+    try{
+        const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
+        let headers,data;
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
+        const uniqueMap=new Map(); const uniqueData=[];
+        for(const row of data){ const key=row.join('|'); if(!uniqueMap.has(key)){ uniqueMap.set(key,true); uniqueData.push(row); } else if(!keepFirst){ const idx=uniqueData.findIndex(r=>r.join('|')===key); if(idx!==-1) uniqueData[idx]=row; } }
+        const result=[headers,...uniqueData];
+        if(ext==='csv') downloadCSV(result,`deduplicado_${f.name}`); else{ const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(result),'Deduplicado'); downloadWB(wb,`deduplicado_${f.name}`); }
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadLimpiar(parent){
+    parent.innerHTML=`<h3>🧼 Limpiar Datos</h3><p style="color:var(--text2);margin-bottom:20px">Limpia y normaliza.</p><div id="upClean"></div><div id="filesClean" style="margin-top:20px"></div><div style="margin-top:20px"><label class="checkbox"><input type="checkbox" id="cleanTrim" checked> Recortar espacios</label><br><label class="checkbox"><input type="checkbox" id="cleanEmpty"> Eliminar filas vacías</label><br><label>Normalizar: <select id="cleanCase"><option value="">No</option><option value="upper">MAYÚSCULAS</option><option value="lower">minúsculas</option><option value="title">Título</option></select></label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doLimpiar()" class="btn btn-primary">🧼 Limpiar</button></div>`;
+    createUpload(document.getElementById('upClean'),{accept:'.xlsx,.xls,.csv',multiple:false,onFiles:updateFileList}); createFileList(document.getElementById('filesClean'));
+}
+
+async function doLimpiar(){
+    if(S.files.length===0){ notify('Error','Selecciona archivo'); return; }
+    const trim=document.getElementById('cleanTrim').checked; const empty=document.getElementById('cleanEmpty').checked; const caseOpt=document.getElementById('cleanCase').value;
+    try{
+        const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
+        let headers,data;
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
+        const cleanedData=data.map(row=>row.map(cell=>{ let c=cell; if(typeof c==='string'&&trim) c=c.trim(); if(typeof c==='string'&&caseOpt==='upper') c=c.toUpperCase(); else if(typeof c==='string'&&caseOpt==='lower') c=c.toLowerCase(); else if(typeof c==='string'&&caseOpt==='title') c=c.toLowerCase().replace(/\b\w/g,l=>l.toUpperCase()); return c; }))
+            .filter(row=>!empty||row.some(cell=>cell!==''&&cell!==null&&cell!==undefined));
+        const result=[headers,...cleanedData];
+        if(ext==='csv') downloadCSV(result,`limpio_${f.name}`); else{ const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(result),'Limpio'); downloadWB(wb,`limpio_${f.name}`); }
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadCompararExcel(parent){
+    parent.innerHTML=`<h3>🔍 Comparar Excel</h3><p style="color:var(--text2);margin-bottom:20px">Encuentra diferencias entre dos archivos.</p><div id="upComp"></div><div id="filesComp" style="margin-top:20px"></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doCompararExcel()" class="btn btn-primary">🔍 Comparar</button></div>`;
+    createUpload(document.getElementById('upComp'),{accept:'.xlsx,.xls',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesComp'));
+}
+
+async function doCompararExcel(){
+    if(S.files.length<2){ notify('Error','Necesitas 2 archivos'); return; }
+    try{
+        const wb1=await loadWB(S.files[0]); const wb2=await loadWB(S.files[1]);
+        const d1=getJSON(wb1,wb1.SheetNames[0]); const d2=getJSON(wb2,wb2.SheetNames[0]);
+        const h1=d1[0]; const r1=d1.slice(1); const h2=d2[0]; const r2=d2.slice(1);
+        const resultData=[]; const s1=new Set(r1.map(r=>JSON.stringify(r))); const s2=new Set(r2.map(r=>JSON.stringify(r)));
+        r1.forEach(r=>{ if(!s2.has(JSON.stringify(r))) resultData.push([...r,'(Solo en '+S.files[0].name+')']); });
+        r2.forEach(r=>{ if(!s1.has(JSON.stringify(r))) resultData.push([...r,'(Solo en '+S.files[1].name+')']); });
+        resultData.unshift([...h1,'Estado']);
+        const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(resultData),'Comparación');
+        downloadWB(wb,`comparacion_${S.files[0].name}_vs_${S.files[1].name}.xlsx`); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadCompararCSV(parent){
+    parent.innerHTML=`<h3>🔍 Comparar CSV</h3><p style="color:var(--text2);margin-bottom:20px">Encuentra diferencias.</p><div id="upCompCSV"></div><div id="filesCompCSV" style="margin-top:20px"></div><div style="margin-top:20px"><label>Delimitador: <select id="compDelim"><option value=",">Coma</option><option value=";">Punto y coma</option></select></label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doCompararCSV()" class="btn btn-primary">🔍 Comparar</button></div>`;
+    createUpload(document.getElementById('upCompCSV'),{accept:'.csv',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesCompCSV'));
+}
+
+async function doCompararCSV(){
+    if(S.files.length<2){ notify('Error','Necesitas 2 CSV'); return; }
+    const delim=document.getElementById('compDelim').value;
+    try{
+        const [c1,c2]=await Promise.all([readText(S.files[0]),readText(S.files[1])]);
+        const parse=content=>parseCSV(content,delim);
+        const d1=parse(c1); const d2=parse(c2); const h1=d1[0]; const r1=d1.slice(1); const h2=d2[0]; const r2=d2.slice(1);
+        const resultData=[]; const s1=new Set(r1.map(r=>JSON.stringify(r))); const s2=new Set(r2.map(r=>JSON.stringify(r)));
+        r1.forEach(r=>{ if(!s2.has(JSON.stringify(r))) resultData.push([...r,'(Solo en '+S.files[0].name+')']); });
+        r2.forEach(r=>{ if(!s1.has(JSON.stringify(r))) resultData.push([...r,'(Solo en '+S.files[1].name+')']); });
+        if(resultData.length>0){ resultData.unshift([...h1,'Estado']); downloadCSV(resultData,`comparacion_${safeFileName(S.files[0].name)}_vs_${safeFileName(S.files[1].name)}.csv`); } else { notify('Info','Los archivos son idénticos'); increment(); }
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadEstadisticas(parent){
+    parent.innerHTML=`<h3>📊 Estadísticas</h3><p style="color:var(--text2);margin-bottom:20px">Calcula estadísticas.</p><div id="upStats"></div><div id="filesStats" style="margin-top:20px"></div><div style="margin-top:20px"><label class="checkbox"><input type="checkbox" id="siSum" checked> Suma</label><br><label class="checkbox"><input type="checkbox" id="siAvg" checked> Promedio</label><br><label class="checkbox"><input type="checkbox" id="siCount" checked> Conteo</label><br><label class="checkbox"><input type="checkbox" id="siMin" checked> Mínimo</label><br><label class="checkbox"><input type="checkbox" id="siMax" checked> Máximo</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doEstadisticas()" class="btn btn-primary">📊 Calcular</button></div>`;
+    createUpload(document.getElementById('upStats'),{accept:'.xlsx,.xls,.csv',multiple:false,onFiles:updateFileList}); createFileList(document.getElementById('filesStats'));
+}
+
+async function doEstadisticas(){
+    if(S.files.length===0){ notify('Error','Selecciona archivo'); return; }
+    try{
+        const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
+        let headers,data;
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
+        if(!headers?.length){ notify('Error','El archivo no contiene una fila de encabezados.'); return; }
+        const metrics=[
+            ['siSum','Suma',values=>values.length?values.reduce((sum,value)=>sum+value,0).toFixed(2):'N/A'],
+            ['siAvg','Promedio',values=>values.length?(values.reduce((sum,value)=>sum+value,0)/values.length).toFixed(2):'N/A'],
+            ['siCount','Conteo',values=>values.length],
+            ['siMin','Mínimo',values=>values.length?Math.min(...values).toFixed(2):'N/A'],
+            ['siMax','Máximo',values=>values.length?Math.max(...values).toFixed(2):'N/A']
+        ].filter(([id])=>document.getElementById(id).checked);
+        if(!metrics.length){ notify('Error','Selecciona al menos una estadística.'); return; }
+        const stats=headers.map((header,index)=>{
+            const numeric=data.map(row=>String(row[index]??'').trim()).filter(value=>value!=='').map(value=>Number(value.replace(',','.'))).filter(Number.isFinite);
+            return [header,...metrics.map(([, ,calculate])=>calculate(numeric))];
+        });
+        const rh=['Columna',...metrics.map(([,label])=>label)];
+        const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([rh,...stats]),'Estadísticas'); downloadWB(wb,`estadisticas_${f.name}`); closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+function loadValidar(parent){
+    parent.innerHTML=`<h3>✅ Validar RUC/DNI</h3><p style="color:var(--text2);margin-bottom:20px">Valida formato de documentos peruanos.</p><div id="upValid"></div><div id="filesValid" style="margin-top:20px"></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost">✕ Cancelar</button><button onclick="doValidar()" class="btn btn-primary">✅ Validar</button></div>`;
+    createUpload(document.getElementById('upValid'),{accept:'.xlsx,.xls,.csv',multiple:false,onFiles:updateFileList}); createFileList(document.getElementById('filesValid'));
+}
+
+async function doValidar(){
+    if(S.files.length===0){ notify('Error','Selecciona archivo'); return; }
+    try{
+        const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
+        let headers,data;
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
+        if(!headers?.length){ notify('Error','El archivo no contiene una fila de encabezados.'); return; }
+        const docCols=[]; headers.forEach((h,i)=>{ const lh=String(h??'').toLowerCase(); if(lh.includes('ruc')||lh.includes('dni')||lh.includes('documento')) docCols.push(i); });
+        if(!docCols.length){ notify('Error','No encontré encabezados con RUC, DNI o documento.'); return; }
+        const extraHeaders=docCols.flatMap(ci=>[`${headers[ci]} - Estado`,`${headers[ci]} - Tipo`,`${headers[ci]} - Error`]);
+        const result=[[...headers,...extraHeaders]];
+        for(const row of data){
+            const checks=docCols.flatMap(ci=>{
+                const v=String(row[ci]??'').replace(/\D/g,'');
+                if(!v)return ['Vacío','','Sin valor'];
+                if(v.length===11)return ['Formato válido','RUC',''];
+                if(v.length===8)return ['Formato válido','DNI',''];
+                return ['Formato inválido','',`Longitud: ${v.length}`];
+            });
+            result.push([...row,...checks]);
+        }
+        if(ext==='csv') downloadCSV(result,`validado_${f.name}`); else{ const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(result),'Validado'); downloadWB(wb,`validado_${f.name}`); }
+        closeWorkspace();
+    }catch(e){ notify('Error',e.message); }
+}
+
+// Initialize the app and always release the loading overlay.
+function finishLoading(){
+    const loading=document.getElementById('loading');
+    if(loading) loading.classList.add('hidden');
+}
+try{
+    checkReset();
+    updateStats();
+    if(typeof XLSX==='undefined') notify('Excel desactivado','No se pudo cargar SheetJS. Las herramientas CSV siguen disponibles; sirve la carpeta por HTTP y recarga para reintentar.');
+}catch(error){
+    console.error('No se pudo iniciar EXCELPRO:',error);
+    notify('Error al iniciar EXCELPRO',error.message||'Recarga la página para intentarlo de nuevo.');
+}finally{
+    finishLoading();
+}
+console.log('%c EXCELPRO ','background:linear-gradient(45deg,#00E5FF,#00B8E6);color:#000;font-size:20px;font-weight:bold;padding:10px 20px;border-radius:5px;');
+    </script>
+</body>
+</html>

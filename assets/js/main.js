@@ -193,21 +193,30 @@ function initHeader() {
 function initMobileMenu() {
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
-    const navLinksItems = document.querySelectorAll('.nav-link');
+    const navLinksItems = navLinks?.querySelectorAll('a.nav-link, a.nav-more-link');
+    const moreMenu = navLinks?.querySelector('.nav-more');
+    const toolsCatalog = document.getElementById('toolCatalog');
     
     if (!menuToggle || !navLinks) return;
     
     menuToggle.addEventListener('click', function() {
         menuToggle.classList.toggle('active');
         navLinks.classList.toggle('open');
-        document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : 'auto';
+        const isOpen = navLinks.classList.contains('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : 'auto';
     });
     
     // Close menu when clicking a link
     navLinksItems.forEach(link => {
         link.addEventListener('click', function() {
+            if (link.hasAttribute('data-open-tools') && toolsCatalog) {
+                toolsCatalog.open = true;
+            }
+            if (moreMenu) moreMenu.open = false;
             menuToggle.classList.remove('active');
             navLinks.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
             document.body.style.overflow = 'auto';
         });
     });
@@ -215,8 +224,10 @@ function initMobileMenu() {
     // Close menu when clicking outside
     document.addEventListener('click', function(e) {
         if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+            if (moreMenu) moreMenu.open = false;
             menuToggle.classList.remove('active');
             navLinks.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
             document.body.style.overflow = 'auto';
         }
     });

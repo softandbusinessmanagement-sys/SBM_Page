@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prueba de carga de SheetJS</title>
+</head>
+<body>
+    <h1>Probando carga de SheetJS desde archivo local</h1>
+    <script src="assets/js/xlsx.full.min.js"></script>
+    <script>
+        if (typeof XLSX !== 'undefined') {
+            document.body.innerHTML += '<p style="color:green;font-size:24px">✓ SheetJS cargado correctamente!</p>';
+            document.body.innerHTML += '<p>Versión: ' + (XLSX.version || 'desconocida') + '</p>';
+        } else {
+            document.body.innerHTML += '<p style="color:red;font-size:24px">✗ ERROR: SheetJS no se cargó</p>';
+        }
+    </script>
+</body>
+</html>

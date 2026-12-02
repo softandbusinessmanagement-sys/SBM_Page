@@ -1,0 +1,86 @@
+INFORME_SEGURIDAD_ESTRUCTURA.md:4: trailing whitespace.
+[32m+[m[32m**Fecha:** 4 de Noviembre de 2025[m[41m  [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:5: trailing whitespace.
+[32m+[m[32m**Versión:** 1.0[m[41m  [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:6: trailing whitespace.
+[32m+[m[32m**Autor:** Análisis Automático de Seguridad y Arquitectura[m[41m  [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:135: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:138: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:141: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:145: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:148: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:151: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:154: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:157: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:160: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:284: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:287: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:292: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:303: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:311: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:404: trailing whitespace.
+[32m+[m[41m        [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:407: trailing whitespace.
+[32m+[m[32m            allow read: if request.auth != null &&[m[41m [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:408: trailing whitespace.
+[32m+[m[32m                          (resource.data.userId == request.auth.uid ||[m[41m [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:410: trailing whitespace.
+[32m+[m[32m            allow create: if request.auth != null &&[m[41m [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:412: trailing whitespace.
+[32m+[m[32m            allow update, delete: if request.auth != null &&[m[41m [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:413: trailing whitespace.
+[32m+[m[32m                                  (resource.data.userId == request.auth.uid ||[m[41m [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:433: trailing whitespace.
+[32m+[m[41m        [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:629: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:633: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:638: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:652: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:657: trailing whitespace.
+[32m+[m[41m            [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:663: trailing whitespace.
+[32m+[m[41m            [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:670: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:680: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:692: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:698: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:704: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:715: trailing whitespace.
+[32m+[m[41m        [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:722: trailing whitespace.
+[32m+[m[41m        [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:728: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:808: trailing whitespace.
+[32m+[m[41m    [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:811: trailing whitespace.
+[32m+[m[41m        [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:818: trailing whitespace.
+[32m+[m[41m        [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:1129: trailing whitespace.
+[32m+[m[32m**Documento generado:** 4 de Noviembre de 2025[m[41m  [m
+INFORME_SEGURIDAD_ESTRUCTURA.md:1130: trailing whitespace.
+[32m+[m[32m**Próxima revisión recomendada:** 4 de Febrero de 2026[m[41m  [m

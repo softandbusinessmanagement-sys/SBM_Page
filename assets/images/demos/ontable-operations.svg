@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="600" y1="0" x2="600" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9D8C9"/>
+      <stop offset="1" stop-color="#A8AA97"/>
+    </linearGradient>
+    <linearGradient id="table" x1="600" y1="380" x2="600" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#81684E"/>
+      <stop offset="1" stop-color="#392F29"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="280" y1="210" x2="650" y2="476" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#27463A"/>
+      <stop offset="1" stop-color="#112822"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="700" fill="url(#wall)"/>
+  <path d="M0 0H1200V368H0z" fill="#D8D8CB"/>
+  <path d="M0 368H1200V700H0z" fill="url(#table)"/>
+  <path d="M0 389H1200" stroke="#D4B991" stroke-opacity=".42" stroke-width="5"/>
+  <path d="M30 450C271 413 482 470 724 439S1030 428 1200 451M20 580C245 554 517 613 728 577S1036 574 1184 593" stroke="#D1B48D" stroke-opacity=".22" stroke-width="3"/>
+  <g filter="url(#shadow)">
+    <path d="M228 196H693L770 489H163L228 196Z" fill="#D7D5C8"/>
+    <path d="M246 211H674L735 461H199L246 211Z" fill="#1B2B27"/>
+    <rect x="263" y="226" width="393" height="218" rx="8" fill="url(#screen)"/>
+    <rect x="282" y="244" width="153" height="15" rx="7" fill="#E6D7B0"/>
+    <rect x="282" y="272" width="190" height="7" rx="3" fill="#A6B8AA" fill-opacity=".68"/>
+    <rect x="282" y="287" width="118" height="7" rx="3" fill="#A6B8AA" fill-opacity=".42"/>
+    <rect x="282" y="315" width="157" height="107" rx="8" fill="#F2F0E6" fill-opacity=".08" stroke="#E2E0D2" stroke-opacity=".2"/>
+    <path d="M300 393h20v-29h-20zM331 393h20v-49h-20zM362 393h20v-39h-20zM393 393h20v-65h-20z" fill="#D8C28F"/>
+    <path d="M299 404h126" stroke="#AEBEB0" stroke-opacity=".48" stroke-width="2"/>
+    <rect x="455" y="315" width="182" height="48" rx="7" fill="#F2F0E6" fill-opacity=".08"/>
+    <text x="471" y="336" fill="#C5D0C6" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">VENTAS REGISTRADAS</text>
+    <text x="471" y="355" fill="#E9D9B2" font-family="Arial,sans-serif" font-size="17" font-weight="700">S/ 4,820.00</text>
+    <rect x="455" y="374" width="182" height="48" rx="7" fill="#F2F0E6" fill-opacity=".08"/>
+    <text x="471" y="395" fill="#C5D0C6" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">RESUMEN DE IGV</text>
+    <text x="471" y="414" fill="#E9D9B2" font-family="Arial,sans-serif" font-size="17" font-weight="700">S/ 735.25</text>
+    <path d="M164 489H769L713 529H220L164 489Z" fill="#B5B4A7"/>
+    <path d="M393 496H544L558 507H379L393 496Z" fill="#85877D"/>
+  </g>
+
+  <g filter="url(#shadow)" transform="rotate(-8 901 395)">
+    <rect x="806" y="214" width="211" height="280" rx="10" fill="#F7F3E8"/>
+    <rect x="823" y="232" width="177" height="38" rx="5" fill="#B34F49"/>
+    <text x="844" y="257" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">COMPROBANTE</text>
+    <text x="827" y="298" fill="#516156" font-family="Arial,sans-serif" font-size="11" font-weight="700">RESUMEN DE OPERACIÓN</text>
+    <path d="M827 313h155M827 343h155M827 373h155M827 403h155" stroke="#BFC8BC" stroke-dasharray="4 5" stroke-width="2"/>
+    <path d="M827 326h79M827 356h111M827 386h68M827 416h96" stroke="#77877D" stroke-width="3"/>
+    <text x="827" y="454" fill="#37483D" font-family="Arial,sans-serif" font-size="12" font-weight="700">TOTAL  S/ 1,240.00</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="889" y="492" width="206" height="120" rx="16" fill="#E6E0D0"/>
+    <rect x="908" y="509" width="168" height="77" rx="9" fill="#293C34"/>
+    <rect x="925" y="522" width="134" height="44" rx="5" fill="#DCE6DA"/>
+    <path d="M939 540h104M939 551h73" stroke="#8DA395" stroke-linecap="round" stroke-width="4"/>
+    <circle cx="941" cy="578" r="4" fill="#D8C28F"/>
+    <circle cx="954" cy="578" r="4" fill="#D8C28F"/>
+    <circle cx="967" cy="578" r="4" fill="#D8C28F"/>
+  </g>
+</svg>

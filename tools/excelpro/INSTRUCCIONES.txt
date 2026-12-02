@@ -1,0 +1,75 @@
+INSTRUCCIONES PARA USAR EXCELPRO (100% LOCAL)
+==============================================
+
+1. ABRIR CON FIREFOX (RECOMENDADO)
+   - Navega a: file:///home/joseph/Escritorio/SBM_Tech/tools/excelpro/index.html
+   - Firefox permite cargar todos los recursos desde archivos locales (file://)
+
+2. ABRIR CON CHROME
+   - Chrome BLOQUEA las cargas de recursos desde file:// por política de seguridad
+   - SOLUCIÓN 1: Usa la extensión "Web Server for Chrome" o cualquier servidor local
+   - SOLUCIÓN 2: Ejecuta Chrome con flag especial:
+     chrome.exe --disable-web-security --user-data-dir="C:/temp"
+     (Solo para desarrollo, NO seguro para navegación normal)
+
+3. ABRIR CON EDGE O BRAVE
+   - Similar a Chrome, pueden bloquear recursos desde file://
+   - Usa Firefox o un servidor local
+
+4. SERVIDOR LOCAL (ALTERNATIVA UNIVERSAL)
+   - En el directorio tools/excelpro/, ejecuta:
+     python3 -m http.server 8000
+   - Luego abre: http://localhost:8000/index.html
+   - Funciona en TODOS los navegadores
+
+==============================================
+
+ARCHIVOS INCLUIDOS:
+- index.html       -> Aplicación principal
+- assets/js/xlsx.full.min.js -> Librería SheetJS (945KB)
+
+==============================================
+
+HERRAMIENTAS DISPONIBLES (12):
+
+FUSIÓN:
+- Unir Excel: Combina múltiples archivos Excel en uno
+- Unir CSV: Combina múltiples archivos CSV en uno
+
+DIVISIÓN:
+- Dividir Excel: Separa por hojas o por número de filas
+- Dividir CSV: Separa un CSV grande en partes
+
+CONVERSIÓN:
+- Excel a CSV: Convierte hojas Excel a CSV
+- CSV a Excel: Convierte CSV a formato Excel
+
+LIMPIEZA:
+- Deduplicar: Elimina registros duplicados
+- Limpiar Datos: Recorta espacios, normaliza texto
+
+ANÁLISIS:
+- Comparar Excel: Encuentra diferencias entre dos archivos
+- Comparar CSV: Encuentra diferencias entre dos CSV
+- Estadísticas: Calcula sumas, promedios, conteos
+
+VALIDACIÓN:
+- Validar RUC/DNI: Valida formato de documentos peruanos
+
+==============================================
+
+LÍMITES DE PLAN GRATIS:
+- 5 operaciones por día
+- Hasta 2 archivos por operación (máximo 5MB cada uno)
+
+Los planes de pago son referenciales y todavía no se pueden activar desde la aplicación.
+
+==============================================
+
+NOTAS:
+- Todos los datos se procesan LOCALMENTE en tu computadora
+- Ningún archivo es enviado a internet
+- Los datos se guardan temporalmente en la memoria de tu navegador
+- El estado (contadores de operaciones) se guarda en localStorage
+
+==============================================

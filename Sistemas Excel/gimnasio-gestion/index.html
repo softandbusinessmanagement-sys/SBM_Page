@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123b2b">
+    <meta name="description" content="Demo de sistema de gestión para gimnasios con Google Sheets.">
+    <title>Fuerza Gym | Gestión</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="gym-domain.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#inicio" data-view="dashboard" aria-label="Fuerza Gym, inicio">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span><strong>FUERZA GYM</strong><small>Panel de gestión</small></span>
+        </a>
+        <nav class="navigation" aria-label="Módulos del sistema">
+          <span class="nav-group-label">RESUMEN</span>
+          <button class="nav-link active" type="button" data-view="dashboard"><span aria-hidden="true">▦</span> Dashboard</button>
+          <button class="nav-link" type="button" data-view="reports"><span aria-hidden="true">▤</span> Reportes</button>
+          <span class="nav-group-label">CLIENTES Y SERVICIOS</span>
+          <button class="nav-link" type="button" data-view="clients"><span aria-hidden="true">♙</span> Clientes</button>
+          <button class="nav-link" type="button" data-view="plans"><span aria-hidden="true">▣</span> Planes</button>
+          <button class="nav-link" type="button" data-view="memberships"><span aria-hidden="true">◷</span> Membresías</button>
+          <button class="nav-link" type="button" data-view="payments"><span aria-hidden="true">S/</span> Pagos</button>
+          <button class="nav-link" type="button" data-view="attendance"><span aria-hidden="true">✓</span> Asistencias</button>
+          <button class="nav-link" type="button" data-view="services"><span aria-hidden="true">✦</span> Servicios</button>
+          <button class="nav-link" type="button" data-view="staff"><span aria-hidden="true">♧</span> Personal</button>
+          <span class="nav-group-label">TIENDA Y OPERACIONES</span>
+          <button class="nav-link" type="button" data-view="products"><span aria-hidden="true">▧</span> Productos</button>
+          <button class="nav-link" type="button" data-view="sales"><span aria-hidden="true">＋</span> Ventas</button>
+          <button class="nav-link" type="button" data-view="inventory"><span aria-hidden="true">▥</span> Inventario</button>
+          <button class="nav-link" type="button" data-view="suppliers"><span aria-hidden="true">⇄</span> Proveedores</button>
+          <button class="nav-link" type="button" data-view="purchases"><span aria-hidden="true">⇧</span> Compras</button>
+          <button class="nav-link" type="button" data-view="cash"><span aria-hidden="true">▱</span> Caja</button>
+          <button class="nav-link" type="button" data-view="expenses"><span aria-hidden="true">−</span> Gastos</button>
+          <span class="nav-group-label">SISTEMA</span>
+          <button class="nav-link" type="button" data-view="configuration"><span aria-hidden="true">⚙</span> Configuración</button>
+        </nav>
+        <p class="sidebar-note">Demo con datos ficticios. La información real se guarda en tu Google Sheets.</p>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">GESTIÓN INTEGRAL</p>
+            <h1 id="page-title">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="connection-badge" id="connection-state">Modo demo</span>
+            <button class="button button-quiet" type="button" data-view="configuration">Conectar Sheets</button>
+          </div>
+        </header>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div class="mode-notice" id="mode-notice" role="note"></div>
+        <div id="view-root"></div>
+      </main>
+    </div>
+  </body>
+</html>

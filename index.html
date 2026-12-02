@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/ux-ui-enhancements.css">
     <link rel="stylesheet" href="assets/css/christmas-campaign.css">
+    <link rel="stylesheet" href="assets/css/holiday-showcase.css">
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/images/logos/sbmtech-logo-simple.svg">
 </head>
@@ -68,19 +69,23 @@
 
                 <ul class="nav-links" id="navLinks">
                     <li><a href="#home" class="nav-link">Inicio</a></li>
-                    <li><a href="#christmas-demos" class="nav-link">Especial navideño</a></li>
+                    <li><a href="#christmas-demos" class="nav-link">Demos</a></li>
                     <li><a href="#services" class="nav-link">Servicios</a></li>
-                    <li><a href="#tools" class="nav-link">Herramientas</a></li>
-                    <li><a href="#lines" class="nav-link">Líneas de trabajo</a></li>
-                    <li><a href="#projects" class="nav-link">Proyectos</a></li>
-                    <li><a href="#about" class="nav-link">Sobre Nosotros</a></li>
+                    <li>
+                        <details class="nav-more">
+                            <summary class="nav-more-toggle">Ver más <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+                            <div class="nav-more-menu">
+                                <a href="#toolCatalog" class="nav-more-link" data-open-tools>Herramientas</a>
+                                <a href="#lines" class="nav-more-link">Líneas de trabajo</a>
+                                <a href="#projects" class="nav-more-link">Proyectos</a>
+                                <a href="#about" class="nav-more-link">Sobre nosotros</a>
+                            </div>
+                        </details>
+                    </li>
                     <li><a href="#contact" class="nav-link">Contacto</a></li>
                 </ul>
 
                 <div class="nav-actions">
-                    <a href="#tools" class="btn btn-ghost btn-sm">
-                        <i class="fas fa-tools"></i> Herramientas
-                    </a>
                     <a href="#contact" class="btn btn-primary btn-sm">
                         <i class="fas fa-paper-plane"></i> Hablemos
                     </a>
@@ -88,7 +93,7 @@
                         <i class="fas fa-moon icon-moon"></i>
                         <i class="fas fa-sun icon-sun"></i>
                     </button>
-                    <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Menú" aria-controls="navLinks" aria-expanded="false">
                         <span></span>
                         <span></span>
                         <span></span>
@@ -115,7 +120,6 @@
 
                 <h1 class="hero-title">
                     Esta Navidad, impulsa tu <span class="accent">negocio</span> con tecnología.
-                    <span class="hero-title-detail"><span class="typing-text"></span></span>
                 </h1>
 
                 <p class="hero-description">
@@ -158,109 +162,122 @@
     <!-- Christmas Campaign -->
     <section id="christmas-demos" class="christmas-campaign">
         <div class="container">
-            <div class="christmas-campaign-panel">
-                <div class="christmas-decoration christmas-decoration-one" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
-                <div class="christmas-decoration christmas-decoration-two" aria-hidden="true"><i class="fas fa-star"></i></div>
-
-                <div class="christmas-campaign-intro">
-                    <div class="christmas-copy">
-                        <span class="christmas-eyebrow"><i class="fas fa-gift" aria-hidden="true"></i> Especial de Navidad · SBM TECH</span>
-                        <h2>Un mejor sistema también es un buen regalo para tu negocio.</h2>
-                        <p>Conoce nuestras demos de gestión: explora cada solución y descubre cómo puede ayudarte en el trabajo de todos los días.</p>
+            <div class="holiday-banner">
+                <div class="holiday-banner-copy">
+                    <span class="holiday-kicker"><span aria-hidden="true">✦</span> Colección especial · Navidad 2026</span>
+                    <h2>Una temporada para hacer crecer tu negocio.</h2>
+                    <p>Explora sistemas de gestión pensados para el trabajo real: desde inventarios y ventas hasta gimnasios y clínicas.</p>
+                    <div class="holiday-actions">
+                        <a class="holiday-button holiday-button-primary" href="#holiday-demos">Descubrir las demos <span aria-hidden="true">↗</span></a>
+                        <a class="holiday-button holiday-button-quiet" href="#contact">Hablemos de tu proyecto</a>
                     </div>
-                    <a href="#contact" class="btn christmas-contact-btn">
-                        <i class="fas fa-comments" aria-hidden="true"></i> Diseñemos el tuyo
-                    </a>
+                    <div class="holiday-proof" aria-label="Cinco sistemas listos para explorar">
+                        <span><strong>05</strong> sistemas de gestión</span>
+                        <span class="holiday-proof-divider" aria-hidden="true"></span>
+                        <span>Diseñados para el día a día</span>
+                    </div>
                 </div>
 
-                <div class="christmas-carousel" data-christmas-carousel role="region" aria-label="Carrusel de demos de sistemas">
-                    <div class="christmas-carousel-heading">
-                        <div>
-                            <span class="christmas-carousel-kicker">Sistemas de gestión</span>
-                            <h3>Elige una demo para explorar</h3>
-                        </div>
-                        <div class="christmas-carousel-controls">
-                            <span class="christmas-carousel-status" data-carousel-status aria-live="polite" aria-atomic="true">Demo 1 de 4</span>
-                            <button class="christmas-carousel-button" type="button" data-carousel-prev aria-label="Ver demo anterior" aria-controls="christmasDemoTrack" disabled>
-                                <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                            </button>
-                            <button class="christmas-carousel-button" type="button" data-carousel-next aria-label="Ver siguiente demo" aria-controls="christmasDemoTrack">
-                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                            </button>
-                        </div>
+                <div class="holiday-cinema" aria-hidden="true">
+                    <figure class="holiday-cinema-frame holiday-cinema-frame-gym">
+                        <img src="assets/images/demos/gym-floor.png" alt="">
+                        <figcaption><span>01 / BIENESTAR</span><strong>Fuerza Gym</strong></figcaption>
+                    </figure>
+                    <figure class="holiday-cinema-frame holiday-cinema-frame-vet">
+                        <img src="assets/images/demos/veterinary-care.png" alt="">
+                        <figcaption><span>02 / CUIDADO ANIMAL</span><strong>Clínica veterinaria</strong></figcaption>
+                    </figure>
+                    <figure class="holiday-cinema-frame holiday-cinema-frame-stock">
+                        <img src="assets/images/demos/clothing-inventory.svg" alt="">
+                        <figcaption><span>03 / OPERACIONES</span><strong>Control que da claridad</strong></figcaption>
+                    </figure>
+                    <div class="holiday-cinema-stamp">
+                        <span>SBM</span><strong>TECH</strong><small>Soluciones digitales</small>
                     </div>
-
-                    <div class="christmas-carousel-track" id="christmasDemoTrack" data-carousel-track tabindex="0" aria-label="Desliza para recorrer las demos">
-                        <article class="christmas-demo-card">
-                            <div class="christmas-demo-visual visual-inventory" aria-hidden="true">
-                                <span class="visual-caption"><i class="fas fa-cubes"></i> Gestión de inventario</span>
-                                <div class="visual-symbol"><i class="fas fa-boxes-stacked"></i></div>
-                                <span class="visual-chip">Productos · compras · ventas</span>
-                            </div>
-                            <div class="christmas-demo-content">
-                                <span class="christmas-demo-type">Inventario y ventas</span>
-                                <h4>Control de inventario</h4>
-                                <p>Registra productos, compras y ventas; revisa existencias y consulta resúmenes desde un panel de gestión.</p>
-                                <a class="christmas-demo-link" href="Sistemas%20Excel/inventario-main/index.html" target="_blank" rel="noopener noreferrer">
-                                    Explorar sistema <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </article>
-
-                        <article class="christmas-demo-card">
-                            <div class="christmas-demo-visual visual-pharmacy" aria-hidden="true">
-                                <span class="visual-caption"><i class="fas fa-prescription-bottle-medical"></i> Gestión de farmacia</span>
-                                <div class="visual-symbol"><i class="fas fa-capsules"></i></div>
-                                <span class="visual-chip">Catálogo · stock bajo · ventas</span>
-                            </div>
-                            <div class="christmas-demo-content">
-                                <span class="christmas-demo-type">Farmacia</span>
-                                <h4>Inventario para botica</h4>
-                                <p>Organiza medicamentos, categorías, compras y ventas, con avisos de stock bajo y resúmenes por período.</p>
-                                <p class="christmas-demo-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Requiere configurar una hoja de Google Sheets para guardar los datos.</p>
-                                <a class="christmas-demo-link" href="Sistemas%20Excel/farmacia-inventario/index.html" target="_blank" rel="noopener noreferrer">
-                                    Abrir sistema <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </article>
-
-                        <article class="christmas-demo-card">
-                            <div class="christmas-demo-visual visual-vet" aria-hidden="true">
-                                <span class="visual-caption"><i class="fas fa-paw"></i> Clínica veterinaria</span>
-                                <div class="visual-symbol"><i class="fas fa-dog"></i></div>
-                                <span class="visual-chip">Pacientes · atenciones · reportes</span>
-                            </div>
-                            <div class="christmas-demo-content">
-                                <span class="christmas-demo-type">Veterinaria y petshop</span>
-                                <h4>Gestión veterinaria</h4>
-                                <p>Prueba el registro de clientes y mascotas, atenciones, hospitalización, inventario y ventas de petshop.</p>
-                                <p class="christmas-demo-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Demo con datos ficticios; los cambios se guardan aparte.</p>
-                                <a class="christmas-demo-link" href="Sistemas%20Excel/veterinaria-inventario/demo.html" target="_blank" rel="noopener noreferrer">
-                                    Probar demo <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </article>
-
-                        <article class="christmas-demo-card">
-                            <div class="christmas-demo-visual visual-ontable" aria-hidden="true">
-                                <span class="visual-caption"><i class="fas fa-file-invoice-dollar"></i> Ventas y contabilidad</span>
-                                <div class="visual-symbol"><i class="fas fa-table-cells-large"></i></div>
-                                <span class="visual-chip">IGV · Excel/CSV · libros PLE</span>
-                            </div>
-                            <div class="christmas-demo-content">
-                                <span class="christmas-demo-type">Ventas y gestión contable</span>
-                                <h4>OnTable</h4>
-                                <p>Registra ventas y compras, consulta el resumen del IGV y genera libros PLE y archivos compatibles con Excel.</p>
-                                <p class="christmas-demo-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Herramienta de apoyo; valida los reportes con tu contador.</p>
-                                <a class="christmas-demo-link" href="Sistemas%20Excel/ontable/index.html" target="_blank" rel="noopener noreferrer">
-                                    Explorar demo <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </article>
-                    </div>
-
-                    <p class="christmas-carousel-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Desliza las tarjetas o usa las flechas para ver todas las demos.</p>
+                    <div class="holiday-cinema-index"><span>EXPERIENCIAS</span><strong>01 — 05</strong></div>
                 </div>
+            </div>
+
+            <div class="holiday-demos" id="holiday-demos" data-christmas-carousel role="region" aria-label="Carrusel de demos de sistemas">
+                <div class="holiday-section-heading">
+                    <div>
+                        <span class="holiday-section-kicker">Soluciones para explorar</span>
+                        <h3>Encuentra el sistema para tu negocio.</h3>
+                    </div>
+                    <div class="holiday-carousel-controls" role="group" aria-label="Controles del carrusel de demos">
+                        <span class="holiday-carousel-status" data-carousel-status aria-live="polite" aria-atomic="true">Demo 1 de 5</span>
+                        <button class="holiday-carousel-button" type="button" data-carousel-prev aria-label="Ver demo anterior" aria-controls="christmasDemoTrack" disabled>←</button>
+                        <button class="holiday-carousel-button" type="button" data-carousel-next aria-label="Ver siguiente demo" aria-controls="christmasDemoTrack">→</button>
+                    </div>
+                </div>
+
+                <div class="holiday-carousel-track" id="christmasDemoTrack" data-carousel-track tabindex="0" aria-label="Desliza para recorrer las demos">
+                    <article class="holiday-demo-card">
+                        <div class="holiday-demo-visual visual-inventory" aria-hidden="true">
+                            <span class="holiday-visual-label">INVENTARIO / VENTAS</span>
+                            <img src="assets/images/demos/clothing-inventory.svg" alt="" loading="lazy">
+                        </div>
+                        <div class="holiday-demo-content">
+                            <span class="holiday-demo-type">Inventario y ventas</span>
+                            <h4>Control de inventario</h4>
+                            <p>Productos, compras y ventas reunidos en un panel claro y práctico.</p>
+                            <a class="holiday-demo-link" href="Sistemas%20Excel/demo-experience.html?demo=inventory" target="_blank" rel="noopener noreferrer">Ver presentación <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="holiday-demo-card">
+                        <div class="holiday-demo-visual visual-pharmacy" aria-hidden="true">
+                            <span class="holiday-visual-label">BOTICA / GESTIÓN DIARIA</span>
+                            <img src="assets/images/demos/peruvian-pharmacy.svg" alt="" loading="lazy">
+                        </div>
+                        <div class="holiday-demo-content">
+                            <span class="holiday-demo-type">Farmacia</span>
+                            <h4>Inventario para botica</h4>
+                            <p>Organiza medicamentos, reposiciones y ventas con alertas de existencias.</p>
+                            <a class="holiday-demo-link" href="Sistemas%20Excel/demo-experience.html?demo=pharmacy" target="_blank" rel="noopener noreferrer">Ver presentación <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="holiday-demo-card">
+                        <div class="holiday-demo-visual visual-vet" aria-hidden="true">
+                            <img src="assets/images/demos/veterinary-care.png" alt="" loading="lazy">
+                            <span class="holiday-visual-label">CLÍNICA / PETSHOP</span>
+                        </div>
+                        <div class="holiday-demo-content">
+                            <span class="holiday-demo-type">Veterinaria y petshop</span>
+                            <h4>Gestión veterinaria</h4>
+                            <p>Pacientes, atenciones, hospitalización e inventario en un solo lugar.</p>
+                            <a class="holiday-demo-link" href="Sistemas%20Excel/demo-experience.html?demo=veterinary" target="_blank" rel="noopener noreferrer">Ver presentación <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="holiday-demo-card">
+                        <div class="holiday-demo-visual visual-ontable" aria-hidden="true">
+                            <span class="holiday-visual-label">VENTAS / CONTABILIDAD</span>
+                            <img src="assets/images/demos/ontable-operations.svg" alt="" loading="lazy">
+                        </div>
+                        <div class="holiday-demo-content">
+                            <span class="holiday-demo-type">Ventas y contabilidad</span>
+                            <h4>OnTable</h4>
+                            <p>Registra operaciones y consulta reportes de IGV y libros PLE.</p>
+                            <a class="holiday-demo-link" href="Sistemas%20Excel/demo-experience.html?demo=ontable" target="_blank" rel="noopener noreferrer">Ver presentación <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="holiday-demo-card">
+                        <div class="holiday-demo-visual visual-gym" aria-hidden="true">
+                            <img src="assets/images/demos/gym-floor.png" alt="" loading="lazy">
+                            <span class="holiday-visual-label">FUERZA GYM / GOOGLE SHEETS</span>
+                        </div>
+                        <div class="holiday-demo-content">
+                            <span class="holiday-demo-type">Gimnasio · Google Sheets</span>
+                            <h4>Fuerza Gym</h4>
+                            <p>Clientes, membresías, pagos, asistencia, caja e inventario conectados.</p>
+                            <a class="holiday-demo-link" href="Sistemas%20Excel/demo-experience.html?demo=gym" target="_blank" rel="noopener noreferrer">Ver presentación <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                </div>
+                <p class="holiday-carousel-hint">Desliza o usa las flechas para descubrir todas las soluciones.</p>
             </div>
         </div>
     </section>
@@ -564,16 +581,21 @@
                 </p>
             </div>
 
-            <div class="tools-filter">
+            <details class="tools-catalog" id="toolCatalog">
+                <summary class="tools-catalog-toggle">
+                    <span><i class="fas fa-layer-group" aria-hidden="true"></i> Ver más herramientas</span>
+                    <i class="fas fa-chevron-down tools-catalog-chevron" aria-hidden="true"></i>
+                </summary>
+                <div class="tools-filter">
                 <button class="filter-btn active" data-filter="all">Todas</button>
                 <button class="filter-btn" data-filter="productividad">Productividad</button>
                 <button class="filter-btn" data-filter="documentos">Documentos</button>
                 <button class="filter-btn" data-filter="calculos">Cálculos</button>
                 <button class="filter-btn" data-filter="ia">Contenido y prompts</button>
                 <button class="filter-btn" data-filter="negocios">Negocios</button>
-            </div>
+                </div>
 
-            <div class="tools-grid">
+                <div class="tools-grid">
                 <!-- EXCELPRO - Prioridad 1 -->
                 <article class="tool-card glass-card reveal" data-category="productividad" data-priority="1">
                     <div class="tool-header">
@@ -991,12 +1013,13 @@
                 <article class="tool-card glass-card reveal" data-category="productividad" data-priority="20"><div class="tool-header"><div class="tool-icon"><i class="fas fa-screwdriver-wrench"></i></div><div class="tool-badge">Disponible</div><div class="tool-status available">Local</div></div><h3 class="tool-title">WEBTOOLS PRO</h3><p class="tool-description">Valida JSON, convierte URL/Base64, cuenta palabras, genera claves y procesa colores.</p><ul class="tool-features"><li><i class="fas fa-check"></i> Herramientas de navegador</li><li><i class="fas fa-check"></i> Sin subir tus datos</li></ul><div class="tool-actions"><a href="tools/webtools/index.html" class="btn btn-primary btn-sm">Abrir WEBTOOLS PRO</a></div></article>
             </div>
 
-            <div class="tools-cta text-center">
-                <p><strong>¿Buscas una herramienta específica que no está en la lista?</strong> Tenemos 200+ ideas adicionales. Contáctanos y podemos desarrollarla para ti.</p>
-                <a href="#contact" class="btn btn-primary btn-lg">
-                    <i class="fas fa-paper-plane"></i> Solicitar herramienta personalizada
-                </a>
-            </div>
+                <div class="tools-cta text-center">
+                    <p><strong>¿Buscas una herramienta específica que no está en la lista?</strong> Tenemos 200+ ideas adicionales. Contáctanos y podemos desarrollarla para ti.</p>
+                    <a href="#contact" class="btn btn-primary btn-lg">
+                        <i class="fas fa-paper-plane"></i> Solicitar herramienta personalizada
+                    </a>
+                </div>
+            </details>
         </div>
     </section>
 

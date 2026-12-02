@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prueba Rápida EXCELPRO</title>
+    <style>
+        body { font-family: Arial; background: #222; color: #fff; padding: 20px; }
+        .test { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .pass { background: #00aa00; }
+        .fail { background: #aa0000; }
+    </style>
+</head>
+<body>
+    <h1>Prueba Rápida EXCELPRO</h1>
+    <div id="results"></div>
+    <script src="assets/js/xlsx.full.min.js"></script>
+    <script>
+        const r = document.getElementById('results');
+        
+        function test(name, fn) {
+            try {
+                fn();
+                r.innerHTML += `<div class="test pass">✓ ${name}</div>`;
+                return true;
+            } catch(e) {
+                r.innerHTML += `<div class="test fail">✗ ${name}: ${e.message}</div>`;
+                return false;
+            }
+        }
+        
+        // Tests
+        test('SheetJS cargado', () => {
+            if (typeof XLSX === 'undefined') throw new Error('XLSX no está definido');
+        });
+        
+        test('Funciones XLSX disponibles', () => {
+            if (typeof XLSX.read !== 'function') throw new Error('XLSX.read no es función');
+            if (typeof XLSX.write !== 'function') throw new Error('XLSX.write no es función');
+            if (typeof XLSX.utils !== 'object') throw new Error('XLSX.utils no es objeto');
+        });
+        
+        test('Crear workbook', () => {
+            const wb = XLSX.utils.book_new();
+            if (!wb) throw new Error('No se pudo crear workbook');
+        });
+        
+        test('Crear hoja', () => {
+            const ws = XLSX.utils.aoa_to_sheet([[1,2,3],[4,5,6]]);
+            if (!ws) throw new Error('No se pudo crear hoja');
+        });
+        
+        test('Agregar hoja a workbook', () => {
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet([[1,2],[3,4]]);
+            XLSX.utils.book_append_sheet(wb, ws, 'Test');
+            if (wb.SheetNames.length !== 1) throw new Error('No se agregó la hoja');
+        });
+        
+        // Summary
+        setTimeout(() => {
+            const tests = r.querySelectorAll('.test');
+            const passed = r.querySelectorAll('.pass').length;
+            const failed = r.querySelectorAll('.fail').length;
+            r.innerHTML += `<div style="margin-top:20px;font-size:18px">${passed}/${tests.length} pruebas pasadas</div>`;
+            if (failed === 0) {
+                r.innerHTML += '<div class="test pass">✓ EXCELPRO está listo para usar!</div>';
+            }
+        }, 100);
+    </script>
+</body>
+</html>

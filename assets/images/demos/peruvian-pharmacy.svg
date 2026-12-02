@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="600" y1="0" x2="600" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7EFE9"/>
+      <stop offset="1" stop-color="#C7D5CC"/>
+    </linearGradient>
+    <linearGradient id="counter" x1="600" y1="470" x2="600" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#668276"/>
+      <stop offset="1" stop-color="#29483D"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="700" fill="url(#wall)"/>
+  <path d="M0 485H1200V700H0z" fill="#9EAE9F"/>
+  <path d="M0 487H1200" stroke="#F5F7F0" stroke-width="8"/>
+  <path d="M54 88H1146" stroke="#A8B9AC" stroke-width="2"/>
+  <rect x="85" y="52" width="1030" height="112" rx="16" fill="#FCFBF6"/>
+  <rect x="85" y="52" width="1030" height="14" rx="7" fill="#B94D4B"/>
+  <rect x="85" y="151" width="1030" height="13" rx="6" fill="#B94D4B"/>
+  <circle cx="171" cy="108" r="34" fill="#B94D4B"/>
+  <path d="M163 83h16v17h17v16h-17v17h-16v-17h-17v-16h17V83Z" fill="#fff"/>
+  <text x="231" y="112" fill="#28463B" font-family="Arial,sans-serif" font-size="40" font-weight="800" letter-spacing="5">BOTICA</text>
+  <text x="234" y="140" fill="#718478" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="4">SALUD Y CONFIANZA</text>
+  <rect x="953" y="83" width="48" height="35" rx="4" fill="#fff"/>
+  <path d="M953 83h16v35h-16zM985 83h16v35h-16z" fill="#C64F4E"/>
+  <text x="1018" y="104" fill="#596A60" font-family="Arial,sans-serif" font-size="12" font-weight="700">ATENCIÓN</text>
+  <text x="1018" y="123" fill="#596A60" font-family="Arial,sans-serif" font-size="12" font-weight="700">CERCANA</text>
+
+  <g filter="url(#shadow)">
+    <rect x="77" y="208" width="430" height="276" rx="14" fill="#F7F8F3"/>
+    <rect x="94" y="225" width="396" height="12" rx="6" fill="#517364"/>
+    <rect x="94" y="310" width="396" height="12" rx="6" fill="#517364"/>
+    <rect x="94" y="395" width="396" height="12" rx="6" fill="#517364"/>
+    <path d="M105 300h376M105 385h376M105 470h376" stroke="#D7E0D8" stroke-width="5"/>
+    <rect x="111" y="250" width="62" height="43" rx="5" fill="#F1F4ED"/>
+    <rect x="180" y="250" width="51" height="43" rx="5" fill="#D8E7DF"/>
+    <rect x="238" y="250" width="57" height="43" rx="5" fill="#F2DAD1"/>
+    <rect x="302" y="250" width="74" height="43" rx="5" fill="#EEF0E6"/>
+    <rect x="383" y="250" width="90" height="43" rx="5" fill="#DCE5D8"/>
+    <path d="M118 281h48M186 281h39M245 281h43M310 281h58M391 281h74" stroke="#8EAAA0" stroke-width="3"/>
+    <rect x="111" y="335" width="54" height="43" rx="5" fill="#E6D8CB"/>
+    <rect x="173" y="335" width="77" height="43" rx="5" fill="#EEF0E6"/>
+    <rect x="258" y="335" width="57" height="43" rx="5" fill="#D8E7DF"/>
+    <rect x="323" y="335" width="63" height="43" rx="5" fill="#F1D8D0"/>
+    <rect x="394" y="335" width="79" height="43" rx="5" fill="#ECE9DB"/>
+    <path d="M118 366h40M181 366h60M266 366h41M331 366h47M402 366h62" stroke="#8EAAA0" stroke-width="3"/>
+    <rect x="111" y="420" width="73" height="43" rx="5" fill="#D8E7DF"/>
+    <rect x="192" y="420" width="56" height="43" rx="5" fill="#F2DAD1"/>
+    <rect x="256" y="420" width="71" height="43" rx="5" fill="#ECE9DB"/>
+    <rect x="335" y="420" width="55" height="43" rx="5" fill="#D5E4E0"/>
+    <rect x="398" y="420" width="75" height="43" rx="5" fill="#EEE8D9"/>
+    <path d="M118 451h59M199 451h42M263 451h59M342 451h42M405 451h63" stroke="#8EAAA0" stroke-width="3"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="555" y="220" width="570" height="265" rx="14" fill="#ECF2EC"/>
+    <path d="M575 246h530" stroke="#C9D7CC" stroke-width="3"/>
+    <rect x="593" y="267" width="225" height="182" rx="10" fill="#DDE9E0"/>
+    <rect x="612" y="284" width="188" height="145" rx="6" fill="#F7F9F4"/>
+    <rect x="632" y="306" width="54" height="94" rx="7" fill="#B94D4B"/>
+    <rect x="698" y="306" width="80" height="94" rx="7" fill="#E7EFE8"/>
+    <path d="M646 331h26M711 332h53M711 346h53M711 360h44M711 374h39" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <rect x="844" y="268" width="250" height="180" rx="9" fill="#F8FAF5"/>
+    <text x="866" y="300" fill="#537064" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">INVENTARIO / BOTICA</text>
+    <path d="M867 322h200" stroke="#D5E0D7" stroke-width="2"/>
+    <circle cx="876" cy="346" r="6" fill="#B94D4B"/>
+    <path d="M894 346h93" stroke="#91A89B" stroke-linecap="round" stroke-width="5"/>
+    <rect x="1023" y="337" width="47" height="17" rx="8" fill="#DDEDE1"/>
+    <circle cx="876" cy="378" r="6" fill="#D2B477"/>
+    <path d="M894 378h74" stroke="#91A89B" stroke-linecap="round" stroke-width="5"/>
+    <rect x="1023" y="369" width="47" height="17" rx="8" fill="#F5E9D1"/>
+    <circle cx="876" cy="410" r="6" fill="#668276"/>
+    <path d="M894 410h110" stroke="#91A89B" stroke-linecap="round" stroke-width="5"/>
+    <rect x="1023" y="401" width="47" height="17" rx="8" fill="#E2EBE3"/>
+  </g>
+  <path d="M0 515H1200V700H0z" fill="url(#counter)"/>
+  <path d="M0 515H1200" stroke="#D8E3D9" stroke-opacity=".75" stroke-width="7"/>
+  <rect x="752" y="532" width="257" height="108" rx="12" fill="#E7EEE5"/>
+  <rect x="768" y="548" width="226" height="77" rx="7" fill="#203B33"/>
+  <text x="790" y="576" fill="#E5D7B3" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">VENTAS DEL DÍA</text>
+  <path d="M791 604h22v-12h-22zM825 604h22v-22h-22zM859 604h22v-16h-22zM893 604h22v-32h-22z" fill="#A6C0AB"/>
+  <rect x="1050" y="536" width="74" height="89" rx="12" fill="#F2F1E8"/>
+  <rect x="1060" y="548" width="54" height="51" rx="5" fill="#B94D4B"/>
+  <path d="M1072 574h30M1087 559v30" stroke="#fff" stroke-linecap="round" stroke-width="5"/>
+</svg>

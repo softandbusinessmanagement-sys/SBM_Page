@@ -357,7 +357,7 @@ a {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: clamp(0.65rem, 1.3vw, 1.25rem);
     list-style: none;
 }
 
@@ -387,6 +387,91 @@ a {
 
 .nav-link:hover::after {
     width: 100%;
+}
+
+.nav-more {
+    position: relative;
+}
+
+.nav-more-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    list-style: none;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color var(--transition-fast);
+}
+
+.nav-more-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.nav-more-toggle::after {
+    background: var(--primary);
+    bottom: 0;
+    content: '';
+    height: 2px;
+    left: 0;
+    position: absolute;
+    transition: width var(--transition);
+    width: 0;
+}
+
+.nav-more-toggle:hover,
+.nav-more[open] > .nav-more-toggle {
+    color: var(--primary);
+}
+
+.nav-more-toggle:hover::after,
+.nav-more[open] > .nav-more-toggle::after {
+    width: 100%;
+}
+
+.nav-more-toggle i {
+    font-size: 0.7rem;
+    transition: transform var(--transition-fast);
+}
+
+.nav-more[open] > .nav-more-toggle i {
+    transform: rotate(180deg);
+}
+
+.nav-more-menu {
+    background: rgba(10, 10, 26, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    display: none;
+    gap: 0.25rem;
+    min-width: 13rem;
+    padding: 0.5rem;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 20;
+}
+
+.nav-more[open] > .nav-more-menu {
+    display: grid;
+}
+
+.nav-more-link {
+    border-radius: calc(var(--border-radius) * 0.7);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding: 0.65rem 0.75rem;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-more-link:hover,
+.nav-more-link:focus-visible {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--primary);
 }
 
 .nav-actions {
@@ -993,6 +1078,60 @@ a {
 .tools-section {
     position: relative;
     padding-top: 6rem;
+}
+
+.tools-catalog {
+    margin: 0 auto;
+    max-width: 1120px;
+}
+
+.tools-catalog-toggle {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    margin: 0 auto;
+    max-width: 420px;
+    padding: 1rem 1.25rem;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.tools-catalog-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.tools-catalog-toggle:hover,
+.tools-catalog-toggle:focus-visible {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--primary);
+}
+
+.tools-catalog-toggle > span {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.65rem;
+}
+
+.tools-catalog-toggle > span i {
+    color: var(--primary);
+}
+
+.tools-catalog-chevron {
+    color: var(--text-secondary);
+    transition: transform var(--transition-fast);
+}
+
+.tools-catalog[open] .tools-catalog-chevron {
+    transform: rotate(180deg);
+}
+
+.tools-catalog .tools-filter {
+    margin-top: 2rem;
 }
 
 .tools-filter {
@@ -2262,6 +2401,33 @@ a {
     
     .nav-links.open {
         right: 0;
+    }
+
+    .nav-more {
+        width: 100%;
+    }
+
+    .nav-more-toggle {
+        width: fit-content;
+    }
+
+    .nav-more-menu {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        gap: 0.15rem;
+        min-width: 0;
+        padding: 0.25rem 0 0 0.75rem;
+        position: static;
+    }
+
+    .nav-more-link {
+        display: block;
+        padding: 0.55rem 0.75rem;
+    }
+
+    .tools-catalog-toggle {
+        max-width: none;
     }
     
     .nav-actions .btn {
