@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initBackToTop();
     initProjectsFilter();
     initToolsFilter();
+    initChristmasCarousel();
     initSmoothScroll();
     initLoadingScreen();
 });
@@ -326,6 +327,49 @@ function initToolsFilter() {
             });
         });
     });
+}
+
+// ========== CHRISTMAS DEMOS CAROUSEL ==========
+function initChristmasCarousel() {
+    const carousel = document.querySelector('[data-christmas-carousel]');
+    if (!carousel) return;
+
+    const track = carousel.querySelector('[data-carousel-track]');
+    const slides = Array.from(track.children);
+    const previousButton = carousel.querySelector('[data-carousel-prev]');
+    const nextButton = carousel.querySelector('[data-carousel-next]');
+    const status = carousel.querySelector('[data-carousel-status]');
+
+    if (!slides.length || !previousButton || !nextButton || !status) return;
+
+    function updateControls() {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        const currentScroll = track.scrollLeft;
+        const activeIndex = slides.reduce((closestIndex, slide, index) => {
+            const slidePosition = slide.getBoundingClientRect().left - track.getBoundingClientRect().left + currentScroll;
+            const closestPosition = slides[closestIndex].getBoundingClientRect().left - track.getBoundingClientRect().left + currentScroll;
+            return Math.abs(slidePosition - currentScroll) < Math.abs(closestPosition - currentScroll)
+                ? index
+                : closestIndex;
+        }, 0);
+
+        previousButton.disabled = currentScroll <= 1;
+        nextButton.disabled = currentScroll >= maxScroll - 1;
+        status.textContent = `Demo ${activeIndex + 1} de ${slides.length}`;
+    }
+
+    function moveCarousel(direction) {
+        const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+        const distance = slides[0].getBoundingClientRect().width + gap;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollBy({ left: direction * distance, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+
+    previousButton.addEventListener('click', () => moveCarousel(-1));
+    nextButton.addEventListener('click', () => moveCarousel(1));
+    track.addEventListener('scroll', updateControls, { passive: true });
+    window.addEventListener('resize', updateControls);
+    updateControls();
 }
 
 // ========== SMOOTH SCROLL ==========

@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/ux-ui-enhancements.css">
+    <link rel="stylesheet" href="assets/css/christmas-campaign.css">
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/images/logos/sbmtech-logo-simple.svg">
 </head>
@@ -67,6 +68,7 @@
 
                 <ul class="nav-links" id="navLinks">
                     <li><a href="#home" class="nav-link">Inicio</a></li>
+                    <li><a href="#christmas-demos" class="nav-link">Especial navideño</a></li>
                     <li><a href="#services" class="nav-link">Servicios</a></li>
                     <li><a href="#tools" class="nav-link">Herramientas</a></li>
                     <li><a href="#lines" class="nav-link">Líneas de trabajo</a></li>
@@ -106,23 +108,23 @@
 
         <div class="container">
             <div class="hero-content">
-                <div class="hero-badge">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Disponible para nuevos proyectos</span>
+                <div class="hero-badge christmas-badge">
+                    <i class="fas fa-gift"></i>
+                    <span>Campaña navideña · soluciones para tu negocio</span>
                 </div>
 
                 <h1 class="hero-title">
-                    Tecnología que impulsa tu <span class="accent">negocio</span>.
+                    Esta Navidad, impulsa tu <span class="accent">negocio</span> con tecnología.
                     <span class="hero-title-detail"><span class="typing-text"></span></span>
                 </h1>
 
                 <p class="hero-description">
-                    Diseñamos soluciones digitales para empresas y herramientas propias que ayudan a resolver tareas concretas.
+                    Explora nuestros sistemas de gestión y encuentra nuevas formas de organizar inventarios, ventas y operaciones.
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#lines" class="btn btn-primary">
-                        <i class="fas fa-layer-group"></i> Ver líneas de trabajo
+                    <a href="#christmas-demos" class="btn btn-primary">
+                        <i class="fas fa-gift"></i> Explorar demos navideñas
                     </a>
                     <a href="https://docx2pdf-jet.vercel.app/" target="_blank" class="btn btn-ghost">
                         <i class="fas fa-file-pdf"></i> docx2pdf
@@ -151,6 +153,116 @@
             <i class="fas fa-chevron-down"></i>
         </div>
 
+    </section>
+
+    <!-- Christmas Campaign -->
+    <section id="christmas-demos" class="christmas-campaign">
+        <div class="container">
+            <div class="christmas-campaign-panel">
+                <div class="christmas-decoration christmas-decoration-one" aria-hidden="true"><i class="fas fa-snowflake"></i></div>
+                <div class="christmas-decoration christmas-decoration-two" aria-hidden="true"><i class="fas fa-star"></i></div>
+
+                <div class="christmas-campaign-intro">
+                    <div class="christmas-copy">
+                        <span class="christmas-eyebrow"><i class="fas fa-gift" aria-hidden="true"></i> Especial de Navidad · SBM TECH</span>
+                        <h2>Un mejor sistema también es un buen regalo para tu negocio.</h2>
+                        <p>Conoce nuestras demos de gestión: explora cada solución y descubre cómo puede ayudarte en el trabajo de todos los días.</p>
+                    </div>
+                    <a href="#contact" class="btn christmas-contact-btn">
+                        <i class="fas fa-comments" aria-hidden="true"></i> Diseñemos el tuyo
+                    </a>
+                </div>
+
+                <div class="christmas-carousel" data-christmas-carousel role="region" aria-label="Carrusel de demos de sistemas">
+                    <div class="christmas-carousel-heading">
+                        <div>
+                            <span class="christmas-carousel-kicker">Sistemas de gestión</span>
+                            <h3>Elige una demo para explorar</h3>
+                        </div>
+                        <div class="christmas-carousel-controls">
+                            <span class="christmas-carousel-status" data-carousel-status aria-live="polite" aria-atomic="true">Demo 1 de 4</span>
+                            <button class="christmas-carousel-button" type="button" data-carousel-prev aria-label="Ver demo anterior" aria-controls="christmasDemoTrack" disabled>
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                            </button>
+                            <button class="christmas-carousel-button" type="button" data-carousel-next aria-label="Ver siguiente demo" aria-controls="christmasDemoTrack">
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="christmas-carousel-track" id="christmasDemoTrack" data-carousel-track tabindex="0" aria-label="Desliza para recorrer las demos">
+                        <article class="christmas-demo-card">
+                            <div class="christmas-demo-visual visual-inventory" aria-hidden="true">
+                                <span class="visual-caption"><i class="fas fa-cubes"></i> Gestión de inventario</span>
+                                <div class="visual-symbol"><i class="fas fa-boxes-stacked"></i></div>
+                                <span class="visual-chip">Productos · compras · ventas</span>
+                            </div>
+                            <div class="christmas-demo-content">
+                                <span class="christmas-demo-type">Inventario y ventas</span>
+                                <h4>Control de inventario</h4>
+                                <p>Registra productos, compras y ventas; revisa existencias y consulta resúmenes desde un panel de gestión.</p>
+                                <a class="christmas-demo-link" href="Sistemas%20Excel/inventario-main/index.html" target="_blank" rel="noopener noreferrer">
+                                    Explorar sistema <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="christmas-demo-card">
+                            <div class="christmas-demo-visual visual-pharmacy" aria-hidden="true">
+                                <span class="visual-caption"><i class="fas fa-prescription-bottle-medical"></i> Gestión de farmacia</span>
+                                <div class="visual-symbol"><i class="fas fa-capsules"></i></div>
+                                <span class="visual-chip">Catálogo · stock bajo · ventas</span>
+                            </div>
+                            <div class="christmas-demo-content">
+                                <span class="christmas-demo-type">Farmacia</span>
+                                <h4>Inventario para botica</h4>
+                                <p>Organiza medicamentos, categorías, compras y ventas, con avisos de stock bajo y resúmenes por período.</p>
+                                <p class="christmas-demo-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Requiere configurar una hoja de Google Sheets para guardar los datos.</p>
+                                <a class="christmas-demo-link" href="Sistemas%20Excel/farmacia-inventario/index.html" target="_blank" rel="noopener noreferrer">
+                                    Abrir sistema <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="christmas-demo-card">
+                            <div class="christmas-demo-visual visual-vet" aria-hidden="true">
+                                <span class="visual-caption"><i class="fas fa-paw"></i> Clínica veterinaria</span>
+                                <div class="visual-symbol"><i class="fas fa-dog"></i></div>
+                                <span class="visual-chip">Pacientes · atenciones · reportes</span>
+                            </div>
+                            <div class="christmas-demo-content">
+                                <span class="christmas-demo-type">Veterinaria y petshop</span>
+                                <h4>Gestión veterinaria</h4>
+                                <p>Prueba el registro de clientes y mascotas, atenciones, hospitalización, inventario y ventas de petshop.</p>
+                                <p class="christmas-demo-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Demo con datos ficticios; los cambios se guardan aparte.</p>
+                                <a class="christmas-demo-link" href="Sistemas%20Excel/veterinaria-inventario/demo.html" target="_blank" rel="noopener noreferrer">
+                                    Probar demo <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="christmas-demo-card">
+                            <div class="christmas-demo-visual visual-ontable" aria-hidden="true">
+                                <span class="visual-caption"><i class="fas fa-file-invoice-dollar"></i> Ventas y contabilidad</span>
+                                <div class="visual-symbol"><i class="fas fa-table-cells-large"></i></div>
+                                <span class="visual-chip">IGV · Excel/CSV · libros PLE</span>
+                            </div>
+                            <div class="christmas-demo-content">
+                                <span class="christmas-demo-type">Ventas y gestión contable</span>
+                                <h4>OnTable</h4>
+                                <p>Registra ventas y compras, consulta el resumen del IGV y genera libros PLE y archivos compatibles con Excel.</p>
+                                <p class="christmas-demo-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Herramienta de apoyo; valida los reportes con tu contador.</p>
+                                <a class="christmas-demo-link" href="Sistemas%20Excel/ontable/index.html" target="_blank" rel="noopener noreferrer">
+                                    Explorar demo <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <p class="christmas-carousel-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Desliza las tarjetas o usa las flechas para ver todas las demos.</p>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- Services Section -->
