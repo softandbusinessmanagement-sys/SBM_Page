@@ -1,9 +1,19 @@
-# Fuerza Gym: demo de gestión con Google Sheets
+# DMA GYM: demo de gestión
 
-Demo web de gestión para gimnasio. El almacenamiento real está pensado para
-Google Sheets y Apps Script; no utiliza archivos de Excel. Al abrir `demo.html`
-sin conexión configurada, muestra datos ficticios que viven solo en memoria y
-se reinician al recargar.
+Demo web de gestión para DMA GYM. La presentación personalizada abre
+`index.html?demo=local`: muestra datos ficticios, permite interactuar y conserva
+los cambios solo mientras la página está abierta. Ese modo no lee credenciales
+ni se conecta a Google Sheets. La integración opcional con Sheets se mantiene
+disponible fuera del modo local.
+
+## Propuestas DMA GYM
+
+Abre `dma-demos/index.html` para elegir entre cuatro conceptos de landing page:
+**Movimiento** (comunidad y bienestar), **Propuesta web**, **Legado** (negro y
+dorado) y **Potencia** (rojo y negro), cada uno en su propio archivo HTML.
+Comparten la misma propuesta funcional y abren el mismo panel en modo local con
+datos de ejemplo. Las imágenes entregadas para el diseño están en
+`dma-demos/assets/`.
 
 ## Módulos
 

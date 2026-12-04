@@ -2,6 +2,7 @@
   'use strict';
 
   const CONNECTION_KEY = 'fuerza-gym-sheets-config-v1';
+  const localDemo = new URLSearchParams(window.location.search).get('demo') === 'local';
   const viewTitles = {
     dashboard: 'Dashboard',
     reports: 'Reportes',
@@ -216,10 +217,10 @@
   function blankState() {
     return {
       settings: {
-        gymName: 'Fuerza Gym',
-        address: 'Av. Los Atletas 125',
-        phone: '900 000 000',
-        email: 'contacto@fuerzagym.demo',
+        gymName: 'DMA GYM',
+        address: 'Catalina Huanca 162, 2.º piso de CESA, El Tambo, Huancayo',
+        phone: '977 238 786',
+        email: 'contacto@dmagym.demo',
         currency: 'PEN',
         paymentMethods: 'Efectivo, Yape, Plin, Transferencia, Tarjeta',
         productCategories: 'Suplementos, Bebidas, Accesorios',
@@ -387,13 +388,15 @@
     const badge = $('#connection-state');
     badge.textContent = mode === 'connected'
       ? 'Google Sheets conectado'
-      : mode === 'connection-error' ? 'Sin conexión' : 'Modo demo';
+      : mode === 'connection-error' ? 'Sin conexión' : localDemo ? 'Demo local' : 'Modo demo';
     badge.classList.toggle('connected', mode === 'connected');
     badge.classList.toggle('connection-error', mode === 'connection-error');
 
     const notice = $('#mode-notice');
     if (mode === 'demo') {
-      notice.textContent = 'Vista de demostración: los registros son ficticios y los cambios de esta sesión no se guardan al recargar. Configura Google Sheets para persistirlos.';
+      notice.textContent = localDemo
+        ? 'Demo interactiva DMA GYM: hay datos ficticios para explorar. Puedes registrar y editar operaciones; todo se mantiene solo mientras esta página siga abierta y no se conecta a ninguna base de datos.'
+        : 'Vista de demostración: los registros son ficticios y los cambios de esta sesión no se guardan al recargar. Configura Google Sheets para persistirlos.';
       notice.className = 'mode-notice visible';
     } else if (mode === 'connection-error') {
       notice.textContent = 'No se pudo cargar Google Sheets. La información visible es solo de muestra; las operaciones están bloqueadas hasta restablecer la conexión.';
@@ -882,7 +885,7 @@
   function renderConfiguration() {
     const values = state.settings;
     const saved = connection;
-    return `<div class="module-heading"><div><p class="eyebrow">SISTEMA Y ALMACENAMIENTO</p><h2>Configuración</h2><p>Los registros operativos se guardan en Google Sheets; esta configuración de conexión queda en este navegador.</p></div></div>
+    return `<div class="module-heading"><div><p class="eyebrow">SISTEMA Y ALMACENAMIENTO</p><h2>Configuración</h2><p>${localDemo ? 'En esta demo puedes personalizar los datos visibles; los cambios duran solo mientras la página permanezca abierta.' : 'Los registros operativos se guardan en Google Sheets; esta configuración de conexión queda en este navegador.'}</p></div></div>
       <div class="split-grid">
         <section class="panel"><div class="panel-heading"><div><p class="eyebrow">DATOS DEL NEGOCIO</p><h3>Información general</h3></div></div>
           <form class="form-grid" data-action-form="settings">
@@ -900,7 +903,7 @@
             <div class="form-actions"><button class="button button-primary" type="submit">Guardar datos del gimnasio</button></div>
           </form>
         </section>
-        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">GOOGLE SHEETS</p><h3>Conexión de datos</h3></div></div>
+        ${localDemo ? '' : `<section class="panel"><div class="panel-heading"><div><p class="eyebrow">GOOGLE SHEETS</p><h3>Conexión de datos</h3></div></div>
           <form class="form-grid" data-action-form="connection">
             <label>URL de implementación de Apps Script<input name="url" type="url" inputmode="url" value="${escapeAttr(saved.url)}" placeholder="https://script.google.com/macros/s/.../exec" required></label>
             <label>Clave de acceso<input name="apiKey" type="password" autocomplete="new-password" value="${escapeAttr(saved.apiKey)}" required></label>
@@ -911,9 +914,9 @@
           </form>
           <div class="config-note"><p><strong>Modo de muestra:</strong> las modificaciones se conservan solo durante esta sesión. Para iniciar una hoja vacía, la demo propone cargar registros ficticios; la operación no reemplaza datos si ya hay información.</p></div>
           <p class="disclaimer">La clave se guarda en el almacenamiento local de este navegador y se envía al Apps Script configurado. No uses una implementación pública con datos reales.</p>
-        </section>
+        </section>`}
       </div>
-      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">PESTAÑAS</p><h3>Estructura de la hoja</h3></div></div>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">MÓDULOS</p><h3>${localDemo ? 'Secciones incluidas en la demo' : 'Estructura de la hoja'}</h3></div></div>
         <p class="panel-description">Dashboard · Configuración · Clientes · Planes · Membresías · Pagos · Asistencias · Productos · Ventas · Detalle de ventas · Inventario · Proveedores · Compras · Personal · Servicios · Caja · Gastos · Reportes.</p>
       </section>`;
   }
@@ -956,7 +959,9 @@
       showStatus(
         connectionMode === 'connected'
           ? successMessage
-          : `${successMessage} Solo en esta sesión de demostración; conecta Sheets para conservarlo.`,
+          : localDemo
+            ? `${successMessage} Solo en esta sesión; no se guarda en una base de datos.`
+            : `${successMessage} Solo en esta sesión de demostración; conecta Sheets para conservarlo.`,
         connectionMode === 'connected' ? 'success' : 'info',
       );
       return true;
@@ -1401,12 +1406,12 @@
   }
 
   async function init() {
-    readConnection();
+    if (!localDemo) readConnection();
     assignState(sampleState());
     bindEvents();
     setConnectionMode('demo');
     renderView();
-    if (connection.url && connection.apiKey) {
+    if (!localDemo && connection.url && connection.apiKey) {
       setConnectionMode('connection-error');
       try {
         await api('ping');

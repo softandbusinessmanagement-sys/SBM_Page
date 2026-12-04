@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#123b2b">
-    <meta name="description" content="Demo de sistema de gestión para gimnasios con Google Sheets.">
-    <title>Fuerza Gym | Gestión</title>
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Demo local de gestión integral para DMA GYM.">
+    <title>DMA GYM | Panel de gestión</title>
     <link rel="stylesheet" href="styles.css">
     <script src="gym-domain.js" defer></script>
     <script src="app.js" defer></script>
@@ -13,9 +13,9 @@
   <body>
     <div class="app-shell">
       <aside class="sidebar">
-        <a class="brand" href="#inicio" data-view="dashboard" aria-label="Fuerza Gym, inicio">
-          <span class="brand-mark" aria-hidden="true">F</span>
-          <span><strong>FUERZA GYM</strong><small>Panel de gestión</small></span>
+        <a class="brand" href="#inicio" data-view="dashboard" aria-label="DMA GYM, inicio">
+          <span class="brand-mark" aria-hidden="true">DMA</span>
+          <span><strong>DMA GYM</strong><small>Panel de gestión</small></span>
         </a>
         <nav class="navigation" aria-label="Módulos del sistema">
           <span class="nav-group-label">RESUMEN</span>
@@ -40,7 +40,7 @@
           <span class="nav-group-label">SISTEMA</span>
           <button class="nav-link" type="button" data-view="configuration"><span aria-hidden="true">⚙</span> Configuración</button>
         </nav>
-        <p class="sidebar-note">Demo con datos ficticios. La información real se guarda en tu Google Sheets.</p>
+        <p class="sidebar-note">Demo DMA GYM con datos ficticios. En el modo local, tus cambios son temporales y no se conectan a una base de datos.</p>
       </aside>
 
       <main class="main">
@@ -50,8 +50,8 @@
             <h1 id="page-title">Dashboard</h1>
           </div>
           <div class="topbar-actions">
-            <span class="connection-badge" id="connection-state">Modo demo</span>
-            <button class="button button-quiet" type="button" data-view="configuration">Conectar Sheets</button>
+            <span class="connection-badge" id="connection-state">Demo local</span>
+            <button class="button button-quiet" type="button" data-view="configuration">Configuración</button>
           </div>
         </header>
         <div class="status" id="status" role="status" aria-live="polite"></div>
