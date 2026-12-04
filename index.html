@@ -13,7 +13,7 @@
     <meta property="og:description" content="Software a medida, productos digitales y soluciones empresariales para negocios peruanos.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sbmtech.pe">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop">
+    <meta property="og:image" content="https://sbmtech.pe/assets/images/LOGO.png">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,9 +28,7 @@
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/ux-ui-enhancements.css">
-    <link rel="stylesheet" href="assets/css/christmas-campaign.css">
-    <link rel="stylesheet" href="assets/css/holiday-showcase.css">
-    <link rel="stylesheet" href="assets/css/intelligent-ux.css">
+    <link rel="stylesheet" href="assets/css/demo-showcase.css">
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/images/logos/sbmtech-logo-simple.svg">
 </head>
@@ -42,6 +40,7 @@
                 <canvas id="particle-sphere" aria-hidden="true"></canvas>
                 <span class="loader-orbit loader-orbit-one"></span>
                 <span class="loader-orbit loader-orbit-two"></span>
+                <img class="loader-logo" src="assets/images/LOGO.png" alt="">
             </div>
             <p class="loader-wordmark">SBM<span>TECH</span></p>
             <p class="loader-caption">Soluciones digitales con propósito</p>
@@ -57,20 +56,13 @@
         <div class="container">
             <nav class="navbar">
                 <a href="#home" class="logo">
-                    <span class="logo-icon">
-                        <svg width="24" height="24" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M15 15 L35 15 L35 35 L15 35 Z" fill="var(--primary)"/>
-                            <path d="M20 20 L30 20" stroke="#fff" stroke-width="2"/>
-                            <path d="M20 25 L30 25" stroke="#fff" stroke-width="2"/>
-                            <path d="M20 30 L30 30" stroke="#fff" stroke-width="2"/>
-                        </svg>
-                    </span>
+                    <img class="logo-icon brand-logo-image" src="assets/images/LOGO.png" alt="">
                     <span class="logo-text">SBM<span class="accent">TECH</span></span>
                 </a>
 
                 <ul class="nav-links" id="navLinks">
                     <li><a href="#home" class="nav-link">Inicio</a></li>
-                    <li><a href="#christmas-demos" class="nav-link">Demos</a></li>
+                    <li><a href="#demos" class="nav-link">Demos</a></li>
                     <li><a href="#services" class="nav-link">Servicios</a></li>
                     <li>
                         <details class="nav-more">
@@ -115,22 +107,23 @@
 
         <div class="container">
             <div class="hero-content">
-                <div class="hero-badge christmas-badge">
-                    <i class="fas fa-gift"></i>
-                    <span>Campaña navideña · soluciones para tu negocio</span>
+                <div class="hero-badge">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Disponible para nuevos proyectos</span>
                 </div>
 
                 <h1 class="hero-title">
-                    Esta Navidad, impulsa tu <span class="accent">negocio</span> con tecnología.
+                    Tecnología que impulsa tu <span class="accent">negocio</span>.
+                    <span class="hero-title-detail"><span class="typing-text"></span></span>
                 </h1>
 
                 <p class="hero-description">
-                    Explora nuestros sistemas de gestión y encuentra nuevas formas de organizar inventarios, ventas y operaciones.
+                    Diseñamos soluciones digitales para empresas y herramientas propias que ayudan a resolver tareas concretas.
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#christmas-demos" class="btn btn-primary">
-                        <i class="fas fa-gift"></i> Explorar demos navideñas
+                    <a href="#lines" class="btn btn-primary">
+                        <i class="fas fa-layer-group"></i> Ver líneas de trabajo
                     </a>
                     <a href="https://docx2pdf-jet.vercel.app/" target="_blank" class="btn btn-ghost">
                         <i class="fas fa-file-pdf"></i> docx2pdf
@@ -161,125 +154,62 @@
 
     </section>
 
-    <!-- Christmas Campaign -->
-    <section id="christmas-demos" class="christmas-campaign">
+    <!-- Interactive demos -->
+    <section id="demos" class="systems-demos">
         <div class="container">
-            <div class="holiday-banner">
-                <div class="holiday-banner-copy">
-                    <span class="holiday-kicker"><span aria-hidden="true">✦</span> Colección especial · Navidad 2026</span>
-                    <h2>Una temporada para hacer crecer tu negocio.</h2>
-                    <p>Explora sistemas de gestión pensados para el trabajo real: desde inventarios y ventas hasta gimnasios y clínicas.</p>
-                    <div class="holiday-actions">
-                        <a class="holiday-button holiday-button-primary" href="#holiday-demos">Descubrir las demos <span aria-hidden="true">↗</span></a>
-                        <a class="holiday-button holiday-button-quiet" href="#contact">Hablemos de tu proyecto</a>
-                    </div>
-                    <div class="holiday-proof" aria-label="Cinco sistemas listos para explorar">
-                        <span><strong>05</strong> sistemas de gestión</span>
-                        <span class="holiday-proof-divider" aria-hidden="true"></span>
-                        <span>Diseñados para el día a día</span>
-                    </div>
-                </div>
-
-                <div class="holiday-cinema" aria-hidden="true">
-                    <figure class="holiday-cinema-frame holiday-cinema-frame-gym">
-                        <img src="assets/images/demos/gym-floor.png" alt="">
-                        <figcaption><span>01 / BIENESTAR</span><strong>DMA GYM</strong></figcaption>
-                    </figure>
-                    <figure class="holiday-cinema-frame holiday-cinema-frame-vet">
-                        <img src="assets/images/demos/veterinary-care.png" alt="">
-                        <figcaption><span>02 / CUIDADO ANIMAL</span><strong>Clínica veterinaria</strong></figcaption>
-                    </figure>
-                    <figure class="holiday-cinema-frame holiday-cinema-frame-stock">
-                        <img src="assets/images/demos/clothing-inventory.svg" alt="">
-                        <figcaption><span>03 / OPERACIONES</span><strong>Control que da claridad</strong></figcaption>
-                    </figure>
-                    <div class="holiday-cinema-stamp">
-                        <span>SBM</span><strong>TECH</strong><small>Soluciones digitales</small>
-                    </div>
-                    <div class="holiday-cinema-index"><span>EXPERIENCIAS</span><strong>01 — 05</strong></div>
-                </div>
+            <div class="section-header text-center">
+                <span class="section-tag"><i class="fas fa-desktop"></i> Demos interactivas</span>
+                <h2 class="section-title">Explora nuestras <span class="accent">propuestas</span></h2>
+                <p class="section-description">
+                    Conoce experiencias de demostración para distintas necesidades de gestión y descubre cómo se verían en uso.
+                </p>
             </div>
 
-            <div class="holiday-demos" id="holiday-demos" data-christmas-carousel role="region" aria-label="Carrusel de demos de sistemas">
-                <div class="holiday-section-heading">
-                    <div>
-                        <span class="holiday-section-kicker">Soluciones para explorar</span>
-                        <h3>Encuentra el sistema para tu negocio.</h3>
-                    </div>
-                    <div class="holiday-carousel-controls" role="group" aria-label="Controles del carrusel de demos">
-                        <span class="holiday-carousel-status" data-carousel-status aria-live="polite" aria-atomic="true">Demo 1 de 5</span>
-                        <button class="holiday-carousel-button" type="button" data-carousel-prev aria-label="Ver demo anterior" aria-controls="christmasDemoTrack" disabled>←</button>
-                        <button class="holiday-carousel-button" type="button" data-carousel-next aria-label="Ver siguiente demo" aria-controls="christmasDemoTrack">→</button>
-                    </div>
+            <article class="featured-demo-card reveal">
+                <div class="featured-demo-image">
+                    <img src="assets/images/demos/gym-floor.png" alt="Espacio de entrenamiento de DMA GYM" loading="lazy">
+                    <span class="featured-demo-label">DEMO PERSONALIZADA</span>
                 </div>
-
-                <div class="holiday-carousel-track" id="christmasDemoTrack" data-carousel-track tabindex="0" aria-label="Desliza para recorrer las demos">
-                    <article class="holiday-demo-card">
-                        <div class="holiday-demo-visual visual-inventory" aria-hidden="true">
-                            <span class="holiday-visual-label">INVENTARIO / VENTAS</span>
-                            <img src="assets/images/demos/clothing-inventory.svg" alt="" loading="lazy">
-                        </div>
-                        <div class="holiday-demo-content">
-                            <span class="holiday-demo-type">Inventario y ventas</span>
-                            <h4>Control de inventario</h4>
-                            <p>Productos, compras y ventas reunidos en un panel claro y práctico.</p>
-                            <a class="holiday-demo-link" href="Sistemas%20Excel/demo-experience.html?demo=inventory" target="_blank" rel="noopener noreferrer">Ver presentación <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </article>
-
-                    <article class="holiday-demo-card">
-                        <div class="holiday-demo-visual visual-pharmacy" aria-hidden="true">
-                            <span class="holiday-visual-label">BOTICA / GESTIÓN DIARIA</span>
-                            <img src="assets/images/demos/peruvian-pharmacy.svg" alt="" loading="lazy">
-                        </div>
-                        <div class="holiday-demo-content">
-                            <span class="holiday-demo-type">Farmacia</span>
-                            <h4>Inventario para botica</h4>
-                            <p>Organiza medicamentos, reposiciones y ventas con alertas de existencias.</p>
-                            <a class="holiday-demo-link" href="Sistemas%20Excel/demo-experience.html?demo=pharmacy" target="_blank" rel="noopener noreferrer">Ver presentación <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </article>
-
-                    <article class="holiday-demo-card">
-                        <div class="holiday-demo-visual visual-vet" aria-hidden="true">
-                            <img src="assets/images/demos/veterinary-care.png" alt="" loading="lazy">
-                            <span class="holiday-visual-label">CLÍNICA / PETSHOP</span>
-                        </div>
-                        <div class="holiday-demo-content">
-                            <span class="holiday-demo-type">Veterinaria y petshop</span>
-                            <h4>Gestión veterinaria</h4>
-                            <p>Pacientes, atenciones, hospitalización e inventario en un solo lugar.</p>
-                            <a class="holiday-demo-link" href="Sistemas%20Excel/demo-experience.html?demo=veterinary" target="_blank" rel="noopener noreferrer">Ver presentación <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </article>
-
-                    <article class="holiday-demo-card">
-                        <div class="holiday-demo-visual visual-ontable" aria-hidden="true">
-                            <span class="holiday-visual-label">VENTAS / CONTABILIDAD</span>
-                            <img src="assets/images/demos/ontable-operations.svg" alt="" loading="lazy">
-                        </div>
-                        <div class="holiday-demo-content">
-                            <span class="holiday-demo-type">Ventas y contabilidad</span>
-                            <h4>OnTable</h4>
-                            <p>Registra operaciones y consulta reportes de IGV y libros PLE.</p>
-                            <a class="holiday-demo-link" href="Sistemas%20Excel/demo-experience.html?demo=ontable" target="_blank" rel="noopener noreferrer">Ver presentación <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </article>
-
-                    <article class="holiday-demo-card">
-                        <div class="holiday-demo-visual visual-gym" aria-hidden="true">
-                            <img src="assets/images/demos/gym-floor.png" alt="" loading="lazy">
-                            <span class="holiday-visual-label">DMA GYM / DEMO PERSONALIZADA</span>
-                        </div>
-                        <div class="holiday-demo-content">
-                            <span class="holiday-demo-type">Gimnasio · 4 propuestas UX/UI</span>
-                            <h4>DMA GYM</h4>
-                            <p>Tres conceptos web personalizados y un mismo panel de gestión interactivo, con datos ficticios de sesión.</p>
-                            <a class="holiday-demo-link" href="Sistemas%20Excel/gimnasio-gestion/dma-demos/index.html" target="_blank" rel="noopener noreferrer">Explorar propuestas <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </article>
+                <div class="featured-demo-content">
+                    <span class="featured-demo-kicker">DMA GYM · Huancayo</span>
+                    <h3>Cuatro propuestas. Un mismo sistema de gestión.</h3>
+                    <p>Explora Movimiento, Propuesta web, Legado y Potencia. Cada opción tiene su propia identidad y acceso al mismo panel de demostración interactivo.</p>
+                    <a class="btn btn-primary" href="Sistemas%20Excel/gimnasio-gestion/dma-demos/index.html" target="_blank" rel="noopener noreferrer">
+                        Explorar propuestas <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <span class="featured-demo-note">Los cambios del panel son temporales y solo viven durante la sesión.</span>
                 </div>
-                <p class="holiday-carousel-hint">Desliza o usa las flechas para descubrir todas las soluciones.</p>
+            </article>
+
+            <div class="demo-card-grid">
+                <article class="demo-card reveal">
+                    <img src="assets/images/demos/clothing-inventory.svg" alt="" loading="lazy">
+                    <span class="demo-card-type">Inventario y ventas</span>
+                    <h3>Control de inventario</h3>
+                    <p>Productos, compras y ventas reunidos en un panel práctico.</p>
+                    <a href="Sistemas%20Excel/demo-experience.html?demo=inventory" target="_blank" rel="noopener noreferrer">Ver presentación <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="demo-card reveal">
+                    <img src="assets/images/demos/peruvian-pharmacy.svg" alt="" loading="lazy">
+                    <span class="demo-card-type">Farmacia</span>
+                    <h3>Inventario para botica</h3>
+                    <p>Organiza medicamentos, reposiciones y ventas con alertas de existencias.</p>
+                    <a href="Sistemas%20Excel/demo-experience.html?demo=pharmacy" target="_blank" rel="noopener noreferrer">Ver presentación <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="demo-card reveal">
+                    <img src="assets/images/demos/veterinary-care.png" alt="" loading="lazy">
+                    <span class="demo-card-type">Veterinaria y petshop</span>
+                    <h3>Gestión veterinaria</h3>
+                    <p>Pacientes, atenciones, hospitalización e inventario en un solo lugar.</p>
+                    <a href="Sistemas%20Excel/demo-experience.html?demo=veterinary" target="_blank" rel="noopener noreferrer">Ver presentación <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="demo-card reveal">
+                    <img src="assets/images/demos/ontable-operations.svg" alt="" loading="lazy">
+                    <span class="demo-card-type">Ventas y contabilidad</span>
+                    <h3>OnTable</h3>
+                    <p>Registra operaciones y consulta reportes de IGV y libros PLE.</p>
+                    <a href="Sistemas%20Excel/demo-experience.html?demo=ontable" target="_blank" rel="noopener noreferrer">Ver presentación <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
             </div>
         </div>
     </section>
@@ -1255,7 +1185,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="#home" class="logo">
-                        <span class="logo-icon"><i class="fas fa-code"></i></span>
+                        <img class="logo-icon brand-logo-image" src="assets/images/LOGO.png" alt="">
                         <span class="logo-text">SBM<span class="accent">TECH</span></span>
                     </a>
                     <p class="footer-description">
@@ -1293,6 +1223,8 @@
                     <h4 class="footer-col-title">Enlaces Rápidos</h4>
                     <ul class="footer-links">
                         <li><a href="#home">Inicio</a></li>
+                        <li><a href="#demos">Demos interactivas</a></li>
+                        <li><a href="Sistemas%20Excel/gimnasio-gestion/dma-demos/index.html" target="_blank" rel="noopener noreferrer">DMA GYM · 4 propuestas</a></li>
                         <li><a href="#tools">Herramientas</a></li>
                         <li><a href="#lines">Líneas de trabajo</a></li>
                         <li><a href="#projects">Proyectos</a></li>
