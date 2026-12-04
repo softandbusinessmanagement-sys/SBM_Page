@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vista previa del formulario de reclamaciones para DMA GYM.">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Libro de Reclamaciones · Demo | DMA GYM</title>
+  <link rel="stylesheet" href="../../../assets/css/complaints-book.css">
+</head>
+<body class="claims-page" data-claims-brand="dma" data-claims-mode="preview">
+  <header class="claims-header">
+    <a class="claims-brand" href="index.html">
+      <img src="assets/logo-dma.png" alt="">
+      <span><strong>DMA GYM</strong><small>Propuesta de sitio web · El Tambo, Huancayo</small></span>
+    </a>
+    <a class="claims-back-link" href="index.html">Volver a las propuestas</a>
+  </header>
+
+  <main class="claims-main">
+    <section class="claims-company-card" aria-labelledby="claims-title">
+      <p class="claims-eyebrow">DEMO PERSONALIZADA · DMA GYM</p>
+      <h1 id="claims-title">Libro de Reclamaciones</h1>
+      <p class="claims-company-name">DMA GYM · razón social y RUC pendientes de confirmación</p>
+      <dl class="claims-company-details">
+        <div><dt>RUC</dt><dd>Pendiente de confirmar por DMA GYM</dd></div>
+        <div><dt>Dirección de referencia</dt><dd>Catalina Huanca 162, 2.º piso de CESA, El Tambo, Huancayo</dd></div>
+        <div><dt>WhatsApp de referencia</dt><dd>977 238 786</dd></div>
+      </dl>
+    </section>
+
+    <aside class="claims-preview-notice" role="note">
+      <strong>Demo: no es un canal de recepción.</strong>
+      <span>Los datos y archivos no se envían ni guardan. No ingreses información personal real. El RUC y la razón social de DMA deben confirmarse antes de publicar un libro activo.</span>
+    </aside>
+
+    <form id="claimsForm" class="claims-form" data-preview-form method="post" action="#reclamaciones">
+      <section class="claims-section" aria-labelledby="consumer-heading">
+        <h2 id="consumer-heading">1. Identificación del consumidor reclamante</h2>
+        <div class="claims-choice-row" role="group" aria-label="Tipo de consumidor">
+          <label class="claims-choice"><input type="radio" name="consumerType" value="natural" checked required><span>Persona natural</span></label>
+          <label class="claims-choice"><input type="radio" name="consumerType" value="juridica" required><span>Persona jurídica</span></label>
+        </div>
+        <label class="claims-choice claims-minor-choice"><input id="consumerMinor" type="checkbox" name="isMinor" value="yes"><span>Soy menor de edad</span></label>
+
+        <div class="claims-grid" data-consumer-fields="natural">
+          <label class="claims-field">Tipo de documento *
+            <select name="documentType" data-required><option value="DNI">DNI</option><option value="CE">Carné de extranjería</option><option value="pasaporte">Pasaporte</option></select>
+          </label>
+          <label class="claims-field">Número de documento *
+            <input name="documentNumber" type="text" maxlength="20" autocomplete="off" data-required>
+          </label>
+          <label class="claims-field">Nombres *
+            <input name="firstName" type="text" maxlength="80" autocomplete="name" data-required>
+          </label>
+          <label class="claims-field">Apellidos *
+            <input name="lastName" type="text" maxlength="80" autocomplete="family-name" data-required>
+          </label>
+          <label class="claims-field">Teléfono
+            <input name="phone" type="tel" maxlength="20" autocomplete="tel">
+          </label>
+          <label class="claims-field">Correo electrónico *
+            <input name="email" type="email" maxlength="254" autocomplete="email" data-required>
+          </label>
+          <label class="claims-field">Distrito *
+            <input name="district" type="text" maxlength="80" autocomplete="address-level3" data-required>
+          </label>
+          <label class="claims-field claims-field-wide">Dirección de domicilio *
+            <input name="address" type="text" maxlength="180" autocomplete="street-address" data-required>
+          </label>
+        </div>
+        <div class="claims-grid" data-consumer-fields="juridica" hidden>
+          <label class="claims-field">RUC *
+            <input name="companyRuc" type="text" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" data-required>
+          </label>
+          <label class="claims-field">Razón social *
+            <input name="companyName" type="text" maxlength="120" data-required>
+          </label>
+          <label class="claims-field">Representante *
+            <input name="representative" type="text" maxlength="120" data-required>
+          </label>
+          <label class="claims-field">Correo electrónico *
+            <input name="companyEmail" type="email" maxlength="254" data-required>
+          </label>
+          <label class="claims-field">Teléfono
+            <input name="companyPhone" type="tel" maxlength="20">
+          </label>
+          <label class="claims-field">Distrito *
+            <input name="companyDistrict" type="text" maxlength="80" data-required>
+          </label>
+          <label class="claims-field claims-field-wide">Dirección *
+            <input name="companyAddress" type="text" maxlength="180" data-required>
+          </label>
+        </div>
+        <div class="claims-grid claims-minor-fields" data-minor-fields hidden>
+          <label class="claims-field">Nombre del padre, madre o apoderado *
+            <input name="guardianName" type="text" maxlength="120" data-required>
+          </label>
+          <label class="claims-field">Documento del padre, madre o apoderado *
+            <input name="guardianDocument" type="text" maxlength="20" data-required>
+          </label>
+        </div>
+      </section>
+
+      <section class="claims-section" aria-labelledby="service-heading">
+        <h2 id="service-heading">2. Identificación del bien contratado</h2>
+        <div class="claims-choice-row" role="group" aria-label="Tipo de bien contratado">
+          <label class="claims-choice"><input type="radio" name="goodsType" value="producto" required><span>Producto</span></label>
+          <label class="claims-choice"><input type="radio" name="goodsType" value="servicio" required><span>Servicio</span></label>
+        </div>
+        <div class="claims-grid">
+          <label class="claims-field">Fecha de compra<input name="purchaseDate" type="date"></label>
+          <label class="claims-field">Fecha de consumo<input name="consumptionDate" type="date"></label>
+          <label class="claims-field">Fecha de caducidad<input name="expiryDate" type="date"></label>
+          <label class="claims-field">Comprobante
+            <select name="receiptType"><option value="">Seleccionar</option><option>Boleta</option><option>Factura</option><option>Ticket</option><option>Sin comprobante</option></select>
+          </label>
+          <label class="claims-field">Número de comprobante<input name="receiptNumber" type="text" maxlength="40"></label>
+          <label class="claims-field">Monto reclamado (S/)<input name="amount" type="number" min="0" step="0.01"></label>
+          <label class="claims-field claims-field-wide">Descripción del producto o servicio<textarea name="goodsDescription" rows="3" maxlength="600"></textarea></label>
+        </div>
+      </section>
+
+      <section class="claims-section" aria-labelledby="claim-heading">
+        <h2 id="claim-heading">3. Detalle de la reclamación y pedido del consumidor</h2>
+        <div class="claims-choice-row" role="group" aria-label="Tipo de comunicación">
+          <label class="claims-choice"><input type="radio" name="claimType" value="queja" required><span>Queja: disconformidad con la atención</span></label>
+          <label class="claims-choice"><input type="radio" name="claimType" value="reclamo" required><span>Reclamo: disconformidad con el producto o servicio</span></label>
+        </div>
+        <div class="claims-grid">
+          <label class="claims-field claims-field-wide">Motivo *
+            <select name="reason" required><option value="">Seleccionar</option><option>Calidad del producto o servicio</option><option>Atención al consumidor</option><option>Cobro o facturación</option><option>Entrega o cumplimiento</option><option>Información o publicidad</option><option>Otro</option></select>
+          </label>
+          <label class="claims-field claims-field-wide">Detalle de la queja o reclamo *
+            <textarea name="details" rows="5" maxlength="2000" required></textarea>
+          </label>
+          <label class="claims-field claims-field-wide">Pedido del consumidor *
+            <textarea name="request" rows="4" maxlength="1200" required></textarea>
+          </label>
+          <label class="claims-field claims-field-wide">Archivo adjunto (opcional)
+            <input name="attachment" type="file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx" data-max-size="20971520">
+            <small>JPG, PNG, PDF, DOC o XLS · máximo 20 MB. No se carga ningún archivo en esta demo.</small>
+          </label>
+        </div>
+        <div class="claims-legal-note">
+          <p>En un libro activo, el proveedor debe registrar la reclamación, entregar una constancia al consumidor y responder dentro del plazo aplicable. Esta demo no realiza esas acciones.</p>
+          <p>La formulación de una reclamación no impide acudir a otras vías de solución de controversias.</p>
+        </div>
+        <label class="claims-consent"><input name="dataConsent" type="checkbox" value="yes" required><span>Declaro que soy titular de la información y autorizo su tratamiento exclusivamente para gestionar mi reclamación.</span></label>
+        <button class="claims-submit" type="submit" disabled>Probar formulario demo</button>
+        <p class="claims-form-status" data-claims-status role="status" aria-live="polite" hidden></p>
+      </section>
+    </form>
+
+    <p class="claims-footer-note">Sin CAPTCHA · Demo interactiva · No se recopilan ni almacenan datos</p>
+  </main>
+
+  <footer class="claims-footer">
+    <a href="index.html">DMA GYM · Propuestas</a>
+    <a href="../index.html?demo=local">Panel de gestión demo</a>
+  </footer>
+  <script src="../../../assets/js/complaints-book.js"></script>
+</body>
+</html>

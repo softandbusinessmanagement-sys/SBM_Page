@@ -1,0 +1,420 @@
+:root {
+  color-scheme: dark;
+  --claims-bg: #0a0a1a;
+  --claims-surface: #12122a;
+  --claims-surface-raised: #181832;
+  --claims-text: #f5f7fb;
+  --claims-muted: #aab4c7;
+  --claims-border: rgba(192, 205, 230, .17);
+  --claims-accent: #00cfff;
+  --claims-accent-soft: rgba(0, 207, 255, .12);
+  --claims-glow: rgba(0, 207, 255, .18);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.claims-page {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 0, rgba(138, 43, 226, .18), transparent 34rem),
+    radial-gradient(ellipse at 100% 50%, rgba(0, 207, 255, .08), transparent 38rem),
+    var(--claims-bg);
+  color: var(--claims-text);
+}
+
+.claims-page[data-claims-brand="dma"] {
+  --claims-bg: #0a0a0a;
+  --claims-surface: #151517;
+  --claims-surface-raised: #1d1d20;
+  --claims-text: #fff;
+  --claims-muted: #b3b3b8;
+  --claims-border: rgba(255, 255, 255, .13);
+  --claims-accent: #ff241e;
+  --claims-accent-soft: rgba(255, 36, 30, .12);
+  --claims-glow: rgba(255, 36, 30, .16);
+  background:
+    radial-gradient(ellipse at 12% 0, rgba(217, 30, 24, .15), transparent 34rem),
+    var(--claims-bg);
+}
+
+.claims-page a {
+  color: inherit;
+}
+
+.claims-header,
+.claims-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1rem clamp(1rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--claims-border);
+  background: rgba(6, 8, 18, .78);
+  backdrop-filter: blur(16px);
+}
+
+.claims-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.claims-brand img {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--claims-border);
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.claims-brand span,
+.claims-brand strong,
+.claims-brand small {
+  display: block;
+}
+
+.claims-brand strong {
+  font-size: .92rem;
+  letter-spacing: .08em;
+}
+
+.claims-brand small {
+  max-width: 34rem;
+  margin-top: .2rem;
+  color: var(--claims-muted);
+  font-size: .72rem;
+}
+
+.claims-back-link,
+.claims-footer a {
+  color: var(--claims-accent) !important;
+  font-size: .85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.claims-back-link:hover,
+.claims-footer a:hover {
+  text-decoration: underline;
+}
+
+.claims-main {
+  width: min(100% - 2rem, 1000px);
+  margin: 2rem auto 3rem;
+}
+
+.claims-company-card,
+.claims-form {
+  overflow: hidden;
+  border: 1px solid var(--claims-border);
+  border-radius: 18px;
+  background: var(--claims-surface);
+  box-shadow: 0 22px 65px rgba(0, 0, 0, .28);
+}
+
+.claims-company-card {
+  position: relative;
+  padding: clamp(1.35rem, 4vw, 2.4rem);
+  border-color: color-mix(in srgb, var(--claims-accent) 32%, transparent);
+  background:
+    radial-gradient(ellipse at 100% 0, var(--claims-glow), transparent 28rem),
+    var(--claims-surface);
+}
+
+.claims-eyebrow {
+  margin: 0 0 .65rem;
+  color: var(--claims-accent);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.claims-company-card h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4.3vw, 3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.claims-company-name {
+  margin: .75rem 0 1.3rem;
+  color: var(--claims-muted);
+}
+
+.claims-company-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem 1.5rem;
+  margin: 0;
+}
+
+.claims-company-details div {
+  min-width: 0;
+}
+
+.claims-company-details dt {
+  color: var(--claims-muted);
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.claims-company-details dd {
+  margin: .25rem 0 0;
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+}
+
+.claims-company-details a {
+  color: var(--claims-accent);
+}
+
+.claims-preview-notice {
+  display: grid;
+  gap: .35rem;
+  margin: 1rem 0;
+  border: 1px solid rgba(255, 189, 89, .38);
+  border-left: 4px solid #ffbd59;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  background: rgba(255, 189, 89, .08);
+  color: var(--claims-text);
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+.claims-preview-notice a {
+  color: var(--claims-accent);
+}
+
+.claims-form {
+  display: grid;
+  gap: 1px;
+}
+
+.claims-section {
+  min-width: 0;
+  padding: clamp(1.15rem, 3vw, 1.8rem);
+  background: var(--claims-surface);
+}
+
+.claims-section h2 {
+  margin: 0 0 1.25rem;
+  padding-bottom: .8rem;
+  border-bottom: 1px solid var(--claims-border);
+  color: var(--claims-text);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.claims-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.claims-field {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: .45rem;
+  color: var(--claims-muted);
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.claims-field-wide {
+  grid-column: 1 / -1;
+}
+
+.claims-field input,
+.claims-field select,
+.claims-field textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--claims-border);
+  border-radius: 9px;
+  padding: .7rem .8rem;
+  background: var(--claims-surface-raised);
+  color: var(--claims-text);
+  font: inherit;
+  font-weight: 450;
+}
+
+.claims-field textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.claims-field input[type="file"] {
+  padding: .5rem;
+}
+
+.claims-field input:focus,
+.claims-field select:focus,
+.claims-field textarea:focus {
+  border-color: var(--claims-accent);
+  outline: 3px solid var(--claims-accent-soft);
+}
+
+.claims-field small {
+  color: var(--claims-muted);
+  font-size: .7rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.claims-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem 1.4rem;
+}
+
+.claims-choice,
+.claims-minor-choice,
+.claims-consent {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .55rem;
+  color: var(--claims-text);
+  cursor: pointer;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.claims-choice input,
+.claims-minor-choice input,
+.claims-consent input {
+  flex: 0 0 auto;
+  margin: .18rem 0 0;
+  accent-color: var(--claims-accent);
+}
+
+.claims-minor-choice {
+  margin-top: 1rem;
+}
+
+.claims-minor-fields {
+  margin-top: 1rem;
+  border-top: 1px solid var(--claims-border);
+  padding-top: 1rem;
+}
+
+.claims-legal-note {
+  display: grid;
+  gap: .5rem;
+  margin: 1.2rem 0;
+  border: 1px solid var(--claims-border);
+  border-radius: 10px;
+  padding: .9rem 1rem;
+  color: var(--claims-muted);
+  font-size: .75rem;
+  line-height: 1.55;
+}
+
+.claims-legal-note p {
+  margin: 0;
+}
+
+.claims-consent {
+  margin: .25rem 0 1.1rem;
+}
+
+.claims-submit {
+  min-height: 46px;
+  border: 1px solid var(--claims-accent);
+  border-radius: 9px;
+  padding: .7rem 1.2rem;
+  background: var(--claims-accent);
+  color: #041019;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  transition: filter .2s ease, transform .2s ease;
+}
+
+.claims-submit:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.claims-submit:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+}
+
+.claims-form-status {
+  margin: 1rem 0 0;
+  border-left: 3px solid var(--claims-accent);
+  padding: .75rem .9rem;
+  background: var(--claims-accent-soft);
+  color: var(--claims-text);
+  font-size: .85rem;
+  line-height: 1.55;
+}
+
+.claims-form-status[hidden] {
+  display: none;
+}
+
+.claims-footer-note {
+  color: var(--claims-muted);
+  font-size: .76rem;
+  text-align: center;
+}
+
+.claims-footer {
+  border-top: 1px solid var(--claims-border);
+  border-bottom: 0;
+  background: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .claims-header,
+  .claims-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-inline: 1rem;
+  }
+
+  .claims-main {
+    width: min(100% - 1rem, 1000px);
+    margin-top: .75rem;
+  }
+
+  .claims-company-details,
+  .claims-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .claims-field-wide {
+    grid-column: auto;
+  }
+
+  .claims-choice-row {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

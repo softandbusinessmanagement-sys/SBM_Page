@@ -18,7 +18,7 @@ Luego visita `http://localhost:8000`.
 - **DOCUPRO** (`tools/docupro/`): generación local de PDFs para cotizaciones, proformas y órdenes de servicio.
 - **PDFMASTER, COTIZAPRO, CALCULAPRO, CONSTRUCALC, PROMPTIA, MARKETINGAI y QRBUSINESS**: herramientas web para editar PDFs, preparar cotizaciones, calcular, generar borradores y crear códigos QR.
 
-Los flujos gratuitos trabajan en el navegador. Consulta [el alcance y las limitaciones de cada herramienta](tools/README.md). Los planes de pago todavía no están conectados. El formulario de contacto se procesa con una función de Vercel y envía el mensaje mediante Resend; requiere configurar las variables de entorno indicadas abajo.
+Los flujos gratuitos trabajan en el navegador. Consulta [el alcance y las limitaciones de cada herramienta](tools/README.md). Los planes de pago todavía no están conectados. El formulario de contacto se procesa con una función de Vercel y envía el mensaje mediante Resend; además, prepara el mismo texto en WhatsApp para que la persona confirme el envío desde esa aplicación.
 
 ### Configuración del formulario de contacto (Vercel)
 
@@ -31,6 +31,12 @@ Configura estas variables en Vercel antes de desplegar:
 - `CONTACT_ALLOWED_ORIGINS` (opcional): lista de orígenes permitidos separados por comas. Por defecto: `https://sbmtech.pe,https://www.sbmtech.pe`.
 
 El endpoint no guarda el contenido del mensaje: lo valida y lo entrega a Resend. Nunca publiques ni envíes las claves privadas al navegador o al repositorio.
+
+### Libros de reclamaciones
+
+- `libro-reclamaciones.html` y `Sistemas Excel/gimnasio-gestion/dma-demos/reclamaciones.html` son vistas previas sin CAPTCHA.
+- Ninguna de las dos páginas envía ni almacena reclamaciones o archivos. El formulario de SBM TECH no debe presentarse como canal oficial activo hasta conectar y probar un proceso de recepción, constancia y conservación de registros.
+- La página de DMA GYM es una demostración; su RUC y razón social están pendientes de confirmación.
 
 ### Firebase
 

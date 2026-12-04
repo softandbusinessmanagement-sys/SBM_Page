@@ -2922,3 +2922,55 @@ body.intro-active {
         padding: 1.25rem;
     }
 }
+
+.contact-consent {
+    margin: .25rem 0 1rem;
+}
+
+.contact-consent label {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: .78rem;
+    line-height: 1.55;
+}
+
+.contact-consent input {
+    flex: 0 0 auto;
+    margin-top: .2rem;
+    accent-color: var(--primary);
+}
+
+.contact-form-status {
+    margin: .75rem 0;
+    border-left: 3px solid var(--primary);
+    padding: .65rem .8rem;
+    background: var(--primary-bg);
+    color: var(--text-secondary);
+    font-size: .84rem;
+    line-height: 1.55;
+}
+
+.contact-form-status[hidden] {
+    display: none;
+}
+
+.contact-form-status a,
+.contact-book-link {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.contact-form-status a {
+    display: inline-block;
+    margin-left: .25rem;
+}
+
+.contact-book-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: 1rem;
+}

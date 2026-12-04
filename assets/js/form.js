@@ -28,6 +28,7 @@ const VALIDATION_MESSAGES = {
     minLength: (min) => `Debe tener al menos ${min} caracteres`,
     maxLength: (max) => `No debe exceder ${max} caracteres`
 };
+const CONTACT_WHATSAPP_NUMBER = '51973012326';
 
 document.addEventListener('DOMContentLoaded', function() {
     initContactForm();
@@ -50,6 +51,18 @@ function initContactForm() {
             showNotification('danger', 'Revisa el formulario', 'Completa los campos obligatorios y corrige los datos marcados.');
             return;
         }
+
+        const whatsappUrl = buildContactWhatsAppUrl(form);
+        const whatsappWindow = window.open('about:blank', '_blank');
+        if (whatsappWindow) {
+            whatsappWindow.opener = null;
+            whatsappWindow.location = whatsappUrl;
+        }
+        showContactFormStatus(
+            form,
+            'El correo se enviará a SBM TECH. En WhatsApp podrás revisar y confirmar el envío.',
+            whatsappUrl
+        );
 
         const submitButton = form.querySelector('button[type="submit"]');
         const originalButtonContent = submitButton.innerHTML;
@@ -76,7 +89,12 @@ function initContactForm() {
                 return response.json();
             })
             .then(() => {
-                showNotification('success', 'Mensaje enviado', 'Gracias por escribirnos. Nos pondremos en contacto contigo.');
+                showNotification('success', 'Correo enviado', 'WhatsApp quedó preparado. Confirma el envío en esa conversación para que el mensaje llegue también por ese canal.');
+                showContactFormStatus(
+                    form,
+                    'El mensaje se envió al servicio de correo de SBM TECH. Confirma el envío de WhatsApp para compartirlo también por ese medio.',
+                    whatsappUrl
+                );
                 form.reset();
             })
             .catch(error => {
@@ -87,6 +105,11 @@ function initContactForm() {
                         ? 'El servicio de contacto no está disponible por el momento. Inténtalo más tarde.'
                         : 'No se pudo enviar tu mensaje. Inténtalo de nuevo más tarde.';
                 showNotification('danger', 'No se pudo enviar', message);
+                showContactFormStatus(
+                    form,
+                    'No se pudo confirmar el envío por correo. WhatsApp puede seguir preparado; revisa el enlace antes de volver a enviar.',
+                    whatsappUrl
+                );
             })
             .finally(() => {
                 submitButton.disabled = false;
@@ -94,6 +117,38 @@ function initContactForm() {
                 submitButton.innerHTML = originalButtonContent;
             });
     });
+}
+
+function buildContactWhatsAppUrl(form) {
+    const values = new FormData(form);
+    const subject = form.querySelector('#subject').selectedOptions[0].textContent.trim();
+    const message = [
+        'Hola SBM TECH, envío mi consulta desde el formulario de la web.',
+        '',
+        `Nombre: ${values.get('nombre')}`,
+        `Correo: ${values.get('email')}`,
+        `Teléfono: ${values.get('phone') || 'No indicado'}`,
+        `Asunto: ${subject}`,
+        '',
+        'Mensaje:',
+        values.get('mensaje')
+    ].join('\n');
+
+    return `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+function showContactFormStatus(form, message, whatsappUrl) {
+    const status = form.querySelector('#contactFormStatus');
+    if (!status) return;
+
+    status.replaceChildren(document.createTextNode(`${message} `));
+    const link = document.createElement('a');
+    link.href = whatsappUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Abrir WhatsApp';
+    status.append(link);
+    status.hidden = false;
 }
 
 // ========== FORM VALIDATION ==========
