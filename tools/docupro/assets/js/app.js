@@ -4,7 +4,6 @@
 
 // Global variables
 let selectedDocType = null;
-let userPlan = 'free';
 let businessInfo = {
     name: '',
     address: '',
@@ -24,7 +23,7 @@ const resultsActions = document.getElementById('resultsActions');
 // Initialize the application
 document.addEventListener('DOMContentLoaded', function() {
     initLoadingScreen();
-    checkUserPlan();
+    unlockDocumentFeatures();
     loadBusinessInfo();
     updateDocumentUsageNotice();
     showNotification('info', 'Bienvenido a DOCUPRO', 'Selecciona un tipo de documento para empezar.');
@@ -100,47 +99,11 @@ function showNotification(type, title, message, duration = 5000) {
     }, duration);
 }
 
-// ========== USER PLAN CHECK ==========
-function checkUserPlan() {
-    // Las suscripciones aún no están conectadas; no otorgar acceso desde localStorage.
-    userPlan = 'free';
-    try { localStorage.setItem('docupro_plan', 'free'); } catch (error) { /* La app sigue disponible sin persistencia. */ }
-    lockPremiumFeatures();
-}
-
-function lockPremiumFeatures() {
-    const premiumOptions = document.querySelectorAll('.doc-type-card.premium');
-    
-    if (userPlan === 'free') {
-        premiumOptions.forEach(option => {
-            option.classList.add('premium-locked');
-            if (!option.querySelector('.premium-lock-icon')) {
-                option.insertAdjacentHTML('beforeend', '<div class="premium-lock-icon"><i class="fas fa-lock"></i></div>');
-            }
-            option.onclick = function(e) {
-                e.preventDefault();
-                showNotification('info', 'Función aún no disponible', 'Los planes de pago todavía no están habilitados.');
-            };
-        });
-    } else {
-        premiumOptions.forEach(option => {
-            option.classList.remove('premium-locked');
-            const lockIcon = option.querySelector('.premium-lock-icon');
-            if (lockIcon) lockIcon.remove();
-        });
-    }
-}
-
-// ========== PLAN SELECTION ==========
-function selectPlan(plan) {
-    if (plan === 'free') {
-        userPlan = 'free';
-        try { localStorage.setItem('docupro_plan', 'free'); } catch (error) { /* No bloquea el uso gratuito. */ }
-        lockPremiumFeatures();
-        showNotification('info', 'Plan Gratis', 'Puedes crear cotizaciones, proformas y órdenes de servicio.');
-        return;
-    }
-    showNotification('info', 'Pagos no habilitados', 'Las suscripciones todavía no están conectadas. Escríbenos para consultar disponibilidad.');
+function unlockDocumentFeatures() {
+    document.querySelectorAll('.doc-type-card').forEach(option => {
+        option.classList.remove('premium-locked');
+        option.querySelector('.premium-lock-icon')?.remove();
+    });
 }
 
 // ========== BUSINESS INFO ==========
@@ -175,10 +138,7 @@ function updateDocumentUsageNotice() {
     const notice = document.getElementById('documentUsageNotice');
     if (!notice) return;
     const { count } = getDocumentUsage();
-    const remaining = Math.max(0, 3 - count);
-    notice.textContent = remaining
-        ? `Plan Gratis: te quedan ${remaining} de 3 documentos este mes.`
-        : 'Has usado tus 3 documentos gratis este mes. Contáctanos para consultar los planes.';
+    notice.textContent = `Documentos generados este mes en este dispositivo: ${count}. Sin cuota de uso.`;
 }
 
 function recordDocumentUsage() {
@@ -191,13 +151,6 @@ function recordDocumentUsage() {
 
 // ========== DOCUMENT TYPE SELECTION ==========
 function selectDocType(docType) {
-    // Check if this is a premium document type and user doesn't have premium
-    const premiumTypes = ['contrato', 'carta', 'certificado'];
-    if (premiumTypes.includes(docType) && userPlan === 'free') {
-        showNotification('warning', 'Documento Premium', 'Actualiza a un plan de pago para crear este tipo de documento.');
-        return;
-    }
-    
     // Deselect all
     const allOptions = document.querySelectorAll('.doc-type-card');
     allOptions.forEach(option => {
@@ -390,12 +343,10 @@ function createQuotationForm(docType) {
                 <i class="fas fa-file-alt"></i>
                 <span class="sr-only">Moderna</span>
             </div>
-            ${userPlan !== 'free' ? `
-                <div class="template-option" data-template="ejecutiva" onclick="selectTemplate(this, 'ejecutiva')">
-                    <i class="fas fa-file-pdf"></i>
-                    <span class="sr-only">Ejecutiva</span>
-                </div>
-            ` : ''}
+            <div class="template-option" data-template="ejecutiva" onclick="selectTemplate(this, 'ejecutiva')">
+                <i class="fas fa-file-pdf"></i>
+                <span class="sr-only">Ejecutiva</span>
+            </div>
         </div>
     `;
     form.appendChild(templateSection);
@@ -904,11 +855,6 @@ function generateDocument(docType) {
         return;
     }
 
-    if (userPlan === 'free' && getDocumentUsage().count >= 3) {
-        showNotification('Límite mensual alcanzado', 'Has usado tus 3 documentos gratis de este mes. Contáctanos para consultar los planes disponibles.');
-        return;
-    }
-    
     // Get form data based on document type
     let formData = {};
     
@@ -1076,7 +1022,7 @@ function generatePDF(docType, formData, template) {
         }
         
         // Count only successfully generated documents.
-        if (userPlan === 'free') recordDocumentUsage();
+        recordDocumentUsage();
 
         // Show preview
         showPDFPreview(doc, docType, formData);

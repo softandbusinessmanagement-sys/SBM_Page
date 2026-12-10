@@ -71,7 +71,7 @@
         }
     </style>
 </head>
-<body>
+<body data-tool="docupro">
     <!-- Loading Screen -->
     <div id="loading" class="loading-screen">
         <div class="loader">
@@ -98,53 +98,15 @@
                 </div>
                 <div class="header-plans">
                     <div class="user-plan">
-                        <i class="fas fa-user"></i>
-                        <span class="plan-name" id="currentPlan">Gratis</span>
+                        <i class="fas fa-unlock" aria-hidden="true"></i>
+                        <span class="plan-name" id="currentPlan">Acceso completo</span>
                     </div>
-                    <button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')">
-                        <i class="fas fa-crown"></i>
-                        <span>Planes</span>
-                    </button>
                 </div>
             </div>
         </div>
     </header>
     <!-- Plan Selection Modal -->
-    <div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="docupro-plans-title">
-<div class="modal-content plan-modal-content">
-<div class="modal-header"><h2 class="modal-title" id="docupro-plans-title">Planes de DOCUPRO</h2>
-<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
-<div class="modal-body">
-<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
-<div class="plans-grid">
-<article class="plan-card-new plan-free">
-<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
-<p class="plan-subtitle-new">Para crear documentos comerciales de forma ocasional.</p><div class="plan-divider"></div>
-<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 5 operaciones al día</li><li><i class="fas fa-check" aria-hidden="true"></i> Generación de documentos en PDF</li><li><i class="fas fa-check" aria-hidden="true"></i> Datos guardados en este navegador</li><li><i class="fas fa-check" aria-hidden="true"></i> Acceso a los formularios gratuitos</li></ul>
-<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
-<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
-</article>
-<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">8.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">14.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">24.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-</div>
-<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Los documentos y el contador gratuito se guardan en este navegador. No hay cuenta ni sincronización.</span></div>
-</div></div></div>
+
     <!-- Main Content -->
     <main class="container">
         <!-- Hero Section -->
@@ -280,7 +242,7 @@
                         <div class="stat-number" id="dailyOps">0</div>
                         <div class="stat-label">Operaciones hoy</div>
                     </div>
-                    <div class="stat-limit" id="dailyLimit">/ 5 Gratis</div>
+                    <div class="stat-limit" id="dailyLimit">Sin límite</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-calendar-week"></i></div>
@@ -299,8 +261,8 @@
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
                     <div class="stat-info">
-                        <div class="stat-number"><span id="currentPlan2">Gratis</span></div>
-                        <div class="stat-label">Plan actual</div>
+                        <div class="stat-number"><span id="currentPlan2">Acceso completo</span></div>
+                        <div class="stat-label">Acceso</div>
                     </div>
                 </div>
             </div>
@@ -327,17 +289,11 @@
     <!-- Application JavaScript -->
     <script>
         // DOCUPRO State
-        const S = { plan: 'free', daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
-        const Plans = {
-            free: { name: 'Gratis', daily: 5, weekly: 35, monthly: 150, maxDocs: 5, features: ['basic'] },
-            basic: { name: 'Basico', daily: 50, weekly: 350, monthly: 1500, maxDocs: 50, features: ['all'] },
-            premium: { name: 'Premium', daily: Infinity, weekly: Infinity, monthly: Infinity, maxDocs: Infinity, features: ['all', 'premium'] },
-            pro: { name: 'Profesional', daily: Infinity, weekly: Infinity, monthly: Infinity, maxDocs: Infinity, features: ['all', 'custom'] }
-        };
+        const S = { daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
 
         // Load state
         try { Object.assign(S, JSON.parse(localStorage.getItem('docupro_state') || '{}')); } catch(e) {}
-        S.plan = 'free';
+        delete S.plan;
         S.files = [];
 
         // Save state
@@ -376,9 +332,9 @@
             document.getElementById('dailyOps').textContent = S.daily;
             document.getElementById('weeklyOps').textContent = S.weekly;
             document.getElementById('monthlyOps').textContent = S.monthly;
-            document.getElementById('currentPlan').textContent = Plans[S.plan].name;
-            document.getElementById('currentPlan2').textContent = Plans[S.plan].name;
-            document.getElementById('dailyLimit').textContent = Plans[S.plan].daily === Infinity ? '/Ilimitado' : `/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
+            document.getElementById('currentPlan').textContent = 'Acceso completo';
+            document.getElementById('currentPlan2').textContent = 'Acceso completo';
+            document.getElementById('dailyLimit').textContent = 'Sin límite';
         }
 
         // Reset
@@ -388,13 +344,6 @@
             S.lastResetDate = new Date().toISOString();
             saveState(); updateStats();
             notify('Reiniciado', 'Contadores puestos a cero');
-        }
-
-        // Select plan
-        function selectPlan(p) {
-            closeModal('planModal');
-            if(p !== 'free') { notify('Pagos no habilitados', 'Los planes pagados aún no están disponibles.'); return; }
-            S.plan = 'free'; saveState(); updateStats(); notify('Plan', 'Plan gratis seleccionado.');
         }
 
         // Close modals
@@ -413,14 +362,7 @@
             setTimeout(() => { n.remove(); }, duration);
         }
 
-        // Check limits
-        function canPerform() {
-            const p = Plans[S.plan];
-            if(S.daily >= p.daily) { notify('Límite alcanzado', `Máximo: ${p.daily} documentos por día`); return false; }
-            if(S.weekly >= p.weekly) { notify('Límite alcanzado', `Máximo: ${p.weekly} documentos por semana`); return false; }
-            if(S.monthly >= p.monthly) { notify('Límite alcanzado', `Máximo: ${p.monthly} documentos por mes`); return false; }
-            return true;
-        }
+        function canPerform() { return true; }
 
         // Open tool
         function openTool(id) {

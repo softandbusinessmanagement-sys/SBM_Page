@@ -11,20 +11,22 @@ DOCUPRO es una herramienta profesional para crear documentos empresariales de ma
 
 ### 🎯 Tipos de Documentos Disponibles
 
-| Tipo | Descripción | Plan Requerido |
-|------|-------------|----------------|
-| **Cotización** | Creación de cotizaciones profesionales con ítems, subtotales, IGV y totales | Gratis |
-| **Proforma** | Documentos proforma para clientes | Gratis |
-| **Orden de Servicio** | Órdenes de servicio detalladas | Gratis |
-| **Contrato** | Contratos personalizables con cláusulas | Premium |
-| **Carta** | Cartas formales y casuales | Premium |
-| **Certificado** | Certificados profesionales | Premium |
+| Tipo | Descripción |
+|------|-------------|
+| **Cotización** | Creación de cotizaciones con ítems, subtotales, IGV y totales |
+| **Proforma** | Documento de oferta comercial para clientes |
+| **Orden de Servicio** | Alcance y condiciones de un servicio |
+| **Boleta de venta (borrador)** | Registro comercial para revisar; no es comprobante electrónico |
+| **Contrato de servicio (borrador)** | Datos y condiciones de un servicio para revisión legal |
+| **Contrato de compra-venta (borrador)** | Datos y condiciones de una transacción para revisión legal |
+| **Guía de remisión (borrador)** | Datos de traslado; no sustituye un documento tributario oficial |
+| **Acta de entrega** | Registro de entrega de productos o servicios |
 
 ### 🎨 Plantillas Disponibles
 
 - **Clásica**: Diseño tradicional y profesional
 - **Moderna**: Estilo contemporáneo y elegante
-- **Ejecutiva**: Para documentos de alto nivel (Premium)
+- **Ejecutiva**: Para documentos de alto nivel
 - **Legal**: Optimizada para contratos
 - **Formal**: Para cartas oficiales
 - **Elegante**: Para certificados especiales
@@ -39,16 +41,9 @@ DOCUPRO es una herramienta profesional para crear documentos empresariales de ma
 5. **Vista Previa**: Visualiza el documento antes de descargarlo
 6. **Descarga Directa**: Guarda el PDF en tu computadora
 
-## 💰 Modelos de Suscripción
+## Acceso y privacidad
 
-| Plan | Precio | Documentos Mensuales | Plantillas | Tipos de Documentos |
-|------|--------|---------------------|------------|---------------------|
-| **Gratis** | S/ 0.00 | 3 | 2 | Cotización, Proforma, Orden de Servicio |
-| **Básico** | S/ 7.90/mes | 30 | 4 | Funciones sujetas al plan |
-| **Premium** | S/ 12.90/mes | Ilimitados | 6 | Todos los tipos |
-| **Empresarial** | S/ 24.90/mes | Ilimitados | 8 | Todos + Plantillas personalizadas |
-
-> Los precios son referenciales. El pago y la activación de planes Premium no están habilitados en esta versión. El plan Gratis permite hasta 3 documentos por mes en este navegador.
+Todos los tipos de documento están habilitados sin planes ni cuotas de uso. Las preferencias disponibles se guardan en este navegador; no hay cuenta ni sincronización entre dispositivos.
 
 ## 🛠️ Requisitos
 
@@ -93,7 +88,7 @@ docupro/
 
 ### 1. Seleccionar Tipo de Documento
 
-Haz clic en la tarjeta del tipo de documento que deseas crear. Los documentos premium requieren un plan de pago.
+Haz clic en cualquiera de los tipos disponibles. Los contratos, boletas y guías son borradores y deben revisarse antes de usarse; no sustituyen asesoría legal ni comprobantes electrónicos oficiales.
 
 ### 2. Completar el Formulario
 

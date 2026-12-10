@@ -76,7 +76,7 @@ detallados en el [README del catálogo](tools/README.md).
 | QRBUSINESS | Generar códigos QR estáticos y hojas con varios códigos. | [Abrir](tools/qrbusiness/index.html) |
 | CVPRO | Organizar un currículum y prepararlo para imprimir o guardar como PDF. | [Abrir](tools/cvpro/index.html) |
 | CODERAI | Formatear JSON, probar expresiones regulares y transformar texto; no ejecuta código ni consulta IA. | [Abrir](tools/coderai/index.html) |
-| ESTUDIAI | Crear tarjetas y prácticas a partir de preguntas y respuestas. | [Abrir](tools/estudiai/index.html) |
+| ESTUDIAI | Crear tarjetas, practicar con preguntas aleatorias y repasar las que requieren más atención. | [Abrir](tools/estudiai/index.html) |
 | NEGOCIAI | Estructurar ideas de negocio y estimar el punto de equilibrio. | [Abrir](tools/negociai/index.html) |
 | STOCKCALC | Estimar reposición, cobertura, rotación y valor de existencias. | [Abrir](tools/stockcalc/index.html) |
 | PRECIOPRO | Desglosar costos, precio sugerido, margen e IGV ingresado. | [Abrir](tools/preciopro/index.html) |
@@ -137,8 +137,9 @@ requieren conexión a internet.
 - Las herramientas no requieren cuenta y, en general, procesan datos en el
   navegador. No hay sincronización entre dispositivos ni recuperación de datos
   al limpiar el almacenamiento local.
-- Los planes de pago son referenciales: no hay pasarela conectada ni funciones
-  Premium activables.
+- Las herramientas no tienen planes de pago ni cuotas de uso. No hay cuentas,
+  sincronización ni pasarela de pago; se mantienen salvaguardas técnicas para
+  proteger el navegador y sus recursos.
 - PROMPTIA, MARKETINGAI y NEGOCIAI usan plantillas y cálculos; no llaman a
   modelos externos de IA.
 - Las calculadoras muestran estimaciones y LEGALDOC genera borradores; revisa

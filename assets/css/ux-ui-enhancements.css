@@ -1126,3 +1126,62 @@ body.intro-active {
         padding: 1.25rem;
     }
 }
+
+#toolCatalog .tool-card:has(a[href*="tools/excelpro/"]) { --tool-card-accent: #00e5ff; }
+#toolCatalog .tool-card:has(a[href*="tools/docupro/"]) { --tool-card-accent: #b58aff; }
+#toolCatalog .tool-card:has(a[href*="tools/pdfmaster/"]) { --tool-card-accent: #5eaaff; }
+#toolCatalog .tool-card:has(a[href*="tools/cotizapro/"]) { --tool-card-accent: #69a8ff; }
+#toolCatalog .tool-card:has(a[href*="tools/calculapro/"]) { --tool-card-accent: #69b4e3; }
+#toolCatalog .tool-card:has(a[href*="tools/construcalc/"]) { --tool-card-accent: #a38bff; }
+#toolCatalog .tool-card:has(a[href*="tools/promptia/"]) { --tool-card-accent: #78cdef; }
+#toolCatalog .tool-card:has(a[href*="tools/marketingai/"]) { --tool-card-accent: #7a9cff; }
+#toolCatalog .tool-card:has(a[href*="tools/qrbusiness/"]) { --tool-card-accent: #91a0ff; }
+#toolCatalog .tool-card:has(a[href*="tools/cvpro/"]) { --tool-card-accent: #ab9cfa; }
+#toolCatalog .tool-card:has(a[href*="tools/coderai/"]) { --tool-card-accent: #6acbd9; }
+#toolCatalog .tool-card:has(a[href*="tools/estudiai/"]) { --tool-card-accent: #b3a5ff; }
+#toolCatalog .tool-card:has(a[href*="tools/negociai/"]) { --tool-card-accent: #6f9fff; }
+#toolCatalog .tool-card:has(a[href*="tools/stockcalc/"]) { --tool-card-accent: #5aaeff; }
+#toolCatalog .tool-card:has(a[href*="tools/preciopro/"]) { --tool-card-accent: #87b9ff; }
+#toolCatalog .tool-card:has(a[href*="tools/legaldoc/"]) { --tool-card-accent: #b6a1cf; }
+#toolCatalog .tool-card:has(a[href*="tools/linkpro/"]) { --tool-card-accent: #78b7f1; }
+#toolCatalog .tool-card:has(a[href*="tools/menupro/"]) { --tool-card-accent: #d1abff; }
+#toolCatalog .tool-card:has(a[href*="tools/biopro/"]) { --tool-card-accent: #8db4ff; }
+#toolCatalog .tool-card:has(a[href*="tools/webtools/"]) { --tool-card-accent: #9b93ff; }
+
+#toolCatalog .tool-card {
+    border-top: 2px solid color-mix(in srgb, var(--tool-card-accent, #00e5ff) 62%, transparent);
+}
+
+#toolCatalog .tool-card .tool-icon {
+    color: var(--tool-card-accent, #00e5ff);
+    background: color-mix(in srgb, var(--tool-card-accent, #00e5ff) 16%, #12122a) !important;
+    border: 1px solid color-mix(in srgb, var(--tool-card-accent, #00e5ff) 34%, transparent);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--tool-card-accent, #00e5ff) 12%, transparent);
+}
+
+#toolCatalog .tool-card .tool-status.available {
+    color: var(--tool-card-accent, #00e5ff);
+    border-color: color-mix(in srgb, var(--tool-card-accent, #00e5ff) 34%, transparent);
+    background: color-mix(in srgb, var(--tool-card-accent, #00e5ff) 12%, #12122a);
+}
+
+#toolCatalog .tool-card .btn-primary {
+    color: #08091a;
+    background: var(--tool-card-accent, #00e5ff);
+    border-color: var(--tool-card-accent, #00e5ff);
+}
+
+#toolCatalog .tool-card .btn-primary:hover {
+    filter: brightness(.9);
+}
+
+#toolCatalog .tool-card .btn-ghost:hover {
+    color: var(--tool-card-accent, #00e5ff);
+    border-color: var(--tool-card-accent, #00e5ff);
+    background: color-mix(in srgb, var(--tool-card-accent, #00e5ff) 12%, transparent);
+}
+
+#toolCatalog .tool-card :focus-visible {
+    outline: 2px solid var(--tool-card-accent, #00e5ff);
+    outline-offset: 3px;
+}

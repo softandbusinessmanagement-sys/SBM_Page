@@ -16,4 +16,4 @@ Desde la raíz del proyecto ejecuta `python3 -m http.server 8000` y abre `http:/
 
 El cargador se libera al terminar la inicialización; si SheetJS no carga, EXCELPRO muestra un aviso y mantiene disponibles las operaciones CSV.
 
-Los pagos no están conectados. Esta versión funciona con el plan Gratis y límites locales por navegador.
+No hay planes ni cuotas de uso. Todas las herramientas están habilitadas; el límite técnico de 100 MB por archivo protege la memoria del navegador.

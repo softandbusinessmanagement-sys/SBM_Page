@@ -6,7 +6,7 @@
   const info = {
     cvpro: ['CVPRO', 'fa-id-card', 'Organiza tu experiencia en un currículum claro, listo para imprimir o guardar como PDF.'],
     coderai: ['CODERAI', 'fa-code', 'Herramientas locales para trabajar con texto y código. No ejecuta código ni usa IA.'],
-    estudiai: ['ESTUDIAI', 'fa-graduation-cap', 'Convierte tus preguntas y respuestas en tarjetas de repaso y práctica.'],
+    estudiai: ['ESTUDIAI', 'fa-graduation-cap', 'Crea tarjetas, practica con preguntas aleatorias y refuerza lo que requiere más repaso.'],
     negociai: ['NEGOCIAI', 'fa-lightbulb', 'Estructura una idea de negocio y estima cuántas ventas cubrirían tus costos fijos.'],
     stockcalc: ['STOCKCALC', 'fa-boxes-stacked', 'Estima el punto de reposición y la cobertura usando tus ventas y existencias.'],
     preciopro: ['PRECIOPRO', 'fa-tags', 'Calcula un precio de referencia a partir de costos, margen e IGV.'],
@@ -49,6 +49,7 @@
   root.innerHTML = `<header class="suite-header"><a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i> SBM TECH</a><div><h1><i class="fas ${info[1]}"></i> ${info[0]}</h1><p>${info[2]}</p></div></header><main class="suite-main"><p class="suite-note"><strong>Privacidad:</strong> los datos se procesan en este navegador; no se envían a una cuenta ni a un servicio de IA.</p><form id="suiteForm" class="suite-form">${forms[id]}<div class="suite-actions"><button class="btn btn-primary" type="submit">${id === 'cvpro' || id === 'legaldoc' ? 'Preparar documento' : id === 'estudiai' ? 'Crear tarjetas de estudio' : id === 'coderai' || id === 'webtools' ? 'Procesar datos' : 'Generar resultado'}</button><button class="btn btn-ghost" type="reset">Limpiar formulario</button></div></form><section id="suiteResult" class="suite-result" aria-live="polite"></section></main>`;
   const form = root.querySelector('#suiteForm'), result = root.querySelector('#suiteResult');
   let studyCards = [];
+  let quizSession = null;
   const val = name => new FormData(form).get(name)?.toString().trim() || '';
   const resultText = (title, text) => { result.innerHTML = `<h2>${esc(title)}</h2><pre class="suite-output">${esc(text)}</pre><button type="button" class="btn btn-ghost" data-copy-output>Copiar resultado</button>`; };
   const printResult = (title, html) => { result.innerHTML = `<div class="suite-document" id="suiteDocument"><h2>${esc(title)}</h2>${html}</div><div class="suite-actions"><button type="button" class="btn btn-primary" data-print>Imprimir / guardar como PDF</button><button type="button" class="btn btn-ghost" data-download-html>Descargar HTML</button></div>`; };
@@ -63,9 +64,10 @@
       printResult(title,`<p>${esc(val('place'))}</p><p><strong>Para:</strong> ${esc(val('recipient'))}<br><strong>De:</strong> ${esc(val('sender'))}</p><h3>${esc(val('subject'))}</h3><p class="suite-paragraph">${esc(val('body')).replace(/\n/g,'<br>')}</p><p>Atentamente,</p><p>${esc(val('sender'))}</p><p class="suite-disclaimer">Borrador generado automáticamente. Revísalo y solicita asesoría profesional cuando corresponda; no constituye asesoría legal ni garantiza validez jurídica.</p>`); return;
     }
     if (id === 'estudiai') {
+      quizSession=null;
       studyCards=val('cards').split(/\r?\n/).map(line=>line.split('|').map(s=>s.trim())).filter(a=>a.length>=2&&a[0]&&a[1]);
       if(!studyCards.length){resultText('Agrega material','Escribe al menos una línea con el formato pregunta | respuesta.');return;}
-      result.innerHTML=`<h2>${esc(val('topic')||'Tarjetas de estudio')} · ${studyCards.length} tarjetas</h2><div class="suite-cards">${studyCards.map((c,i)=>`<details><summary>${esc(c[0])}</summary><p>${esc(c[1])}</p></details>`).join('')}</div><button type="button" class="btn btn-primary" data-quiz>Iniciar práctica</button><div id="quizResult"></div>`;return;
+      result.innerHTML=`<h2>${esc(val('topic')||'Tarjetas de estudio')} · ${studyCards.length} tarjetas</h2><div class="suite-cards">${studyCards.map(c=>`<details><summary>${esc(c[0])}</summary><p>${esc(c[1])}</p></details>`).join('')}</div><button type="button" class="btn btn-primary" data-quiz>Iniciar práctica</button><div id="quizResult"></div>`;return;
     }
     if(id==='coderai'){
       const source=val('source'), mode=val('mode'); let out='';
@@ -141,18 +143,53 @@
   }
   function download(name,text,type='text/plain') { const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
   form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;run();});
-  form.addEventListener('reset',()=>{setTimeout(()=>{result.replaceChildren();},0);});
+  form.addEventListener('reset',()=>{setTimeout(()=>{result.replaceChildren();studyCards=[];quizSession=null;},0);});
   result.addEventListener('click',event=>{
     if(event.target.closest('[data-print]')) { const doc=root.querySelector('#suiteDocument');if(!doc)return;const w=window.open('','_blank');if(!w){alert('Permite ventanas emergentes para imprimir el documento.');return;}w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(info[0])}</title><style>body{font:15px Arial;max-width:800px;margin:40px auto;line-height:1.55}h1,h2{color:#123}li{margin:.35rem 0}.suite-disclaimer{font-size:12px;color:#555;border-top:1px solid #ccc;padding-top:1em}@media print{button{display:none}}</style>${doc.outerHTML}`);w.document.close();w.focus();w.print(); }
     if(event.target.closest('[data-download-html]')) { const doc=root.querySelector('#suiteDocument');if(doc)download(`${info[0].toLowerCase()}-documento.html`,`<!doctype html><meta charset="utf-8"><title>${esc(info[0])}</title><main>${doc.innerHTML}</main>`,'text/html'); }
     if(event.target.closest('[data-copy-output]')) { const text=result.querySelector('.suite-output')?.textContent||result.innerText;navigator.clipboard?.writeText(text).then(()=>alert('Copiado al portapapeles.')).catch(()=>{}); }
     const copy=event.target.closest('[data-copy]');if(copy){navigator.clipboard?.writeText(copy.dataset.copy).then(()=>alert('Enlace copiado.')).catch(()=>{});}
     if(event.target.closest('[data-quiz]')) startQuiz();
+    if(event.target.closest('[data-restart-quiz]')) startQuiz();
+    if(event.target.closest('[data-retry-missed]')&&quizSession) startQuiz(quizSession.missed);
+    const answerButton=event.target.closest('[data-answer]');
+    if(answerButton){
+      const answer=root.querySelector('#quizResult [data-answer-text]');
+      if(!answer||!quizSession||quizSession.graded)return;
+      answer.hidden=false;
+      answerButton.disabled=true;
+      root.querySelectorAll('#quizResult [data-grade]').forEach(button=>{button.disabled=false;});
+    }
+    const gradeButton=event.target.closest('[data-grade]');
+    if(gradeButton&&quizSession&&!quizSession.graded){
+      const card=quizSession.cards[quizSession.index];
+      quizSession.graded=true;
+      if(gradeButton.dataset.grade==='known')quizSession.known++;
+      else quizSession.missed.push(card);
+      quizSession.index++;
+      renderQuizCard();
+    }
   });
-  function startQuiz(){
-    const area=root.querySelector('#quizResult');if(!area||!studyCards.length)return;
-    const card=studyCards[Math.floor(Math.random()*studyCards.length)];area.innerHTML=`<div class="suite-quiz"><h3>¿Cuál es la respuesta?</h3><p>${esc(card[0])}</p><button type="button" class="btn btn-ghost" data-answer>Mostrar respuesta</button><p data-answer-text hidden>${esc(card[1])}</p><button type="button" class="btn btn-primary" data-next-question>Siguiente pregunta</button></div>`;
-    area.querySelector('[data-answer]').onclick=()=>area.querySelector('[data-answer-text]').hidden=false;
-    area.querySelector('[data-next-question]').onclick=startQuiz;
+  function startQuiz(cards=studyCards){
+    const area=root.querySelector('#quizResult');if(!area||!cards.length)return;
+    const shuffled=[...cards];
+    for(let i=shuffled.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+    }
+    quizSession={cards:shuffled,index:0,known:0,missed:[],graded:false};
+    renderQuizCard();
+  }
+  function renderQuizCard(){
+    const area=root.querySelector('#quizResult');if(!area||!quizSession)return;
+    const total=quizSession.cards.length;
+    if(quizSession.index>=total){
+      const score=total?Math.round(quizSession.known/total*100):0;
+      area.innerHTML=`<div class="suite-quiz"><h3>Práctica terminada</h3><p>Autoevaluación: ${quizSession.known} de ${total} tarjetas recordadas (${score}%).</p><p>Para repasar: ${quizSession.missed.length}</p><div class="suite-quiz-actions">${quizSession.missed.length?`<button type="button" class="btn btn-ghost" data-retry-missed>Repasar las ${quizSession.missed.length} pendientes</button>`:''}<button type="button" class="btn btn-primary" data-restart-quiz>Repetir todas</button></div></div>`;
+      return;
+    }
+    const card=quizSession.cards[quizSession.index];
+    quizSession.graded=false;
+    area.innerHTML=`<div class="suite-quiz"><p class="suite-quiz-progress">Tarjeta ${quizSession.index+1} de ${total}</p><h3>¿Cuál es la respuesta?</h3><p class="suite-quiz-question">${esc(card[0])}</p><button type="button" class="btn btn-ghost" data-answer>Mostrar respuesta</button><p class="suite-quiz-answer" data-answer-text hidden>${esc(card[1])}</p><div class="suite-quiz-actions"><button type="button" class="btn btn-ghost" data-grade="missed" disabled>Necesito repasarla</button><button type="button" class="btn btn-primary" data-grade="known" disabled>La recordaba</button></div></div>`;
   }
 })();

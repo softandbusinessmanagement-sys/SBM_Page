@@ -50,48 +50,13 @@
         .section-title i.fa-rocket { color: var(--accent-teal); }
     </style>
 </head>
-<body>
+<body data-tool="marketingai">
 <div id="loading" class="loading-screen"><div><div><i class="fas fa-chart-line fa-2x"></i></div><div>MARKETING AI</div><div>Inicializando herramientas de marketing...</div></div></div>
 <header class="header"><div class="container"><div class="header-content">
 <a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Volver a SBM TECH</span></a>
 <div class="header-brand"><div class="tool-logo"><i class="fas fa-chart-line"></i><span class="tool-name">MARKETING AI</span></div><p class="tool-tagline">Plantillas y borradores para tu comunicación</p></div>
-<div class="header-plans"><div class="user-plan"><i class="fas fa-user"></i><span class="plan-name" id="currentPlan">Gratis</span></div>
-<button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')"><i class="fas fa-crown"></i><span>Planes</span></button></div></div></div></header>
-<div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="marketingai-plans-title">
-<div class="modal-content plan-modal-content">
-<div class="modal-header"><h2 class="modal-title" id="marketingai-plans-title">Planes de MARKETINGAI</h2>
-<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
-<div class="modal-body">
-<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
-<div class="plans-grid">
-<article class="plan-card-new plan-free">
-<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
-<p class="plan-subtitle-new">Para preparar borradores de contenido y planes sencillos.</p><div class="plan-divider"></div>
-<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 5 operaciones al día</li><li><i class="fas fa-check" aria-hidden="true"></i> Borradores y calendarios de contenido</li><li><i class="fas fa-check" aria-hidden="true"></i> Ideas locales para SEO y campañas</li><li><i class="fas fa-check" aria-hidden="true"></i> Copiar el resultado y editarlo antes de usar</li></ul>
-<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
-<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
-</article>
-<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">9.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">19.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">39.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-</div>
-<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Los resultados usan plantillas locales. La herramienta no publica contenido ni consulta redes o servicios de IA.</span></div>
-</div></div></div>
+<div class="header-plans"><div class="user-plan"><i class="fas fa-unlock" aria-hidden="true"></i><span class="plan-name" id="currentPlan">Acceso completo</span></div></div></div></div></header>
+
 <main class="container">
 <section class="hero"><h1 class="hero-title">Organiza tus ideas de marketing con <span class="accent">MARKETING AI</span></h1>
 <p class="hero-desc">Prepara borradores y planes de contenido a partir de plantillas. Edita cada propuesta antes de publicarla: esta herramienta no usa IA, no consulta tendencias ni publica en tus redes.</p>
@@ -149,19 +114,18 @@
 </div></section>
 <section class="stats-section"><h2 class="section-title">Tu actividad en este dispositivo</h2>
 <div class="stats-grid">
-<div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Operaciones hoy</div></div><div class="stat-limit" id="dailyLimit">/ 5 Gratis</div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Operaciones hoy</div></div><div class="stat-limit" id="dailyLimit">Sin límite</div></div>
 <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><div class="stat-number" id="weeklyOps">0</div><div class="stat-label">Operaciones esta semana</div></div></div>
 <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="stat-number" id="monthlyOps">0</div><div class="stat-label">Operaciones este mes</div></div></div>
-<div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Gratis</span></div><div class="stat-label">Plan actual</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Acceso completo</span></div><div class="stat-label">Acceso</div></div></div>
 </div><button onclick="resetStats()" class="btn btn-ghost"><i class="fas fa-redo"></i> Reiniciar Contador</button></section>
 </main>
 <div id="workspace" class="workspace"><div class="workspace-content"><div class="workspace-header"><h2 class="workspace-title" id="workspaceTitle">Herramienta</h2><button onclick="closeWorkspace()"><i class="fas fa-times"></i></button></div><div class="workspace-body" id="workspaceBody"></div></div></div>
 <div class="notification-container" id="notifications"></div>
 <script>
-const S = { plan: 'free', daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
-const Plans = { free: { name: 'Gratis', daily: 5, weekly: 35, monthly: 150 }, basic: { name: 'Basico', daily: 50, weekly: 350, monthly: 1500 }, premium: { name: 'Premium', daily: Infinity, weekly: Infinity, monthly: Infinity }, pro: { name: 'Profesional', daily: Infinity, weekly: Infinity, monthly: Infinity } };
+const S = { daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
 try { Object.assign(S, JSON.parse(localStorage.getItem('marketingai_state') || '{}')); } catch(e) {}
-        S.plan = 'free';
+delete S.plan;
 S.files = [];
 function saveState() { try { const { files, ...p } = S; localStorage.setItem('marketingai_state', JSON.stringify(p)); } catch(e) {} }
 function checkReset() {
@@ -178,15 +142,14 @@ function updateStats() {
     document.getElementById('dailyOps').textContent = S.daily;
     document.getElementById('weeklyOps').textContent = S.weekly;
     document.getElementById('monthlyOps').textContent = S.monthly;
-    document.getElementById('currentPlan').textContent = Plans[S.plan].name;
-    document.getElementById('currentPlan2').textContent = Plans[S.plan].name;
-    document.getElementById('dailyLimit').textContent = Plans[S.plan].daily === Infinity ? '/Ilimitado' : `/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
+    document.getElementById('currentPlan').textContent = 'Acceso completo';
+    document.getElementById('currentPlan2').textContent = 'Acceso completo';
+    document.getElementById('dailyLimit').textContent = 'Sin límite';
 }
 function resetStats() { if(!confirm('Reiniciar contadores?')) return; S.daily = 0; S.weekly = 0; S.monthly = 0; saveState(); updateStats(); notify('Reiniciado', 'Contadores puestos a cero'); }
-function selectPlan(p) { document.getElementById('planModal').classList.remove('active'); if(p !== 'free') { notify('Pagos no habilitados', 'Los planes pagados aún no están disponibles.'); return; } S.plan = 'free'; saveState(); updateStats(); notify('Plan', 'Plan gratis seleccionado.'); }
 function closeWorkspace() { document.getElementById('workspace').classList.remove('active'); document.body.style.overflow = 'auto'; S.files = []; }
 function notify(title, msg, duration = 5000) { const n = document.createElement('div'); n.className = 'notification'; n.innerHTML = `<div class="notification-title">${title}</div><div class="notification-message">${msg}</div>`; document.getElementById('notifications').appendChild(n); setTimeout(() => { n.remove(); }, duration); }
-function canPerform() { const p = Plans[S.plan]; if(S.daily >= p.daily) { notify('Límite alcanzado', `Máximo: ${p.daily} operaciones por día`); return false; } if(S.weekly >= p.weekly) { notify('Límite alcanzado', `Máximo: ${p.weekly} operaciones por semana`); return false; } if(S.monthly >= p.monthly) { notify('Límite alcanzado', `Máximo: ${p.monthly} operaciones por mes`); return false; } return true; }
+function canPerform() { return true; }
 let marketingToolId = '';
 function openTool(id) { marketingToolId=id; document.getElementById('workspace').classList.add('active'); document.body.style.overflow = 'hidden'; document.getElementById('workspaceTitle').textContent = getName(id); loadTool(id); }
 function getName(id) { const names = {'gestor-redes':'Gestor de redes sociales','analitica-redes':'Registro de métricas','generador-contenido':'Generador de contenido','hashtag-generator':'Ideas de hashtags','analizador-seo':'Revisión SEO básica','generador-palabras':'Ideas de palabras clave','auditoria-seo':'Lista de revisión SEO','creador-campanas':'Borrador de campaña','segmentador-emails':'Ideas de segmentación','calendario-contenidos':'Calendario de contenido','generador-blog':'Esquema de artículo','dashboard-marketing':'Resumen de métricas','tracking-conversiones':'Plantilla de conversiones','creador-ads':'Borrador de anuncio','optimizador-ads':'Lista de revisión de anuncios','generador-nombres':'Ideas de nombres','identidad-visual':'Sugerencia de paleta','estrategias-growth':'Ideas de experimentos de crecimiento','analizador-competencia':'Ficha de análisis manual'}; return names[id] || id; }

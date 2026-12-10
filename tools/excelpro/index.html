@@ -139,7 +139,7 @@
         }
     </style>
 </head>
-<body>
+<body data-tool="excelpro">
     <!-- Loading Screen -->
     <div id="loading" class="loading-screen">
         <div class="loader">
@@ -166,54 +166,16 @@
                 </div>
                 <div class="header-plans">
                     <div class="user-plan">
-                        <i class="fas fa-user"></i>
-                        <span class="plan-name" id="currentPlan">Gratis</span>
+                        <i class="fas fa-unlock" aria-hidden="true"></i>
+                        <span class="plan-name" id="currentPlan">Acceso completo</span>
                     </div>
-                    <button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')">
-                        <i class="fas fa-crown"></i>
-                        <span>Planes</span>
-                    </button>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- Plan Selection Modal -->
-    <div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="excelpro-plans-title">
-<div class="modal-content plan-modal-content">
-<div class="modal-header"><h2 class="modal-title" id="excelpro-plans-title">Planes de EXCELPRO</h2>
-<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
-<div class="modal-body">
-<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
-<div class="plans-grid">
-<article class="plan-card-new plan-free">
-<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
-<p class="plan-subtitle-new">Para probar la suite y procesar hojas de cálculo en este navegador.</p><div class="plan-divider"></div>
-<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 5 operaciones al día</li><li><i class="fas fa-check" aria-hidden="true"></i> Archivos de hasta 5 MB</li><li><i class="fas fa-check" aria-hidden="true"></i> Hasta 2 archivos en operaciones por lote</li><li><i class="fas fa-check" aria-hidden="true"></i> Procesamiento local de archivos</li></ul>
-<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
-<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
-</article>
-<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">6.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">11.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">19.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-</div>
-<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Los archivos se procesan en el navegador. Los contadores se guardan solo en este equipo.</span></div>
-</div></div></div>
+
 
     <!-- Main Content -->
     <main class="container">
@@ -234,8 +196,8 @@
                 </div>
                 <div class="stat-item">
                     <div class="stat-icon"><i class="fas fa-bolt"></i></div>
-                    <div class="stat-number">5 MB</div>
-                    <div class="stat-label">Límite del plan Gratis</div>
+                    <div class="stat-number">100 MB</div>
+                    <div class="stat-label">Máximo técnico por archivo</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-icon"><i class="fas fa-lock"></i></div>
@@ -420,7 +382,7 @@
                         <div class="stat-number" id="dailyOps">0</div>
                         <div class="stat-label">Operaciones hoy</div>
                     </div>
-                    <div class="stat-limit" id="dailyLimit">/ 5 Gratis</div>
+                    <div class="stat-limit" id="dailyLimit">Sin límite</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-calendar-week"></i></div>
@@ -439,8 +401,8 @@
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
                     <div class="stat-info">
-                        <div class="stat-number"><span id="currentPlan2">Gratis</span></div>
-                        <div class="stat-label">Plan actual</div>
+                        <div class="stat-number"><span id="currentPlan2">Acceso completo</span></div>
+                        <div class="stat-label">Acceso</div>
                     </div>
                 </div>
             </div>
@@ -475,18 +437,13 @@
     <!-- Application JavaScript -->
     <script>
 // EXCELPRO State
-const S = { plan: 'free', daily:0, weekly:0, monthly:0, lastDate:null, files:[] };
-const Plans = {
-    free: {name:'Gratis',daily:5,weekly:35,monthly:150,maxSize:5*1024*1024,maxFiles:2},
-    basic: {name:'Básico',daily:50,weekly:350,monthly:1500,maxSize:15*1024*1024,maxFiles:3},
-    premium: {name:'Premium',daily:Infinity,weekly:Infinity,monthly:Infinity,maxSize:50*1024*1024,maxFiles:10},
-    pro: {name:'Profesional',daily:Infinity,weekly:Infinity,monthly:Infinity,maxSize:100*1024*1024,maxFiles:20}
-};
+const S = { daily:0, weekly:0, monthly:0, lastDate:null, files:[] };
+const MAX_FILE_SIZE = 100 * 1024 * 1024;
 
 // Load state
 try{ Object.assign(S, JSON.parse(localStorage.getItem('excelpro_state')||'{}')); }catch(e){}
-// Los pagos aún no están conectados; localStorage no debe otorgar acceso Premium.
-S.plan='free'; S.files=[];
+delete S.plan;
+S.files=[];
 
 // Save state
 function saveState(){ try{ const {files, ...persisted}=S; localStorage.setItem('excelpro_state', JSON.stringify(persisted)); }catch(e){ console.warn('No se pudo guardar el estado local.',e); } }
@@ -512,23 +469,15 @@ function updateStats(){
     document.getElementById('dailyOps').textContent=S.daily;
     document.getElementById('weeklyOps').textContent=S.weekly;
     document.getElementById('monthlyOps').textContent=S.monthly;
-    document.getElementById('currentPlan').textContent=Plans[S.plan].name;
-    document.getElementById('dailyLimit').textContent=Plans[S.plan].daily===Infinity?'/Ilimitado':`/${Plans[S.plan].daily} ${Plans[S.plan].name}`;
+    document.getElementById('currentPlan').textContent='Acceso completo';
+    document.getElementById('currentPlan2').textContent='Acceso completo';
+    document.getElementById('dailyLimit').textContent='Sin límite';
 }
 
 // Reset
 function resetStats(){ if(!confirm('¿Reiniciar?'))return; S.daily=0;S.weekly=0;S.monthly=0;S.lastResetDate=new Date().toISOString(); saveState(); updateStats(); notify('Reiniciado','Contadores a cero'); }
 
 // Select plan
-function selectPlan(p){
-    if(!Plans[p]) return;
-    if(p!=='free'){
-        notify('Suscripciones no habilitadas','Los pagos todavía no están conectados. Puedes usar el plan Gratis.');
-        return;
-    }
-    S.plan='free'; saveState(); updateStats(); closeModal('planModal'); notify('Plan','Estás usando el plan Gratis.');
-}
-
 // Close modals
 function closeModal(id){ document.getElementById(id).classList.remove('active'); }
 function closeWorkspace(){ document.getElementById('workspace').classList.remove('active'); S.files=[]; document.body.style.overflow='auto'; }
@@ -550,8 +499,7 @@ function notify(title,msg,duration=5000){
     setTimeout(()=>{ n.style.animation='slideIn .3s ease reverse'; setTimeout(()=>n.remove(),300); },duration);
 }
 
-// Check limits
-function canPerform(){ const p=Plans[S.plan]; if(S.daily>=p.daily){ notify('Límite','Máximo: '+p.daily+' ops/día'); return false; } if(S.weekly>=p.weekly){ notify('Límite','Máximo: '+p.weekly+' ops/semana'); return false; } if(S.monthly>=p.monthly){ notify('Límite','Máximo: '+p.monthly+' ops/mes'); return false; } return true; }
+function canPerform(){ return true; }
 
 // Format size
 function formatSize(b){ if(b===0)return'0 Bytes'; const k=1024,s=['B','KB','MB','GB'],i=Math.floor(Math.log(b)/Math.log(k)); return (b/Math.pow(k,i)).toFixed(2)+' '+s[i]; }
@@ -676,16 +624,16 @@ function createUpload(parent,opts={}){
     const area=document.createElement('div');
     area.style.cssText='border:2px dashed var(--border);border-radius:var(--radius);padding:40px;text-align:center;cursor:pointer';
     const id='up'+Date.now();
-    area.innerHTML=`<div style="font-size:40px"><i class="fas fa-folder-open"></i></div><h3 style="margin:10px 0">Arrastrar archivos aquí</h3><p style="color:var(--text2);margin-bottom:10px">Excel (.xlsx, .xls) o CSV (.csv)</p><p style="color:var(--text2);font-size:12px">Máximo: ${formatSize(Plans[S.plan].maxSize)}</p><input type="file" id="${id}" accept="${opts.accept||'.xlsx,.xls,.csv'}" ${opts.multiple?'multiple':''} style="display:none"><button onclick="document.getElementById('${id}').click()" class="btn btn-ghost"><i class="fas fa-folder"></i> Seleccionar</button>`;
+    area.innerHTML=`<div style="font-size:40px"><i class="fas fa-folder-open"></i></div><h3 style="margin:10px 0">Arrastrar archivos aquí</h3><p style="color:var(--text2);margin-bottom:10px">Excel (.xlsx, .xls) o CSV (.csv)</p><p style="color:var(--text2);font-size:12px">Límite técnico por archivo: ${formatSize(MAX_FILE_SIZE)}</p><input type="file" id="${id}" accept="${opts.accept||'.xlsx,.xls,.csv'}" ${opts.multiple?'multiple':''} style="display:none"><button onclick="document.getElementById('${id}').click()" class="btn btn-ghost"><i class="fas fa-folder"></i> Seleccionar</button>`;
     parent.appendChild(area);
     const input=document.getElementById(id);
     const handle=files=>{
-        const valid=[]; const plan=Plans[S.plan]; const maxAllowed=opts.multiple?plan.maxFiles:1;
+        const valid=[];
         for(const f of files){
-            if(f.size>plan.maxSize){ notify('Error',`"${f.name}" excede ${formatSize(plan.maxSize)}`); continue; }
+            if(f.size>MAX_FILE_SIZE){ notify('Archivo demasiado grande',`"${f.name}" supera el límite técnico de ${formatSize(MAX_FILE_SIZE)} por archivo.`); continue; }
             const ext=f.name.split('.').pop().toLowerCase();
             if(!['xlsx','xls','csv'].includes(ext)){ notify('Error',`Formato no compatible: ${f.name}`); continue; }
-            if(S.files.length+valid.length>=maxAllowed){ notify('Límite de archivos',opts.multiple?`El plan ${plan.name} admite hasta ${plan.maxFiles} archivos por operación.`:'Esta herramienta procesa un archivo por operación.'); break; }
+            if(!opts.multiple&&S.files.length+valid.length>=1){ notify('Un archivo por operación','Esta operación procesa un archivo a la vez.'); break; }
             valid.push(f);
         }
         if(valid.length){ S.files=[...S.files,...valid]; if(opts.onFiles) opts.onFiles(valid); notify('Éxito',valid.length+' archivo(s) cargado(s)'); }

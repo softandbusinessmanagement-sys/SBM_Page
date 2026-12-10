@@ -68,18 +68,9 @@ python3 servidor.py
 ### ✅ Validación (1)
 - **Validar RUC/DNI**: Valida formato de documentos peruanos (RUC: 11 dígitos, DNI: 8 dígitos)
 
-## 📋 Planes de Suscripción
+## Acceso y límites técnicos
 
-| Plan | Precio | Ops/Día | Ops/Semana | Ops/Mes | Tamaño Máximo | Archivos Simultáneos |
-|------|--------|---------|-------------|---------|---------------|-------------------|
-| Gratis | S/ 0.00 | 5 | 35 | 150 | 5MB | 2 |
-| Básico | S/ 6.90 | 50 | 350 | 1,500 | 15MB | 3 |
-| Premium | S/ 11.90 | ∞ | ∞ | ∞ | 50MB | 10 |
-| Profesional | S/ 19.90 | ∞ | ∞ | ∞ | 100MB | 20 |
-
-> El plan **Gratis** permite hasta 2 archivos por operación. Todos los datos se procesan localmente.
->
-> Los precios de los planes de pago son referenciales. La suscripción y la activación Premium todavía no están conectadas; esta versión mantiene los límites del plan Gratis.
+Todas las herramientas están habilitadas sin planes, cuotas diarias ni límites por cantidad de archivos seleccionados en operaciones por lote. Los archivos se procesan localmente y cada uno tiene un límite técnico de 100 MB para reducir el riesgo de agotar la memoria del navegador.
 
 ## 🛡️ Privacidad
 
@@ -108,7 +99,7 @@ python3 servidor.py
 - Previsualización de resultados
 - Descarga automática de resultados
 - Estadísticas de uso integradas
-- Seleccionador de planes
+- Contadores de actividad informativos, sin cuotas de uso
 - Notificaciones visuales
 
 ## 🐞 Solución de Problemas
@@ -130,10 +121,10 @@ python3 servidor.py
 - Verifica la consola del navegador (F12) para ver errores
 - Prueba con el archivo `test.html` para diagnosticar
 
-### Límite de operaciones alcanzado
-- Los planes de pago aún no están habilitados; el plan Gratis permite 5 operaciones al día
-- Reinicia los contadores con el botón "Reiniciar"
-- Borra el localStorage del navegador
+### No se puede procesar un archivo
+- Comprueba que sea un archivo XLSX, XLS o CSV válido
+- Los archivos de más de 100 MB superan el límite técnico del procesamiento local
+- Prueba con un archivo más pequeño si el dispositivo no dispone de memoria suficiente
 
 ## 📊 Estadísticas
 

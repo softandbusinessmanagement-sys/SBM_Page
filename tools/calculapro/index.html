@@ -58,7 +58,7 @@
         .tooltip:hover .tooltiptext {visibility: visible;opacity: 1;}
     </style>
 </head>
-<body>
+<body data-tool="calculapro">
 <div id="loading" class="loading-screen"><div><div><i class="fas fa-calculator fa-2x"></i></div><div>CALCULAPRO</div><div>Inicializando...</div></div></div>
 <script>
 // Evita que un error de inicio deje la herramienta cubierta indefinidamente.
@@ -71,43 +71,8 @@
 <header class="header"><div class="container"><div class="header-content">
 <a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Volver a SBM TECH</span></a>
 <div class="header-brand"><div class="tool-logo"><i class="fas fa-calculator"></i><span class="tool-name">CALCULAPRO</span></div><p class="tool-tagline">Suite de Calculadoras Financieras</p></div>
-<div class="header-plans"><div class="user-plan"><i class="fas fa-user"></i><span class="plan-name" id="currentPlan">Gratis</span></div>
-<button class="btn-plans" onclick="document.getElementById('planModal').classList.add('active')"><i class="fas fa-crown"></i><span>Planes</span></button></div></div></div></header>
-<div id="planModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="calculapro-plans-title">
-<div class="modal-content plan-modal-content">
-<div class="modal-header"><h2 class="modal-title" id="calculapro-plans-title">Planes de CALCULAPRO</h2>
-<button class="btn-close" type="button" onclick="document.getElementById('planModal').classList.remove('active')" aria-label="Cerrar planes"><i class="fas fa-times" aria-hidden="true"></i></button></div>
-<div class="modal-body">
-<p class="plan-note"><strong>Disponibilidad:</strong> El plan Gratis es el único activo. Los precios de los planes de pago son referenciales; no hay pruebas gratuitas, cobros ni activación de planes habilitados.</p>
-<div class="plans-grid">
-<article class="plan-card-new plan-free">
-<div class="plan-header-new"><div class="plan-name-new">Gratis</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">0.00</span><span class="plan-period-new">/mes</span></div></div>
-<p class="plan-subtitle-new">Para cálculos cotidianos de negocio y finanzas.</p><div class="plan-divider"></div>
-<ul class="plan-features-new"><li><i class="fas fa-check" aria-hidden="true"></i> Todas las calculadoras habilitadas</li><li><i class="fas fa-check" aria-hidden="true"></i> Uso sin límites durante la versión actual</li><li><i class="fas fa-check" aria-hidden="true"></i> Resultados inmediatos en el navegador</li><li><i class="fas fa-check" aria-hidden="true"></i> Uso local, sin crear una cuenta</li></ul>
-<div class="plan-plan-status"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Disponible ahora</span></div>
-<div class="plan-footer-new"><button class="btn btn-primary btn-block" type="button" onclick="selectPlan('free')">Usar plan Gratis</button></div>
-</article>
-<article class="plan-card-new plan-basic is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Básico</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">4.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para uso personal recurrente.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-premium is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Premium</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">9.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Para profesionales que requieren más capacidad.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-<article class="plan-card-new plan-pro is-unavailable" aria-disabled="true">
-<div class="plan-header-new"><div class="plan-name-new">Profesional</div><div class="plan-price-new"><span class="plan-currency-new">S/</span><span class="plan-amount-new">19.90</span><span class="plan-period-new">/mes<span class="plan-price-reference">Precio referencial</span></span></div></div>
-<p class="plan-subtitle-new">Pensado para equipos de trabajo.</p><div class="plan-divider"></div>
-<div class="plan-plan-status"><i class="fas fa-clock" aria-hidden="true"></i><span>Este plan todavía no se puede contratar ni activar.</span></div>
-<div class="plan-footer-new"><button class="btn btn-ghost btn-block" type="button" disabled>No disponible</button></div>
-</article>
-</div>
-<div class="plan-global-note"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Los resultados de detracciones y CTS son estimaciones. Confirma tasas y reglas aplicables antes de tomar decisiones.</span></div>
-</div></div></div>
+<div class="header-plans"><div class="user-plan"><i class="fas fa-unlock" aria-hidden="true"></i><span class="plan-name" id="currentPlan">Acceso completo</span></div></div></div></div></header>
+
 <main class="container">
 <section class="hero"><h1 class="hero-title">Resuelve cálculos cotidianos con <span class="accent">CALCULAPRO</span></h1>
 <p class="hero-desc">Calcula montos, cuotas y estimaciones comerciales en el navegador. Revisa los supuestos y confirma las tasas vigentes antes de tomar decisiones financieras o tributarias.</p>
@@ -128,14 +93,13 @@
 <div class="stat-card"><div class="stat-icon"><i class="fas fa-calculator"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Cálculos hoy</div></div><div class="stat-limit" id="dailyLimit">Sin límites</div></div>
 <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><div class="stat-number" id="weeklyOps">0</div><div class="stat-label">Cálculos esta semana</div></div></div>
 <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="stat-number" id="monthlyOps">0</div><div class="stat-label">Cálculos este mes</div></div></div>
-<div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Gratis</span></div><div class="stat-label">Plan actual</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Acceso completo</span></div><div class="stat-label">Acceso</div></div></div>
 </div><button onclick="resetStats()" class="btn btn-ghost"><i class="fas fa-redo"></i> Reiniciar Contador</button></section>
 </main>
 <div id="workspace" class="workspace"><div class="workspace-content"><div class="workspace-header"><h2 class="workspace-title" id="workspaceTitle">Herramienta</h2><button onclick="closeWorkspace()"><i class="fas fa-times"></i></button></div><div class="workspace-body" id="workspaceBody"></div></div></div>
 <div class="notification-container" id="notifications"></div>
 <script>
-const S = { plan: 'free', daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
-const Plans = { free: { name: 'Gratis', daily: Infinity, weekly: Infinity, monthly: Infinity }, basic: { name: 'Básico', daily: Infinity, weekly: Infinity, monthly: Infinity }, premium: { name: 'Premium', daily: Infinity, weekly: Infinity, monthly: Infinity }, pro: { name: 'Profesional', daily: Infinity, weekly: Infinity, monthly: Infinity } };
+const S = { daily: 0, weekly: 0, monthly: 0, lastDate: null, weekKey: null, monthKey: null, files: [] };
 let autoCalcTimer = null;
 let stateStorageWritable = true;
 try {
@@ -144,7 +108,7 @@ try {
  for(const key of ['daily','weekly','monthly']) if(savedState[key] !== undefined && (!Number.isSafeInteger(savedState[key]) || savedState[key] < 0)) throw new Error('contadores no válidos');
  Object.assign(S, savedState);
 } catch(e) { stateStorageWritable = false; notify('Aviso de almacenamiento', `No se pudieron leer los contadores guardados; no se sobrescribirán: ${e.message}`); }
-S.plan = 'free'; S.files = [];
+delete S.plan; S.files = [];
 function saveState() { if(!stateStorageWritable) return; try { const { files, ...p } = S; localStorage.setItem('calculapro_state', JSON.stringify(p)); } catch(e) { stateStorageWritable = false; notify('No se guardaron los contadores', `El navegador no permitió escribir en el almacenamiento local: ${e.message}`); } }
 function checkReset() {
  const now = new Date(); const today = now.toDateString(); const monthKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
@@ -160,12 +124,11 @@ function updateStats() {
  document.getElementById('dailyOps').textContent = S.daily;
  document.getElementById('weeklyOps').textContent = S.weekly;
  document.getElementById('monthlyOps').textContent = S.monthly;
- document.getElementById('currentPlan').textContent = Plans[S.plan].name;
- document.getElementById('currentPlan2').textContent = Plans[S.plan].name;
+ document.getElementById('currentPlan').textContent = 'Acceso completo';
+ document.getElementById('currentPlan2').textContent = 'Acceso completo';
  document.getElementById('dailyLimit').textContent = 'Sin límites';
 }
 function resetStats() { if(!confirm('¿Reiniciar contadores?')) return; S.daily = 0; S.weekly = 0; S.monthly = 0; saveState(); updateStats(); notify('Reiniciado', 'Contadores puestos a cero'); }
-function selectPlan(p) { document.getElementById('planModal').classList.remove('active'); if(p !== 'free') { notify('Pagos no habilitados', 'Los planes pagados aún no están disponibles.'); return; } S.plan = 'free'; saveState(); updateStats(); notify('Plan', 'Plan gratis seleccionado.'); }
 function closeWorkspace() { document.getElementById('workspace').classList.remove('active'); document.body.style.overflow = 'auto'; S.files = []; }
 function notify(title, msg, duration = 5000) { const n = document.createElement('div'); n.className = 'notification'; const heading = document.createElement('div'); heading.className = 'notification-title'; heading.textContent = title; const message = document.createElement('div'); message.className = 'notification-message'; message.textContent = msg; n.append(heading, message); document.getElementById('notifications').appendChild(n); setTimeout(() => { n.remove(); }, duration); }
 function canPerform() { return true; }
