@@ -181,6 +181,10 @@
     color: var(--primary-light);
 }
 
+.demo-card > a + a {
+    margin-top: .65rem;
+}
+
 .loader-logo {
     position: absolute;
     top: 50%;
