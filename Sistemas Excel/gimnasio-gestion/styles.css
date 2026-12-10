@@ -134,6 +134,14 @@ tbody tr:hover { background: #1d1d20; }
 .status-pill.status-warning, .status-pill.status-pending { background: #302813; color: #e6d79e; }
 .status-pill.status-expired, .status-pill.status-denegado, .status-pill.status-inactive { background: #351514; color: #ffaaa5; }
 .money { font-variant-numeric: tabular-nums; }
+.scan-result { border: 1px solid var(--line); border-left-width: 4px; border-radius: 8px; padding: 12px 14px; margin: 12px 0 0; font-size: 12px; }
+.scan-result p { margin: 4px 0 0; color: var(--muted); }
+.scan-result.scan-ok { border-left-color: #34a853; background: #14251a; }
+.scan-result.scan-ok strong { color: #a7e1b5; }
+.scan-result.scan-denied { border-left-color: #d91e18; background: #351514; }
+.scan-result.scan-denied strong { color: #ffaaa5; }
+.scan-steps { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+label .form-hint { font-weight: 500; }
 .summary-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; margin-bottom: 15px; }
 .summary-card { border: 1px solid var(--line); border-radius: 9px; background: #1b1b1e; padding: 13px; }
 .summary-card span { display: block; color: var(--muted); font-size: 10px; }

@@ -30,7 +30,7 @@
   }
 
   function membershipStatus(membership, today) {
-    if (membership.status === 'Inactiva' || membership.status === 'Anulada') return membership.status;
+    if (['Inactiva', 'Anulada', 'Suspendida'].includes(membership.status)) return membership.status;
     if (Number(membership.paid) < Number(membership.amount)) return 'Pago pendiente';
     const remaining = daysBetween(today, membership.end);
     if (remaining === null || remaining < 0) return 'Vencida';
@@ -41,9 +41,63 @@
     return memberships.some((membership) => {
       if (membership.clientId !== clientId) return false;
       if (Number(membership.paid) < Number(membership.amount)) return false;
-      if (membership.status === 'Inactiva' || membership.status === 'Anulada') return false;
+      if (['Inactiva', 'Anulada', 'Suspendida'].includes(membership.status)) return false;
+      if (String(membership.restrictions || '').trim()) return false;
       return membership.start <= date && membership.end >= date;
     });
+  }
+
+  function activeMembershipFor(memberships, clientId, date) {
+    return memberships.find((membership) => (
+      membership.clientId === clientId
+      && Number(membership.paid) >= Number(membership.amount)
+      && !['Inactiva', 'Anulada', 'Suspendida'].includes(membership.status)
+      && membership.start <= date && membership.end >= date
+    ));
+  }
+
+  function attendanceAccess({ client, memberships, attendances, date }) {
+    if (!client) return { allowed: false, reason: 'Cliente no reconocido.', membershipId: '' };
+    if (client.status !== 'Activo') {
+      return { allowed: false, reason: 'Cliente inactivo.', membershipId: '' };
+    }
+    const membership = activeMembershipFor(memberships, client.id, date);
+    if (!membership) {
+      const covering = memberships.find((item) => item.clientId === client.id && item.start <= date && item.end >= date);
+      const reason = covering
+        ? (Number(covering.paid) < Number(covering.amount)
+          ? 'Saldo pendiente de la membresía.'
+          : `Membresía ${covering.status.toLocaleLowerCase()}.`)
+        : 'Sin membresía pagada y vigente.';
+      return { allowed: false, reason, membershipId: '' };
+    }
+    if (String(membership.restrictions || '').trim()) {
+      return {
+        allowed: false,
+        reason: `Restricción de acceso: ${membership.restrictions}`,
+        membershipId: membership.id,
+      };
+    }
+    const duplicate = (attendances || []).some((entry) => (
+      entry.clientId === client.id && entry.date === date && entry.result === 'Permitido'
+    ));
+    if (duplicate) {
+      return { allowed: false, reason: 'Ingreso duplicado: el cliente ya registró su ingreso hoy.', membershipId: membership.id };
+    }
+    return { allowed: true, reason: `Membresía ${membership.id}`, membershipId: membership.id };
+  }
+
+  function peakHours(attendances) {
+    const counts = new Map();
+    (attendances || []).forEach((entry) => {
+      if (entry.result !== 'Permitido') return;
+      const hour = Number(String(entry.time || '').slice(0, 2));
+      if (!Number.isInteger(hour) || hour < 0 || hour > 23) return;
+      counts.set(hour, (counts.get(hour) || 0) + 1);
+    });
+    return [...counts.entries()]
+      .map(([hour, count]) => ({ hour, label: `${String(hour).padStart(2, '0')}:00`, count }))
+      .sort((a, b) => b.count - a.count || a.hour - b.hour);
   }
 
   function canClientEnter(client, memberships, date) {
@@ -65,5 +119,5 @@
     return Math.max(0, Number(membership.amount) - Number(membership.paid));
   }
 
-  return { addDays, canClientEnter, canEnter, daysBetween, membershipStatus, outstandingBalance, parseDate, stockOnHand };
+  return { activeMembershipFor, addDays, attendanceAccess, canClientEnter, canEnter, daysBetween, membershipStatus, outstandingBalance, parseDate, peakHours, stockOnHand };
 }));

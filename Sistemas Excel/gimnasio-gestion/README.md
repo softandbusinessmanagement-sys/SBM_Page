@@ -14,6 +14,18 @@ dorado) y **Potencia** (rojo y negro), cada uno en su propio archivo HTML.
 Comparten la misma propuesta funcional y abren el mismo panel en modo local con
 datos de ejemplo. Las imágenes entregadas para el diseño están en
 `dma-demos/assets/`.
+En `propuesta-web.html`, la vista móvil incluye navegación por secciones y
+accesos persistentes al Free Pass y a consultas por WhatsApp.
+La propuesta complementaria `dma-demos/app-socios.html` contiene un prototipo
+navegable para consultar rutinas, seguir una sesión y revisar avances. Usa
+datos ficticios en memoria: no crea cuentas, valida membresías ni guarda
+información real. Las rutinas son ejemplos y el concepto mantiene al entrenador
+como responsable de personalizarlas.
+
+El proyecto [openGym](https://github.com/DuarteSantos8/openGym) se tomó solo
+como referencia funcional; no se reutilizó su código ni sus recursos. Su
+licencia es AGPL-3.0, que debe evaluarse si se decide adaptar o distribuir ese
+software en una siguiente fase.
 
 ## Módulos
 
@@ -22,8 +34,21 @@ productos, ventas y detalle de ventas, inventario, proveedores, compras,
 personal, servicios, caja, gastos y reportes. La demo enlaza estos módulos:
 
 - La membresía calcula su vencimiento a partir del plan; los pagos parciales
-  conservan el saldo pendiente.
-- El acceso de asistencia requiere una membresía pagada y vigente.
+  conservan el saldo pendiente. Además de activa, vencida y por vencer, una
+  membresía puede quedar **suspendida** (bloquea el ingreso hasta reactivarla)
+  y admite **restricciones de acceso** que también deniegan el paso.
+- Los clientes pueden tener una **identificación biométrica simulada**: la
+  demo genera solo un identificador de plantilla y registra el consentimiento
+  del cliente (autorizado, revocado o sin registro). No se almacenan imágenes
+  de huellas.
+- El acceso de asistencia sigue el flujo completo: el cliente coloca la huella
+  (lector simulado), el sistema lo identifica, consulta su membresía y si está
+  activa registra el ingreso con fecha y hora; si está vencida, suspendida,
+  restringida o el cliente ya había ingresado ese día (control de duplicados),
+  muestra una alerta y deja el intento en el historial. Existe el respaldo
+  manual por DNI o código con las mismas validaciones.
+- El dashboard incluye clientes que ingresaron hoy, membresías vencidas y
+  horarios de mayor asistencia (ingresos permitidos por hora, últimos 30 días).
 - Las ventas descuentan existencias; las compras y los ajustes las actualizan.
 - Pagos, ventas y egresos registrados desde sus módulos generan movimientos de
   caja para los resúmenes.
@@ -51,7 +76,11 @@ antes de conectar información real de clientes.
 Apps Script crea las hojas `DASHBOARD`, `CONFIGURACIÓN`, `CLIENTES`, `PLANES`,
 `MEMBRESÍAS`, `PAGOS`, `ASISTENCIAS`, `PRODUCTOS`, `VENTAS`,
 `DETALLE_VENTAS`, `INVENTARIO`, `PROVEEDORES`, `COMPRAS`, `PERSONAL`,
-`SERVICIOS`, `CAJA`, `GASTOS` y `REPORTES`.
+`SERVICIOS`, `CAJA`, `GASTOS` y `REPORTES`. Las hojas `CLIENTES` y
+`MEMBRESÍAS` incorporaron las columnas de consentimiento/plantilla biométrica
+y de restricciones: si ya tenías una hoja conectada con la estructura
+anterior, crea una hoja nueva para esta versión; la app nunca modifica hojas
+con encabezados distintos.
 
 ## Alcance y seguridad
 
@@ -76,5 +105,5 @@ Apps Script crea las hojas `DASHBOARD`, `CONFIGURACIÓN`, `CLIENTES`, `PLANES`,
 node --test tests/gym-domain.test.cjs
 node --check app.js
 node --check gym-domain.js
-node --check Code.gs
+cp Code.gs /tmp/Code.check.js && node --check /tmp/Code.check.js
 ```

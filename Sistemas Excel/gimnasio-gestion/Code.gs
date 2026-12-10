@@ -10,8 +10,8 @@ const TABLE_DEFS = [
   {
     key: 'clients',
     name: 'CLIENTES',
-    headers: ['ID', 'DNI', 'Nombres', 'Apellidos', 'Teléfono', 'Correo', 'Fecha registro', 'Estado', 'Notas'],
-    fields: ['id', 'dni', 'names', 'surnames', 'phone', 'email', 'joined', 'status', 'notes'],
+    headers: ['ID', 'DNI', 'Nombres', 'Apellidos', 'Teléfono', 'Correo', 'Fecha registro', 'Estado', 'Consentimiento biométrico', 'Plantilla biométrica', 'Notas'],
+    fields: ['id', 'dni', 'names', 'surnames', 'phone', 'email', 'joined', 'status', 'biometricConsent', 'fingerprintId', 'notes'],
   },
   {
     key: 'plans',
@@ -22,8 +22,8 @@ const TABLE_DEFS = [
   {
     key: 'memberships',
     name: 'MEMBRESÍAS',
-    headers: ['ID', 'ID cliente', 'ID plan', 'Inicio', 'Vencimiento', 'Importe', 'Pagado', 'Estado'],
-    fields: ['id', 'clientId', 'planId', 'start', 'end', 'amount', 'paid', 'status'],
+    headers: ['ID', 'ID cliente', 'ID plan', 'Inicio', 'Vencimiento', 'Importe', 'Pagado', 'Estado', 'Restricciones'],
+    fields: ['id', 'clientId', 'planId', 'start', 'end', 'amount', 'paid', 'status', 'restrictions'],
   },
   {
     key: 'payments',

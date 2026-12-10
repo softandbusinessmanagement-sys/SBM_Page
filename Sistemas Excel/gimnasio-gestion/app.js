@@ -36,6 +36,7 @@
   let currentView = 'dashboard';
   let editingRecordId = '';
   let draftCart = [];
+  let lastAttendanceResult = null;
   let filters = {};
 
   const modules = {
@@ -50,6 +51,14 @@
         { name: 'email', label: 'Correo', type: 'email', maxlength: 120 },
         { name: 'joined', label: 'Fecha de registro', type: 'date', today: true, required: true },
         { name: 'status', label: 'Estado', type: 'select', options: ['Activo', 'Inactivo'], defaultValue: 'Activo', required: true },
+        {
+          name: 'fingerprintId',
+          label: 'Plantilla biométrica',
+          maxlength: 40,
+          button: { label: 'Registrar huella (demo)', attribute: 'data-generate-fingerprint' },
+          hint: 'La demo no guarda imágenes de huella: genera solo un identificador de plantilla simulado.',
+        },
+        { name: 'biometricConsent', label: 'Consentimiento biométrico', type: 'select', options: ['Sin registro', 'Autorizado', 'Revocado'], defaultValue: 'Sin registro', required: true },
         { name: 'notes', label: 'Notas', type: 'textarea', maxlength: 500 },
       ],
       columns: [
@@ -59,6 +68,7 @@
         { key: 'phone', label: 'Teléfono' },
         { key: 'joined', label: 'Registro', type: 'date' },
         { key: 'status', label: 'Estado', type: 'status' },
+        { key: 'biometricConsent', label: 'Huella', type: 'status' },
       ],
     },
     plans: {
@@ -249,15 +259,16 @@
     const data = blankState();
     const today = localDate();
     const shift = (days) => localDate(days);
+    const fingerprints = ['TPL-A1B2C3D4', 'TPL-B2C3D4E5', 'TPL-C3D4E5F6', 'TPL-D4E5F6A7', 'TPL-E5F6A7B8'];
     data.clients = [
-      { id: 'CLI-0001', dni: 'DEMO-0001', names: 'Juan', surnames: 'Pérez', phone: '900 000 001', email: 'juan.demo@example.test', joined: shift(-120), status: 'Activo', notes: '' },
-      { id: 'CLI-0002', dni: 'DEMO-0002', names: 'María', surnames: 'López', phone: '900 000 002', email: 'maria.demo@example.test', joined: shift(-90), status: 'Activo', notes: '' },
-      { id: 'CLI-0003', dni: 'DEMO-0003', names: 'Carlos', surnames: 'Rojas', phone: '900 000 003', email: '', joined: shift(-63), status: 'Activo', notes: '' },
-      { id: 'CLI-0004', dni: 'DEMO-0004', names: 'Lucía', surnames: 'Torres', phone: '900 000 004', email: '', joined: shift(-42), status: 'Activo', notes: '' },
-      { id: 'CLI-0005', dni: 'DEMO-0005', names: 'Diego', surnames: 'Flores', phone: '900 000 005', email: '', joined: shift(-25), status: 'Activo', notes: '' },
-      { id: 'CLI-0006', dni: 'DEMO-0006', names: 'Ana', surnames: 'Vargas', phone: '900 000 006', email: '', joined: shift(-12), status: 'Activo', notes: '' },
-      { id: 'CLI-0007', dni: 'DEMO-0007', names: 'Mateo', surnames: 'Quispe', phone: '900 000 007', email: '', joined: shift(-4), status: 'Activo', notes: '' },
-      { id: 'CLI-0008', dni: 'DEMO-0008', names: 'Sofía', surnames: 'Castro', phone: '900 000 008', email: '', joined: shift(-2), status: 'Activo', notes: '' },
+      { id: 'CLI-0001', dni: 'DEMO-0001', names: 'Juan', surnames: 'Pérez', phone: '900 000 001', email: 'juan.demo@example.test', joined: shift(-120), status: 'Activo', biometricConsent: 'Autorizado', fingerprintId: fingerprints[0], notes: '' },
+      { id: 'CLI-0002', dni: 'DEMO-0002', names: 'María', surnames: 'López', phone: '900 000 002', email: 'maria.demo@example.test', joined: shift(-90), status: 'Activo', biometricConsent: 'Autorizado', fingerprintId: fingerprints[1], notes: '' },
+      { id: 'CLI-0003', dni: 'DEMO-0003', names: 'Carlos', surnames: 'Rojas', phone: '900 000 003', email: '', joined: shift(-63), status: 'Activo', biometricConsent: 'Autorizado', fingerprintId: fingerprints[2], notes: '' },
+      { id: 'CLI-0004', dni: 'DEMO-0004', names: 'Lucía', surnames: 'Torres', phone: '900 000 004', email: '', joined: shift(-42), status: 'Activo', biometricConsent: 'Autorizado', fingerprintId: fingerprints[3], notes: '' },
+      { id: 'CLI-0005', dni: 'DEMO-0005', names: 'Diego', surnames: 'Flores', phone: '900 000 005', email: '', joined: shift(-25), status: 'Activo', biometricConsent: 'Autorizado', fingerprintId: fingerprints[4], notes: '' },
+      { id: 'CLI-0006', dni: 'DEMO-0006', names: 'Ana', surnames: 'Vargas', phone: '900 000 006', email: '', joined: shift(-12), status: 'Activo', biometricConsent: 'Sin registro', fingerprintId: '', notes: '' },
+      { id: 'CLI-0007', dni: 'DEMO-0007', names: 'Mateo', surnames: 'Quispe', phone: '900 000 007', email: '', joined: shift(-4), status: 'Activo', biometricConsent: 'Sin registro', fingerprintId: '', notes: '' },
+      { id: 'CLI-0008', dni: 'DEMO-0008', names: 'Sofía', surnames: 'Castro', phone: '900 000 008', email: '', joined: shift(-2), status: 'Activo', biometricConsent: 'Revocado', fingerprintId: 'TPL-F6A7B8C9', notes: 'Solicitó eliminar su plantilla biométrica.' },
     ];
     data.plans = [
       { id: 'PLA-0001', name: 'Diario', durationDays: 1, price: 10, status: 'Activo' },
@@ -268,6 +279,8 @@
     ];
     const membershipStarts = [-12, -20, -25, -5, -29, -7];
     const membershipDays = [30, 30, 30, 30, 30, 30];
+    const membershipRestrictions = ['', '', 'Solo horario diurno (demo)', '', '', ''];
+    const membershipStatuses = ['Activa', 'Suspendida', 'Activa', 'Activa', 'Activa', 'Activa'];
     data.memberships = data.clients.slice(0, 6).map((client, index) => {
       const start = shift(membershipStarts[index]);
       const end = GymDomain.addDays(start, membershipDays[index]);
@@ -279,7 +292,8 @@
         end,
         amount: index === 1 ? 210 : 80,
         paid: index === 4 ? 40 : (index === 5 ? 80 : (index === 2 ? 80 : (index === 1 ? 210 : 80))),
-        status: 'Activa',
+        status: membershipStatuses[index],
+        restrictions: membershipRestrictions[index],
       };
     });
     data.payments = [
@@ -329,9 +343,28 @@
       { id: 'COM-0001', supplierId: 'PROV-0001', date: shift(-2), total: 80, method: 'Transferencia', status: 'Pagada', itemsJson: JSON.stringify([{ productId: 'PRO-0004', quantity: 4, unitCost: 20, subtotal: 80 }]) },
     ];
     data.attendances = [
-      { id: 'ASI-0001', clientId: 'CLI-0001', date: today, time: '08:00', result: 'Permitido', notes: '' },
-      { id: 'ASI-0002', clientId: 'CLI-0002', date: today, time: '09:15', result: 'Permitido', notes: '' },
-      { id: 'ASI-0003', clientId: 'CLI-0005', date: today, time: '10:00', result: 'Denegado', notes: 'Saldo pendiente de membresía.' },
+      { id: 'ASI-0001', clientId: 'CLI-0001', date: today, time: '08:00', result: 'Permitido', notes: 'Membresía MEM-0001' },
+      { id: 'ASI-0002', clientId: 'CLI-0002', date: today, time: '09:15', result: 'Denegado', notes: 'Membresía suspendida.' },
+      { id: 'ASI-0003', clientId: 'CLI-0005', date: today, time: '10:00', result: 'Denegado', notes: 'Saldo pendiente de la membresía.' },
+      ...[1, 2, 3, 4, 5, 6].flatMap((daysAgo) => {
+        const date = shift(-daysAgo);
+        const schedule = [
+          { client: 'CLI-0001', hour: '07:00' },
+          { client: 'CLI-0003', hour: '08:30' },
+          { client: 'CLI-0004', hour: '18:00' },
+          { client: 'CLI-0001', hour: '19:00' },
+          { client: 'CLI-0003', hour: '19:30' },
+          { client: 'CLI-0004', hour: '20:00' },
+        ];
+        return schedule.map((entry, index) => ({
+          id: `ASI-${String(daysAgo)}${index + 1}`.padStart(4, '0'),
+          clientId: entry.client,
+          date,
+          time: entry.hour,
+          result: 'Permitido',
+          notes: 'Huella verificada (demo).',
+        }));
+      }),
     ];
     data.cash = [
       ...data.payments.map((payment) => ({
@@ -499,9 +532,9 @@
     const text = String(value || '—');
     const lower = text.toLocaleLowerCase();
     let style = '';
-    if (['activo', 'activa', 'pagado', 'pagada', 'permitido', 'completada', 'ingreso'].includes(lower)) style = 'status-active';
+    if (['activo', 'activa', 'pagado', 'pagada', 'permitido', 'completada', 'ingreso', 'autorizado'].includes(lower)) style = 'status-active';
     else if (['por vencer', 'pago pendiente', 'parcial', 'pendiente'].includes(lower)) style = 'status-warning';
-    else if (['vencida', 'denegado', 'inactivo', 'inactiva', 'egreso', 'anulada'].includes(lower)) style = 'status-expired';
+    else if (['vencida', 'denegado', 'inactivo', 'inactiva', 'egreso', 'anulada', 'suspendida', 'revocado'].includes(lower)) style = 'status-expired';
     return `<span class="status-pill ${style}">${escapeHtml(text)}</span>`;
   }
 
@@ -551,10 +584,14 @@
       ? ` min="${field.min ?? 0}" step="${field.step || 'any'}"`
       : '';
     const maxLength = field.maxlength ? ` maxlength="${field.maxlength}"` : '';
-    return `<label>${label}<input name="${name}" type="${type}" value="${escapeAttr(defaultValue)}"${numeric}${maxLength}${required}></label>`;
+    const inlineButton = field.button
+      ? `<button class="button button-quiet button-small" type="button" ${field.button.attribute}>${escapeHtml(field.button.label)}</button>`
+      : '';
+    const hint = field.hint ? `<small class="form-hint">${escapeHtml(field.hint)}</small>` : '';
+    return `<label>${label}<input name="${name}" type="${type}" value="${escapeAttr(defaultValue)}"${numeric}${maxLength}${required}>${inlineButton}${hint}</label>`;
   }
 
-  function genericTable(key, records, columns, actions = true) {
+  function genericTable(key, records, columns, actions = true, rowActions = null) {
     const query = String(filters[key] || '').trim().toLocaleLowerCase();
     const filtered = records.filter((record) => columns.some((column) => (
       String(record[column.key] ?? '').toLocaleLowerCase().includes(query)
@@ -562,15 +599,15 @@
       || (column.source === 'plans' && String(planFor(record[column.key])?.name || '').toLocaleLowerCase().includes(query))
     )));
     const headings = columns.map((column) => `<th>${escapeHtml(column.label)}</th>`).join('');
-    const actionHeading = actions ? '<th>Acciones</th>' : '';
+    const actionHeading = actions ? '<th>Acciones</th>' : (rowActions ? '<th>Gestión</th>' : '');
     const rows = filtered.length ? filtered.map((record) => `
       <tr>
         ${columns.map((column) => `<td>${displayValue(column, record)}</td>`).join('')}
         ${actions ? `<td><div class="actions-cell">
           <button class="button button-quiet button-small" type="button" data-edit-record="${escapeAttr(key)}" data-record-id="${escapeAttr(record.id)}">Editar</button>
           <button class="button button-danger button-small" type="button" data-archive-record="${escapeAttr(key)}" data-record-id="${escapeAttr(record.id)}">Archivar</button>
-        </div></td>` : ''}
-      </tr>`).join('') : `<tr><td class="empty" colspan="${columns.length + Number(actions)}">No hay registros para mostrar.</td></tr>`;
+        </div></td>` : (rowActions ? `<td><div class="actions-cell">${rowActions(record)}</div></td>` : '')}
+      </tr>`).join('') : `<tr><td class="empty" colspan="${columns.length + Number(Boolean(actions) || Boolean(rowActions))}">No hay registros para mostrar.</td></tr>`;
     return `<label class="search-label">Buscar
       <input type="search" data-search-key="${escapeAttr(key)}" value="${escapeAttr(filters[key] || '')}" placeholder="Filtrar registros...">
     </label><div class="table-wrap"><table><thead><tr>${headings}${actionHeading}</tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -613,6 +650,13 @@
     const upcoming = state.memberships.filter((item) => currentMembershipStatus(item) === 'Por vencer').length;
     const activeClientIds = new Set(activeMemberships.map((item) => item.clientId));
     const todayAttendance = state.attendances.filter((item) => item.date === today && item.result === 'Permitido').length;
+    const cutoff = localDate(-30);
+    const recentAttendance = state.attendances.filter((item) => item.date >= cutoff && item.date <= today && item.result === 'Permitido');
+    const peaks = GymDomain.peakHours(recentAttendance).slice(0, 6);
+    const maxPeak = Math.max(1, ...peaks.map((item) => item.count));
+    const todayEntries = state.attendances
+      .filter((item) => item.date === today && item.result === 'Permitido')
+      .sort((a, b) => String(b.time).localeCompare(String(a.time)));
     const productSales = state.sales.filter((item) => String(item.date).startsWith(currentMonth)).reduce((sum, item) => sum + Number(item.total), 0);
     const charts = monthlyChartData();
     const maxChart = Math.max(1, ...charts.map((item) => item.income));
@@ -637,6 +681,8 @@
       </div>
       <div class="dashboard-grid">
         <section class="chart-card"><h3>Ingresos mensuales</h3><div class="chart-bars">${charts.map((item) => `<div class="chart-column" title="${escapeAttr(`${item.label}: ${money(item.income)}`)}"><div class="chart-bar-wrap"><div class="chart-bar" style="height:${Math.max(3, (item.income / maxChart) * 100)}%"></div></div><span>${escapeHtml(item.label)}</span></div>`).join('')}</div></section>
+        <section class="chart-card"><h3>Horarios de mayor asistencia</h3><p class="form-hint">Ingresos permitidos de los últimos 30 días, por hora.</p><div class="chart-bars" style="grid-template-columns: repeat(${Math.max(1, peaks.length)}, minmax(0, 1fr));">${peaks.length ? peaks.map((item) => `<div class="chart-column" title="${escapeAttr(`${item.label}: ${item.count} ingresos`)}"><div class="chart-bar-wrap"><div class="chart-bar" style="height:${Math.max(3, (item.count / maxPeak) * 100)}%"></div></div><span>${escapeHtml(item.label)}</span></div>`).join('') : '<p class="empty">Sin asistencias registradas aún.</p>'}</div></section>
+        <section class="chart-card"><h3>Clientes que ingresaron hoy</h3><div class="activity-list">${todayEntries.length ? todayEntries.map((item) => `<div class="activity-item"><div><strong>${escapeHtml(fullName(clientFor(item.clientId)) || 'Cliente')}</strong><small>Ingreso registrado</small></div><b>${escapeHtml(item.time)}</b></div>`).join('') : '<p class="empty">Todavía no hay ingresos hoy.</p>'}</div></section>
         <section class="chart-card"><h3>Renovaciones por atender</h3><div class="activity-list">${renewalRecords.length ? renewalRecords.map((item) => `<div class="activity-item"><div><strong>${escapeHtml(fullName(clientFor(item.clientId)) || 'Cliente')}</strong><small>${escapeHtml(planFor(item.planId)?.name || 'Membresía')} · vence ${formatDate(item.end)}</small></div>${statusPill(currentMembershipStatus(item))}</div>`).join('') : '<p class="empty">No hay renovaciones próximas.</p>'}</div></section>
         <section class="chart-card"><h3>Movimientos recientes de caja</h3><div class="activity-list">${recent.length ? recent.map((item) => `<div class="activity-item"><div><strong>${escapeHtml(item.concept)}</strong><small>${formatDate(item.date)} · ${escapeHtml(item.method || '—')}</small></div><b>${item.type === 'Egreso' ? '−' : '+'}${money(item.amount)}</b></div>`).join('') : '<p class="empty">Aún no hay movimientos.</p>'}</div></section>
         <section class="chart-card"><h3>Accesos rápidos</h3><div class="form-actions">
@@ -681,8 +727,13 @@
       { key: 'paid', label: 'Pagado', type: 'money' },
       { key: 'balance', label: 'Saldo', type: 'money' },
       { key: 'computedStatus', label: 'Estado', type: 'status' },
-    ], false);
-    return `<div class="module-heading"><div><p class="eyebrow">CLIENTES Y PLANES</p><h2>Membresías</h2><p>Al contratar un plan se calcula el vencimiento; los abonos se registran en Pagos.</p></div></div>
+      { key: 'restrictions', label: 'Restricciones' },
+    ], false, (record) => (
+      record.status === 'Suspendida'
+        ? `<button class="button button-quiet button-small" type="button" data-suspend-membership="${escapeAttr(record.id)}">Reactivar</button>`
+        : `<button class="button button-danger button-small" type="button" data-suspend-membership="${escapeAttr(record.id)}">Suspender</button>`
+    ));
+    return `<div class="module-heading"><div><p class="eyebrow">CLIENTES Y PLANES</p><h2>Membresías</h2><p>Al contratar un plan se calcula el vencimiento; los abonos se registran en Pagos. Puedes suspender una membresía o definir restricciones de acceso.</p></div></div>
       <div class="split-grid">
         <section class="panel"><div class="panel-heading"><div><p class="eyebrow">NUEVA MEMBRESÍA</p><h3>Asignar plan</h3></div></div>
           <form class="form-grid" data-action-form="membership">
@@ -691,7 +742,8 @@
             <label>Fecha de inicio<input name="start" type="date" value="${localDate()}" required></label>
             <label>Abono inicial (S/)<input name="paidAmount" type="number" min="0" step=".01" value="0" required></label>
             ${configuredSelect('method', 'Método de pago', 'paymentMethods')}
-            <p class="form-hint">El vencimiento se calcula usando la duración del plan. La membresía habilita el ingreso cuando esté totalmente pagada.</p>
+            <label>Restricciones de acceso (opcional)<input name="restrictions" maxlength="200" placeholder="Ej. Solo horario diurno"></label>
+            <p class="form-hint">El vencimiento se calcula usando la duración del plan. La membresía habilita el ingreso cuando esté totalmente pagada, sin restricciones y no suspendida.</p>
             <div class="form-actions"><button class="button button-primary" type="submit">Crear membresía</button></div>
           </form>
         </section>
@@ -727,19 +779,51 @@
       </section>`;
   }
 
+  function enrolledClients() {
+    return state.clients.filter((client) => (
+      client.biometricConsent === 'Autorizado' && String(client.fingerprintId || '').trim()
+    ));
+  }
+
   function renderAttendance() {
     const records = [...state.attendances].sort((a, b) => `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`));
-    return `<div class="module-heading"><div><p class="eyebrow">CONTROL DE ACCESO</p><h2>Asistencias</h2><p>Busca por DNI o código. El sistema revisa el pago y las fechas de la membresía antes de autorizar.</p></div></div>
-      <section class="panel narrow-panel"><div class="panel-heading"><div><p class="eyebrow">INGRESO RÁPIDO</p><h3>Verificar cliente</h3></div></div>
-        <form class="inline-form" data-action-form="attendance">
-          <label class="grow">DNI o código del cliente<input name="clientRef" autocomplete="off" placeholder="Ej. DEMO-0001" required></label>
-          <label>Fecha<input name="date" type="date" value="${localDate()}" required></label>
-          <label>Hora<input name="time" type="time" value="${new Date().toTimeString().slice(0, 5)}" required></label>
-          <button class="button button-primary" type="submit">Verificar y registrar</button>
-        </form>
-        <p class="form-hint">La asistencia denegada también queda en el registro para su revisión.</p>
-      </section>
-      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">REGISTRO</p><h3>Últimos accesos</h3></div></div>
+    const enrolled = enrolledClients();
+    const scan = lastAttendanceResult;
+    const scanAlert = scan ? `
+      <div class="scan-result ${scan.allowed ? 'scan-ok' : 'scan-denied'}" role="alert">
+        <strong>${scan.allowed ? 'Ingreso permitido' : 'Alerta de acceso'}</strong>
+        <p>${escapeHtml(scan.clientName)} · ${formatDate(scan.date)} ${escapeHtml(scan.time)}</p>
+        <p>${escapeHtml(scan.reason)}</p>
+      </div>` : '';
+    return `<div class="module-heading"><div><p class="eyebrow">CONTROL DE ACCESO</p><h2>Asistencias</h2><p>Flujo: el cliente coloca su huella, el lector lo identifica, el sistema consulta su membresía y registra el ingreso o muestra una alerta.</p></div></div>
+      <div class="split-grid">
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">LECTOR BIOMÉTRICO (DEMO)</p><h3>Verificar por huella</h3></div></div>
+          <form class="inline-form" data-action-form="fingerprint-scan">
+            <label class="grow">Huella capturada por el lector<select name="fingerprintId" required><option value="">Coloca una huella registrada...</option>${enrolled.map((client) => `<option value="${escapeAttr(client.fingerprintId)}">${escapeHtml(client.fingerprintId)} · ${escapeHtml(fullName(client))}</option>`).join('')}</select></label>
+            <button class="button button-primary" type="submit">Escanear e identificar</button>
+          </form>
+          ${scanAlert}
+          <ol class="scan-steps">
+            <li>El cliente coloca su huella en el lector.</li>
+            <li>El sistema identifica al cliente por su plantilla.</li>
+            <li>Consulta el estado de su membresía.</li>
+            <li>Si está activa, registra el ingreso con fecha y hora.</li>
+            <li>Si está vencida, suspendida o restringida, muestra una alerta.</li>
+            <li>Control de duplicados: no registra dos ingresos permitidos el mismo día.</li>
+          </ol>
+          <p class="form-hint">La demo simula el lector: se muestra la plantilla capturada. No se almacenan imágenes de huellas, solo el identificador de plantilla y el consentimiento del cliente.</p>
+        </section>
+        <section class="panel narrow-panel"><div class="panel-heading"><div><p class="eyebrow">INGRESO MANUAL</p><h3>Verificar por DNI o código</h3></div></div>
+          <form class="inline-form" data-action-form="attendance">
+            <label class="grow">DNI o código del cliente<input name="clientRef" autocomplete="off" placeholder="Ej. DEMO-0001" required></label>
+            <label>Fecha<input name="date" type="date" value="${localDate()}" required></label>
+            <label>Hora<input name="time" type="time" value="${new Date().toTimeString().slice(0, 5)}" required></label>
+            <button class="button button-primary" type="submit">Verificar y registrar</button>
+          </form>
+          <p class="form-hint">Respaldo si la huella falla. Aplica las mismas validaciones: membresía, restricciones y control de duplicados.</p>
+        </section>
+      </div>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">REGISTRO</p><h3>Historial de asistencias</h3></div></div>
         ${genericTable('attendances', records, [
           { key: 'date', label: 'Fecha', type: 'date' },
           { key: 'time', label: 'Hora' },
@@ -1068,6 +1152,7 @@
       amount,
       paid,
       status: paid >= amount ? 'Activa' : 'Pago pendiente',
+      restrictions: String(values.restrictions || '').trim(),
     };
     state.memberships.unshift(membership);
     if (paid > 0) {
@@ -1116,27 +1201,64 @@
     addCashEntry({ type: 'Ingreso', concept: payment.concept, amount, date: payment.date, method: payment.method, reference: payment.id });
   }
 
-  async function handleAttendance(form) {
-    const values = formValues(form);
-    const client = clientForMembershipRef(values.clientRef);
-    if (!client) throw new Error('No encontramos un cliente con ese DNI o código.');
-    const permitted = GymDomain.canClientEnter(client, state.memberships, values.date);
-    const membership = state.memberships.find((item) => (
-      item.clientId === client.id && item.start <= values.date && item.end >= values.date
-      && Number(item.paid) >= Number(item.amount)
-      && !['Inactiva', 'Anulada'].includes(item.status)
-    ));
+  function registerAttendance(client, date, time) {
+    const access = GymDomain.attendanceAccess({
+      client,
+      memberships: state.memberships,
+      attendances: state.attendances,
+      date,
+    });
     state.attendances.unshift({
       id: makeId('ASI'),
       clientId: client.id,
-      date: values.date,
-      time: values.time,
-      result: permitted ? 'Permitido' : 'Denegado',
-      notes: permitted
-        ? `Membresía ${membership.id}`
-        : client.status !== 'Activo' ? 'Cliente inactivo.' : 'Sin membresía pagada y vigente.',
+      date,
+      time,
+      result: access.allowed ? 'Permitido' : 'Denegado',
+      notes: access.reason,
     });
-    return permitted;
+    lastAttendanceResult = {
+      allowed: access.allowed,
+      reason: access.reason,
+      clientName: fullName(client),
+      date,
+      time,
+    };
+    return access.allowed;
+  }
+
+  async function handleAttendance(form) {
+    const values = formValues(form);
+    const client = clientForMembershipRef(values.clientRef);
+    if (!client) {
+      lastAttendanceResult = {
+        allowed: false,
+        reason: 'No encontramos un cliente con ese DNI o código.',
+        clientName: values.clientRef,
+        date: values.date,
+        time: values.time,
+      };
+      return false;
+    }
+    return registerAttendance(client, values.date, values.time);
+  }
+
+  async function handleFingerprintScan(form) {
+    const values = formValues(form);
+    const templateId = String(values.fingerprintId || '').trim();
+    const client = state.clients.find((item) => item.fingerprintId === templateId);
+    const date = localDate();
+    const time = new Date().toTimeString().slice(0, 5);
+    if (!client) {
+      lastAttendanceResult = {
+        allowed: false,
+        reason: 'La huella no coincide con ninguna plantilla registrada.',
+        clientName: templateId,
+        date,
+        time,
+      };
+      return false;
+    }
+    return registerAttendance(client, date, time);
   }
 
   async function addCartItem(form) {
@@ -1277,6 +1399,7 @@
       membership: handleMembership,
       payment: handlePayment,
       attendance: handleAttendance,
+      'fingerprint-scan': handleFingerprintScan,
       'cart-item': addCartItem,
       'sale-checkout': checkoutSale,
       inventory: handleInventory,
@@ -1299,14 +1422,16 @@
       membership: 'Membresía registrada.',
       payment: 'Pago registrado.',
       attendance: 'Asistencia verificada y registrada.',
+      'fingerprint-scan': 'Huella identificada y asistencia registrada.',
       'sale-checkout': 'Venta registrada; el inventario y la caja se actualizaron.',
       inventory: 'Movimiento de inventario registrado.',
       purchase: 'Compra registrada; el stock se actualizó.',
     };
+    lastAttendanceResult = null;
     const saved = await commitChange(() => handler(form), successMessages[action]);
     if (!saved) draftCart = previousCart;
-    else if (action === 'attendance' && state.attendances[0]?.result === 'Denegado') {
-      showStatus('Ingreso denegado: el cliente no tiene una membresía pagada y vigente o está inactivo.', 'error');
+    else if (['attendance', 'fingerprint-scan'].includes(action) && lastAttendanceResult && !lastAttendanceResult.allowed) {
+      showStatus(`Acceso denegado: ${lastAttendanceResult.reason}`, 'error');
     }
   }
 
@@ -1351,6 +1476,31 @@
     return `"${String(value ?? '').replace(/"/g, '""')}"`;
   }
 
+  function toggleFingerprint(form) {
+    const input = form.querySelector('[name="fingerprintId"]');
+    const consent = form.querySelector('[name="biometricConsent"]');
+    if (!input) return;
+    const seed = typeof crypto !== 'undefined' && crypto.randomUUID
+      ? crypto.randomUUID()
+      : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
+    input.value = `TPL-${seed.replace(/-/g, '').slice(0, 8).toUpperCase()}`;
+    if (consent) consent.value = 'Autorizado';
+    showStatus('Plantilla de huella simulada generada. La demo no almacena imágenes: solo este identificador, con el consentimiento del cliente.', 'info');
+  }
+
+  async function toggleMembershipSuspension(id) {
+    const membership = state.memberships.find((item) => item.id === id);
+    if (!membership) return;
+    const suspending = membership.status !== 'Suspendida';
+    const clientName = fullName(clientFor(membership.clientId)) || 'el cliente';
+    if (!window.confirm(suspending
+      ? `¿Suspender la membresía de ${clientName}? No podrá ingresar hasta reactivarla.`
+      : `¿Reactivar la membresía de ${clientName}?`)) return;
+    await commitChange(() => {
+      membership.status = suspending ? 'Suspendida' : 'Activa';
+    }, suspending ? 'Membresía suspendida.' : 'Membresía reactivada.');
+  }
+
   function bindEvents() {
     document.addEventListener('click', async (event) => {
       const button = event.target.closest('button, a');
@@ -1358,7 +1508,17 @@
       if (button.dataset.view && viewTitles[button.dataset.view]) {
         event.preventDefault();
         editingRecordId = '';
+        lastAttendanceResult = null;
         renderView(button.dataset.view);
+        return;
+      }
+      if (button.hasAttribute('data-generate-fingerprint')) {
+        event.preventDefault();
+        toggleFingerprint(button.closest('form'));
+        return;
+      }
+      if (button.hasAttribute('data-suspend-membership')) {
+        await toggleMembershipSuspension(button.dataset.suspendMembership);
         return;
       }
       if (button.hasAttribute('data-edit-record')) {

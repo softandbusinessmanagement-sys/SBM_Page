@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Prototipo navegable de una app DMA GYM para que sus socios consulten rutinas guiadas y sigan su progreso.">
+  <title>DMA GYM | App para socios</title>
+  <link rel="stylesheet" href="dma-demos.css">
+  <link rel="stylesheet" href="app-socios.css">
+  <script src="app-socios.js" defer></script>
+</head>
+<body class="showcase-page member-app-page">
+  <header class="showcase-header">
+    <a class="brand-lockup" href="index.html" aria-label="Volver a las propuestas DMA">
+      <img src="assets/logo-dma.png" alt="">
+      <span><strong>DMA GYM</strong><small>App para socios · concepto</small></span>
+    </a>
+    <a class="header-management" href="index.html#app-socios">Volver a propuestas <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <div class="app-intro">
+        <p class="eyebrow"><span></span> PROPUESTA DIGITAL · SOCIOS DMA</p>
+        <h1>Tu rutina.<br><em>Tu guía.</em><br>Tu ritmo.</h1>
+        <p class="app-lead">Una app para que los socios con un plan activo encuentren su entrenamiento, sigan instrucciones claras y registren cada sesión sin esperar a que el entrenador esté disponible.</p>
+        <div class="app-actions">
+          <a class="button button-red" href="#prototipo">Probar el prototipo <span aria-hidden="true">↓</span></a>
+          <a class="app-text-link" href="#como-funciona">Ver cómo funcionaría</a>
+        </div>
+        <ul class="app-points">
+          <li><span aria-hidden="true">✓</span> Rutinas base que el entrenador puede personalizar.</li>
+          <li><span aria-hidden="true">✓</span> Guía por ejercicio, series, repeticiones y descansos.</li>
+          <li><span aria-hidden="true">✓</span> Registro de avances para orientar el seguimiento.</li>
+        </ul>
+        <p class="app-caveat">La app facilita el entrenamiento autónomo; el entrenador sigue a cargo de adaptar la rutina y resolver dudas de técnica.</p>
+      </div>
+
+      <section class="app-preview" id="prototipo" aria-label="Prototipo interactivo de la app para socios">
+        <div class="preview-heading">
+          <span class="preview-live"><i></i> PROTOTIPO NAVEGABLE</span>
+          <span>Datos de ejemplo</span>
+        </div>
+        <div class="device-frame">
+          <div class="device-screen">
+            <div class="device-status" aria-hidden="true"><span>9:41</span><span>●●● ▰</span></div>
+            <header class="member-app-header">
+              <a class="member-app-brand" href="#prototipo" aria-label="DMA GYM, inicio de la app">
+                <span class="member-app-mark">DMA</span>
+                <span><strong>DMA GYM</strong><small>APP DE SOCIOS</small></span>
+              </a>
+              <span class="membership-chip"><i></i> PLAN ACTIVO</span>
+            </header>
+
+            <div class="member-app-content" id="member-app-content" aria-live="polite">
+              <section class="member-panel" data-panel="home" aria-labelledby="home-title">
+                <div class="member-greeting">
+                  <div><p class="member-kicker">MIÉRCOLES · 14 MAYO</p><h2 id="home-title">Hola, Lucía <span aria-hidden="true">✦</span></h2></div>
+                  <span class="member-avatar" aria-hidden="true">L</span>
+                </div>
+                <article class="membership-card">
+                  <div><span>MEMBRESÍA</span><strong>Plan 4 meses</strong><small>Socio desde · 14 ene</small></div>
+                  <span class="plan-glyph" aria-hidden="true">↗</span>
+                </article>
+                <div class="member-section-title"><div><p class="member-kicker">TU PLAN DE HOY</p><h3>Entrenamiento A</h3></div><span class="duration-chip">45 MIN</span></div>
+                <article class="today-workout">
+                  <div class="workout-illustration" aria-hidden="true"><span>DMA</span><i>✦</i></div>
+                  <div class="today-workout-copy">
+                    <span class="workout-label">TREN INFERIOR</span>
+                    <h3>Piernas y estabilidad</h3>
+                    <p>4 ejercicios <i></i> 12 series <i></i> Descanso guiado</p>
+                  </div>
+                  <button class="app-primary-button" type="button" data-action="begin-workout">Empezar rutina <span aria-hidden="true">→</span></button>
+                </article>
+                <div class="week-progress">
+                  <div class="member-section-title"><div><p class="member-kicker">CONSTANCIA</p><h3>Esta semana</h3></div><strong>2 <small>/ 4 sesiones</small></strong></div>
+                  <div class="progress-track" role="progressbar" aria-label="Sesiones completadas esta semana" aria-valuenow="2" aria-valuemin="0" aria-valuemax="4"><span></span></div>
+                  <div class="week-days" aria-label="Sesiones semanales"><span class="day-done">L <i>✓</i></span><span class="day-rest">M</span><span class="day-today">X <i>HOY</i></span><span class="day-next">J</span><span class="day-rest">V</span><span class="day-next">S</span><span class="day-rest">D</span></div>
+                </div>
+                <p class="sample-note">Vista de muestra. La rutina real la asignaría o adaptaría tu entrenador.</p>
+              </section>
+
+              <section class="member-panel" data-panel="plan" aria-labelledby="plan-title" hidden>
+                <div class="member-greeting">
+                  <div><p class="member-kicker">TU PROGRAMA</p><h2 id="plan-title">Mi plan</h2></div>
+                  <span class="duration-chip">SEMANA 3</span>
+                </div>
+                <article class="plan-summary">
+                  <span class="workout-label">PLANTILLA PERSONALIZADA</span>
+                  <h3>Fuerza · 4 días</h3>
+                  <p>Una base elegida con tu entrenador y adaptada a tu experiencia y disponibilidad.</p>
+                </article>
+                <div class="routine-list">
+                  <article class="routine-day routine-current"><span class="routine-day-badge">LUN</span><div><strong>Entrenamiento B</strong><small>Tren superior · 40 min</small></div><span class="routine-state">COMPLETADO</span></article>
+                  <article class="routine-day routine-current"><span class="routine-day-badge">MAR</span><div><strong>Descanso</strong><small>Recuperación</small></div><span class="routine-state routine-rest">PAUSA</span></article>
+                  <article class="routine-day routine-today"><span class="routine-day-badge">MIÉ</span><div><strong>Entrenamiento A</strong><small>Piernas y estabilidad · 45 min</small></div><span class="routine-state">HOY</span></article>
+                  <article class="routine-day"><span class="routine-day-badge">JUE</span><div><strong>Descanso activo</strong><small>Según recomendación del entrenador</small></div></article>
+                  <article class="routine-day"><span class="routine-day-badge">VIE</span><div><strong>Entrenamiento C</strong><small>Cuerpo completo · 45 min</small></div></article>
+                  <article class="routine-day"><span class="routine-day-badge">SÁB</span><div><strong>Entrenamiento D</strong><small>Movilidad y acondicionamiento · 35 min</small></div></article>
+                  <article class="routine-day"><span class="routine-day-badge">DOM</span><div><strong>Recuperación</strong><small>Descanso · escucha a tu cuerpo</small></div></article>
+                </div>
+                <button class="app-secondary-button" type="button" data-action="begin-workout">Abrir rutina de hoy <span aria-hidden="true">→</span></button>
+                <p class="sample-note">La frecuencia y los ejercicios de ejemplo no sustituyen una evaluación individual.</p>
+              </section>
+
+              <section class="member-panel" data-panel="progress" aria-labelledby="progress-title" hidden>
+                <div class="member-greeting">
+                  <div><p class="member-kicker">TU CONSTANCIA</p><h2 id="progress-title">Mi progreso</h2></div>
+                  <span class="member-avatar" aria-hidden="true">↗</span>
+                </div>
+                <div class="stats-grid">
+                  <article class="stat-tile"><span>SESIONES</span><strong id="session-count">8</strong><small>este mes · ejemplo</small></article>
+                  <article class="stat-tile"><span>RACHA</span><strong>2 <small>sem.</small></strong><small>con actividad</small></article>
+                </div>
+                <article class="progress-card">
+                  <div class="member-section-title"><div><p class="member-kicker">ACTIVIDAD</p><h3>Últimas semanas</h3></div><span class="duration-chip">4 SEM</span></div>
+                  <div class="activity-chart" role="img" aria-label="Gráfico de ejemplo de sesiones registradas por semana">
+                    <div><i style="--bar-height: 48%"></i><span>S1</span></div><div><i style="--bar-height: 68%"></i><span>S2</span></div><div><i style="--bar-height: 38%"></i><span>S3</span></div><div><i style="--bar-height: 84%"></i><span>S4</span></div>
+                  </div>
+                  <p class="chart-caption">Sesiones que tú registras en la app</p>
+                </article>
+                <article class="coach-note"><span class="coach-note-icon" aria-hidden="true">✦</span><div><strong>Tu entrenador te acompaña</strong><p>El registro ayuda a revisar constancia y hacer ajustes cuando sea necesario.</p></div></article>
+                <p class="sample-note">Métricas ilustrativas; esta demo no guarda información entre visitas.</p>
+              </section>
+
+              <section class="member-panel workout-panel" data-panel="workout" aria-labelledby="workout-title" hidden>
+                <button class="back-to-home" type="button" data-action="show-home">← Volver a mi día</button>
+                <div class="member-section-title workout-heading"><div><p class="member-kicker" id="exercise-progress">EJERCICIO 1 DE 4</p><h2 id="workout-title">Tu sesión</h2></div><span class="duration-chip">45 MIN</span></div>
+                <article class="exercise-card">
+                  <div class="exercise-art" aria-hidden="true"><span>GUÍA DMA</span><i>↗</i></div>
+                  <span class="workout-label" id="exercise-focus">TREN INFERIOR · MOVIMIENTO CONTROLADO</span>
+                  <h3 id="exercise-name">Sentadilla goblet</h3>
+                  <p class="exercise-target" id="exercise-target">3 series · 10 repeticiones</p>
+                  <div class="exercise-instruction"><strong>GUÍA PASO A PASO</strong><ol id="exercise-steps"><li>Sigue la indicación personalizada de tu entrenador.</li></ol><p id="exercise-guidance">Detente si sientes dolor y consulta a tu entrenador.</p></div>
+                </article>
+                <div class="set-progress">
+                  <div><span>Series registradas</span><strong id="set-count">0 / 3</strong></div>
+                  <div class="progress-track" role="progressbar" aria-label="Series registradas del ejercicio" aria-valuenow="0" aria-valuemin="0" aria-valuemax="3"><span id="set-progress-fill"></span></div>
+                  <p id="set-feedback" class="set-feedback" role="status" aria-live="polite">Completa la serie según tu rutina.</p>
+                </div>
+                <button class="app-primary-button" type="button" data-action="record-set">Registrar serie</button>
+                <div class="workout-secondary-actions"><button class="app-secondary-button" type="button" data-action="start-rest">Descanso · 60 s</button><button class="app-secondary-button" type="button" data-action="next-exercise" disabled>Siguiente <span aria-hidden="true">→</span></button></div>
+              </section>
+
+              <section class="member-panel completion-panel" data-panel="complete" aria-labelledby="complete-title" hidden>
+                <div class="completion-mark" aria-hidden="true">✓</div>
+                <p class="member-kicker">SESIÓN DE EJEMPLO</p>
+                <h2 id="complete-title">¡Buen trabajo, Lucía!</h2>
+                <p>Terminaste la rutina de hoy. En una versión real, este registro quedaría disponible para que tu entrenador revise tu avance.</p>
+                <button class="app-primary-button" type="button" data-action="finish-workout">Volver al inicio</button>
+              </section>
+            </div>
+
+            <nav class="member-tab-bar" aria-label="Secciones de la app">
+              <button type="button" class="member-tab is-active" data-tab="home" aria-pressed="true"><span aria-hidden="true">⌂</span>Inicio</button>
+              <button type="button" class="member-tab" data-tab="plan" aria-pressed="false"><span aria-hidden="true">▤</span>Mi plan</button>
+              <button type="button" class="member-tab" data-tab="progress" aria-pressed="false"><span aria-hidden="true">↗</span>Progreso</button>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="app-workflow" id="como-funciona">
+      <div class="app-section-heading">
+        <p class="eyebrow"><span></span> DEL PLAN A CADA SESIÓN</p>
+        <h2>Más autonomía para el socio.<br><em>Más tiempo útil para el entrenador.</em></h2>
+        <p>La app resuelve consultas frecuentes y mantiene al entrenador dentro del proceso: define la base, personaliza las rutinas y revisa cómo va el socio.</p>
+      </div>
+      <div class="workflow-grid">
+        <article class="workflow-card"><span>01</span><h3>Activa su acceso</h3><p>Al comprar un plan, el socio recibe una invitación para vincular su cuenta con una membresía activa.</p></article>
+        <article class="workflow-card"><span>02</span><h3>Recibe su rutina</h3><p>Elige una plantilla base y el entrenador la ajusta a sus objetivos, experiencia, equipo disponible y necesidades.</p></article>
+        <article class="workflow-card"><span>03</span><h3>Entrena con guía</h3><p>Consulta el orden de ejercicios, series, repeticiones, indicaciones y descansos desde su teléfono.</p></article>
+        <article class="workflow-card"><span>04</span><h3>Comparte su avance</h3><p>Registra sesiones para que el entrenador pueda dar seguimiento y decidir cuándo conviene ajustar el plan.</p></article>
+      </div>
+      <div class="prototype-notice"><strong>Alcance de esta demo</strong><span>Prototipo con contenido ficticio: no crea cuentas, no valida membresías y no guarda rutinas reales. La conexión con pagos, clientes y entrenadores se definiría en una fase posterior.</span></div>
+    </section>
+  </main>
+
+  <footer class="showcase-footer"><span>DMA GYM · El Tambo, Huancayo</span><a href="index.html">Volver a propuestas</a><span>Concepto de producto · demo interactiva</span></footer>
+</body>
+</html>

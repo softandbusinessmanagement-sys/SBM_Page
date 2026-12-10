@@ -29,6 +29,103 @@ test('membership status reports overdue and upcoming renewals', () => {
   assert.equal(GymDomain.membershipStatus({ ...base, end: '2026-12-01' }, '2026-12-02'), 'Vencida');
   assert.equal(GymDomain.membershipStatus({ ...base, end: '2026-12-08' }, '2026-12-02'), 'Por vencer');
   assert.equal(GymDomain.membershipStatus({ ...base, end: '2026-12-30' }, '2026-12-02'), 'Activa');
+  assert.equal(GymDomain.membershipStatus({ ...base, end: '2026-12-30', status: 'Suspendida' }, '2026-12-02'), 'Suspendida');
+  assert.equal(GymDomain.canEnter([{ ...base, start: '2026-12-01', end: '2026-12-31', status: 'Suspendida' }], 'CLI-1', '2026-12-02'), false);
+  assert.equal(GymDomain.canEnter([{ ...base, start: '2026-12-01', end: '2026-12-31', restrictions: 'Solo mañanas' }], 'CLI-1', '2026-12-02'), false);
+});
+
+test('attendance access validates membership, restrictions and duplicates', () => {
+  const client = { id: 'CLI-1', status: 'Activo' };
+  const membership = {
+    id: 'MEM-1',
+    clientId: 'CLI-1',
+    start: '2026-12-01',
+    end: '2026-12-31',
+    amount: 80,
+    paid: 80,
+    status: 'Activa',
+    restrictions: '',
+  };
+  const allowed = GymDomain.attendanceAccess({
+    client,
+    memberships: [membership],
+    attendances: [],
+    date: '2026-12-02',
+  });
+  assert.equal(allowed.allowed, true);
+  assert.equal(allowed.membershipId, 'MEM-1');
+
+  assert.equal(GymDomain.attendanceAccess({
+    client: { id: 'CLI-1', status: 'Inactivo' },
+    memberships: [membership],
+    attendances: [],
+    date: '2026-12-02',
+  }).allowed, false);
+
+  const pending = GymDomain.attendanceAccess({
+    client,
+    memberships: [{ ...membership, paid: 30 }],
+    attendances: [],
+    date: '2026-12-02',
+  });
+  assert.equal(pending.allowed, false);
+  assert.match(pending.reason, /Saldo pendiente/);
+
+  const suspended = GymDomain.attendanceAccess({
+    client,
+    memberships: [{ ...membership, status: 'Suspendida' }],
+    attendances: [],
+    date: '2026-12-02',
+  });
+  assert.equal(suspended.allowed, false);
+  assert.match(suspended.reason, /suspendida/);
+
+  const restricted = GymDomain.attendanceAccess({
+    client,
+    memberships: [{ ...membership, restrictions: 'Solo horario diurno' }],
+    attendances: [],
+    date: '2026-12-02',
+  });
+  assert.equal(restricted.allowed, false);
+  assert.match(restricted.reason, /Restricción/);
+
+  const expired = GymDomain.attendanceAccess({
+    client,
+    memberships: [{ ...membership, end: '2026-12-01' }],
+    attendances: [],
+    date: '2026-12-02',
+  });
+  assert.equal(expired.allowed, false);
+  assert.match(expired.reason, /membresía/i);
+
+  const duplicate = GymDomain.attendanceAccess({
+    client,
+    memberships: [membership],
+    attendances: [{ clientId: 'CLI-1', date: '2026-12-02', result: 'Permitido' }],
+    date: '2026-12-02',
+  });
+  assert.equal(duplicate.allowed, false);
+  assert.match(duplicate.reason, /duplicado/i);
+
+  const otherDay = GymDomain.attendanceAccess({
+    client,
+    memberships: [membership],
+    attendances: [{ clientId: 'CLI-1', date: '2026-12-01', result: 'Permitido' }],
+    date: '2026-12-02',
+  });
+  assert.equal(otherDay.allowed, true);
+});
+
+test('peak hours count allowed entries per hour, highest first', () => {
+  const attendances = [
+    { time: '19:00', result: 'Permitido' },
+    { time: '19:30', result: 'Permitido' },
+    { time: '07:00', result: 'Permitido' },
+    { time: '08:00', result: 'Denegado' },
+    { time: 'hora inválida', result: 'Permitido' },
+  ];
+  const peaks = GymDomain.peakHours(attendances);
+  assert.deepEqual(peaks.map((item) => [item.label, item.count]), [['19:00', 2], ['07:00', 1]]);
 });
 
 test('inventory stock includes entries, exits, and signed adjustments', () => {
