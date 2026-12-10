@@ -20,6 +20,8 @@
           <button class="nav-link active" data-view="dashboard">Dashboard</button>
           <button class="nav-link" data-view="atenciones">Atención integral</button>
           <button class="nav-link" data-view="clientes">Clientes y pacientes</button>
+          <button class="nav-link demo-only" data-view="historial" hidden>Historial clínico</button>
+          <button class="nav-link demo-only" data-view="descuentos" hidden>Tarjetas de descuento</button>
           <button class="nav-link" data-view="servicios">Servicios</button>
           <button class="nav-link" data-view="hospitalizacion">Hospitalización</button>
           <button class="nav-link" data-view="inventario">Inventario y productos</button>
@@ -87,36 +89,45 @@
           <div class="attention-layout">
             <article class="panel form-panel">
               <div class="panel-heading"><div><p class="eyebrow">FICHA DE ATENCIÓN</p><h2>Datos de la consulta</h2></div></div>
-              <form id="care-form" class="form-grid">
-                <div class="form-row">
-                  <label>Cliente<select name="ownerId" id="care-owner" required><option value="">Selecciona un cliente</option></select></label>
-                  <button class="button button-small button-outline field-button" type="button" id="care-new-owner">＋ Nuevo cliente</button>
-                </div>
-                <div class="form-row">
-                  <label>Paciente<select name="petId" id="care-pet" required><option value="">Primero selecciona cliente</option></select></label>
-                  <button class="button button-small button-outline field-button" type="button" id="care-new-pet">＋ Nuevo paciente</button>
-                </div>
-                <div class="form-row">
-                  <label>Servicio<select name="serviceId" id="care-service" required><option value="">Selecciona un servicio</option></select></label>
-                  <label>Fecha<input name="date" type="date" required></label>
-                </div>
-                <div class="form-row">
-                  <label>Profesional<input name="professional" maxlength="80" placeholder="Veterinario a cargo"></label>
-                  <label>Precio del servicio (S/)<input name="serviceAmount" id="care-service-amount" type="number" min="0" step="0.01" required></label>
-                </div>
-                <label>Motivo, diagnóstico y observaciones<textarea name="notes" rows="3" maxlength="1000" placeholder="Describe el motivo y las indicaciones clínicas"></textarea></label>
-
-                <div class="subpanel">
-                  <div class="subpanel-heading"><div><p class="eyebrow">MEDICAMENTOS E INSUMOS</p><h3>Agregar productos del inventario</h3></div></div>
-                  <div class="inline-form">
-                    <label class="grow">Producto<select id="care-product"><option value="">Selecciona un medicamento</option></select></label>
-                    <label class="quantity-field">Cantidad<input id="care-product-quantity" type="number" min="1" step="1" value="1"></label>
-                    <button class="button button-outline" type="button" id="add-care-product">Agregar</button>
+              <form id="care-form" class="form-grid registration-form">
+                <section class="form-section">
+                  <div class="form-section-heading demo-only" hidden><span>01</span><div><h3>Paciente</h3><p>Identifica al responsable y a la mascota que recibirá atención.</p></div></div>
+                  <div class="form-row">
+                    <label>Cliente<select name="ownerId" id="care-owner" required><option value="">Selecciona un cliente</option></select></label>
+                    <button class="button button-small button-outline field-button" type="button" id="care-new-owner">＋ Nuevo cliente</button>
                   </div>
-                  <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Disponible</th><th>Cantidad</th><th class="right">Importe</th><th></th></tr></thead><tbody id="care-cart-body"></tbody></table></div>
-                </div>
+                  <div class="form-row">
+                    <label>Paciente<select name="petId" id="care-pet" required><option value="">Primero selecciona cliente</option></select></label>
+                    <button class="button button-small button-outline field-button" type="button" id="care-new-pet">＋ Nuevo paciente</button>
+                  </div>
+                </section>
+                <section class="form-section">
+                  <div class="form-section-heading demo-only" hidden><span>02</span><div><h3>Consulta y diagnóstico</h3><p>Registra el servicio, quién atendió y las notas del expediente.</p></div></div>
+                  <div class="form-row">
+                    <label>Servicio<select name="serviceId" id="care-service" required><option value="">Selecciona un servicio</option></select></label>
+                    <label>Fecha<input name="date" type="date" required></label>
+                  </div>
+                  <div class="form-row">
+                    <label>Profesional<input name="professional" maxlength="80" placeholder="Veterinario a cargo"></label>
+                    <label>Precio del servicio (S/)<input name="serviceAmount" id="care-service-amount" type="number" min="0" step="0.01" required></label>
+                  </div>
+                  <label>Motivo, diagnóstico y observaciones<textarea name="notes" rows="3" maxlength="1000" placeholder="Describe el motivo y las indicaciones clínicas"></textarea></label>
+                </section>
+                <section class="form-section">
+                  <div class="form-section-heading demo-only" hidden><span>03</span><div><h3>Medicamentos e insumos</h3><p>Agrega los productos utilizados; el stock se actualizará al guardar.</p></div></div>
+                  <div class="subpanel">
+                    <div class="subpanel-heading"><div><p class="eyebrow">FARMACIA</p><h3>Productos de la atención</h3></div></div>
+                    <div class="inline-form">
+                      <label class="grow">Producto<select id="care-product"><option value="">Selecciona un medicamento</option></select></label>
+                      <label class="quantity-field">Cantidad<input id="care-product-quantity" type="number" min="1" step="1" value="1"></label>
+                      <button class="button button-outline" type="button" id="add-care-product">Agregar producto</button>
+                    </div>
+                    <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Disponible</th><th>Cantidad</th><th class="right">Importe</th><th></th></tr></thead><tbody id="care-cart-body"></tbody></table></div>
+                  </div>
+                </section>
+                <p class="discount-hint" id="care-discount-note">Selecciona paciente y servicio para aplicar los beneficios de sus tarjetas.</p>
                 <div class="attention-total"><span>Total atención + medicamentos</span><strong id="care-total">S/ 0.00</strong></div>
-                <div class="form-actions"><button class="button button-primary" type="submit">Guardar atención y cobrar</button><button class="button button-outline" type="reset" id="clear-care">Limpiar</button></div>
+                <div class="form-actions registration-actions"><button class="button button-primary" type="submit">Guardar atención y cobrar</button><button class="button button-outline" type="reset" id="clear-care">Limpiar</button></div>
               </form>
             </article>
             <article class="panel">
@@ -129,22 +140,43 @@
         <section class="view" id="view-clientes">
           <div class="section-intro"><div><p class="eyebrow">REGISTRO Y MANTENIMIENTO</p><h2>Clientes y pacientes</h2><p>Gestiona la ficha del responsable y vincula varias mascotas con el mismo cliente.</p></div><div class="button-group"><button class="button button-outline" id="open-owner-dialog">＋ Registrar cliente</button><button class="button button-primary" id="open-pet-dialog">＋ Registrar paciente</button></div></div>
           <article class="panel"><div class="panel-heading"><div><p class="eyebrow">CLIENTES</p><h2>Responsables registrados</h2></div><label class="search-inline">Buscar<input id="owner-search" type="search" placeholder="Nombre o teléfono"></label></div><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Teléfono</th><th>Correo</th><th>Mascotas</th><th></th></tr></thead><tbody id="owners-body"></tbody></table></div></article>
-          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PACIENTES</p><h2>Fichas de mascotas</h2></div><label class="search-inline">Buscar<input id="patient-search" type="search" placeholder="Paciente o cliente"></label></div><div class="table-wrap"><table><thead><tr><th>Paciente</th><th>Especie</th><th>Raza</th><th>Edad / sexo</th><th>Cliente</th><th></th></tr></thead><tbody id="patients-body"></tbody></table></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PACIENTES</p><h2>Fichas de mascotas</h2></div><label class="search-inline">Buscar<input id="patient-search" type="search" placeholder="Código, paciente o cliente"></label></div><div class="table-wrap"><table><thead><tr><th class="demo-only" hidden>D.I. / Código</th><th>Paciente</th><th>Especie</th><th>Raza</th><th>Edad / sexo</th><th>Cliente</th><th></th></tr></thead><tbody id="patients-body"></tbody></table></div></article>
+        </section>
+
+        <section class="view demo-only" id="view-historial" hidden>
+          <div class="section-intro"><div><p class="eyebrow">EXPEDIENTE DEL PACIENTE</p><h2>Historial clínico</h2><p>Consulta atenciones, diagnósticos, tratamientos y medicamentos por D.I. o código de paciente.</p></div></div>
+          <article class="panel">
+            <form id="patient-history-form" class="inline-form history-search">
+              <label class="grow">D.I. / Código del paciente<input id="patient-history-code" name="patientCode" required placeholder="Ej. PAC-0001"></label>
+              <button class="button button-primary" type="submit">Consultar historial</button>
+            </form>
+            <div id="patient-history-profile"></div>
+            <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Servicio</th><th>Profesional</th><th>Diagnóstico / observaciones</th><th>Tratamiento / productos</th><th>Total</th><th></th></tr></thead><tbody id="patient-history-body"><tr><td class="empty" colspan="7">Busca un paciente por su D.I. o código.</td></tr></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="view demo-only" id="view-descuentos" hidden>
+          <div class="section-intro"><div><p class="eyebrow">BENEFICIOS PARA CLIENTES</p><h2>Tarjetas de descuento</h2><p>Cada paciente de la demo tiene sus tarjetas vinculadas a su D.I. / código.</p></div></div>
+          <div class="discount-card-grid">
+            <article class="discount-card"><p class="eyebrow">TARJETA VETERINARIA</p><h3>10% de descuento</h3><p>Se aplica automáticamente a servicios veterinarios y productos de farmacia al registrar una atención.</p></article>
+            <article class="discount-card bath-discount-card"><p class="eyebrow">TARJETA DE BAÑOS</p><h3>Completa 10 baños y recibe 1 gratis</h3><p>El primer baño suma 2 sellos; los siguientes suman 1. El baño gratis se usa automáticamente en la siguiente visita de grooming.</p></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ESTADO DE TARJETAS</p><h2>Beneficios por paciente</h2></div><label class="search-inline">Buscar<input id="discount-search" type="search" placeholder="D.I., paciente o cliente"></label></div><div class="table-wrap"><table><thead><tr><th>D.I. / Código</th><th>Paciente</th><th>Cliente</th><th>Descuento veterinario</th><th>Sellos de baño</th><th>Baños gratis</th></tr></thead><tbody id="discounts-body"></tbody></table></div></article>
         </section>
 
         <section class="view" id="view-servicios">
           <div class="section-intro"><div><p class="eyebrow">CATÁLOGO DE ATENCIONES</p><h2>Servicios veterinarios</h2><p>Configura los servicios y tarifas disponibles en el módulo de atención. Exporta el catálogo para gestionarlo con Excel.</p></div><button class="button button-outline" id="export-services">Exportar catálogo CSV</button></div>
           <div class="two-column">
-            <article class="panel form-panel"><div class="panel-heading"><div><p class="eyebrow">CATÁLOGO</p><h2 id="service-form-title">Registrar servicio</h2></div></div><form id="service-form" class="form-grid"><input type="hidden" name="id"><label>Nombre del servicio<input name="name" required maxlength="100" placeholder="Ej. Consulta general"></label><label>Categoría<select name="category"><option>Consulta</option><option>Vacunación</option><option>Procedimiento</option><option>Grooming</option><option>Hospitalización</option><option>Otro</option></select></label><label>Tarifa base (S/)<input name="price" type="number" min="0" step="0.01" required></label><label>Descripción<input name="description" maxlength="160" placeholder="Opcional"></label><div class="form-actions"><button class="button button-primary" type="submit">Guardar servicio</button><button class="button button-outline hidden" id="cancel-service-edit" type="button">Cancelar edición</button></div></form></article>
+            <article class="panel form-panel"><div class="panel-heading"><div><p class="eyebrow">CATÁLOGO</p><h2 id="service-form-title">Registrar servicio</h2><p class="form-heading-copy">Define el tipo de atención y su precio para usarlo en las consultas.</p></div></div><form id="service-form" class="form-grid registration-form"><input type="hidden" name="id"><div class="form-row"><label>Nombre del servicio<input name="name" required maxlength="100" placeholder="Ej. Consulta general"></label><label>Categoría<select name="category"><option>Consulta</option><option>Vacunación</option><option>Procedimiento</option><option>Grooming</option><option>Hospitalización</option><option>Otro</option></select></label></div><div class="form-row"><label>Tarifa base (S/)<input name="price" type="number" min="0" step="0.01" required></label><label>Descripción<input name="description" maxlength="160" placeholder="Ej. Evaluación clínica"></label></div><div class="form-actions registration-actions"><button class="button button-primary" type="submit">Guardar servicio</button><button class="button button-outline hidden" id="cancel-service-edit" type="button">Cancelar edición</button></div></form></article>
             <article class="panel"><div class="panel-heading"><div><p class="eyebrow">LISTA DE PRECIOS</p><h2>Servicios disponibles</h2></div></div><div class="table-wrap"><table><thead><tr><th>Servicio</th><th>Categoría</th><th>Descripción</th><th>Tarifa base</th><th></th></tr></thead><tbody id="services-body"></tbody></table></div></article>
           </div>
         </section>
 
         <section class="view" id="view-inventario">
-          <div class="section-intro"><div><p class="eyebrow">MEDICINAS Y PETSHOP</p><h2>Inventario y productos</h2><p>Registra, edita y busca medicamentos, alimentos, accesorios y productos con alertas de stock.</p></div><button class="button button-outline" id="export-products">Exportar inventario CSV</button></div>
+          <div class="section-intro"><div><p class="eyebrow">FARMACIA Y PETSHOP</p><h2>Inventario y productos</h2><p>La categoría identifica cada producto como Farmacia o Petshop. Los productos de farmacia se agregan en atenciones; los de Petshop se venden por separado.</p></div><button class="button button-outline" id="export-products">Exportar inventario CSV</button></div>
           <div class="metrics-grid compact-metrics"><article class="metric-card"><span>Productos</span><strong id="inventory-count">0</strong></article><article class="metric-card"><span>Valor al costo</span><strong id="inventory-cost">S/ 0.00</strong></article><article class="metric-card"><span>Valor a precio de venta</span><strong id="inventory-value">S/ 0.00</strong></article><article class="metric-card"><span>Alertas de reposición</span><strong id="inventory-alerts">0</strong></article></div>
           <article class="panel"><div class="panel-heading"><div><p class="eyebrow">CATÁLOGO DE PRODUCTOS</p><h2 id="product-form-title">Registrar producto</h2></div></div><form id="product-form" class="product-form"><input type="hidden" name="id"><label>Código<input name="code" maxlength="40" placeholder="Se asigna automáticamente"></label><label>Nombre<input name="name" required maxlength="100"></label><label>Categoría<select name="category" id="product-category"></select></label><label>Stock inicial<input name="stock" type="number" min="0" step="1" required></label><label>Stock mínimo<input name="minimum" type="number" min="0" step="1" required></label><label>Costo unitario (S/)<input name="cost" type="number" min="0" step="0.01" required></label><label>Precio de venta (S/)<input name="price" type="number" min="0.01" step="0.01" required></label><div class="form-actions"><button class="button button-primary" type="submit">Guardar producto</button><button class="button button-outline hidden" id="cancel-product-edit" type="button">Cancelar edición</button></div></form></article>
-          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">EXISTENCIAS</p><h2>Productos registrados</h2></div><label class="search-inline">Buscar<input id="product-search" type="search" placeholder="Código, nombre o categoría"></label></div><div class="table-wrap"><table><thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th>Stock</th><th>Mínimo</th><th>Costo</th><th>Precio</th><th>Estado</th><th></th></tr></thead><tbody id="products-body"></tbody></table></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">EXISTENCIAS</p><h2>Productos registrados</h2></div><label class="search-inline">Buscar<input id="product-search" type="search" placeholder="Código, nombre o categoría"></label></div><div class="table-wrap"><table><thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th>Inventario</th><th>Stock</th><th>Mínimo</th><th>Costo</th><th>Precio</th><th>Estado</th><th></th></tr></thead><tbody id="products-body"></tbody></table></div></article>
         </section>
 
         <section class="view" id="view-categorias">
@@ -159,7 +191,7 @@
 
         <section class="view" id="view-ventas">
           <div class="section-intro"><div><p class="eyebrow">SALIDA DE INVENTARIO</p><h2>Registrar venta</h2><p>La venta descuenta el stock y suma el importe a los ingresos. Para cobrar una consulta con medicamentos, usa Atención integral.</p></div></div>
-          <div class="two-column"><article class="panel form-panel"><div class="panel-heading"><div><p class="eyebrow">NUEVA VENTA</p><h2>Venta de petshop</h2></div></div><form id="sale-form" class="form-grid"><label>Fecha<input name="date" type="date" required></label><label>Producto<select name="productId" required><option value="">Selecciona producto</option></select></label><label>Cantidad<input name="quantity" type="number" min="1" step="1" value="1" required></label><label>Cliente<input name="customer" maxlength="100" placeholder="Opcional"></label><div class="form-actions"><button class="button button-primary" type="submit">Registrar venta</button></div></form></article><article class="panel"><div class="panel-heading"><div><p class="eyebrow">HISTORIAL DE VENTAS</p><h2>Ventas recientes</h2></div></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Cliente</th><th class="right">Total</th></tr></thead><tbody id="sales-body"></tbody></table></div></article></div>
+          <div class="two-column"><article class="panel form-panel"><div class="panel-heading"><div><p class="eyebrow">NUEVA VENTA PETSHOP</p><h2>Venta de productos</h2><p class="form-heading-copy">Elige productos de tienda y confirma la cantidad para actualizar el inventario.</p></div></div><form id="sale-form" class="form-grid registration-form sale-registration-form"><div class="form-row"><label>Fecha<input name="date" type="date" required></label><label>Producto<select name="productId" required><option value="">Selecciona producto</option></select></label></div><div class="form-row"><label>Cantidad<input name="quantity" type="number" min="1" step="1" value="1" required></label><label>Cliente<input name="customer" maxlength="100" placeholder="Público general"></label></div><p class="field-hint demo-only" hidden>Los medicamentos se agregan en Atención integral; aquí solo se venden productos Petshop.</p><div class="form-actions registration-actions"><button class="button button-primary" type="submit">Registrar venta</button></div></form></article><article class="panel"><div class="panel-heading"><div><p class="eyebrow">HISTORIAL DE VENTAS PETSHOP</p><h2>Ventas recientes</h2></div></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Cliente</th><th class="right">Total</th><th class="demo-only" hidden></th></tr></thead><tbody id="sales-body"></tbody></table></div></article></div>
         </section>
 
         <section class="view" id="view-hospitalizacion">
@@ -183,7 +215,7 @@
             <article class="panel report-card"><p class="eyebrow">PACIENTES</p><h2>Clientes y pacientes</h2><p>Exporta contactos y fichas de mascotas con su vínculo.</p><button class="button button-outline" id="export-patients">Descargar CSV</button></article>
             <article class="panel report-card"><p class="eyebrow">CATÁLOGOS</p><h2>Inventario y servicios</h2><p>Descarga el inventario o la lista de servicios y tarifas.</p><div class="button-group"><button class="button button-outline" id="report-products">Productos CSV</button><button class="button button-outline" id="report-services">Servicios CSV</button></div></article>
             <article class="panel report-card"><p class="eyebrow">FINANZAS</p><h2>Libro de movimientos</h2><p>Exporta ingresos, compras y gastos ordenados por fecha.</p><label>Periodo<input id="report-month" type="month"></label><button class="button button-primary" id="export-report">Exportar movimientos CSV</button></article>
-            <article class="panel report-card"><p class="eyebrow">ATENCIONES</p><h2>Imprimir recibo de atención</h2><p>Desde el historial, abre una atención y usa Imprimir / Guardar PDF. Es un recibo interno, no un comprobante tributario electrónico.</p><button class="button button-outline" data-go="atenciones">Ir a atenciones</button></article>
+            <article class="panel report-card"><p class="eyebrow">BOLETAS INTERNAS</p><h2>Clínica y petshop</h2><p>Imprime la boleta clínica desde el historial de atenciones o la boleta petshop desde el historial de ventas. No son comprobantes tributarios electrónicos.</p><div class="button-group"><button class="button button-outline" data-go="atenciones">Atenciones</button><button class="button button-outline" data-go="ventas">Ventas petshop</button></div></article>
           </div>
         </section>
 
@@ -211,18 +243,25 @@
     </dialog>
 
     <dialog id="pet-dialog" class="modal">
-      <form id="pet-form" class="form-grid">
-        <div class="panel-heading"><div><p class="eyebrow">FICHA DE PACIENTE</p><h2 id="pet-dialog-title">Registrar paciente</h2></div><button class="icon-button" type="button" data-close-dialog="pet-dialog" aria-label="Cerrar">×</button></div>
+      <form id="pet-form" class="form-grid registration-form patient-registration-form">
+        <div class="panel-heading"><div><p class="eyebrow">FICHA DE PACIENTE</p><h2 id="pet-dialog-title">Registrar paciente</h2><p class="form-heading-copy">Completa la identificación y los datos básicos de la mascota.</p></div><button class="icon-button" type="button" data-close-dialog="pet-dialog" aria-label="Cerrar">×</button></div>
         <input type="hidden" name="id">
-        <label>Cliente responsable<select name="ownerId" id="pet-owner" required></select></label>
-        <label>Nombre de mascota<input name="name" required maxlength="80"></label>
-        <div class="form-row"><label>Especie<select name="species"><option>Perro</option><option>Gato</option><option>Ave</option><option>Otro</option></select></label><label>Sexo<select name="sex"><option value="">No indicado</option><option>Hembra</option><option>Macho</option></select></label></div>
-        <div class="form-row"><label>Raza<input name="breed" maxlength="60"></label><label>Edad<input name="age" maxlength="40" placeholder="Ej. 3 años"></label></div>
-        <label>Alergias o notas<input name="notes" maxlength="240"></label>
-        <div class="form-actions"><button class="button button-primary" type="submit">Guardar paciente</button><button class="button button-outline" type="button" data-close-dialog="pet-dialog">Cancelar</button></div>
+        <section class="form-section">
+          <div class="form-section-heading demo-only" hidden><span>01</span><div><h3>Identificación</h3><p>Vincula la mascota con su responsable y su código único.</p></div></div>
+          <label>Cliente responsable<select name="ownerId" id="pet-owner" required></select></label>
+          <label id="patient-document-field" class="demo-only" hidden>D.I. / Código del paciente<input name="documentId" maxlength="40" placeholder="Se asigna automáticamente"><small class="field-hint">Este código permitirá consultar su historial clínico.</small></label>
+          <label>Nombre de mascota<input name="name" required maxlength="80" placeholder="Ej. Luna"></label>
+        </section>
+        <section class="form-section">
+          <div class="form-section-heading demo-only" hidden><span>02</span><div><h3>Características</h3><p>Registra especie, sexo, raza, edad y antecedentes importantes.</p></div></div>
+          <div class="form-row"><label>Especie<select name="species"><option>Perro</option><option>Gato</option><option>Ave</option><option>Otro</option></select></label><label>Sexo<select name="sex"><option value="">No indicado</option><option>Hembra</option><option>Macho</option></select></label></div>
+          <div class="form-row"><label>Raza<input name="breed" maxlength="60" placeholder="Ej. Mestizo"></label><label>Edad<input name="age" maxlength="40" placeholder="Ej. 3 años"></label></div>
+          <label>Alergias o notas<input name="notes" maxlength="240" placeholder="Alergias, vacunas u otra información"></label>
+        </section>
+        <div class="form-actions registration-actions"><button class="button button-primary" type="submit">Guardar paciente</button><button class="button button-outline" type="button" data-close-dialog="pet-dialog">Cancelar</button></div>
       </form>
     </dialog>
 
-    <section id="receipt-print" aria-label="Recibo de atención"></section>
+    <section id="receipt-print" aria-label="Comprobante interno"></section>
   </body>
 </html>

@@ -7,34 +7,41 @@ hospitalización, inventario, compras, ventas y un resumen financiero.
 ## Versiones
 
 - `index.html`: versión original para iniciar los registros del negocio.
-- `demo.html`: abre **Inventario Demo - Veterinaria**, con 10 clientes, 15
-  pacientes, 100 productos, servicios, atenciones y movimientos ficticios.
-  La demo tiene almacenamiento separado y un botón para restaurar sus datos.
+- `demo.html`: abre **Inventario Demo - Veterinaria**, con 10 clientes, 20
+  pacientes, 100 productos, servicios, historias clínicas y movimientos
+  ficticios. Incluye tarjetas de descuento, inventario separado para las
+  atenciones y el petshop, y boletas internas diferentes para cada venta.
+  La demo no usa base de datos ni sincronización: sus cambios quedan solamente
+  en el almacenamiento local de ese navegador y se pueden borrar con
+  **Restablecer demo**.
 
 ## Flujo de trabajo
 
 1. **Configura los catálogos:** revisa las categorías de productos y las tarifas
    de Servicios. Ambos catálogos se pueden crear, editar o eliminar; los
    registros utilizados por movimientos históricos quedan protegidos.
-2. **Registra clientes y pacientes:** un cliente puede tener varias mascotas.
-   Desde una atención también puedes añadir rápidamente el cliente o paciente
-   que acaba de llegar y seleccionarlo sin abandonar el formulario.
+2. **Registra clientes y pacientes:** cada mascota tiene un D.I. / código
+   único; puedes consultar su historial clínico con ese código. Desde una
+   atención también puedes añadir rápidamente un cliente o paciente.
 3. **Registra compras:** selecciona un producto, cantidad, costo y proveedor.
    El sistema suma stock y anota el egreso.
 4. **Registra una atención integral:** selecciona cliente, paciente, servicio,
-   profesional y fecha; agrega los medicamentos o insumos administrados. El
-   total suma la tarifa del servicio y cada producto, y descuenta las unidades
-   del inventario en la misma operación.
+   profesional y fecha; agrega medicamentos o insumos. La tarjeta aplica 10%
+   en servicios veterinarios y productos de farmacia. Los baños tienen una
+   tarjeta separada: el primer baño suma dos sellos, los siguientes uno y al
+   llegar a diez se habilita un baño gratis. El inventario se descuenta al
+   guardar la atención.
 5. **Registra hospitalización y ventas:** los ingresos y altas de internado
    añaden las tarifas correspondientes; las ventas de petshop descuentan stock
    y se suman a ingresos.
 6. **Revisa resúmenes y reportes:** filtra por mes y descarga clientes,
    pacientes, productos, servicios y movimientos en CSV compatible con Excel.
-   Los datos se respaldan como JSON desde el botón superior.
-7. **Imprime un recibo interno:** en el historial de atenciones pulsa
-   “Imprimir PDF” y en el diálogo del navegador elige “Guardar como PDF”. El
-   documento detalla servicio, medicamentos y total, pero **no es un
-   comprobante tributario electrónico ni una boleta fiscal**.
+   La demo conserva los cambios en el navegador y se restablece desde su botón
+   superior; no ofrece respaldo ni sincronización.
+7. **Imprime boletas internas distintas:** las atenciones emiten una boleta
+   clínica y las ventas de tienda una boleta petshop. Usa **Imprimir / Guardar
+   PDF** en el navegador. Ninguno es un comprobante tributario electrónico o
+   boleta fiscal.
 
 ## Abrir desde el escritorio
 
@@ -50,7 +57,7 @@ Descarga un respaldo JSON con frecuencia o configura Google Sheets.
 
 ## Sincronizar con Google Sheets
 
-La aplicación puede usar un Google Sheet como almacenamiento compartido básico.
+La versión original puede usar un Google Sheet como almacenamiento compartido básico.
 La hoja se organiza en pestañas **CLIENTES, PACIENTES, SERVICIOS, CATEGORIAS,
 PRODUCTOS, ATENCIONES, HOSPITALIZACION, COMPRAS, VENTAS y MOVIMIENTOS**. Los
 encabezados describen cada campo y `SERVICIOS` mantiene el catálogo y sus

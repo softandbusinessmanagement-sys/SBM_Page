@@ -2,7 +2,7 @@
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const DEMO = new URLSearchParams(location.search).get('demo') === '1' || document.body.dataset.mode === 'demo';
-  const STORAGE_KEY = DEMO ? 'veterinaria-demo-v2' : 'veterinaria-original-v2';
+  const STORAGE_KEY = DEMO ? 'veterinaria-demo-v4' : 'veterinaria-original-v2';
   const SETTINGS_KEY = 'veterinaria-sheets-settings-v1';
   const currency = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' });
   const today = new Date();
@@ -10,6 +10,7 @@
   const dateValue = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const formatDate = (value) => value ? new Date(`${value}T12:00:00`).toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
   const money = (value) => currency.format(Number(value) || 0);
+  const roundMoney = (value) => Math.round((Number(value) + Number.EPSILON) * 100) / 100;
   const makeId = (prefix) => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
   const sortLatest = (items) => items.slice().reverse().sort((a, b) => b.date.localeCompare(a.date));
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -90,7 +91,7 @@
       'Valeria Rojas', 'Diego Mendoza', 'Camila Torres', 'Andrés Paredes', 'Lucía Flores',
       'Mateo Salazar', 'Daniela Castro', 'Javier Núñez', 'Mariana León', 'Gabriel Vega',
     ];
-    const petNames = ['Luna', 'Max', 'Milo', 'Nala', 'Rocky', 'Mía', 'Coco', 'Kira', 'Toby', 'Simba', 'Canela', 'Bruno', 'Lola', 'Bobby', 'Pelusa'];
+    const petNames = ['Luna', 'Max', 'Milo', 'Nala', 'Rocky', 'Mía', 'Coco', 'Kira', 'Toby', 'Simba', 'Canela', 'Bruno', 'Lola', 'Bobby', 'Pelusa', 'Manchas', 'Kiwi', 'Thor', 'Pecas', 'Duna'];
     const breeds = ['Mestizo', 'Labrador', 'Schnauzer', 'Persa', 'Golden retriever', 'Bulldog', 'Beagle', 'Criollo'];
     const owners = ownerNames.map((name, index) => ({
       id: `cli-${String(index + 1).padStart(3, '0')}`,
@@ -100,10 +101,12 @@
     const pets = petNames.map((name, index) => {
       const owner = owners[index < 10 ? index : index - 10];
       return {
-        id: `pac-${String(index + 1).padStart(3, '0')}`, ownerId: owner.id, name,
+        id: `pac-${String(index + 1).padStart(3, '0')}`, documentId: `PAC-${String(index + 1).padStart(4, '0')}`,
+        ownerId: owner.id, name,
         species: index === 14 ? 'Ave' : index % 4 === 1 ? 'Gato' : 'Perro',
         sex: index % 2 ? 'Macho' : 'Hembra', breed: breeds[index % breeds.length],
         age: `${1 + (index % 12)} años`, notes: index % 5 === 0 ? 'Vacunas al día' : '',
+        bathCard: { stamps: index % 8, freeBaths: index === 8 ? 1 : 0, paidBaths: index % 8 ? 2 : 0 },
       };
     });
     const categories = DEFAULT_CATEGORIES.map((name, index) => ({ id: `cat-demo-${index + 1}`, name, description: `Productos de ${name.toLowerCase()}` }));
@@ -114,8 +117,14 @@
       'Pasta dental mascotas', 'Gotas óticas', 'Juguete mordedor', 'Gasa estéril', 'Snack dental',
       'Desinfectante veterinario', 'Plato acero inoxidable', 'Probiótico animal', 'Cepillo de pelo', 'Transportadora',
     ];
+    const productCategoryNames = [
+      'Medicinas', 'Medicinas', 'Higiene y grooming', 'Alimentos', 'Alimentos',
+      'Accesorios', 'Higiene y grooming', 'Medicinas', 'Medicinas', 'Accesorios',
+      'Higiene y grooming', 'Medicinas', 'Accesorios', 'Insumos', 'Alimentos',
+      'Insumos', 'Accesorios', 'Medicinas', 'Higiene y grooming', 'Accesorios',
+    ];
     const products = Array.from({ length: 100 }, (_, index) => {
-      const category = categories[index % categories.length];
+      const category = categories.find((item) => item.name === productCategoryNames[index % productCategoryNames.length]);
       const cost = Number((4.5 + ((index * 7) % 95) + (index % 4) * 0.75).toFixed(2));
       return {
         id: `prd-${String(index + 1).padStart(3, '0')}`, code: `VET-${String(index + 1).padStart(4, '0')}`,
@@ -145,7 +154,8 @@
         const total = serviceAmount + medications.reduce((sum, line) => sum + line.quantity * line.unitPrice, 0);
         const owner = owners.find((entry) => entry.id === pet.ownerId);
         const record = {
-          id: `ate-demo-${month}-${item}`, petId: pet.id, petName: pet.name, ownerName: owner.name,
+          id: `ate-demo-${month}-${item}`, ownerId: owner.id, petId: pet.id,
+          petDocumentId: pet.documentId, petName: pet.name, ownerName: owner.name,
           serviceId: service.id, serviceName: service.name, category: service.category,
           serviceAmount, medications, total, date,
           professional: ['Dra. Andrea Ruiz', 'Dr. Pablo Luna', 'Dra. Sofía Rivas'][item % 3],
@@ -158,7 +168,8 @@
           contact: owner.name, amount: total, date, referenceId: record.id,
         });
       }
-      const product = products[(month * 9 + 12) % products.length];
+      const petshopProducts = products.filter((item) => productInventoryType(item) === 'Petshop');
+      const product = petshopProducts[(month * 9 + 12) % petshopProducts.length];
       const pet = pets[(month + 4) % pets.length];
       const quantity = 1 + (month % 2);
       const sale = {
@@ -184,6 +195,26 @@
         contact: 'Administración', amount: [185, 1250, 96][month % 3], date: monthDate(month, 22),
       });
     }
+    pets.forEach((pet, index) => {
+      if (care.some((record) => record.petId === pet.id)) return;
+      const owner = owners.find((entry) => entry.id === pet.ownerId);
+      const service = services[0];
+      const date = monthDate(index % 6, Math.min(20, 2 + index));
+      const record = {
+        id: `ate-demo-patient-${index + 1}`, ownerId: owner.id, petId: pet.id,
+        petDocumentId: pet.documentId, petName: pet.name, ownerName: owner.name,
+        serviceId: service.id, serviceName: service.name, category: service.category,
+        serviceAmount: service.price, medications: [], total: service.price, date,
+        professional: ['Dra. Andrea Ruiz', 'Dr. Pablo Luna', 'Dra. Sofía Rivas'][index % 3],
+        notes: 'Control preventivo y revisión de historia clínica.',
+      };
+      care.push(record);
+      transactions.push({
+        id: `mov-demo-patient-${index + 1}`, kind: 'income', category: service.category,
+        description: `${service.name} · ${pet.name}`, contact: owner.name,
+        amount: record.total, date, referenceId: record.id,
+      });
+    });
     const admissions = [1, 4, 7, 9].map((petIndex, index) => {
       const pet = pets[petIndex];
       const owner = owners.find((entry) => entry.id === pet.ownerId);
@@ -213,6 +244,31 @@
   function ownerFor(pet) { return state.owners.find((owner) => owner.id === pet?.ownerId); }
   function petFor(id) { return state.pets.find((pet) => pet.id === id); }
   function productFor(id) { return state.products.find((product) => product.id === id); }
+  function patientDocumentId(pet) { return pet?.documentId || pet?.id || ''; }
+  function nextPatientCode() {
+    let sequence = 1;
+    while (state.pets.some((pet) => patientDocumentId(pet) === `PAC-${String(sequence).padStart(4, '0')}`)) sequence += 1;
+    return `PAC-${String(sequence).padStart(4, '0')}`;
+  }
+  function isBathService(service) { return /baño|groom/i.test(`${service?.name || ''} ${service?.category || ''}`); }
+  function isPharmacyProduct(product) {
+    return /medicin|medicamento|farmac|insumo|vacuna|antibi|analgesi|desparasit|antiparas/i.test(product?.category || '');
+  }
+  function productInventoryType(product) { return isPharmacyProduct(product) ? 'Farmacia' : 'Petshop'; }
+  function calculateCareCharge(pet, service, serviceAmount, cart) {
+    const bathCard = pet.bathCard || { stamps: 0, freeBaths: 0, paidBaths: 0 };
+    const bath = isBathService(service);
+    const freeBath = DEMO && bath && bathCard.freeBaths > 0;
+    const pharmacyTotal = cart.reduce((sum, line) => sum + (isPharmacyProduct(productFor(line.productId)) ? line.quantity * line.unitPrice : 0), 0);
+    const serviceDiscount = !DEMO ? 0 : freeBath ? serviceAmount : !bath ? roundMoney(serviceAmount * 0.1) : 0;
+    const pharmacyDiscount = DEMO ? roundMoney(pharmacyTotal * 0.1) : 0;
+    const subtotal = serviceAmount + cart.reduce((sum, line) => sum + line.quantity * line.unitPrice, 0);
+    return {
+      subtotal, freeBath, serviceDiscount, pharmacyDiscount,
+      discountAmount: roundMoney(serviceDiscount + pharmacyDiscount),
+      total: Math.max(0, roundMoney(subtotal - serviceDiscount - pharmacyDiscount)),
+    };
+  }
   function configuredSettings() {
     try { return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); }
     catch (error) {
@@ -223,6 +279,7 @@
 
   function setView(view) {
     if (DEMO && view === 'configuracion') return showStatus('La demostración usa datos ficticios y no se conecta a Google Sheets.');
+    if (!DEMO && ['historial', 'descuentos'].includes(view)) return;
     $$('.view').forEach((section) => section.classList.toggle('active', section.id === `view-${view}`));
     $$('.nav-link').forEach((button) => button.classList.toggle('active', button.dataset.view === view));
     const active = $(`#view-${view}`);
@@ -248,17 +305,21 @@
     productCategory.innerHTML = categories || '<option value="">Crea una categoría primero</option>';
     if (state.categories.some((category) => category.name === currentCategory)) productCategory.value = currentCategory;
     const products = state.products.map((product) => `<option value="${escapeHtml(product.id)}">${escapeHtml(product.name)} · stock ${product.stock} · ${money(product.price)}</option>`).join('');
-    const medicalProducts = state.products.filter((product) => /medicin|medicamento|farmac|insumo|vacuna|antibi|analgesi|desparasit|antiparas/i.test(product.category));
+    const petshopProducts = state.products.filter((product) => !DEMO || productInventoryType(product) === 'Petshop')
+      .map((product) => `<option value="${escapeHtml(product.id)}">${escapeHtml(product.name)} · stock ${product.stock} · ${money(product.price)}</option>`).join('');
+    const medicalProducts = state.products.filter(isPharmacyProduct);
     $('#care-product').innerHTML = `<option value="">Selecciona un medicamento</option>${medicalProducts.map((product) => `<option value="${escapeHtml(product.id)}">${escapeHtml(product.name)} · stock ${product.stock} · ${money(product.price)}</option>`).join('')}`;
-    ['#purchase-form [name="productId"]', '#sale-form [name="productId"]'].forEach((selector) => {
-      const select = $(selector);
-      const current = select.value;
-      select.innerHTML = `<option value="">Selecciona producto</option>${products}`;
-      if (state.products.some((product) => product.id === current)) select.value = current;
-    });
+    const purchaseSelect = $('#purchase-form [name="productId"]');
+    const purchaseProduct = purchaseSelect.value;
+    purchaseSelect.innerHTML = `<option value="">Selecciona producto</option>${products}`;
+    if (state.products.some((product) => product.id === purchaseProduct)) purchaseSelect.value = purchaseProduct;
+    const saleSelect = $('#sale-form [name="productId"]');
+    const saleProduct = saleSelect.value;
+    saleSelect.innerHTML = `<option value="">Selecciona producto</option>${petshopProducts}`;
+    if (state.products.some((product) => product.id === saleProduct && (!DEMO || productInventoryType(product) === 'Petshop'))) saleSelect.value = saleProduct;
     const admissionSelect = $('#admission-form [name="petId"]');
     const currentPet = admissionSelect.value;
-    admissionSelect.innerHTML = `<option value="">Selecciona paciente</option>${state.pets.map((pet) => `<option value="${escapeHtml(pet.id)}">${escapeHtml(pet.name)} · ${escapeHtml(ownerFor(pet)?.name || '')}</option>`).join('')}`;
+    admissionSelect.innerHTML = `<option value="">Selecciona paciente</option>${state.pets.map((pet) => `<option value="${escapeHtml(pet.id)}">${DEMO ? `${escapeHtml(patientDocumentId(pet))} · ` : ''}${escapeHtml(pet.name)} · ${escapeHtml(ownerFor(pet)?.name || '')}</option>`).join('')}`;
     if (state.pets.some((pet) => pet.id === currentPet)) admissionSelect.value = currentPet;
     updateCarePets();
     updateSettingsForm();
@@ -269,8 +330,9 @@
     const patientSelect = $('#care-pet');
     const current = patientSelect.value;
     const patients = state.pets.filter((pet) => pet.ownerId === ownerId);
-    patientSelect.innerHTML = `<option value="">${ownerId ? 'Selecciona un paciente' : 'Primero selecciona cliente'}</option>${patients.map((pet) => `<option value="${escapeHtml(pet.id)}">${escapeHtml(pet.name)} · ${escapeHtml(pet.species)}</option>`).join('')}`;
+    patientSelect.innerHTML = `<option value="">${ownerId ? 'Selecciona un paciente' : 'Primero selecciona cliente'}</option>${patients.map((pet) => `<option value="${escapeHtml(pet.id)}">${DEMO ? `${escapeHtml(patientDocumentId(pet))} · ` : ''}${escapeHtml(pet.name)} (${escapeHtml(pet.species)})</option>`).join('')}`;
     if (patients.some((pet) => pet.id === current)) patientSelect.value = current;
+    updateCareTotal();
   }
 
   function renderDashboard() {
@@ -330,12 +392,12 @@
     const owners = state.owners.filter((owner) => `${owner.name} ${owner.phone} ${owner.email}`.toLocaleLowerCase('es').includes(ownerQuery));
     $('#owners-body').innerHTML = owners.map((owner) => `<tr><td><strong>${escapeHtml(owner.name)}</strong></td><td>${escapeHtml(owner.phone)}</td><td>${escapeHtml(owner.email || '—')}</td><td>${state.pets.filter((pet) => pet.ownerId === owner.id).length}</td><td class="actions-cell"><button class="table-action" data-edit-owner="${escapeHtml(owner.id)}">Editar</button><button class="table-action danger-action" data-delete-owner="${escapeHtml(owner.id)}">Eliminar</button></td></tr>`).join('') || emptyRow(5, 'No hay clientes que coincidan.');
     const petQuery = $('#patient-search').value.trim().toLocaleLowerCase('es');
-    const pets = state.pets.filter((pet) => `${pet.name} ${pet.species} ${pet.breed} ${ownerFor(pet)?.name}`.toLocaleLowerCase('es').includes(petQuery));
-    $('#patients-body').innerHTML = pets.map((pet) => `<tr><td><strong>${escapeHtml(pet.name)}</strong><small class="cell-subtitle">${escapeHtml(pet.notes || '')}</small></td><td>${escapeHtml(pet.species)}</td><td>${escapeHtml(pet.breed || '—')}</td><td>${escapeHtml(pet.age || '—')} · ${escapeHtml(pet.sex || '—')}</td><td>${escapeHtml(ownerFor(pet)?.name || 'Cliente eliminado')}</td><td class="actions-cell"><button class="table-action" data-edit-pet="${escapeHtml(pet.id)}">Editar</button><button class="table-action danger-action" data-delete-pet="${escapeHtml(pet.id)}">Eliminar</button></td></tr>`).join('') || emptyRow(6, 'No hay pacientes que coincidan.');
+    const pets = state.pets.filter((pet) => `${patientDocumentId(pet)} ${pet.name} ${pet.species} ${pet.breed} ${ownerFor(pet)?.name}`.toLocaleLowerCase('es').includes(petQuery));
+    $('#patients-body').innerHTML = pets.map((pet) => `<tr>${DEMO ? `<td><strong>${escapeHtml(patientDocumentId(pet))}</strong></td>` : ''}<td><strong>${escapeHtml(pet.name)}</strong><small class="cell-subtitle">${escapeHtml(pet.notes || '')}</small></td><td>${escapeHtml(pet.species)}</td><td>${escapeHtml(pet.breed || '—')}</td><td>${escapeHtml(pet.age || '—')} · ${escapeHtml(pet.sex || '—')}</td><td>${escapeHtml(ownerFor(pet)?.name || 'Cliente eliminado')}</td><td class="actions-cell">${DEMO ? `<button class="table-action" data-view-history="${escapeHtml(pet.id)}">Historial</button>` : ''}<button class="table-action" data-edit-pet="${escapeHtml(pet.id)}">Editar</button><button class="table-action danger-action" data-delete-pet="${escapeHtml(pet.id)}">Eliminar</button></td></tr>`).join('') || emptyRow(DEMO ? 7 : 6, 'No hay pacientes que coincidan.');
   }
 
   function renderCare() {
-    $('#care-body').innerHTML = sortLatest(state.care).slice(0, 35).map((item) => `<tr><td>${formatDate(item.date)}</td><td><strong>${escapeHtml(item.petName || petFor(item.petId)?.name || 'Paciente')}</strong><small class="cell-subtitle">${escapeHtml(item.ownerName || '')}</small></td><td>${escapeHtml(item.serviceName || item.category)}</td><td class="right">${money(item.total ?? item.amount)}</td><td><button class="table-action" data-print-care="${escapeHtml(item.id)}">Imprimir PDF</button></td></tr>`).join('') || emptyRow(5, 'Las atenciones registradas aparecerán aquí.');
+    $('#care-body').innerHTML = sortLatest(state.care).slice(0, 35).map((item) => `<tr><td>${formatDate(item.date)}</td><td><strong>${escapeHtml(item.petName || petFor(item.petId)?.name || 'Paciente')}</strong><small class="cell-subtitle">${DEMO ? `${escapeHtml(item.petDocumentId || patientDocumentId(petFor(item.petId)) || '')} · ` : ''}${escapeHtml(item.ownerName || '')}</small></td><td>${escapeHtml(item.serviceName || item.category)}</td><td class="right">${money(item.total ?? item.amount)}</td><td><button class="table-action" data-print-care="${escapeHtml(item.id)}">${DEMO ? 'Boleta clínica' : 'Imprimir PDF'}</button></td></tr>`).join('') || emptyRow(5, 'Las atenciones registradas aparecerán aquí.');
     renderCareCart();
   }
 
@@ -346,8 +408,16 @@
 
   function updateCareTotal() {
     const serviceAmount = Number($('#care-service-amount').value) || 0;
-    const medicationAmount = careCart.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
-    $('#care-total').textContent = money(serviceAmount + medicationAmount);
+    const pet = petFor($('#care-pet').value);
+    const service = state.services.find((item) => item.id === $('#care-service').value);
+    const charge = pet && service ? calculateCareCharge(pet, service, serviceAmount, careCart) : null;
+    $('#care-total').textContent = money(charge?.total ?? serviceAmount + careCart.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0));
+    $('#care-discount-note').textContent = !DEMO ? ''
+      : charge
+      ? charge.freeBath
+        ? `Baño gratis aplicado · descuento total ${money(charge.discountAmount)}`
+        : `Tarjeta veterinaria: 10% en servicio elegible y productos de farmacia · descuento ${money(charge.discountAmount)}`
+      : 'Selecciona paciente y servicio para aplicar los beneficios de sus tarjetas.';
   }
 
   function renderServices() {
@@ -359,8 +429,8 @@
     const products = state.products.filter((item) => `${item.code} ${item.name} ${item.category}`.toLocaleLowerCase('es').includes(query));
     $('#products-body').innerHTML = products.map((item) => {
       const low = item.stock <= item.minimum;
-      return `<tr><td>${escapeHtml(item.code)}</td><td><strong>${escapeHtml(item.name)}</strong></td><td>${escapeHtml(item.category)}</td><td>${item.stock}</td><td>${item.minimum}</td><td>${money(item.cost)}</td><td>${money(item.price)}</td><td><span class="badge ${low ? 'badge-warning' : ''}">${low ? 'Reponer' : 'Disponible'}</span></td><td class="actions-cell"><button class="table-action" data-edit-product="${escapeHtml(item.id)}">Editar</button><button class="table-action danger-action" data-delete-product="${escapeHtml(item.id)}">Eliminar</button></td></tr>`;
-    }).join('') || emptyRow(9, 'No hay productos que coincidan.');
+      return `<tr><td>${escapeHtml(item.code)}</td><td><strong>${escapeHtml(item.name)}</strong></td><td>${escapeHtml(item.category)}</td><td><span class="badge ${productInventoryType(item) === 'Farmacia' ? 'badge-warning' : ''}">${productInventoryType(item)}</span></td><td>${item.stock}</td><td>${item.minimum}</td><td>${money(item.cost)}</td><td>${money(item.price)}</td><td><span class="badge ${low ? 'badge-warning' : ''}">${low ? 'Reponer' : 'Disponible'}</span></td><td class="actions-cell"><button class="table-action" data-edit-product="${escapeHtml(item.id)}">Editar</button><button class="table-action danger-action" data-delete-product="${escapeHtml(item.id)}">Eliminar</button></td></tr>`;
+    }).join('') || emptyRow(10, 'No hay productos que coincidan.');
     $('#inventory-count').textContent = state.products.length;
     $('#inventory-alerts').textContent = state.products.filter((item) => item.stock <= item.minimum).length;
     $('#inventory-cost').textContent = money(state.products.reduce((sum, item) => sum + item.stock * item.cost, 0));
@@ -373,7 +443,51 @@
 
   function renderPurchasesAndSales() {
     $('#purchases-body').innerHTML = sortLatest(state.purchases).map((item) => `<tr><td>${formatDate(item.date)}</td><td>${escapeHtml(item.productName)}</td><td>${item.quantity}</td><td>${escapeHtml(item.supplier)}</td><td class="right">${money(item.total)}</td></tr>`).join('') || emptyRow(5, 'No hay compras registradas.');
-    $('#sales-body').innerHTML = sortLatest(state.sales).map((item) => `<tr><td>${formatDate(item.date)}</td><td>${escapeHtml(item.productName)}</td><td>${item.quantity}</td><td>${escapeHtml(item.customer || '—')}</td><td class="right">${money(item.total)}</td></tr>`).join('') || emptyRow(5, 'No hay ventas registradas.');
+    $('#sales-body').innerHTML = sortLatest(state.sales).map((item) => `<tr><td>${formatDate(item.date)}</td><td>${escapeHtml(item.productName)}</td><td>${item.quantity}</td><td>${escapeHtml(item.customer || '—')}</td><td class="right">${money(item.total)}</td>${DEMO ? `<td><button class="table-action" data-print-sale="${escapeHtml(item.id)}">Boleta petshop</button></td>` : ''}</tr>`).join('') || emptyRow(DEMO ? 6 : 5, 'No hay ventas registradas.');
+  }
+
+  function renderPatientHistory(query = '') {
+    const normalized = query.trim().toLocaleLowerCase('es');
+    const patient = state.pets.find((pet) => patientDocumentId(pet).toLocaleLowerCase('es') === normalized);
+    const profile = $('#patient-history-profile');
+    if (!normalized) {
+      profile.innerHTML = '';
+      $('#patient-history-body').innerHTML = emptyRow(7, 'Busca un paciente por su D.I. o código.');
+      return;
+    }
+    if (!patient) {
+      profile.innerHTML = '<p class="history-not-found">No se encontró un paciente con ese D.I. o código.</p>';
+      $('#patient-history-body').innerHTML = emptyRow(7, 'Verifica el código e intenta nuevamente.');
+      return;
+    }
+    const owner = ownerFor(patient);
+    const entries = sortLatest([
+      ...state.care.filter((item) => item.petId === patient.id).map((item) => ({ ...item, historyType: 'care' })),
+      ...state.admissions.filter((item) => item.petId === patient.id).map((item) => ({
+        ...item, historyType: 'hospitalization', serviceName: `Hospitalización · ${item.status}`,
+        professional: '—', total: item.dailyRate * Math.max(1, item.billedDays),
+        notes: `${item.notes || 'Internamiento'} · ${item.status}${item.dischargeDate ? ` · Alta ${formatDate(item.dischargeDate)}` : ''}`,
+      })),
+    ]);
+    profile.innerHTML = `<div class="patient-profile"><div><p class="eyebrow">FICHA DEL PACIENTE</p><h3>${escapeHtml(patient.name)} <span>${escapeHtml(patientDocumentId(patient))}</span></h3><p>${escapeHtml(patient.species)} · ${escapeHtml(patient.breed || 'Raza no especificada')} · ${escapeHtml(patient.age || 'Edad no indicada')} · ${escapeHtml(patient.sex || 'Sexo no indicado')}</p><p><strong>Responsable:</strong> ${escapeHtml(owner?.name || 'Cliente eliminado')} · ${escapeHtml(owner?.phone || 'Sin teléfono')}</p><p><strong>Alergias / notas:</strong> ${escapeHtml(patient.notes || 'Sin notas registradas')}</p></div><strong class="history-count">${entries.length} registros clínicos</strong></div>`;
+    $('#patient-history-body').innerHTML = entries.map((item) => {
+      const medications = item.historyType === 'hospitalization'
+        ? `${Math.max(1, item.billedDays)} día(s) · ${money(item.dailyRate)} por día`
+        : (item.medications || []).map((line) => `${escapeHtml(line.name)} × ${line.quantity}`).join(', ') || 'Sin productos';
+      const receipt = item.historyType === 'care' ? `<button class="table-action" data-print-care="${escapeHtml(item.id)}">Boleta</button>` : '—';
+      return `<tr><td>${formatDate(item.date)}</td><td>${escapeHtml(item.serviceName || item.category || 'Atención')}</td><td>${escapeHtml(item.professional || '—')}</td><td>${escapeHtml(item.notes || 'Sin observaciones')}</td><td>${medications}</td><td class="right">${money(item.total ?? item.amount)}</td><td>${receipt}</td></tr>`;
+    }).join('') || emptyRow(7, 'Este paciente aún no tiene atenciones registradas.');
+  }
+
+  function renderDiscountCards() {
+    const query = $('#discount-search').value.trim().toLocaleLowerCase('es');
+    const patients = state.pets.filter((pet) => `${patientDocumentId(pet)} ${pet.name} ${ownerFor(pet)?.name || ''}`.toLocaleLowerCase('es').includes(query));
+    $('#discounts-body').innerHTML = patients.map((pet) => {
+      const card = pet.bathCard || { stamps: 0, freeBaths: 0 };
+      const stamps = Math.max(0, Math.min(9, Number(card.stamps) || 0));
+      const freeBaths = Math.max(0, Number(card.freeBaths) || 0);
+      return `<tr><td><strong>${escapeHtml(patientDocumentId(pet))}</strong></td><td>${escapeHtml(pet.name)}</td><td>${escapeHtml(ownerFor(pet)?.name || '—')}</td><td><span class="badge">10% activo</span></td><td><div class="stamp-progress" aria-label="${stamps} de 10 baños"><span style="width:${stamps * 10}%"></span></div><small>${stamps} / 10 sellos</small></td><td>${freeBaths ? `<span class="badge">${freeBaths} disponible(s)</span>` : '—'}</td></tr>`;
+    }).join('') || emptyRow(6, 'No hay tarjetas que coincidan.');
   }
 
   function transactionsForMonth(month) {
@@ -410,6 +524,8 @@
     renderDashboard();
     renderOwnersAndPets();
     renderCare();
+    renderPatientHistory($('#patient-history-code').value);
+    renderDiscountCards();
     renderServices();
     renderProducts();
     renderCategories();
@@ -443,6 +559,7 @@
     updateSelects();
     form.elements.id.value = pet?.id || '';
     form.elements.ownerId.value = pet?.ownerId || ownerId || $('#care-owner').value || '';
+    form.elements.documentId.value = DEMO ? pet ? patientDocumentId(pet) : nextPatientCode() : '';
     form.elements.name.value = pet?.name || '';
     form.elements.species.value = pet?.species || 'Perro';
     form.elements.sex.value = pet?.sex || '';
@@ -493,8 +610,11 @@
       const id = data.get('id');
       const owner = state.owners.find((item) => item.id === data.get('ownerId'));
       if (!owner) return showStatus('Selecciona un cliente responsable válido.', 'error');
+      const documentId = DEMO ? String(data.get('documentId') || '').trim().toLocaleUpperCase('es') : '';
+      if (DEMO && !documentId) return showStatus('Ingresa el D.I. o código del paciente.', 'error');
+      if (DEMO && state.pets.some((pet) => patientDocumentId(pet).toLocaleLowerCase('es') === documentId.toLocaleLowerCase('es') && pet.id !== id)) return showStatus('Ese D.I. o código ya está asignado a otro paciente.', 'error');
       const record = {
-        ownerId: owner.id, name: data.get('name').trim(), species: data.get('species'),
+        ownerId: owner.id, ...(DEMO ? { documentId } : {}), name: data.get('name').trim(), species: data.get('species'),
         sex: data.get('sex'), breed: data.get('breed').trim(), age: data.get('age').trim(),
         notes: data.get('notes').trim(),
       };
@@ -502,7 +622,7 @@
       if (id) Object.assign(state.pets.find((pet) => pet.id === id), record);
       else {
         petId = makeId('pac');
-        state.pets.push({ id: petId, ...record });
+        state.pets.push({ id: petId, ...(DEMO ? { bathCard: { stamps: 0, freeBaths: 0, paidBaths: 0 } } : {}), ...record });
       }
       $('#pet-dialog').close();
       persist();
@@ -581,6 +701,7 @@
       updateCareTotal();
     });
     $('#care-service-amount').addEventListener('input', updateCareTotal);
+    $('#care-pet').addEventListener('change', updateCareTotal);
     $('#add-care-product').addEventListener('click', () => {
       const product = productFor($('#care-product').value);
       const quantity = Number($('#care-product-quantity').value);
@@ -619,11 +740,28 @@
       const medications = careCart.map((line) => ({
         productId: line.productId, name: line.name, quantity: line.quantity, unitPrice: line.unitPrice,
       }));
-      const total = serviceAmount + medications.reduce((sum, line) => sum + line.quantity * line.unitPrice, 0);
+      const charge = calculateCareCharge(pet, service, serviceAmount, careCart);
+      const total = charge.total;
+      let earnedFreeBath = false;
+      if (DEMO && isBathService(service)) {
+        const bathCard = pet.bathCard || (pet.bathCard = { stamps: 0, freeBaths: 0, paidBaths: 0 });
+        if (charge.freeBath) bathCard.freeBaths -= 1;
+        else {
+          bathCard.stamps += bathCard.paidBaths === 0 ? 2 : 1;
+          bathCard.paidBaths += 1;
+          while (bathCard.stamps >= 10) {
+            bathCard.stamps -= 10;
+            bathCard.freeBaths += 1;
+            earnedFreeBath = true;
+          }
+        }
+      }
       const record = {
         id: makeId('ate'), ownerId: owner?.id, ownerName: owner?.name || '',
-        petId: pet.id, petName: pet.name, serviceId: service.id, serviceName: service.name,
+        petId: pet.id, petDocumentId: patientDocumentId(pet), petName: pet.name,
+        serviceId: service.id, serviceName: service.name,
         category: service.category, serviceAmount, medications, total,
+        discountAmount: charge.discountAmount, bathCardFreeBath: charge.freeBath,
         date: data.get('date'), professional: data.get('professional').trim(),
         notes: data.get('notes').trim(),
       };
@@ -636,7 +774,7 @@
       });
       form.reset();
       persist();
-      showStatus(`Atención cobrada por ${money(total)}. Se actualizaron las existencias de medicamentos.`);
+      showStatus(`Atención cobrada por ${money(total)}. Se actualizaron las existencias de medicamentos.${earnedFreeBath ? ' ¡El paciente ganó un baño gratis!' : ''}`);
     });
 
     $('#admission-form').addEventListener('submit', (event) => {
@@ -686,6 +824,7 @@
       const product = productFor(data.get('productId'));
       const quantity = Number(data.get('quantity'));
       if (!product || !Number.isInteger(quantity) || quantity < 1) return showStatus('Selecciona un producto y una cantidad válida.', 'error');
+      if (DEMO && productInventoryType(product) !== 'Petshop') return showStatus('En la demo, los productos de farmacia se agregan desde Atención integral.', 'error');
       if (quantity > product.stock) return showStatus(`Stock insuficiente: quedan ${product.stock} unidades.`, 'error');
       const record = {
         id: makeId('vta'), productId: product.id, productName: product.name, quantity,
@@ -838,23 +977,46 @@
   function printCareReceipt(id) {
     const item = state.care.find((entry) => entry.id === id);
     if (!item) return;
-    const medicationRows = item.medications.map((line) => `<tr><td>${escapeHtml(line.name)}</td><td>${line.quantity}</td><td>${money(line.unitPrice)}</td><td>${money(line.quantity * line.unitPrice)}</td></tr>`).join('');
+    const medicationRows = (item.medications || []).map((line) => `<tr><td>${escapeHtml(line.name)}</td><td>${line.quantity}</td><td>${money(line.unitPrice)}</td><td>${money(line.quantity * line.unitPrice)}</td></tr>`).join('');
+    const discountRow = Number(item.discountAmount) > 0
+      ? `<tr><td colspan="3">${item.bathCardFreeBath ? 'Baño gratis de tarjeta' : 'Descuento de tarjeta'}</td><td>−${money(item.discountAmount)}</td></tr>`
+      : '';
     $('#receipt-print').innerHTML = `
       <div class="receipt">
-        <p class="receipt-kicker">RECIBO INTERNO DE ATENCIÓN</p>
-          <h1>${DEMO ? 'Inventario Demo - Veterinaria' : 'Gestión Veterinaria'}</h1>
-        <p class="receipt-note">Documento de control interno · No es comprobante tributario electrónico</p>
+        <p class="receipt-kicker">BOLETA INTERNA · ATENCIÓN VETERINARIA</p>
+        <h1>${DEMO ? 'Inventario Demo - Veterinaria' : 'Gestión Veterinaria'}</h1>
+        <p class="receipt-note">${DEMO ? 'Documento de demostración' : 'Documento de control interno'} · No es comprobante tributario electrónico</p>
         <hr>
         <div class="receipt-meta"><span><strong>Número:</strong> ${escapeHtml(item.id)}</span><span><strong>Fecha:</strong> ${formatDate(item.date)}</span></div>
         <p><strong>Cliente:</strong> ${escapeHtml(item.ownerName || '—')}</p>
-        <p><strong>Paciente:</strong> ${escapeHtml(item.petName || '—')}</p>
+        <p><strong>Paciente:</strong> ${escapeHtml(item.petName || '—')}${DEMO ? ` · <strong>D.I. / Código:</strong> ${escapeHtml(item.petDocumentId || patientDocumentId(petFor(item.petId)) || '—')}` : ''}</p>
         <p><strong>Profesional:</strong> ${escapeHtml(item.professional || '—')}</p>
         <p><strong>Motivo / observaciones:</strong> ${escapeHtml(item.notes || '—')}</p>
         <table><thead><tr><th>Concepto</th><th>Cant.</th><th>Precio</th><th>Total</th></tr></thead><tbody>
           <tr><td>${escapeHtml(item.serviceName)}</td><td>1</td><td>${money(item.serviceAmount)}</td><td>${money(item.serviceAmount)}</td></tr>
           ${medicationRows}
-        </tbody><tfoot><tr><th colspan="3">TOTAL</th><th>${money(item.total)}</th></tr></tfoot></table>
+          ${discountRow}
+        </tbody><tfoot><tr><th colspan="3">TOTAL ATENCIÓN</th><th>${money(item.total)}</th></tr></tfoot></table>
         <p class="receipt-thanks">Gracias por confiar en nuestro equipo veterinario.</p>
+      </div>`;
+    window.print();
+  }
+
+  function printSaleReceipt(id) {
+    const item = state.sales.find((entry) => entry.id === id);
+    if (!item) return;
+    $('#receipt-print').innerHTML = `
+      <div class="receipt">
+        <p class="receipt-kicker">BOLETA INTERNA · PETSHOP</p>
+        <h1>${DEMO ? 'Inventario Demo - Veterinaria' : 'Gestión Veterinaria'}</h1>
+        <p class="receipt-note">${DEMO ? 'Documento de demostración' : 'Documento de control interno'} · No es comprobante tributario electrónico</p>
+        <hr>
+        <div class="receipt-meta"><span><strong>Número:</strong> ${escapeHtml(item.id)}</span><span><strong>Fecha:</strong> ${formatDate(item.date)}</span></div>
+        <p><strong>Cliente:</strong> ${escapeHtml(item.customer || 'Público general')}</p>
+        <table><thead><tr><th>Producto</th><th>Cant.</th><th>Precio unitario</th><th>Total</th></tr></thead><tbody>
+          <tr><td>${escapeHtml(item.productName)}</td><td>${item.quantity}</td><td>${money(item.unitPrice)}</td><td>${money(item.total)}</td></tr>
+        </tbody><tfoot><tr><th colspan="3">TOTAL PETSHOP</th><th>${money(item.total)}</th></tr></tfoot></table>
+        <p class="receipt-thanks">Gracias por tu compra.</p>
       </div>`;
     window.print();
   }
@@ -877,8 +1039,8 @@
 
   function exportProducts() {
     downloadCsv('inventario-veterinaria.csv',
-      ['Código', 'Producto', 'Categoría', 'Stock', 'Stock mínimo', 'Costo unitario', 'Precio de venta'],
-      state.products.map((item) => [item.code, item.name, item.category, item.stock, item.minimum, item.cost.toFixed(2), item.price.toFixed(2)]));
+      ['Código', 'Producto', 'Categoría', 'Inventario', 'Stock', 'Stock mínimo', 'Costo unitario', 'Precio de venta'],
+      state.products.map((item) => [item.code, item.name, item.category, productInventoryType(item), item.stock, item.minimum, item.cost.toFixed(2), item.price.toFixed(2)]));
   }
 
   function exportServices() {
@@ -902,10 +1064,10 @@
     $('#report-services').addEventListener('click', exportServices);
     $('#export-patients').addEventListener('click', () => {
       downloadCsv('clientes-pacientes-veterinaria.csv',
-        ['Cliente', 'Teléfono', 'Correo', 'Paciente', 'Especie', 'Raza', 'Edad', 'Sexo', 'Notas'],
+        [...(DEMO ? ['D.I. / Código'] : []), 'Cliente', 'Teléfono', 'Correo', 'Paciente', 'Especie', 'Raza', 'Edad', 'Sexo', 'Notas'],
         state.pets.map((pet) => {
           const owner = ownerFor(pet);
-          return [owner?.name, owner?.phone, owner?.email, pet.name, pet.species, pet.breed, pet.age, pet.sex, pet.notes];
+          return [...(DEMO ? [patientDocumentId(pet)] : []), owner?.name, owner?.phone, owner?.email, pet.name, pet.species, pet.breed, pet.age, pet.sex, pet.notes];
         }));
       showStatus('Clientes y pacientes CSV listos para Excel.');
     });
@@ -926,6 +1088,23 @@
     $('#care-body').addEventListener('click', (event) => {
       const button = event.target.closest('[data-print-care]');
       if (button) printCareReceipt(button.dataset.printCare);
+    });
+    $('#patient-history-body').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-print-care]');
+      if (button) printCareReceipt(button.dataset.printCare);
+    });
+    $('#sales-body').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-print-sale]');
+      if (button) printSaleReceipt(button.dataset.printSale);
+    });
+    $('#patients-body').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-view-history]');
+      if (!button) return;
+      const pet = petFor(button.dataset.viewHistory);
+      if (!pet) return;
+      $('#patient-history-code').value = patientDocumentId(pet);
+      setView('historial');
+      renderPatientHistory($('#patient-history-code').value);
     });
   }
 
@@ -1114,8 +1293,12 @@
     if (DEMO) {
       document.title = 'Inventario Demo - Veterinaria';
       document.body.dataset.mode = 'demo';
+      $$('.demo-only').forEach((element) => { element.hidden = false; });
+      $('#patient-document-field input').required = true;
+      $('#sale-form button[type="submit"]').textContent = 'Registrar venta y emitir boleta';
       $('.brand strong').textContent = 'Inventario Demo - Veterinaria';
-      $('.mode-pill').textContent = `${state.owners.length} clientes · ${state.products.length} productos`;
+      $('.mode-pill').textContent = `${state.owners.length} clientes · ${state.pets.length} pacientes · ${state.products.length} productos`;
+      $('.sidebar-bottom p').textContent = 'Demo local con datos ficticios; no utiliza base de datos ni sincronización.';
       $('.demo-link').textContent = '← Volver a versión original';
       $('.demo-link').href = 'index.html';
       $('#export-data').hidden = true;
@@ -1132,7 +1315,7 @@
         localStorage.removeItem(STORAGE_KEY);
         location.reload();
       });
-    }
+    } else $('#patient-document-field input').required = false;
     $('#today-label').textContent = today.toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
     $('#summary-month').value = monthKey();
     $('#report-month').value = monthKey();
@@ -1143,6 +1326,11 @@
     $('#owner-search').addEventListener('input', renderOwnersAndPets);
     $('#patient-search').addEventListener('input', renderOwnersAndPets);
     $('#product-search').addEventListener('input', renderProducts);
+    $('#discount-search').addEventListener('input', renderDiscountCards);
+    $('#patient-history-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      renderPatientHistory($('#patient-history-code').value);
+    });
     bindDialogAndClientForms();
     bindCatalogForms();
     bindAttentionAndTransactions();

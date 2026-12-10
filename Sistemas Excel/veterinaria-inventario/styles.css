@@ -46,6 +46,7 @@ button { cursor: pointer; }
 .button-outline:hover { border-color: #b8c9bd; background: #fafcfb; }
 .button-light { background: white; color: var(--forest); white-space: nowrap; }
 .button-light:hover { background: #f1f8f3; }
+body[data-mode="demo"] button:focus-visible { outline: 3px solid rgb(68 135 91 / 35%); outline-offset: 2px; }
 .status { display: none; margin-bottom: 15px; border-radius: 8px; padding: 11px 14px; font-size: 12px; }
 .status.visible { display: block; }
 .status.success { background: #e4f4e9; color: #24643e; }
@@ -91,6 +92,8 @@ textarea { resize: vertical; }
 .button-small { padding: 8px 9px; }
 .button-group, .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .form-actions { margin-top: 2px; }
+.demo-only[hidden] { display: none !important; }
+.discount-hint { margin: 0; color: var(--green); font-size: 10px; line-height: 1.5; }
 .subpanel { padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: #fbfcfb; }
 .subpanel-heading { margin-bottom: 11px; }
 .subpanel-heading h3 { margin: 0; font-size: 12px; }
@@ -128,6 +131,54 @@ tbody tr:hover { background: #fbfdfb; }
 .finance-row strong { color: var(--ink); }
 .finance-row.total { padding-top: 10px; border-top: 1px solid var(--line); color: var(--forest); font-weight: 750; }
 .report-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.discount-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-bottom: 13px; }
+.discount-card { min-width: 0; border: 1px solid #d6e8db; border-radius: 12px; padding: 20px; background: linear-gradient(135deg, #eff8f1, #fff); }
+.discount-card h3 { margin: 0 0 8px; color: var(--forest); font-size: 18px; }
+.discount-card p:not(.eyebrow) { margin: 0; color: #617168; font-size: 11px; line-height: 1.55; }
+.bath-discount-card { border-color: #eddfc2; background: linear-gradient(135deg, #fbf5e8, #fff); }
+.stamp-progress { width: 100px; height: 7px; margin-bottom: 4px; overflow: hidden; border-radius: 99px; background: #edf1ee; }
+.stamp-progress span { display: block; height: 100%; border-radius: inherit; background: #438b64; }
+.patient-profile { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin: 14px 0; border: 1px solid var(--line); border-radius: 9px; padding: 15px; background: #fbfcfb; }
+.patient-profile h3 { margin: 0 0 7px; font-size: 16px; }
+.patient-profile h3 span { color: var(--green); font-size: 11px; }
+.patient-profile p:not(.eyebrow) { margin: 5px 0; color: #66746b; font-size: 10px; }
+.history-count { flex: 0 0 auto; border-radius: 99px; padding: 7px 10px; background: var(--green-soft); color: var(--green); font-size: 10px; }
+.history-not-found { color: var(--red); font-size: 11px; }
+.history-search { max-width: 600px; }
+body[data-mode="demo"] .registration-form { gap: 16px; }
+body[data-mode="demo"] .registration-form label { gap: 7px; color: #3e4c43; font-size: 11px; font-weight: 700; }
+body[data-mode="demo"] .registration-form input,
+body[data-mode="demo"] .registration-form select,
+body[data-mode="demo"] .registration-form textarea { min-height: 44px; border-color: #d7e2da; border-radius: 9px; padding: 11px 12px; font-size: 13px; }
+body[data-mode="demo"] .registration-form textarea { min-height: 96px; }
+body[data-mode="demo"] .registration-form input:focus,
+body[data-mode="demo"] .registration-form select:focus,
+body[data-mode="demo"] .registration-form textarea:focus { border-color: #4c9568; box-shadow: 0 0 0 3px rgb(68 135 91 / 13%); }
+body[data-mode="demo"] .registration-form .button { min-height: 44px; padding: 11px 14px; font-size: 12px; }
+body[data-mode="demo"] .registration-form .field-button { margin-bottom: 0; }
+body[data-mode="demo"] .form-section { display: grid; gap: 14px; border: 1px solid #e5ece7; border-radius: 12px; padding: 16px; background: linear-gradient(145deg, #fcfdfc, #fff); }
+body[data-mode="demo"] .form-section-heading { display: flex; align-items: flex-start; gap: 11px; }
+body[data-mode="demo"] .form-section-heading > span { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 10px; font-weight: 800; }
+body[data-mode="demo"] .form-section-heading h3 { margin: 0 0 3px; color: var(--ink); font-size: 13px; }
+body[data-mode="demo"] .form-section-heading p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+body[data-mode="demo"] .registration-actions { gap: 10px; margin-top: 0; border-top: 1px solid var(--line); padding-top: 15px; }
+body[data-mode="demo"] .registration-actions .button-primary { box-shadow: 0 4px 10px rgb(33 75 58 / 15%); }
+body[data-mode="demo"] .form-heading-copy { margin: 7px 0 0; color: var(--muted); font-size: 11px; font-weight: 400; line-height: 1.5; }
+body[data-mode="demo"] .field-hint { display: block; color: var(--muted); font-size: 10px; font-weight: 450; line-height: 1.45; }
+body[data-mode="demo"] .registration-form .subpanel { border-color: #dfe9e2; border-radius: 10px; padding: 14px; background: #f8fbf9; }
+body[data-mode="demo"] .registration-form .inline-form { gap: 10px; }
+body[data-mode="demo"] .registration-form .quantity-field { width: 96px; }
+body[data-mode="demo"] .registration-form .attention-total { border: 1px solid #d5e7db; border-radius: 11px; padding: 16px 18px; }
+body[data-mode="demo"] .registration-form .attention-total strong { font-size: 24px; }
+body[data-mode="demo"] .registration-form .discount-hint { border-radius: 8px; padding: 10px 12px; background: #f1f8f3; font-size: 11px; }
+body[data-mode="demo"] .patient-registration-form .panel-heading { align-items: flex-start; }
+body[data-mode="demo"] #pet-dialog { width: min(560px, calc(100vw - 28px)); overflow-y: auto; }
+body[data-mode="demo"] .patient-registration-form .form-section { gap: 13px; }
+body[data-mode="demo"] .sale-registration-form { gap: 18px; }
+body[data-mode="demo"] .sale-registration-form .field-hint { margin: 0; border-radius: 8px; padding: 11px 12px; background: #f7f9f7; }
+body[data-mode="demo"] #service-form { gap: 16px; }
+body[data-mode="demo"] #service-form .form-row { grid-template-columns: 1.2fr .8fr; }
+body[data-mode="demo"] #service-form .form-actions { margin-top: 2px; }
 .report-card h2 { margin: 0 0 7px; font-size: 16px; }
 .report-card p:not(.eyebrow) { min-height: 34px; margin: 0 0 13px; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .report-card label { display: grid; gap: 6px; max-width: 200px; margin: 0 0 10px; color: var(--muted); font-size: 10px; font-weight: 650; }
@@ -158,6 +209,8 @@ tbody tr:hover { background: #fbfdfb; }
   .nav-link { flex: 0 0 auto; padding: 9px 10px; font-size: 10px; }
   .sidebar-bottom { display: none; }
   .main-content { padding: 19px 14px 24px; }
+  body[data-mode="demo"] .sidebar { min-width: 0; }
+  body[data-mode="demo"] .navigation { max-width: 100%; min-width: 0; }
 }
 @media (max-width: 620px) {
   .two-column { grid-template-columns: 1fr; }
@@ -171,9 +224,17 @@ tbody tr:hover { background: #fbfdfb; }
   .section-intro .button-group { width: 100%; }
   .section-intro .button-group .button { flex: 1; }
   .report-grid { grid-template-columns: 1fr; }
+  .discount-card-grid { grid-template-columns: 1fr; }
   .inline-form { align-items: stretch; flex-direction: column; }
   .quantity-field { width: auto; }
   .field-button { align-self: end; }
+  body[data-mode="demo"] .registration-form .form-row,
+  body[data-mode="demo"] #service-form .form-row { grid-template-columns: 1fr; }
+  body[data-mode="demo"] .form-section { padding: 13px; }
+  body[data-mode="demo"] .registration-form .inline-form { align-items: stretch; }
+  body[data-mode="demo"] .registration-form .quantity-field { width: auto; }
+  body[data-mode="demo"] .registration-actions { align-items: stretch; flex-direction: column; }
+  body[data-mode="demo"] .registration-actions .button { width: 100%; }
 }
 @media (max-width: 390px) {
   .metrics-grid { gap: 8px; }
