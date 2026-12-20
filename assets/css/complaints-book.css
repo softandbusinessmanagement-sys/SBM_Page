@@ -195,6 +195,79 @@ body.claims-page {
   color: var(--claims-accent);
 }
 
+.claims-live-notice {
+  border-color: color-mix(in srgb, var(--claims-accent) 40%, transparent);
+  border-left-color: var(--claims-accent);
+  background: var(--claims-accent-soft);
+}
+
+.claims-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.claims-receipt {
+  margin-top: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--claims-accent) 45%, transparent);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  background: var(--claims-surface-raised);
+}
+
+.claims-receipt h2 {
+  margin: 0 0 .25rem;
+  font-size: 1.1rem;
+}
+
+.claims-receipt p {
+  margin: .25rem 0 .8rem;
+  color: var(--claims-muted);
+  font-size: .82rem;
+}
+
+.claims-receipt dl {
+  display: grid;
+  grid-template-columns: minmax(120px, auto) 1fr;
+  gap: .35rem .9rem;
+  margin: 0 0 1rem;
+  font-size: .84rem;
+}
+
+.claims-receipt dt {
+  color: var(--claims-muted);
+}
+
+.claims-receipt dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.claims-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.claims-receipt-actions button {
+  min-height: 40px;
+  border: 1px solid var(--claims-accent);
+  border-radius: 8px;
+  padding: .5rem 1rem;
+  background: transparent;
+  color: var(--claims-accent);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.claims-receipt-actions button:hover {
+  background: var(--claims-accent-soft);
+}
+
 .claims-form {
   display: grid;
   gap: 1px;
@@ -330,6 +403,10 @@ body.claims-page {
   margin: .25rem 0 1.1rem;
 }
 
+.claims-consent a {
+  color: var(--claims-accent);
+}
+
 .claims-submit {
   min-height: 46px;
   border: 1px solid var(--claims-accent);
@@ -373,10 +450,25 @@ body.claims-page {
   text-align: center;
 }
 
+.claims-footer-note a {
+  color: var(--claims-accent);
+}
+
 .claims-footer {
   border-top: 1px solid var(--claims-border);
   border-bottom: 0;
   background: transparent;
+}
+
+.claims-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+}
+
+.claims-footer-links a {
+  font-size: .8rem;
 }
 
 [hidden] {

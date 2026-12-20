@@ -189,7 +189,7 @@ body:has(#toolApp) {
   height: 40px;
   flex: 0 0 40px;
   border-radius: 9px;
-  background: url("../../assets/images/LOGO.png") center / cover no-repeat;
+  background: url("../../assets/images/logos/sbmtech-logo-simple.svg") center / cover no-repeat;
 }
 
 #toolApp { color: var(--suite-text); }

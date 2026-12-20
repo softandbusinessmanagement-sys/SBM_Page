@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventario</title>
+    <meta name="description" content="Demo de inventario y ventas conectada a Google Sheets mediante Apps Script. Configura tu propia implementación para probarla.">
+    <title>Inventario y ventas | Demo SBM TECH</title>
         <!-- Iconos de Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- Librería de Gráficos (Chart.js) -->
 
-    <link rel="stylesheet" href="estilo-mejorado.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="estilo.css">
+
+    <link rel="canonical" href="https://www.sbmtech.pe/Sistemas%20Excel/inventario-main/index.html">
 </head>
 <body>
 
@@ -291,13 +293,21 @@
             <section id="configuracion" class="content-section">
                 <h2><i class="fas fa-cog"></i> Configuración de Base de Datos</h2>
                 <div class="config-actions">
-                    <p>Esta acción **creará/verificará** las pestañas necesarias en Google Sheet.</p>
+                    <div class="form-group">
+                        <label for="scriptUrlInput">URL de implementación de Google Apps Script (/exec)</label>
+                        <input id="scriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+                        <small>Se guarda solo en este navegador (localStorage) y no se publica en el repositorio.</small>
+                    </div>
+                    <button id="guardarUrlBtn" class="btn primary-btn" type="button">
+                        <i class="fas fa-save"></i> Guardar URL
+                    </button>
+                    <p>Esta acción creará o verificará las pestañas necesarias en tu Google Sheet.</p>
                     <button id="iniciarDBBtn" class="btn primary-btn">
                         <i class="fas fa-play-circle"></i> Iniciar Base de Datos
                     </button>
                     
                     <p class="warning-text" style="color: var(--danger-color); font-weight: bold; margin-top: 20px;">
-                        ¡ADVERTENCIA! Esta acción eliminará **TODOS** los datos.
+                        ¡ADVERTENCIA! Esta acción eliminará todos los datos.
                     </p>
                     <button id="resetDBBtn" class="btn danger-btn">
                         <i class="fas fa-sync-alt"></i> Resetear Base de Datos

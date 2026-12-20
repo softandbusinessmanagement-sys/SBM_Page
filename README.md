@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/images/LOGO.png" alt="Logo de SBM TECH" width="160">
+  <img src="assets/images/logos/sbmtech-logo-simple.svg" alt="Logo de SBM TECH" width="120" height="120">
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://sbmtech.pe">Sitio web</a> ·
+  <a href="https://www.sbmtech.pe">Sitio web</a> ·
   <a href="#demos-interactivas">Demos</a> ·
   <a href="#catalogo-de-herramientas">Herramientas</a> ·
   <a href="#servicios-y-lineas-de-trabajo">Servicios</a> ·
@@ -30,13 +30,40 @@ navegador.
 
 ## Contenido
 
+- [Estado del proyecto](#estado-del-proyecto)
 - [Demos interactivas](#demos-interactivas)
 - [Catálogo de herramientas](#catalogo-de-herramientas)
 - [Servicios y líneas de trabajo](#servicios-y-lineas-de-trabajo)
 - [Proyectos destacados](#proyectos-destacados)
+- [Legal, privacidad y Libro de Reclamaciones](#legal-privacidad-y-libro-de-reclamaciones)
 - [Ejecutar el sitio localmente](#ejecutar-el-sitio-localmente)
+- [Pruebas, validación y CI](#pruebas-validacion-y-ci)
+- [Arquitectura y hoja de ruta](#arquitectura-y-hoja-de-ruta)
 - [Alcance y estado de las integraciones](#alcance-y-estado-de-las-integraciones)
+- [Configuración de entorno y despliegue](#configuracion-de-entorno-y-despliegue)
 - [Contacto](#contacto)
+
+## Estado del proyecto
+
+La **Fase 0** (saneamiento de la base) está implementada en el repositorio:
+
+- Limpieza de archivos duplicados, restos de servidores locales, CSS/JS sin uso
+  y carpetas heredadas; `Sistemas Excel/ontable` pasó a ser código versionado
+  normal y se retiró el repositorio duplicado `inventario-repo`.
+- Retiro de secretos del código servido: la URL de Google Apps Script de
+  `inventario-main` se configura ahora en el navegador y el ID de hoja en
+  `sg.js` es un marcador de posición.
+- Páginas legales, Libro de Reclamaciones conectado a una API real con
+  constancia por correo y política de cookies/almacenamiento local.
+- Optimización de imágenes a WebP, metadatos SEO/Open Graph/JSON-LD, `robots.txt`,
+  `sitemap.xml`, enlace para saltar al contenido, etiquetas accesibles en
+  enlaces sociales y cabeceras CSP globales.
+- Pruebas automatizadas, validadores de enlaces/SEO y flujo de CI en GitHub
+  Actions sin dependencias npm.
+
+Los cambios de la Fase 0 están pendientes de revisión, commit y despliegue a
+producción. La **Fase 1** (plataforma de producto con Supabase) todavía no se
+inicia; ver [Arquitectura y hoja de ruta](#arquitectura-y-hoja-de-ruta).
 
 ## Demos interactivas
 
@@ -114,15 +141,47 @@ automatización e integración con IA.
 | Proyecto | Descripción | Enlace |
 |---|---|---|
 | GMSchool | Plataforma de gestión académica para instituciones educativas. | [Visitar sitio](https://gmschool.pe/) |
-| Sistema de Ventas – Taller Buendía | Aplicación de escritorio para ventas, clientes, contratos e inventario. | [Solicitar información](https://sbmtech.pe/#contact) |
-| Sistema de Inventario en C++ | Gestión de inventario con listas enlazadas, operaciones CRUD, búsqueda y ordenamiento. | [Consultar](https://sbmtech.pe/#contact) |
+| Sistema de Ventas – Taller Buendía | Aplicación de escritorio para ventas, clientes, contratos e inventario. | [Solicitar información](https://www.sbmtech.pe/#contact) |
+| Sistema de Inventario en C++ | Gestión de inventario con listas enlazadas, operaciones CRUD, búsqueda y ordenamiento. | [Consultar](https://www.sbmtech.pe/#contact) |
 | docx2pdf | Conversión de documentos y archivos a PDF en el navegador. | [Abrir aplicación](https://docx2pdf-jet.vercel.app/) |
-| Incubadora automatizada con Arduino | Control de temperatura y humedad con Arduino y sensor DHT11. | [Solicitar información](https://sbmtech.pe/#contact) |
+| Incubadora automatizada con Arduino | Control de temperatura y humedad con Arduino y sensor DHT11. | [Solicitar información](https://www.sbmtech.pe/#contact) |
+
+## Legal, privacidad y Libro de Reclamaciones
+
+Páginas publicadas:
+
+- [Política de Privacidad](privacidad.html)
+- [Términos y Condiciones](terminos.html)
+- [Política de Cookies](cookies.html)
+- [Política de Reembolsos y Cancelaciones](reembolsos.html)
+- [Libro de Reclamaciones virtual](libro-reclamaciones.html)
+
+El **Libro de Reclamaciones** es un formulario real que envía la reclamación a
+`POST /api/complaints` (`api/complaints.js`). La API:
+
+- valida origen, campos, tamaño, consentimiento y honeypot;
+- limita a 5 envíos por hora e IP mediante Upstash Redis;
+- guarda cada reclamo con código `SBM-YYYYMMDD-XXXXXX` y retención de 5 años
+  (clave `claims:<código>`);
+- envía una constancia al consumidor y una notificación al equipo mediante
+  Resend;
+- falla de forma cerrada con HTTP 503 si faltan variables de entorno.
+
+El canal queda operativo en producción solo cuando estén configuradas las
+variables indicadas en [Configuración de entorno y despliegue](#configuracion-de-entorno-y-despliegue)
+y el dominio de envío esté verificado en Resend. La vista de reclamaciones de
+DMA GYM (`Sistemas Excel/gimnasio-gestion/dma-demos/reclamaciones.html`) sigue
+siendo una demostración sin envío ni almacenamiento; no es un canal oficial.
+
+Los textos legales son borradores técnicos basados en la información registrada
+de la empresa (RUC 20616631528) y deben ser revisados por asesoría legal y
+contable antes de su uso definitivo. No hay herramientas de analítica ni
+rastreadores de terceros instalados: el sitio solo usa almacenamiento local del
+navegador para preferencias y configuración de algunas herramientas.
 
 ## Ejecutar el sitio localmente
 
-Se necesita Python 3 para iniciar un servidor local. Desde la raíz del
-repositorio:
+Para el sitio estático se necesita Python 3. Desde la raíz del repositorio:
 
 ```bash
 python3 -m http.server 8000
@@ -132,61 +191,142 @@ Abre <http://localhost:8000>. Las páginas y rutas de las herramientas están
 enlazadas desde `index.html`; algunas funciones dependen de bibliotecas CDN y
 requieren conexión a internet.
 
+Las funciones de `api/` (`/api/contact` y `/api/complaints`) se ejecutan en
+Vercel. Para probarlas localmente con sus variables de entorno configuradas:
+
+```bash
+vercel dev
+```
+
+El servidor estático de Python no ejecuta esas rutas de API.
+
+## Pruebas, validación y CI
+
+Requiere Node.js 20 o superior. No hay dependencias npm que instalar: las
+pruebas y validadores usan módulos nativos de Node.
+
+```bash
+npm test          # pruebas unitarias y de APIs (47 pruebas)
+npm run check     # enlaces locales, anclas, SEO, accesibilidad estructural y configuración
+npm run verify    # ejecuta pruebas + validaciones
+```
+
+Los validadores están en `scripts/check-links.mjs` y
+`scripts/check-quality.mjs`. El flujo de integración continua está en
+`.github/workflows/ci.yml` y se ejecuta en `push` a `main` y en pull requests.
+
+## Arquitectura y hoja de ruta
+
+### Fase 1 — Plataforma de producto (decisión: Supabase)
+
+- **Base elegida:** Supabase (Auth, PostgreSQL, Storage y Row Level Security)
+  con APIs JSON desplegadas en Vercel, aprovechando el despliegue actual.
+- **Alcance previsto:** catálogo único de productos, cuentas y perfiles,
+  planes/entitlements, cursos y clases, progreso de aprendizaje y panel de
+  administración inicial.
+- **Reglas:** RLS activo en todas las tablas; compras y permisos se escriben
+  solo desde backend/webhooks; el frontend nunca decide el acceso por sí solo;
+  los datos sensibles de contacto o reclamaciones no se guardan en
+  `localStorage`.
+- **Estado:** no iniciada. Requiere crear el proyecto Supabase, definir el
+  esquema y políticas RLS, configurar variables de entorno y planificar la
+  migración del catálogo actual.
+
+### Fase 2 — Monetización, facturación y administración (decisión: Mercado Pago)
+
+- **Pasarela elegida:** Mercado Pago (pagos únicos, suscripciones, webhooks y
+  conciliación).
+- **Alcance previsto:** venta de productos/cursos/herramientas, control de
+  accesos, contabilidad de ingresos y gastos, emisión de comprobantes
+  (boletas/facturas electrónicas) conforme a la normativa peruana y panel de
+  administración (productos, pedidos, suscripciones, comprobantes, reportes,
+  reclamos).
+- **Prerrequisitos antes de implementar:** definir con asesoría legal y
+  contable el tipo de comprobante, el proveedor autorizado de facturación
+  electrónica (SUNAT/OSE), el tratamiento de IGV, ingresos, gastos, reembolsos y
+  obligaciones de protección de datos. No se implementarán flujos de pago ni
+  contables hasta cerrar esas definiciones.
+- **Estado:** no iniciada.
+
+### Analítica
+
+El proveedor de analítica está pendiente de decisión (por ejemplo Plausible o
+Umami requieren cuenta y configuración de dominio). No se ha añadido ningún
+script de rastreo de terceros; se definirá junto con la política de cookies y
+consentimiento cuando exista cuenta.
+
 ## Alcance y estado de las integraciones
 
 - Las herramientas no requieren cuenta y, en general, procesan datos en el
   navegador. No hay sincronización entre dispositivos ni recuperación de datos
   al limpiar el almacenamiento local.
-- Las herramientas no tienen planes de pago ni cuotas de uso. No hay cuentas,
-  sincronización ni pasarela de pago; se mantienen salvaguardas técnicas para
-  proteger el navegador y sus recursos.
+- Las herramientas no tienen planes de pago ni cuotas de uso todavía. No hay
+  cuentas, sincronización ni pasarela de pago; se mantienen salvaguardas
+  técnicas para proteger el navegador y sus recursos.
 - PROMPTIA, MARKETINGAI y NEGOCIAI usan plantillas y cálculos; no llaman a
   modelos externos de IA.
 - Las calculadoras muestran estimaciones y LEGALDOC genera borradores; revisa
   tasas, normas y documentos antes de usarlos para tomar decisiones.
 - PDFMASTER y QRBUSINESS cargan dependencias desde CDN. DOCUPRO también requiere
   una biblioteca CDN para ciertas exportaciones.
-- El formulario de contacto usa una función de Vercel para validar y enviar
-  mensajes mediante Resend. El contenido no se almacena en la aplicación.
-  También prepara un mensaje de WhatsApp, cuyo envío debe confirmar la persona
-  desde esa aplicación.
-- El prototipo de Firebase en `tools/shared/` no está integrado y la
-  autenticación está deshabilitada.
-- `libro-reclamaciones.html` y la vista de DMA GYM son demostraciones sin
-  CAPTCHA; no envían ni almacenan reclamaciones. No deben presentarse como
-  canales oficiales activos sin configurar y probar el proceso de recepción,
-  constancia y conservación de registros.
+- El formulario de contacto usa `api/contact.js` para validar y enviar mensajes
+  mediante Resend, con límite de frecuencia en Upstash Redis. El contenido del
+  mensaje no se almacena en la aplicación; también prepara un mensaje de
+  WhatsApp que la persona debe confirmar y enviar desde esa aplicación.
+- El prototipo de Firebase en `tools/shared/` no está integrado, la
+  autenticación está deshabilitada y esos archivos quedan excluidos del
+  despliegue. Se reemplazará por Supabase en la Fase 1.
+- En `Sistemas Excel/inventario-main`, la URL del despliegue de Google Apps
+  Script se guarda en el navegador (`localStorage`, clave
+  `sbm:inventario:scriptUrl`) y debe tener el formato
+  `https://script.google.com/macros/s/.../exec`. `sg.js` conserva el marcador
+  `REEMPLAZA_CON_TU_SPREADSHEET_ID`. La URL y el ID reales que existieron en
+  commits anteriores deben considerarse expuestos: revoca/recrea el despliegue
+  de Apps Script y revisa los permisos de la hoja de cálculo.
 
-<details>
-  <summary>Configuración técnica de contacto y Firebase</summary>
+## Configuración de entorno y despliegue
 
-  Antes de desplegar el formulario de contacto en Vercel, configura:
+El sitio se despliega como proyecto estático en Vercel con funciones en `api/`.
+El dominio canónico de producción es **https://www.sbmtech.pe**; el dominio
+apex `sbmtech.pe` redirige con 308 a `www` (configuración de dominios en
+Vercel). `vercel.json` define las cabeceras de seguridad/CSP, el rewrite de
+`/api/contact` y `/api/complaints`, y caché de assets. `.vercelignore` excluye
+documentación, pruebas, scripts internos, markdown y código fuente no servido
+(dashboard de OnTable, Apps Script, prototipo Firebase).
 
-  - `RESEND_API_KEY`: clave privada de Resend.
-  - `CONTACT_FROM_EMAIL`: remitente verificado en Resend.
-  - `CONTACT_TO_EMAIL` (opcional): dirección destinataria; por defecto,
-    `sbm.tech.eirl@gmail.com`.
-  - `UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN`: credenciales REST de
-    Upstash Redis para limitar a cinco envíos por IP cada 60 segundos. El
-    servicio falla de forma cerrada si no están configuradas.
-  - `CONTACT_ALLOWED_ORIGINS` (opcional): lista de orígenes permitidos separada
-    por comas. Por defecto: `https://sbmtech.pe,https://www.sbmtech.pe`.
+Variables de entorno necesarias en Vercel:
 
-  Para habilitar la integración Firebase se requiere una configuración de
-  compilación que suministre `VITE_FIREBASE_API_KEY`,
-  `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID` y
-  `VITE_FIREBASE_APP_ID`. `VITE_FIREBASE_STORAGE_BUCKET`,
-  `VITE_FIREBASE_MESSAGING_SENDER_ID` y
-  `VITE_FIREBASE_MEASUREMENT_ID` solo son necesarios para los servicios que los
-  utilicen. No incluyas claves administrativas ni secretos de servidor en
-  variables `VITE_*`.
+- `RESEND_API_KEY`: clave privada de Resend.
+- `CONTACT_FROM_EMAIL`: remitente verificado en Resend para contacto.
+- `CONTACT_TO_EMAIL` (opcional): destinatario de contacto; por defecto
+  `sbm.tech.eirl@gmail.com`.
+- `CONTACT_ALLOWED_ORIGINS` (opcional): orígenes permitidos separados por comas;
+  por defecto `https://sbmtech.pe,https://www.sbmtech.pe`.
+- `UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN`: credenciales REST de
+  Upstash Redis para rate limiting y almacenamiento temporal (5 años) de
+  reclamos. Contacto y reclamos fallan de forma cerrada si no están configuradas.
+- `CLAIMS_FROM_EMAIL` (opcional): remitente para constancias; si falta usa
+  `CONTACT_FROM_EMAIL`.
+- `CLAIMS_TO_EMAIL` (opcional): destinatario interno de reclamos; si falta usa
+  `CONTACT_TO_EMAIL` o `sbm.tech.eirl@gmail.com`.
+- `CLAIMS_ALLOWED_ORIGINS` (opcional): orígenes permitidos para reclamos; si
+  falta usa `CONTACT_ALLOWED_ORIGINS` o los orígenes por defecto.
 
-  Nunca publiques claves privadas en el navegador o en el repositorio.
-</details>
+Pasos recomendados para publicar:
+
+1. Configurar las variables de entorno en Vercel (Preview y Production).
+2. Verificar el dominio remitente en Resend.
+3. Hacer commit/push de los cambios de la Fase 0 y desplegar.
+4. Comprobar en producción: cabeceras CSP/HSTS en `/`, `/libro-reclamaciones.html`,
+   `/tools/excelpro/` y demos; envío real de contacto; envío real de reclamo con
+   constancia; respuestas 404/308 esperadas; `robots.txt` y `sitemap.xml`.
+
+Nunca publiques claves privadas en el navegador, en el repositorio ni en
+variables `VITE_*`. La analítica de producción queda pendiente de proveedor.
 
 ## Contacto
 
-- Sitio web: <https://sbmtech.pe>
+- Sitio web: <https://www.sbmtech.pe>
 - Correo: [sbm.tech.eirl@gmail.com](mailto:sbm.tech.eirl@gmail.com)
 - Teléfono y WhatsApp: [+51 973 012 326](https://wa.me/51973012326)
 - Ubicación: Huancayo, Junín, Perú

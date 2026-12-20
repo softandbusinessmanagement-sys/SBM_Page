@@ -16,10 +16,10 @@
   </g>
   
   <!-- Texto SBM TECH en miniatura -->
-  <text x="50" y="45" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">
+  <text x="50" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">
     SBM
   </text>
-  <text x="50" y="62" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="url(#grad)">
+  <text x="50" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="url(#grad)">
     TECH
   </text>
 </svg>

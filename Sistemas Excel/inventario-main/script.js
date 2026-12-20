@@ -1,4 +1,18 @@
-     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwLUWJs-PhULiqDi6zbNctVZGqzitqXEViBBEDRQbQVUvdta0HWxTRj2Q4_nCUtxSzY9g/exec'; 
+    const STORAGE_KEY = 'sbm:inventario:scriptUrl';
+    const SCRIPT_URL_PATTERN = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+
+    function getScriptUrl() {
+        let stored = '';
+        try {
+            stored = (localStorage.getItem(STORAGE_KEY) || '').trim();
+        } catch (error) {
+            stored = '';
+        }
+        if (!SCRIPT_URL_PATTERN.test(stored)) {
+            throw new Error('Configura una URL válida de Google Apps Script en la sección Configuración.');
+        }
+        return stored;
+    }
       
   const mobileToggle = document.getElementById('mobileToggle');
     const sidebar = document.querySelector('.sidebar');
@@ -156,7 +170,7 @@
 
         async function loadInitialData() {
             try {
-                const response = await fetch(`${SCRIPT_URL}?action=getCategorias`);
+                const response = await fetch(`${getScriptUrl()}?action=getCategorias`);
                 const data = await response.json();
                 
                 if (data.status === 'success') {
@@ -166,9 +180,30 @@
                     populateCategories([]);
                 }
             } catch (error) {
-                displayStatus('statusProducto', 'error', `Error de conexión al cargar categorías.`);
+                displayStatus('statusProducto', 'error', error.message || 'Error de conexión al cargar categorías.');
                 populateCategories([]);
             }
+        }
+
+        function saveScriptUrl() {
+            const input = document.getElementById('scriptUrlInput');
+            const statusConfig = document.getElementById('statusConfig');
+            const url = input ? input.value.trim() : '';
+            if (!SCRIPT_URL_PATTERN.test(url)) {
+                displayStatus('statusConfig', 'error', 'Ingresa una URL válida de implementación de Apps Script (/exec).');
+                return;
+            }
+            try {
+                localStorage.setItem(STORAGE_KEY, url);
+            } catch (error) {
+                displayStatus('statusConfig', 'error', 'No se pudo guardar la URL en este navegador.');
+                return;
+            }
+            if (statusConfig) {
+                displayStatus('statusConfig', 'success', 'URL guardada en este navegador. Ya puedes iniciar o cargar la base de datos.');
+            }
+            populateCategories([]);
+            loadInitialData();
         }
 
         function populateCategories(categories) {
@@ -194,6 +229,15 @@
 
         function setupForms() {
             // Configuración
+            const scriptUrlInput = document.getElementById('scriptUrlInput');
+            if (scriptUrlInput) {
+                try {
+                    scriptUrlInput.value = localStorage.getItem(STORAGE_KEY) || '';
+                } catch (error) {
+                    scriptUrlInput.value = '';
+                }
+            }
+            document.getElementById('guardarUrlBtn')?.addEventListener('click', saveScriptUrl);
             document.getElementById('iniciarDBBtn').addEventListener('click', () => handleConfigAction('iniciar'));
             document.getElementById('resetDBBtn').addEventListener('click', () => {
                 if (window.confirm("¡ADVERTENCIA! ¿Deseas RESETEAR TODA la base de datos? Esto es irreversible.")) {
@@ -235,8 +279,8 @@
             try {
                 // Obtener datos de ventas y compras
                 const [ventasResponse, comprasResponse] = await Promise.all([
-                    fetch(`${SCRIPT_URL}?action=getData&sheetName=VENTAS`),
-                    fetch(`${SCRIPT_URL}?action=getData&sheetName=COMPRAS`)
+                    fetch(`${getScriptUrl()}?action=getData&sheetName=VENTAS`),
+                    fetch(`${getScriptUrl()}?action=getData&sheetName=COMPRAS`)
                 ]);
 
                 const ventasData = await ventasResponse.json();
@@ -290,7 +334,7 @@
         async function cargarDatosGraficos() {
             try {
                 // Obtener datos para gráficos
-                const resumenResponse = await fetch(`${SCRIPT_URL}?action=getResumenDiario`);
+                const resumenResponse = await fetch(`${getScriptUrl()}?action=getResumenDiario`);
                 const resumenData = await resumenResponse.json();
 
                 if (resumenData.status === 'success' && resumenData.data && resumenData.data.length > 0) {
@@ -308,8 +352,8 @@
         async function renderChartsFromRawData() {
             try {
                 const [ventasResponse, comprasResponse] = await Promise.all([
-                    fetch(`${SCRIPT_URL}?action=getData&sheetName=VENTAS`),
-                    fetch(`${SCRIPT_URL}?action=getData&sheetName=COMPRAS`)
+                    fetch(`${getScriptUrl()}?action=getData&sheetName=VENTAS`),
+                    fetch(`${getScriptUrl()}?action=getData&sheetName=COMPRAS`)
                 ]);
 
                 const ventasData = await ventasResponse.json();
@@ -491,7 +535,7 @@
             data.action = action;
 
             try {
-                const response = await fetch(SCRIPT_URL, {
+                const response = await fetch(getScriptUrl(), {
                     method: 'POST',
                     body: JSON.stringify(data),
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -527,7 +571,7 @@
             if (query.length < 2) return;
 
             try {
-                const response = await fetch(`${SCRIPT_URL}?action=buscarProducto&query=${encodeURIComponent(query)}`);
+                const response = await fetch(`${getScriptUrl()}?action=buscarProducto&query=${encodeURIComponent(query)}`);
                 const data = await response.json();
 
                 if (data.status === 'success' && data.data && data.data.length > 0) {
@@ -598,7 +642,7 @@
             };
 
             try {
-                const response = await fetch(SCRIPT_URL, {
+                const response = await fetch(getScriptUrl(), {
                     method: 'POST',
                     body: JSON.stringify(transaccionData),
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -626,7 +670,7 @@
             tableBody.innerHTML = '<tr><td colspan="6">Cargando...</td></tr>';
 
             try {
-                const response = await fetch(`${SCRIPT_URL}?action=getInventario`);
+                const response = await fetch(`${getScriptUrl()}?action=getInventario`);
                 const data = await response.json();
 
                 if (data.status === 'success' && data.data && data.data.length > 0) {
@@ -664,7 +708,7 @@
             tableBody.innerHTML = '';
 
             try {
-                const response = await fetch(`${SCRIPT_URL}?action=getData&sheetName=${sheetName}`);
+                const response = await fetch(`${getScriptUrl()}?action=getData&sheetName=${sheetName}`);
                 const data = await response.json();
 
                 if (data.status === 'success' && data.data.length > 0) {
@@ -700,7 +744,7 @@
             displayStatus('statusConfig', 'info', `Procesando la acción de ${action}...`);
 
             try {
-                const response = await fetch(`${SCRIPT_URL}?action=${action}`);
+                const response = await fetch(`${getScriptUrl()}?action=${action}`);
                 const data = await response.json();
 
                 if (data.status === 'success') {

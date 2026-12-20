@@ -1,0 +1,30 @@
+.tool-legal-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .35rem .5rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 2rem;
+  padding: 1rem 1rem 1.4rem;
+  border-top: 1px solid rgba(128, 140, 170, .22);
+  color: inherit;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: .78rem;
+  line-height: 1.6;
+  text-align: center;
+  opacity: .82;
+  position: relative;
+  z-index: 2;
+}
+
+.tool-legal-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tool-legal-footer a:hover,
+.tool-legal-footer a:focus-visible {
+  opacity: 1;
+}

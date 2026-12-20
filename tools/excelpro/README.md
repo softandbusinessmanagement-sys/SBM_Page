@@ -7,9 +7,6 @@ Suite completa de **12 herramientas** para procesar, transformar y analizar arch
 ```
 tools/excelpro/
 ├── index.html              # Aplicación principal
-├── test.html               # Prueba de carga de SheetJS
-├── servidor.py             # Servidor local (Python)
-├── INSTRUCCIONES.txt       # Guía de uso
 ├── README.md               # Este archivo
 └── assets/
     └── js/
@@ -26,20 +23,11 @@ Abre: file:///home/joseph/Escritorio/SBM_Tech/tools/excelpro/index.html
 ```
 
 ### Opción 2: Chrome con servidor local
-Chrome bloquea recursos desde `file://`. Usa un servidor local:
+Chrome bloquea recursos desde `file://`. Usa el servidor local desde la raíz del repositorio:
 
 ```bash
-cd /home/joseph/Escritorio/SBM_Tech/tools/excelpro
 python3 -m http.server 8000
-# Abre: http://localhost:8000
-```
-
-O usa el servidor incluido:
-
-```bash
-cd /home/joseph/Escritorio/SBM_Tech/tools/excelpro
-python3 servidor.py
-# Abre: http://localhost:8000
+# Abre: http://localhost:8000/tools/excelpro/
 ```
 
 ## ⚙️ Herramientas Disponibles
@@ -119,7 +107,7 @@ Todas las herramientas están habilitadas sin planes, cuotas diarias ni límites
 ### SheetJS no se carga
 - Verifica que `assets/js/xlsx.full.min.js` exista
 - Verifica la consola del navegador (F12) para ver errores
-- Prueba con el archivo `test.html` para diagnosticar
+- Sirve la carpeta por HTTP y recarga la página
 
 ### No se puede procesar un archivo
 - Comprueba que sea un archivo XLSX, XLS o CSV válido

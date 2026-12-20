@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Vista previa del Libro de Reclamaciones de SBM TECH.">
+  <meta name="description" content="Libro de Reclamaciones virtual de SBM TECH E.I.R.L. Registra una queja o reclamo y recibe tu código de constancia.">
   <meta name="theme-color" content="#0a0a1a">
   <title>Libro de Reclamaciones | SBM TECH</title>
+  <link rel="canonical" href="https://www.sbmtech.pe/libro-reclamaciones.html">
   <link rel="icon" type="image/svg+xml" href="assets/images/logos/sbmtech-logo-simple.svg">
   <link rel="stylesheet" href="assets/css/complaints-book.css">
 </head>
-<body class="claims-page" data-claims-brand="sbm" data-claims-mode="preview">
+<body class="claims-page" data-claims-brand="sbm" data-claims-mode="live">
   <header class="claims-header">
     <a class="claims-brand" href="index.html">
-      <img src="assets/images/LOGO.png" alt="">
+      <img src="assets/images/logos/sbmtech-logo-simple.svg" alt="" width="42" height="42">
       <span><strong>SBM TECH</strong><small>Software &amp; Business Management Technologies E.I.R.L.</small></span>
     </a>
     <a class="claims-back-link" href="index.html#contact">Volver a Contáctanos</a>
@@ -30,12 +31,15 @@
       </dl>
     </section>
 
-    <aside class="claims-preview-notice" role="note">
-      <strong>Vista previa: recepción digital aún no habilitada.</strong>
-      <span>Este formulario no envía ni guarda reclamaciones ni archivos. No ingreses datos personales reales. Para consultas generales, escribe a <a href="mailto:sbm.tech.eirl@gmail.com">sbm.tech.eirl@gmail.com</a>.</span>
+    <aside class="claims-preview-notice claims-live-notice" role="note">
+      <strong>Registro oficial habilitado.</strong>
+      <span>Al enviar tu reclamación recibirás un código de constancia. SBM TECH la registrará y responderá en el plazo legal aplicable. Conserva tu código para cualquier consulta o seguimiento escribiendo a <a href="mailto:sbm.tech.eirl@gmail.com">sbm.tech.eirl@gmail.com</a>.</span>
     </aside>
 
-    <form id="claimsForm" class="claims-form" data-preview-form method="post" action="#reclamaciones">
+    <form id="claimsForm" class="claims-form" method="post" action="/api/complaints">
+      <div class="claims-hp" aria-hidden="true">
+        <label>No completar este campo<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      </div>
       <section class="claims-section" aria-labelledby="consumer-heading">
         <h2 id="consumer-heading">1. Identificación del consumidor reclamante</h2>
         <div class="claims-choice-row" role="group" aria-label="Tipo de consumidor">
@@ -157,28 +161,34 @@
           <label class="claims-field claims-field-wide">Pedido del consumidor *
             <textarea name="request" rows="4" maxlength="1200" required></textarea>
           </label>
-          <label class="claims-field claims-field-wide">Archivo adjunto (opcional)
-            <input name="attachment" type="file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx" data-max-size="20971520">
-            <small>JPG, PNG, PDF, DOC o XLS · máximo 20 MB. En esta vista previa no se carga ningún archivo.</small>
-          </label>
+          <div class="claims-field claims-field-wide">
+            <span>Archivos de sustento (opcional)</span>
+            <small>Si deseas adjuntar fotos, PDF u otros documentos, responde al correo de constancia indicando tu código de reclamo.</small>
+          </div>
         </div>
 
         <div class="claims-legal-note">
-          <p>En un libro activo, el proveedor debe registrar la reclamación, entregar una constancia al consumidor y responder dentro del plazo aplicable. Esta vista previa todavía no realiza esas acciones.</p>
-          <p>La formulación de una reclamación no impide acudir a otras vías de solución de controversias.</p>
+          <p>SBM TECH registrará tu reclamación, emitirá una constancia con número de registro y responderá en el plazo legal aplicable. La formulación de una reclamación no impide acudir a otras vías de solución de controversias.</p>
         </div>
-        <label class="claims-consent"><input name="dataConsent" type="checkbox" value="yes" required><span>Declaro que soy titular de la información y autorizo su tratamiento exclusivamente para gestionar mi reclamación.</span></label>
-        <button class="claims-submit" type="submit" disabled>Probar formulario (vista previa)</button>
+        <label class="claims-consent"><input name="dataConsent" type="checkbox" value="yes" required><span>Declaro que soy titular de la información y autorizo su tratamiento exclusivamente para gestionar mi reclamación conforme a la <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>.</span></label>
+        <button class="claims-submit" type="submit">Enviar reclamación</button>
         <p class="claims-form-status" data-claims-status role="status" aria-live="polite" hidden></p>
+        <section class="claims-receipt" data-claims-receipt hidden aria-live="polite"></section>
       </section>
     </form>
 
-    <p class="claims-footer-note">Sin CAPTCHA · Vista previa interactiva · No se recopilan ni almacenan datos</p>
+    <p class="claims-footer-note">Conexión segura · Recibirás un código de constancia · <a href="privacidad.html">Política de Privacidad</a></p>
   </main>
 
   <footer class="claims-footer">
     <a href="index.html">SBM TECH</a>
-    <a href="mailto:sbm.tech.eirl@gmail.com">Contactar a SBM TECH</a>
+    <nav class="claims-footer-links" aria-label="Enlaces legales">
+      <a href="privacidad.html">Privacidad</a>
+      <a href="terminos.html">Términos</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="reembolsos.html">Reembolsos</a>
+      <a href="mailto:sbm.tech.eirl@gmail.com">Contactar a SBM TECH</a>
+    </nav>
   </footer>
   <script src="assets/js/complaints-book.js"></script>
 </body>

@@ -26,7 +26,7 @@
 
 .cp-topbar { height: 66px; padding: 0 28px; background: var(--cp-surface); border-bottom: 1px solid var(--cp-line); display: flex; align-items: center; justify-content: space-between; gap: 20px; position: sticky; top: 0; z-index: 20; }
 .cp-brand { display: inline-flex; align-items: center; gap: 10px; min-width: 220px; color: var(--cp-ink); }
-.cp-brand::before { content: ""; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 8px; background: url("../../assets/images/LOGO.png") center / cover no-repeat; }
+.cp-brand::before { content: ""; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 8px; background: url("../../assets/images/logos/sbmtech-logo-simple.svg") center / cover no-repeat; }
 .cp-brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: var(--cp-green); background: var(--cp-green-pale); font-size: 17px; }
 .cp-brand strong, .cp-brand small { display: block; }
 .cp-brand strong { font-size: 13px; letter-spacing: .07em; }

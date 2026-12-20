@@ -6,14 +6,27 @@
     <meta name="description" content="SBM TECH E.I.R.L. desarrolla software a medida, herramientas digitales y soluciones empresariales desde Huancayo, Perú.">
     <meta name="keywords" content="desarrollo software, SaaS, landing pages, automatización IA, Huancayo, Perú, Joseph Eduardo Huatuco Buendia">
     <meta name="author" content="SBM TECH">
+    <meta name="theme-color" content="#070b17">
     <title>SBM TECH | Software & Business Management Technologies E.I.R.L.</title>
+    <link rel="canonical" href="https://www.sbmtech.pe/">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:title" content="SBM TECH - Software & Business Management Technologies E.I.R.L.">
     <meta property="og:description" content="Software a medida, productos digitales y soluciones empresariales para negocios peruanos.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://sbmtech.pe">
-    <meta property="og:image" content="https://sbmtech.pe/assets/images/LOGO.png">
+    <meta property="og:url" content="https://www.sbmtech.pe/">
+    <meta property="og:site_name" content="SBM TECH">
+    <meta property="og:locale" content="es_PE">
+    <meta property="og:image" content="https://www.sbmtech.pe/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SBM TECH - Software a medida y herramientas digitales">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SBM TECH - Software a medida y herramientas digitales">
+    <meta name="twitter:description" content="Software a medida, productos digitales y soluciones empresariales para negocios peruanos.">
+    <meta name="twitter:image" content="https://www.sbmtech.pe/assets/images/og-image.png">
+
+    <link rel="preload" as="image" href="assets/images/hero/hero-bg.webp" type="image/webp">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +44,52 @@
     <link rel="stylesheet" href="assets/css/demo-showcase.css">
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/images/logos/sbmtech-logo-simple.svg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.sbmtech.pe/#organization",
+          "name": "SBM TECH",
+          "legalName": "Software & Business Management Technologies E.I.R.L.",
+          "url": "https://www.sbmtech.pe/",
+          "logo": "https://www.sbmtech.pe/assets/images/logos/sbmtech-logo-simple.svg",
+          "image": "https://www.sbmtech.pe/assets/images/og-image.png",
+          "email": "sbm.tech.eirl@gmail.com",
+          "telephone": "+51-973-012-326",
+          "taxID": "20616631528",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Carretera Central s/n, Hualhuas",
+            "addressLocality": "Huancayo",
+            "addressRegion": "Junín",
+            "addressCountry": "PE"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Joseph Eduardo Huatuco Buendia"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399",
+            "https://www.instagram.com/softandbusinessmanagement"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.sbmtech.pe/#website",
+          "url": "https://www.sbmtech.pe/",
+          "name": "SBM TECH",
+          "inLanguage": "es-PE",
+          "publisher": { "@id": "https://www.sbmtech.pe/#organization" }
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
     <!-- Loading Screen -->
     <div id="loading-screen" class="loading-screen" aria-label="Cargando SBM TECH">
         <div class="loader">
@@ -40,7 +97,7 @@
                 <canvas id="particle-sphere" aria-hidden="true"></canvas>
                 <span class="loader-orbit loader-orbit-one"></span>
                 <span class="loader-orbit loader-orbit-two"></span>
-                <img class="loader-logo" src="assets/images/LOGO.png" alt="">
+                <img class="loader-logo" src="assets/images/logos/sbmtech-logo-simple.svg" alt="" width="100" height="100">
             </div>
             <p class="loader-wordmark">SBM<span>TECH</span></p>
             <p class="loader-caption">Soluciones digitales con propósito</p>
@@ -56,7 +113,7 @@
         <div class="container">
             <nav class="navbar">
                 <a href="#home" class="logo">
-                    <img class="logo-icon brand-logo-image" src="assets/images/LOGO.png" alt="">
+                    <img class="logo-icon brand-logo-image" src="assets/images/logos/sbmtech-logo-simple.svg" alt="" width="46" height="46">
                     <span class="logo-text">SBM<span class="accent">TECH</span></span>
                 </a>
 
@@ -94,11 +151,12 @@
         </div>
     </header>
 
+    <main id="main-content">
     <!-- Hero Section -->
     <section id="home" class="hero-section">
         <div class="hero-background">
             <!-- Imagen de fondo -->
-            <div class="hero-bg-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1920&h=1080&fit=crop');"></div>
+            <div class="hero-bg-image" style="background-image: url('assets/images/hero/hero-bg.webp');"></div>
             <div class="hero-overlay"></div>
         </div>
 
@@ -122,7 +180,7 @@
                     <a href="#lines" class="btn btn-primary">
                         <i class="fas fa-layer-group"></i> Ver líneas de trabajo
                     </a>
-                    <a href="https://docx2pdf-jet.vercel.app/" target="_blank" class="btn btn-ghost">
+                    <a href="https://docx2pdf-jet.vercel.app/" target="_blank" class="btn btn-ghost" rel="noopener noreferrer">
                         <i class="fas fa-file-pdf"></i> docx2pdf
                     </a>
                     <a href="#contact" class="btn btn-ghost">
@@ -135,10 +193,13 @@
             <div class="hero-visual">
                 <div class="hero-image-container">
                     <img
-                        src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=400&fit=crop"
-                        alt="Desarrollo de Software"
+                        src="assets/images/hero/hero-dev.webp"
+                        alt="Equipo de desarrollo de software trabajando en un proyecto"
                         class="hero-image"
-                        loading="lazy"
+                        width="600"
+                        height="400"
+                        decoding="async"
+                        fetchpriority="high"
                     >
                 </div>
             </div>
@@ -164,7 +225,7 @@
 
             <article class="featured-demo-card reveal">
                 <div class="featured-demo-image">
-                    <img src="assets/images/demos/gym-floor.png" alt="Espacio de entrenamiento de DMA GYM" loading="lazy">
+                    <img src="assets/images/demos/gym-floor.webp" alt="Espacio de entrenamiento de DMA GYM" width="538" height="440" loading="lazy" decoding="async">
                     <span class="featured-demo-label">DEMO PERSONALIZADA</span>
                 </div>
                 <div class="featured-demo-content">
@@ -180,21 +241,21 @@
 
             <div class="demo-card-grid">
                 <article class="demo-card reveal">
-                    <img src="assets/images/demos/clothing-inventory.svg" alt="" loading="lazy">
+                    <img src="assets/images/demos/clothing-inventory.svg" alt="" width="1200" height="700" loading="lazy" decoding="async">
                     <span class="demo-card-type">Inventario y ventas</span>
                     <h3>Control de inventario</h3>
                     <p>Productos, compras y ventas reunidos en un panel práctico.</p>
                     <a href="Sistemas%20Excel/demo-experience.html?demo=inventory" target="_blank" rel="noopener noreferrer">Ver presentación <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </article>
                 <article class="demo-card reveal">
-                    <img src="assets/images/demos/peruvian-pharmacy.svg" alt="" loading="lazy">
+                    <img src="assets/images/demos/peruvian-pharmacy.svg" alt="" width="1200" height="700" loading="lazy" decoding="async">
                     <span class="demo-card-type">Farmacia</span>
                     <h3>Inventario para botica</h3>
                     <p>Organiza medicamentos, reposiciones y ventas con alertas de existencias.</p>
                     <a href="Sistemas%20Excel/demo-experience.html?demo=pharmacy" target="_blank" rel="noopener noreferrer">Ver presentación <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </article>
                 <article class="demo-card reveal">
-                    <img src="assets/images/demos/veterinary-care.png" alt="" loading="lazy">
+                    <img src="assets/images/demos/veterinary-care.webp" alt="" width="485" height="291" loading="lazy" decoding="async">
                     <span class="demo-card-type">Veterinaria y petshop</span>
                     <h3>Gestión veterinaria</h3>
                     <p>Historial clínico por paciente, atenciones, descuentos, farmacia y ventas de Petshop.</p>
@@ -202,7 +263,7 @@
                     <a href="Sistemas%20Excel/veterinaria-inventario/demo.html" target="_blank" rel="noopener noreferrer">Abrir demo del sistema <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </article>
                 <article class="demo-card reveal">
-                    <img src="assets/images/demos/ontable-operations.svg" alt="" loading="lazy">
+                    <img src="assets/images/demos/ontable-operations.svg" alt="" width="1200" height="700" loading="lazy" decoding="async">
                     <span class="demo-card-type">Ventas y contabilidad</span>
                     <h3>OnTable</h3>
                     <p>Registra operaciones y consulta reportes de IGV y libros PLE.</p>
@@ -230,7 +291,7 @@
                 <!-- Service 1 - SaaS -->
                 <div class="service-card glass-card reveal">
                     <div class="service-image">
-                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=80&h=80&fit=crop" alt="Red global de infraestructura digital" loading="lazy">
+                        <img src="assets/images/services/saas.webp" alt="Red global de infraestructura digital" width="80" height="80" loading="lazy" decoding="async">
                     </div>
                     <h3 class="service-title">Sistemas SaaS</h3>
                     <p class="service-description">
@@ -251,7 +312,7 @@
                 <!-- Service 2 - Custom Software -->
                 <div class="service-card glass-card reveal">
                     <div class="service-image">
-                        <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=80&h=80&fit=crop" alt="Software a Medida" loading="lazy">
+                        <img src="assets/images/services/custom.webp" alt="Software a Medida" width="80" height="80" loading="lazy" decoding="async">
                     </div>
                     <h3 class="service-title">Software a Medida</h3>
                     <p class="service-description">
@@ -272,7 +333,7 @@
                 <!-- Service 3 - Landing Pages -->
                 <div class="service-card glass-card reveal">
                     <div class="service-image">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=80&h=80&fit=crop" alt="Landing Pages" loading="lazy">
+                        <img src="assets/images/services/landing.webp" alt="Landing Pages" width="80" height="80" loading="lazy" decoding="async">
                     </div>
                     <h3 class="service-title">Web y comercio electrónico</h3>
                     <p class="service-description">
@@ -292,7 +353,7 @@
                 <!-- Service 4 - AI Automation -->
                 <div class="service-card glass-card reveal">
                     <div class="service-image">
-                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=80&h=80&fit=crop" alt="Automatización con IA" loading="lazy">
+                        <img src="assets/images/services/ai.webp" alt="Automatización con IA" width="80" height="80" loading="lazy" decoding="async">
                     </div>
                     <h3 class="service-title">Automatización con IA</h3>
                     <p class="service-description">
@@ -368,7 +429,7 @@
                 <!-- Project 1 - GMSchool -->
                 <div class="project-card glass-card reveal" data-category="web">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=250&fit=crop" alt="GMSchool" loading="lazy">
+                        <img src="assets/images/projects/gmschool.webp" alt="GMSchool" width="400" height="250" loading="lazy" decoding="async">
                         <div class="project-badge">Educación</div>
                     </div>
                     <div class="project-content">
@@ -384,7 +445,7 @@
                                 <span class="tech-tag"><i class="fas fa-code"></i> PHP</span>
                             </div>
                         </div>
-                        <a href="https://gmschool.pe/" target="_blank" class="project-link">
+                        <a href="https://gmschool.pe/" target="_blank" class="project-link" rel="noopener noreferrer">
                             Visitar Sitio <i class="fas fa-external-link-alt"></i>
                         </a>
                     </div>
@@ -393,7 +454,7 @@
                 <!-- Project 2 - Taller Buendía -->
                 <div class="project-card glass-card reveal" data-category="desktop">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" alt="Sistema de Ventas - Taller Buendía" loading="lazy">
+                        <img src="assets/images/projects/ventas.webp" alt="Sistema de Ventas - Taller Buendía" width="400" height="250" loading="lazy" decoding="async">
                         <div class="project-badge">Negocio Local</div>
                     </div>
                     <div class="project-content">
@@ -418,7 +479,7 @@
                 <!-- Project 3 - C++ Inventory -->
                 <div class="project-card glass-card reveal" data-category="desktop">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=400&h=250&fit=crop" alt="Sistema de Inventario en C++" loading="lazy">
+                        <img src="assets/images/projects/inventario.webp" alt="Sistema de Inventario en C++" width="400" height="250" loading="lazy" decoding="async">
                         <div class="project-badge">Estructuras de Datos</div>
                     </div>
                     <div class="project-content">
@@ -443,7 +504,7 @@
                 <!-- Project 4 - docx2pdf -->
                 <div class="project-card glass-card reveal" data-category="web">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" alt="docx2pdf - Conversor a PDF" loading="lazy">
+                        <img src="assets/images/projects/ventas.webp" alt="docx2pdf - Conversor a PDF" width="400" height="250" loading="lazy" decoding="async">
                         <div class="project-badge">Herramienta Web</div>
                     </div>
                     <div class="project-content">
@@ -461,7 +522,7 @@
                                 <span class="tech-tag"><i class="fas fa-code"></i> SheetJS</span>
                             </div>
                         </div>
-                        <a href="https://docx2pdf-jet.vercel.app/" target="_blank" class="project-link">
+                        <a href="https://docx2pdf-jet.vercel.app/" target="_blank" class="project-link" rel="noopener noreferrer">
                             Usar Ahora <i class="fas fa-external-link-alt"></i>
                         </a>
                     </div>
@@ -470,7 +531,7 @@
                 <!-- Project 5 - Arduino Incubator -->
                 <div class="project-card glass-card reveal" data-category="iot">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&h=250&fit=crop" alt="Incubadora Automatizada con Arduino" loading="lazy">
+                        <img src="assets/images/projects/incubadora.webp" alt="Incubadora Automatizada con Arduino" width="400" height="250" loading="lazy" decoding="async">
                         <div class="project-badge">Automatización</div>
                     </div>
                     <div class="project-content">
@@ -833,10 +894,13 @@
                     <div class="glass-card about-card">
                         <div class="avatar-container">
                             <img
-                                src="assets/images/Foto de perfil.jpg"
+                                src="assets/images/perfil-joseph.webp"
                                 alt="Joseph Eduardo Huatuco Buendia"
                                 class="avatar-image"
+                                width="600"
+                                height="800"
                                 loading="lazy"
+                                decoding="async"
                             >
                             <div class="avatar-status online"></div>
                         </div>
@@ -844,17 +908,17 @@
                         <p class="avatar-title">Fundador & Desarrollador</p>
                         <div class="social-links">
                             <a href="https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399"
-                               target="_blank" class="social-link">
+                               target="_blank" class="social-link" aria-label="LinkedIn de SBM TECH" rel="noopener noreferrer">
                                 <i class="fab fa-linkedin-in"></i>
                             </a>
                             <a href="https://www.instagram.com/softandbusinessmanagement"
-                               target="_blank" class="social-link">
+                               target="_blank" class="social-link" aria-label="Instagram de SBM TECH" rel="noopener noreferrer">
                                 <i class="fab fa-instagram"></i>
                             </a>
-                            <a href="https://wa.me/51973012326" target="_blank" class="social-link">
+                            <a href="https://wa.me/51973012326" target="_blank" class="social-link" aria-label="WhatsApp de SBM TECH" rel="noopener noreferrer">
                                 <i class="fab fa-whatsapp"></i>
                             </a>
-                            <a href="mailto:sbm.tech.eirl@gmail.com" class="social-link">
+                            <a href="mailto:sbm.tech.eirl@gmail.com" class="social-link" aria-label="Correo electrónico de SBM TECH">
                                 <i class="fas fa-envelope"></i>
                             </a>
                         </div>
@@ -937,7 +1001,7 @@
                             </div>
                             <div class="contact-content">
                                 <span class="contact-label">Teléfono / WhatsApp</span>
-                                <a href="https://wa.me/51973012326" target="_blank" class="contact-value">
+                                <a href="https://wa.me/51973012326" target="_blank" class="contact-value" rel="noopener noreferrer">
                                     +51 973 012 326
                                 </a>
                             </div>
@@ -966,17 +1030,17 @@
 
                     <div class="social-links-contact">
                         <a href="https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399"
-                           target="_blank" class="social-link-large">
+                           target="_blank" class="social-link-large" aria-label="LinkedIn de SBM TECH" rel="noopener noreferrer">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
                         <a href="https://www.instagram.com/softandbusinessmanagement"
-                           target="_blank" class="social-link-large">
+                           target="_blank" class="social-link-large" aria-label="Instagram de SBM TECH" rel="noopener noreferrer">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="https://wa.me/51973012326" target="_blank" class="social-link-large">
+                        <a href="https://wa.me/51973012326" target="_blank" class="social-link-large" aria-label="WhatsApp de SBM TECH" rel="noopener noreferrer">
                             <i class="fab fa-whatsapp"></i>
                         </a>
-                        <a href="mailto:sbm.tech.eirl@gmail.com" class="social-link-large">
+                        <a href="mailto:sbm.tech.eirl@gmail.com" class="social-link-large" aria-label="Correo electrónico de SBM TECH">
                             <i class="fas fa-envelope"></i>
                         </a>
                     </div>
@@ -1058,6 +1122,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -1065,7 +1130,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="#home" class="logo">
-                        <img class="logo-icon brand-logo-image" src="assets/images/LOGO.png" alt="">
+                        <img class="logo-icon brand-logo-image" src="assets/images/logos/sbmtech-logo-simple.svg" alt="" width="46" height="46">
                         <span class="logo-text">SBM<span class="accent">TECH</span></span>
                     </a>
                     <p class="footer-description">
@@ -1073,17 +1138,17 @@
                     </p>
                     <div class="footer-social">
                         <a href="https://www.linkedin.com/in/joseph-eduardo-huatuco-buendia-36737b399"
-                           target="_blank" class="footer-social-link">
+                           target="_blank" class="footer-social-link" aria-label="LinkedIn de SBM TECH" rel="noopener noreferrer">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
                         <a href="https://www.instagram.com/softandbusinessmanagement"
-                           target="_blank" class="footer-social-link">
+                           target="_blank" class="footer-social-link" aria-label="Instagram de SBM TECH" rel="noopener noreferrer">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="https://wa.me/51973012326" target="_blank" class="footer-social-link">
+                        <a href="https://wa.me/51973012326" target="_blank" class="footer-social-link" aria-label="WhatsApp de SBM TECH" rel="noopener noreferrer">
                             <i class="fab fa-whatsapp"></i>
                         </a>
-                        <a href="mailto:sbm.tech.eirl@gmail.com" class="footer-social-link">
+                        <a href="mailto:sbm.tech.eirl@gmail.com" class="footer-social-link" aria-label="Correo electrónico de SBM TECH">
                             <i class="fas fa-envelope"></i>
                         </a>
                     </div>
@@ -1117,7 +1182,7 @@
                 <div class="footer-col">
                     <h4 class="footer-col-title">Nuestras Apps</h4>
                     <ul class="footer-links">
-                        <li><a href="https://docx2pdf-jet.vercel.app/" target="_blank"><i class="fas fa-file-pdf"></i> docx2pdf</a></li>
+                        <li><a href="https://docx2pdf-jet.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf"></i> docx2pdf</a></li>
                     </ul>
                 </div>
 
@@ -1130,7 +1195,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="https://wa.me/51973012326" target="_blank">
+                            <a href="https://wa.me/51973012326" target="_blank" rel="noopener noreferrer">
                                 <i class="fas fa-phone-alt"></i> +51 973 012 326
                             </a>
                         </li>
@@ -1142,6 +1207,14 @@
                     </ul>
                 </div>
             </div>
+
+            <nav class="footer-legal" aria-label="Información legal">
+                <a href="privacidad.html">Política de Privacidad</a>
+                <a href="terminos.html">Términos y Condiciones</a>
+                <a href="cookies.html">Política de Cookies</a>
+                <a href="reembolsos.html">Reembolsos y Cancelaciones</a>
+                <a href="libro-reclamaciones.html">Libro de Reclamaciones</a>
+            </nav>
 
             <div class="footer-bottom">
                 <p class="copyright">
@@ -1157,7 +1230,7 @@
 
     <!-- WhatsApp Float Button -->
     <a href="https://wa.me/51973012326?text=Hola%20SBM%20TECH%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios"
-       target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+       target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -1170,7 +1243,6 @@
     <div class="notification-container"></div>
 
     <!-- Scripts -->
-    <script src="assets/js/images.js"></script>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/typing.js"></script>
     <script src="assets/js/counter.js"></script>

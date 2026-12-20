@@ -1,7 +1,7 @@
 // ***************************************************************
-// ⚠️ 1. REEMPLAZA ESTE VALOR con el ID real de tu Google Sheet
+// ⚠️ 1. REEMPLAZA ESTE VALOR con el ID real de tu Google Sheet antes de implementar
 // ***************************************************************
-const SPREADSHEET_ID = "1j4vfZHoaq2YqG63tAuz97gb79IWoOmJFPWlls1eZ64k"; 
+const SPREADSHEET_ID = "REEMPLAZA_CON_TU_SPREADSHEET_ID";
 
 // Nombres de las pestañas
 const HOJA_CATEGORIAS = "Categorias";
@@ -42,7 +42,7 @@ function doGet(e) {
         } else if (action === "getCategorias") {
             result = getCategorias();
         } else if (action === "buscarProducto") {
-            result = buscarProducto(query); 
+            result = buscarProducto(query);
         } else if (action === "getInventario") {
             result = getInventario();
         } else if (action === "getResumenDiario") {
@@ -66,12 +66,12 @@ function doGet(e) {
 function doPost(e) {
     try {
         if (!e.postData || !e.postData.contents) {
-            return ContentService.createTextOutput(JSON.stringify({ 
-                status: "error", 
-                message: "No se recibieron datos en la solicitud POST." 
+            return ContentService.createTextOutput(JSON.stringify({
+                status: "error",
+                message: "No se recibieron datos en la solicitud POST."
             })).setMimeType(ContentService.MimeType.JSON);
         }
-        
+
         const requestData = JSON.parse(e.postData.contents);
         const action = requestData.action;
 
@@ -85,14 +85,14 @@ function doPost(e) {
         } else {
             result = { status: "error", message: "Acción POST no reconocida." };
         }
-        
+
         return ContentService.createTextOutput(JSON.stringify(result))
                .setMimeType(ContentService.MimeType.JSON);
 
     } catch (error) {
-        return ContentService.createTextOutput(JSON.stringify({ 
-            status: "error", 
-            message: `Error al procesar la solicitud POST: ${error.message}` 
+        return ContentService.createTextOutput(JSON.stringify({
+            status: "error",
+            message: `Error al procesar la solicitud POST: ${error.message}`
         })).setMimeType(ContentService.MimeType.JSON);
     }
 }
@@ -113,7 +113,7 @@ function agregarCategoria(data) {
     }
 
     const newId = generateUniqueAppId();
-    
+
     const newRow = [
         newId,
         data.nombre
@@ -138,7 +138,7 @@ function buscarProducto(query) {
     const data = getData(HOJA_PRODUCTOS);
 
     if (data.status !== 'success') return data;
-    
+
     const products = data.data;
     const lowerQuery = query.toLowerCase().trim();
 
@@ -172,7 +172,7 @@ function agregarProducto(data) {
     if (!sheet) {
         return { status: "error", message: `La pestaña '${HOJA_PRODUCTOS}' no existe. Inicie la Base de Datos.` };
     }
-    
+
     const newId = generateUniqueAppId();
 
     const newRow = [
@@ -211,28 +211,28 @@ function registrarTransaccion(data) {
 
     // 1. Validar producto y obtener fila actual
     const { rowData, rowIndex } = findProductRow(sheetProductos, data.producto_id);
-    
+
     if (rowIndex === -1) {
         return { status: "error", message: `Producto ID ${data.producto_id} no encontrado en inventario.` };
     }
-    
+
     // 2. Obtener datos actuales del producto
     const stockColIndex = 6;
     const precioCompraColIndex = 4;
     const precioVentaColIndex = 5;
-    
+
     const cantidad = parseInt(data.cantidad);
     const precioTransaccion = parseFloat(data.precio);
-    
+
     let stockActual = parseFloat(rowData[stockColIndex]) || 0;
     let nuevoStock;
 
     // 3. Validar stock para ventas
     if (!isCompra) {
         if (stockActual < cantidad) {
-            return { 
-                status: "warning", 
-                message: `Stock insuficiente. Solo hay ${stockActual} unidades disponibles para la venta de ${cantidad} unidades.` 
+            return {
+                status: "warning",
+                message: `Stock insuficiente. Solo hay ${stockActual} unidades disponibles para la venta de ${cantidad} unidades.`
             };
         }
         nuevoStock = stockActual - cantidad;
@@ -241,7 +241,7 @@ function registrarTransaccion(data) {
     }
 
     // 4. Escribir nueva transacción
-    const transaccionId = generateUniqueAppId(); 
+    const transaccionId = generateUniqueAppId();
     const newRow = [
         transaccionId,
         data.producto_id,
@@ -260,7 +260,7 @@ function registrarTransaccion(data) {
     // 5. Actualizar stock del producto
     try {
         sheetProductos.getRange(rowIndex + 1, stockColIndex + 1).setValue(nuevoStock);
-        
+
         // 6. Actualizar precio si es diferente
         if (isCompra) {
             const precioActualCompra = parseFloat(rowData[precioCompraColIndex]) || 0;
@@ -274,9 +274,9 @@ function registrarTransaccion(data) {
             }
         }
 
-        return { 
-            status: "success", 
-            message: `${isCompra ? 'Compra' : 'Venta'} registrada exitosamente. Stock actualizado: ${nuevoStock} unidades.` 
+        return {
+            status: "success",
+            message: `${isCompra ? 'Compra' : 'Venta'} registrada exitosamente. Stock actualizado: ${nuevoStock} unidades.`
         };
 
     } catch (e) {
@@ -312,7 +312,7 @@ function getData(sheetName) {
         let entry = {};
         headers.forEach((header, index) => {
             let value = row[index];
-            
+
             // Manejar valores vacíos
             if (value === '' || value === null || value === undefined) {
                 value = '';
@@ -338,7 +338,7 @@ function getData(sheetName) {
             else {
                 value = String(value);
             }
-            
+
             entry[header] = value;
         });
         return entry;
@@ -360,7 +360,7 @@ function findProductRow(sheetProductos, productoId) {
         for (let i = 1; i < data.length; i++) {
             const rowId = String(data[i][idColIndex] || '');
             const searchId = String(productoId || '');
-            
+
             if (rowId.toLowerCase() === searchId.toLowerCase()) {
                 return { rowData: data[i], rowIndex: i };
             }

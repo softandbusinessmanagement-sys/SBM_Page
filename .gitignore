@@ -8,6 +8,7 @@ node_modules/
 dist/
 build/
 .cache/
+.vite/
 
 # Logs
 *.log
@@ -58,7 +59,9 @@ coverage/
 *.bak
 *.tmp
 *.backup
+*.backup2
 *.orig
+*.log
 
 # Local overrides
 local.css

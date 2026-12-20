@@ -40,7 +40,7 @@
       stageName: 'Cuidado veterinario',
       caption: 'Pacientes · Atenciones · Petshop',
       target: 'veterinaria-inventario/demo.html',
-      image: '../assets/images/demos/veterinary-care.png',
+      image: '../assets/images/demos/veterinary-care.webp',
       features: ['Clientes y mascotas', 'Atenciones y hospitalización', 'Inventario y petshop'],
       scenes: [
         { label: '01 / ATENCIÓN', title: 'Cada paciente, bien cuidado', position: 'center 45%' },
@@ -72,7 +72,7 @@
       stageName: 'Gestión integral de gimnasio',
       caption: 'Membresías · Acceso · Caja · Inventario',
       target: 'gimnasio-gestion/demo.html',
-      image: '../assets/images/demos/gym-floor.png',
+      image: '../assets/images/demos/gym-floor.webp',
       features: ['Clientes y membresías', 'Pagos y control de acceso', 'Inventario, ventas y caja'],
       scenes: [
         { label: '01 / ESPACIO', title: 'Un gimnasio listo para crecer', position: 'center 56%' },

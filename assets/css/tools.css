@@ -2397,7 +2397,7 @@ body[data-tool] .tool-logo::before {
     flex: 0 0 38px;
     display: block;
     border-radius: 9px;
-    background: url("../images/LOGO.png") center / cover no-repeat;
+    background: url("../images/logos/sbmtech-logo-simple.svg") center / cover no-repeat;
 }
 
 body[data-tool] .header-brand:not(:has(.tool-logo))::before {
@@ -2407,7 +2407,7 @@ body[data-tool] .header-brand:not(:has(.tool-logo))::before {
     display: block;
     margin: 0 auto 6px;
     border-radius: 9px;
-    background: url("../images/LOGO.png") center / cover no-repeat;
+    background: url("../images/logos/sbmtech-logo-simple.svg") center / cover no-repeat;
 }
 
 body[data-tool] .tool-logo i,
