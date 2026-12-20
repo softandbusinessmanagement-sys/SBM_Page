@@ -21,6 +21,27 @@ repositorio.
 que solo puede hacer la cuenta de Google propietaria del proyecto. No se puede
 realizar desde este repositorio ni desde Vercel.
 
+## Verificación realizada (20 de diciembre de 2026)
+
+Se probó la URL de implementación antigua que quedó en el historial de Git. El
+servidor respondió con un redirect `302` hacia `script.googleusercontent.com` e
+incluyó un `user_content_key` en la URL de destino. No se pudo seguir la
+redirección porque el entorno de revisión no resolvió el host
+`script.googleusercontent.com`, pero el `302` es una señal de que la
+implementación **sigue existiendo y respondiendo**.
+
+**Prioridad:** alta. Revocar o archivar esa implementación antes de continuar
+con las fases de plataforma. Mientras siga activa, cualquier persona que conozca
+la URL antigua puede intentar invocarla.
+
+Comprobaciones adicionales:
+
+- La versión actual del repositorio no contiene la URL antigua ni el ID real de
+  la hoja.
+- El `script.js` desplegado ya no expone el endpoint.
+- `sg.js` no se sirve en producción (`404`).
+- El historial de Git conserva los valores antiguos; se consideran expuestos.
+
 ## Acciones obligatorias en Google Apps Script
 
 1. Entrar a <https://script.google.com> con la cuenta propietaria del proyecto.

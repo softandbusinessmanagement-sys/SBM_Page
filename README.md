@@ -39,6 +39,8 @@ navegador.
 - [Ejecutar el sitio localmente](#ejecutar-el-sitio-localmente)
 - [Pruebas, validación y CI](#pruebas-validacion-y-ci)
 - [Arquitectura y hoja de ruta](#arquitectura-y-hoja-de-ruta)
+- [Catálogo comercial y académico](docs/CATALOGO_COMERCIAL_2026.md)
+- [Plan de implementación Fases 1-3](docs/PLAN_FASES_1_3.md)
 - [Alcance y estado de las integraciones](#alcance-y-estado-de-las-integraciones)
 - [Configuración de entorno y despliegue](#configuracion-de-entorno-y-despliegue)
 - [Contacto](#contacto)
@@ -61,9 +63,15 @@ La **Fase 0** (saneamiento de la base) está implementada en el repositorio:
 - Pruebas automatizadas, validadores de enlaces/SEO y flujo de CI en GitHub
   Actions sin dependencias npm.
 
-Los cambios de la Fase 0 están pendientes de revisión, commit y despliegue a
-producción. La **Fase 1** (plataforma de producto con Supabase) todavía no se
-inicia; ver [Arquitectura y hoja de ruta](#arquitectura-y-hoja-de-ruta).
+La Fase 0 está commiteada y desplegada en producción (commit `a8c03a4`). El
+commit `78b5bef`, que restaura el logo original de la empresa y documenta la
+seguridad de Google Apps Script, está pendiente de push. Con ese push se cierra
+la parte de código de la Fase 0; para que contacto y Libro de Reclamaciones
+funcionen en producción aún faltan Resend (con dominio verificado) y Upstash
+Redis configurados en Vercel. La **Fase 1** (plataforma de producto con
+Supabase) está en planificación; ver el
+[Plan de implementación Fases 1-3](docs/PLAN_FASES_1_3.md) y el
+[Catálogo comercial y académico](docs/CATALOGO_COMERCIAL_2026.md).
 
 ## Demos interactivas
 
@@ -135,6 +143,12 @@ operación, con alcance y prioridades definidos junto con cada empresa.
 La web también presenta capacidades en sistemas SaaS, software personalizado,
 sitios web y comercio electrónico, y evaluación de oportunidades de
 automatización e integración con IA.
+
+El catálogo completo de las 11 líneas comerciales, los servicios complementarios
+y SBM Academy está en
+[docs/CATALOGO_COMERCIAL_2026.md](docs/CATALOGO_COMERCIAL_2026.md). Los precios
+siguen pendientes; los servicios personalizados se cotizan y las herramientas
+actuales se mantienen gratuitas hasta definir sus funciones Pro.
 
 ## Proyectos destacados
 
@@ -221,32 +235,46 @@ Los validadores están en `scripts/check-links.mjs` y
 
 - **Base elegida:** Supabase (Auth, PostgreSQL, Storage y Row Level Security)
   con APIs JSON desplegadas en Vercel, aprovechando el despliegue actual.
-- **Alcance previsto:** catálogo único de productos, cuentas y perfiles,
-  planes/entitlements, cursos y clases, progreso de aprendizaje y panel de
-  administración inicial.
+- **Alcance previsto:** catálogo único de las 11 líneas comerciales, cuentas y
+  perfiles, planes/entitlements, cursos y clases de SBM Academy, progreso de
+  aprendizaje, certificados verificables y panel de administración inicial.
 - **Reglas:** RLS activo en todas las tablas; compras y permisos se escriben
   solo desde backend/webhooks; el frontend nunca decide el acceso por sí solo;
   los datos sensibles de contacto o reclamaciones no se guardan en
   `localStorage`.
-- **Estado:** no iniciada. Requiere crear el proyecto Supabase, definir el
-  esquema y políticas RLS, configurar variables de entorno y planificar la
-  migración del catálogo actual.
+- **Estado:** planificada. El detalle técnico y el modelo de datos están en
+  [docs/PLAN_FASES_1_3.md](docs/PLAN_FASES_1_3.md). Requiere crear el proyecto
+  Supabase, configurar Google OAuth, aplicar migraciones y definir precios.
 
 ### Fase 2 — Monetización, facturación y administración (decisión: Mercado Pago)
 
 - **Pasarela elegida:** Mercado Pago (pagos únicos, suscripciones, webhooks y
   conciliación).
 - **Alcance previsto:** venta de productos/cursos/herramientas, control de
-  accesos, contabilidad de ingresos y gastos, emisión de comprobantes
-  (boletas/facturas electrónicas) conforme a la normativa peruana y panel de
+  accesos, contabilidad de ingresos y gastos, comprobantes internos y panel de
   administración (productos, pedidos, suscripciones, comprobantes, reportes,
   reclamos).
-- **Prerrequisitos antes de implementar:** definir con asesoría legal y
-  contable el tipo de comprobante, el proveedor autorizado de facturación
-  electrónica (SUNAT/OSE), el tratamiento de IGV, ingresos, gastos, reembolsos y
-  obligaciones de protección de datos. No se implementarán flujos de pago ni
-  contables hasta cerrar esas definiciones.
-- **Estado:** no iniciada.
+- **Facturación inicial:** como aún no hay proveedor de facturación electrónica,
+  el sistema generará comprobantes internos y reportes de ingresos, egresos,
+  IGV, comisiones y reembolsos para que el contador emita las boletas/facturas
+  oficiales. La integración con un OSE (Nubefact, Facturalo, Bizlinks u otro) se
+  hará cuando el usuario elija proveedor, series y correlativos.
+- **Tributación:** régimen MYPE; precios al público con IGV 18% incluido.
+- **Reembolsos:** se alinean con la política publicada y con Mercado Pago;
+  faltan reglas concretas por tipo de producto.
+- **Estado:** planificada; no iniciada. Depende de la cuenta de Mercado Pago y
+  de la revisión legal/contable.
+
+### Fase 3 — Acceso seguro y cuentas Google
+
+- **Administradores:** correo y contraseña con Supabase Auth, varios roles con
+  permisos distintos, MFA y auditoría. La validación de sesión y permisos será
+  automática en el servidor; no habrá credenciales fijas en el código.
+- **Alumnos y clientes:** registro e inicio de sesión con Google; perfil
+  editable (nombre, teléfono, foto, preferencias) con campos restringidos
+  (correo, rol, pagos, certificados) y RLS.
+- **Estado:** planificada; la base de autenticación se implementa desde la
+  Fase 1 y la Fase 3 completa MFA, auditoría y gestión de datos personales.
 
 ### Analítica
 
@@ -318,13 +346,24 @@ Pasos recomendados para publicar:
 
 1. Configurar las variables de entorno en Vercel (Preview y Production).
 2. Verificar el dominio remitente en Resend.
-3. Hacer commit/push de los cambios de la Fase 0 y desplegar.
+3. Hacer push del commit pendiente `78b5bef` (logo original) y confirmar el
+   despliegue automático de Vercel. La Fase 0 ya está publicada con el commit
+   `a8c03a4`.
 4. Comprobar en producción: cabeceras CSP/HSTS en `/`, `/libro-reclamaciones.html`,
    `/tools/excelpro/` y demos; envío real de contacto; envío real de reclamo con
    constancia; respuestas 404/308 esperadas; `robots.txt` y `sitemap.xml`.
 
 Nunca publiques claves privadas en el navegador, en el repositorio ni en
 variables `VITE_*`. La analítica de producción queda pendiente de proveedor.
+Las variables previstas para Supabase, Google OAuth y Mercado Pago están
+listadas en [docs/PLAN_FASES_1_3.md](docs/PLAN_FASES_1_3.md); todavía no se
+configuran porque esas cuentas no existen.
+
+## Documentación de producto
+
+- [Catálogo comercial y académico](docs/CATALOGO_COMERCIAL_2026.md)
+- [Plan de implementación Fases 1-3](docs/PLAN_FASES_1_3.md)
+- [Seguridad de Google Apps Script](docs/SEGURIDAD_APPS_SCRIPT.md)
 
 ## Contacto
 

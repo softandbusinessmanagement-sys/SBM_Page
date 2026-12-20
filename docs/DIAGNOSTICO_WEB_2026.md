@@ -534,3 +534,69 @@ Hacerlo en ese orden evita reconstruir dos veces y convierte las 20 herramientas
 - **Pendientes manuales:** revocar/recrear el despliegue real de Google Apps
   Script y revisar permisos de la hoja; configurar variables de entorno en
   Vercel; validar textos legales con asesoría; hacer commit/push y desplegar.
+
+---
+
+## Adenda D (20 de diciembre de 2026) — Logo, seguridad y respuestas de producto
+
+### Estado de despliegue
+
+- `a8c03a4` (Fase 0) ya está en producción: `robots.txt`, `sitemap.xml`,
+  páginas legales y APIs responden correctamente.
+- `78b5bef` restaura el logo original de la empresa (imagen PNG cuadrada
+  original en cabecera, loader, favicon, herramientas y página OG) y elimina el
+  icono SVG temporal. Está pendiente de push al momento de esta adenda.
+- La CSP y los encabezados de producción se verificaron; el endpoint antiguo de
+  Apps Script ya no está en el código desplegado y `sg.js` responde `404`.
+
+### Seguridad de Google Apps Script
+
+- La URL antigua de Apps Script, presente en el historial de Git, respondió
+  `302` con redirección a `script.googleusercontent.com` y `user_content_key`.
+  No se pudo seguir la redirección por DNS del entorno, pero el `302` indica que
+  la implementación antigua **sigue activa** y debe revocarse.
+- Procedimiento completo en
+  [docs/SEGURIDAD_APPS_SCRIPT.md](SEGURIDAD_APPS_SCRIPT.md).
+
+### Respuestas del usuario sobre Fase 2 (legal/tributario)
+
+- Datos de empresa confirmados: Software & Business Management Technologies
+  E.I.R.L., RUC 20616631528, Carretera Central s/n, Hualhuas, Huancayo.
+- Régimen: **MYPE**. Afecta a IGV; los precios al público deben incluir IGV.
+- Aún no emite facturas/boletas electrónicas ni tiene proveedor, series ni
+  correlativos. Prefiere que el sistema genere reportes contables para que su
+  contador facture.
+- Necesita un documento/reporte de ingresos y egresos.
+- Reembolsos y cancelaciones alineados a Mercado Pago y a la política legal.
+- Queda pendiente enviar el texto de la minuta, representante legal/DNI y CIIU.
+
+### Respuestas del usuario sobre productos y SBM Academy
+
+- Se venderá todo el catálogo de 8 líneas: SBM Moments, SBM Invitations, SBM
+  Business Tools, SBM Web Solutions, SBM Business Management, SBM Access &
+  Control, SBM Academy y SBM Enterprise Solutions; además de IT Services,
+  Network Solutions y Business Consulting.
+- Precios aún no definidos. La mayoría de herramientas será gratuita; las
+  funciones Pro se definirán una por una.
+- SBM Academy iniciaría con 6 cursos propuestos, niveles de certificación
+  privada, programas de especialización y verificación pública de certificados.
+  No se deben presentar como títulos oficiales.
+- Catálogo completo en
+  [docs/CATALOGO_COMERCIAL_2026.md](CATALOGO_COMERCIAL_2026.md).
+
+### Respuestas del usuario sobre acceso y cuentas
+
+- Administradores: varios, con permisos distintos; acceso con correo y
+  contraseña y validación automática de sesión/permisos.
+- Alumnos/clientes: solo con cuenta de Google; perfil editable con campos
+  restringidos y protección contra abuso.
+- Cuentas técnicas: Supabase, Google Cloud, Mercado Pago y Resend aún no
+  existen. Vercel ya está conectado a GitHub. El dominio se compró en
+  PuntoPe/Punto.pe (confirmar nombre exacto).
+
+### Consecuencia
+
+La Fase 1 no se inicia hasta publicar `78b5bef` y verificar producción. Además,
+la operación real de contacto y Libro de Reclamaciones requiere configurar
+Resend (con dominio verificado) y Upstash Redis en Vercel. El plan técnico
+actualizado está en [docs/PLAN_FASES_1_3.md](PLAN_FASES_1_3.md).
