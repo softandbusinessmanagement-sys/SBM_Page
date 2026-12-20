@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnTable - Gestion de ventas y documentos contables</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo"><i class="fas fa-clipboard-list"></i> OnTable</div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="active" data-section="dashboard"><i class="fas fa-chart-line"></i> Panel</a>
+                <a href="#ventas" data-section="ventas"><i class="fas fa-cash-register"></i> Ventas</a>
+                <a href="#compras" data-section="compras"><i class="fas fa-truck-loading"></i> Compras</a>
+                <a href="#libros" data-section="libros"><i class="fas fa-list-alt"></i> Libros y PLE</a>
+                <a href="#resumen" data-section="resumen"><i class="fas fa-file-invoice-dollar"></i> Resumen 621</a>
+                <a href="#configuracion" data-section="configuracion"><i class="fas fa-cog"></i> Configuracion</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- ===================== PANEL ===================== -->
+            <section id="dashboard" class="content-section active">
+                <h2><i class="fas fa-chart-line"></i> Panel tributario del periodo</h2>
+                <div id="statusDashboard" class="status-message"></div>
+
+                <div class="form-group" style="max-width: 280px;">
+                    <label for="periodoSelect">Periodo tributario</label>
+                    <select id="periodoSelect"></select>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-cash-register fa-2x" style="color: var(--primary-color);"></i>
+                        <div class="stat-value" id="kpiVentas">S/ 0.00</div>
+                        <div class="stat-label">Ventas netas (base)</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-percent fa-2x" style="color: var(--info-color);"></i>
+                        <div class="stat-value" id="kpiIgvVentas">S/ 0.00</div>
+                        <div class="stat-label">IGV de ventas</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-truck-loading fa-2x" style="color: var(--secondary-color);"></i>
+                        <div class="stat-value" id="kpiIgvCompras">S/ 0.00</div>
+                        <div class="stat-label">IGV de compras (credito)</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-file-invoice-dollar fa-2x" style="color: var(--danger-color);"></i>
+                        <div class="stat-value" id="kpiIgvPagar">S/ 0.00</div>
+                        <div class="stat-label">IGV por pagar</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-hand-holding-usd fa-2x" style="color: var(--warning-color);"></i>
+                        <div class="stat-value" id="kpiRenta">S/ 0.00</div>
+                        <div class="stat-label">Renta mensual</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-day fa-2x" style="color: var(--primary-color);"></i>
+                        <div class="stat-value" id="kpiVencimiento">--</div>
+                        <div class="stat-label">Vencimiento estimado (621)</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="tendenciasChart"></canvas>
+                </div>
+            </section>
+
+            <!-- ===================== VENTAS ===================== -->
+            <section id="ventas" class="content-section">
+                <h2><i class="fas fa-cash-register"></i> Registrar venta</h2>
+                <div id="statusVenta" class="status-message"></div>
+
+                <div class="card mb-4">
+                    <form id="ventaForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="v_fecha">Fecha</label>
+                            <input type="date" id="v_fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="v_tipoDoc">Comprobante</label>
+                            <select id="v_tipoDoc"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="v_serie">Serie</label>
+                            <input type="text" id="v_serie" placeholder="B001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="v_numero">Numero</label>
+                            <input type="number" id="v_numero" min="1" placeholder="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="v_docTipo">Doc. del cliente</label>
+                            <select id="v_docTipo"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="v_docNum">Numero de documento</label>
+                            <input type="text" id="v_docNum" placeholder="20123456789 / 87654321">
+                        </div>
+                        <div class="form-group">
+                            <label for="v_cliente">Cliente</label>
+                            <input type="text" id="v_cliente" placeholder="Nombre o razon social" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="v_tipoOp">Tipo de operacion</label>
+                            <select id="v_tipoOp">
+                                <option value="gravada">Gravada (IGV 18%)</option>
+                                <option value="exonerada">Exonerada</option>
+                                <option value="inafecta">Inafecta</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="v_monto">Importe total (S/)</label>
+                            <input type="number" id="v_monto" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Desglose automatico</label>
+                            <div id="v_preview" class="badge badge-primary" style="display:block;">Base S/ 0.00 + IGV S/ 0.00</div>
+                        </div>
+                        <div class="form-group full-width" style="text-align:right;">
+                            <button type="submit" class="btn primary-btn"><i class="fas fa-save"></i> Registrar venta</button>
+                        </div>
+                    </form>
+                </div>
+
+                <h3>Ventas del periodo</h3>
+                <div class="data-table-container">
+                    <table class="data-table" id="ventasTable">
+                        <thead>
+                            <tr><th>Fecha</th><th>Comprobante</th><th>Serie-Nro</th><th>Cliente</th><th>Base (S/)</th><th>IGV (S/)</th><th>Total (S/)</th><th></th></tr>
+                        </thead>
+                        <tbody id="ventasTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ===================== COMPRAS ===================== -->
+            <section id="compras" class="content-section">
+                <h2><i class="fas fa-truck-loading"></i> Registrar compra / gasto</h2>
+                <div id="statusCompra" class="status-message"></div>
+
+                <div class="card mb-4">
+                    <form id="compraForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="c_fecha">Fecha</label>
+                            <input type="date" id="c_fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="c_tipoDoc">Comprobante</label>
+                            <select id="c_tipoDoc"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="c_serie">Serie</label>
+                            <input type="text" id="c_serie" placeholder="F001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="c_numero">Numero</label>
+                            <input type="number" id="c_numero" min="1" placeholder="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="c_docTipo">Doc. del proveedor</label>
+                            <select id="c_docTipo"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="c_docNum">RUC del proveedor</label>
+                            <input type="text" id="c_docNum" placeholder="20123456789">
+                        </div>
+                        <div class="form-group">
+                            <label for="c_proveedor">Proveedor</label>
+                            <input type="text" id="c_proveedor" placeholder="Nombre o razon social" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="c_tipoOp">Tipo de operacion</label>
+                            <select id="c_tipoOp">
+                                <option value="gravada">Gravada (IGV 18%)</option>
+                                <option value="exonerada">Exonerada</option>
+                                <option value="inafecta">Inafecta</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="c_monto">Importe total (S/)</label>
+                            <input type="number" id="c_monto" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Desglose automatico</label>
+                            <div id="c_preview" class="badge badge-primary" style="display:block;">Base S/ 0.00 + IGV S/ 0.00</div>
+                        </div>
+                        <div class="form-group full-width" style="text-align:right;">
+                            <button type="submit" class="btn primary-btn"><i class="fas fa-save"></i> Registrar compra</button>
+                        </div>
+                    </form>
+                </div>
+
+                <h3>Compras del periodo</h3>
+                <div class="data-table-container">
+                    <table class="data-table" id="comprasTable">
+                        <thead>
+                            <tr><th>Fecha</th><th>Comprobante</th><th>Serie-Nro</th><th>Proveedor</th><th>Base (S/)</th><th>IGV (S/)</th><th>Total (S/)</th><th></th></tr>
+                        </thead>
+                        <tbody id="comprasTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ===================== LIBROS ===================== -->
+            <section id="libros" class="content-section">
+                <h2><i class="fas fa-list-alt"></i> Libros y exportacion PLE</h2>
+                <div id="statusLibros" class="status-message"></div>
+
+                <p class="mb-3">
+                    Genera el Registro de Ventas (PLE 14.1) y el Registro de Compras (PLE 8.1)
+                    del periodo seleccionado, mas los CSV para Excel. El contador valida la
+                    estructura oficial antes de subirlos a SUNAT-SOL.
+                </p>
+
+                <div class="button-group mb-4">
+                    <button id="pleVentasBtn" class="btn primary-btn"><i class="fas fa-download"></i> PLE Registro de Ventas (.txt)</button>
+                    <button id="pleComprasBtn" class="btn primary-btn"><i class="fas fa-download"></i> PLE Registro de Compras (.txt)</button>
+                    <button id="csvVentasBtn" class="btn secondary-btn"><i class="fas fa-file-csv"></i> Ventas para Excel (.csv)</button>
+                    <button id="csvComprasBtn" class="btn secondary-btn"><i class="fas fa-file-csv"></i> Compras para Excel (.csv)</button>
+                </div>
+
+                <h3>Registro de Ventas</h3>
+                <div class="data-table-container mb-4">
+                    <table class="data-table" id="libroVentasTable">
+                        <thead>
+                            <tr><th>Fecha</th><th>Tipo</th><th>Serie-Nro</th><th>Doc. cliente</th><th>Cliente</th><th>Base (S/)</th><th>IGV (S/)</th><th>Total (S/)</th><th>Estado</th></tr>
+                        </thead>
+                        <tbody id="libroVentasBody"></tbody>
+                    </table>
+                </div>
+
+                <h3>Registro de Compras</h3>
+                <div class="data-table-container">
+                    <table class="data-table" id="libroComprasTable">
+                        <thead>
+                            <tr><th>Fecha</th><th>Tipo</th><th>Serie-Nro</th><th>Doc. proveedor</th><th>Proveedor</th><th>Base (S/)</th><th>IGV (S/)</th><th>Total (S/)</th><th>Estado</th></tr>
+                        </thead>
+                        <tbody id="libroComprasBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ===================== RESUMEN 621 ===================== -->
+            <section id="resumen" class="content-section">
+                <h2><i class="fas fa-file-invoice-dollar"></i> Resumen para el Formulario 621</h2>
+                <div id="statusResumen" class="status-message"></div>
+
+                <div class="card mb-4">
+                    <form id="resumenForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="r_periodo">Periodo tributario</label>
+                            <select id="r_periodo"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="r_saldo">Saldo a favor IGV anterior (S/)</label>
+                            <input type="number" id="r_saldo" step="0.01" min="0" value="0">
+                        </div>
+                        <div class="form-group full-width" style="text-align:right;">
+                            <button type="button" id="calcularResumenBtn" class="btn primary-btn"><i class="fas fa-calculator"></i> Calcular</button>
+                            <button type="button" id="csvResumenBtn" class="btn secondary-btn"><i class="fas fa-file-csv"></i> Exportar resumen (.csv)</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="resumenResultado" class="hidden"></div>
+            </section>
+
+            <!-- ===================== CONFIGURACION ===================== -->
+            <section id="configuracion" class="content-section">
+                <h2><i class="fas fa-cog"></i> Configuracion</h2>
+                <div id="statusConfig" class="status-message"></div>
+
+                <h3 class="mt-4">Empresa activa</h3>
+                <div class="form-group" style="max-width: 340px;">
+                    <label for="empresaSelect">Espacio de trabajo (empresa)</label>
+                    <select id="empresaSelect"></select>
+                </div>
+
+                <div class="card mb-4">
+                    <form id="empresaForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="e_razonSocial">Razon social</label>
+                            <input type="text" id="e_razonSocial" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="e_ruc">RUC (11 digitos)</label>
+                            <input type="text" id="e_ruc" pattern="\d{11}" maxlength="11" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="e_regimen">Regimen tributario</label>
+                            <select id="e_regimen"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="e_direccion">Direccion fiscal</label>
+                            <input type="text" id="e_direccion">
+                        </div>
+                        <div class="form-group">
+                            <label for="e_serieBoleta">Serie boletas</label>
+                            <input type="text" id="e_serieBoleta" placeholder="B001">
+                        </div>
+                        <div class="form-group">
+                            <label for="e_serieFactura">Serie facturas</label>
+                            <input type="text" id="e_serieFactura" placeholder="F001">
+                        </div>
+                        <div class="form-group full-width" style="text-align:right;">
+                            <button type="submit" class="btn primary-btn"><i class="fas fa-save"></i> Guardar empresa</button>
+                            <button type="button" id="nuevaEmpresaBtn" class="btn secondary-btn"><i class="fas fa-plus"></i> Nueva empresa</button>
+                            <button type="button" id="eliminarEmpresaBtn" class="btn danger-btn"><i class="fas fa-trash"></i> Eliminar empresa</button>
+                        </div>
+                    </form>
+                    <div id="regimenInfo" class="badge badge-primary" style="display:block;"></div>
+                </div>
+
+                <h3>Respaldo de datos</h3>
+                <div class="button-group mb-4">
+                    <button id="exportarBtn" class="btn secondary-btn"><i class="fas fa-download"></i> Exportar respaldo (.json)</button>
+                    <label class="btn secondary-btn" style="cursor:pointer;">
+                        <i class="fas fa-upload"></i> Importar respaldo
+                        <input type="file" id="importarInput" accept=".json" style="display:none;">
+                    </label>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/tax.js"></script>
+    <script src="js/ple.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

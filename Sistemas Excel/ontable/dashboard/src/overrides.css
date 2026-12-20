@@ -1,0 +1,40 @@
+/* Ajustes propios del dashboard React sobre el estilo heredado */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+}
+.topbar select { max-width: 320px; }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+.kpi {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+}
+.kpi .kpi-label { font-size: 0.8rem; color: #6b7280; margin-bottom: 6px; }
+.kpi .kpi-value { font-size: 1.4rem; font-weight: 700; }
+.kpi.negativo .kpi-value { color: #dc2626; }
+.kpi.positivo .kpi-value { color: #16a34a; }
+.chart-box { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; margin-bottom: 24px; }
+.section-title { margin: 0 0 16px; }
+.actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+table.data { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.9rem; }
+table.data th, table.data td { border-bottom: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; }
+table.data th { background: #f9fafb; font-weight: 600; }
+.table-wrap { overflow-x: auto; border: 1px solid #e5e7eb; border-radius: 10px; }
+.form-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+.form-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.form-grid2 label { display: block; font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
+.form-grid2 input, .form-grid2 select {
+  width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem;
+}
+.note { font-size: 0.85rem; color: #6b7280; }
