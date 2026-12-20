@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/images/logos/sbmtech-logo-simple.svg" alt="Logo de SBM TECH" width="120" height="120">
+  <img src="assets/images/logos/sbmtech-logo.png" alt="Logo de SBM TECH" width="120" height="120">
 </p>
 
 <p align="center">
@@ -282,7 +282,9 @@ consentimiento cuando exista cuenta.
   `https://script.google.com/macros/s/.../exec`. `sg.js` conserva el marcador
   `REEMPLAZA_CON_TU_SPREADSHEET_ID`. La URL y el ID reales que existieron en
   commits anteriores deben considerarse expuestos: revoca/recrea el despliegue
-  de Apps Script y revisa los permisos de la hoja de cálculo.
+  de Apps Script y revisa los permisos de la hoja de cálculo. Ver
+  [docs/SEGURIDAD_APPS_SCRIPT.md](docs/SEGURIDAD_APPS_SCRIPT.md) para el
+  procedimiento completo.
 
 ## Configuración de entorno y despliegue
 

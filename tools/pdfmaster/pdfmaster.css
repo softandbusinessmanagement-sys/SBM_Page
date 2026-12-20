@@ -44,7 +44,7 @@
 }
 
 .pm-brand { display: inline-flex; align-items: center; gap: 11px; color: var(--pm-ink); min-width: 220px; }
-.pm-brand::before { content: ""; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 8px; background: url("../../assets/images/logos/sbmtech-logo-simple.svg") center / cover no-repeat; }
+.pm-brand::before { content: ""; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 8px; background: url("../../assets/images/logos/sbmtech-logo.png") center / cover no-repeat; }
 .pm-brand-mark { width: 38px; height: 38px; border-radius: 12px; background: var(--pm-red-pale); color: var(--pm-red); display: grid; place-items: center; font-size: 19px; }
 .pm-brand strong { display: block; font-size: 14px; letter-spacing: .07em; }
 .pm-brand small { display: block; margin-top: 2px; color: var(--pm-muted); font-size: 11px; }

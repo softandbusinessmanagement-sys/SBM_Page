@@ -340,6 +340,8 @@ a {
     height: 40px;
     background: linear-gradient(135deg, var(--primary), var(--primary-dark));
     border-radius: var(--border-radius);
+    object-fit: cover;
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;

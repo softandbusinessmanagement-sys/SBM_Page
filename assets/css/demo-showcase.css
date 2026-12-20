@@ -193,7 +193,7 @@
     width: clamp(74px, 10vw, 104px);
     aspect-ratio: 1;
     border: 1px solid rgba(0, 229, 255, .35);
-    border-radius: 50%;
+    border-radius: 22%;
     box-shadow: 0 0 32px rgba(0, 229, 255, .24);
     object-fit: cover;
     translate: -50% -50%;

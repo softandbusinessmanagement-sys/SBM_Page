@@ -13,7 +13,7 @@
 * { box-sizing: border-box; }
 body.menupro { min-height: 100vh; margin: 0; color: var(--mp-text); background: radial-gradient(ellipse at 86% 0%, var(--mp-accent-soft), transparent 36rem), #0a0a1a; font: 15px/1.55 Inter, "Segoe UI", sans-serif; }
 .menupro [hidden] { display: none !important; }
-.mp-brand::before { content: ""; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 8px; background: url("../../assets/images/logos/sbmtech-logo-simple.svg") center / cover no-repeat; }
+.mp-brand::before { content: ""; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 8px; background: url("../../assets/images/logos/sbmtech-logo.png") center / cover no-repeat; }
 .mp-topbar { min-height: 70px; padding: 10px max(20px, calc((100% - 1440px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--mp-line); background: rgba(7, 8, 20, .94); box-shadow: 0 8px 26px rgba(0, 0, 0, .18); }
 .mp-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--mp-text); text-decoration: none; }
 .mp-brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; color: #11121e; background: var(--mp-accent); font-weight: 850; }
