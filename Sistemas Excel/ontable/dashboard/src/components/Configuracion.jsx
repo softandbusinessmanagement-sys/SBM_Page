@@ -115,7 +115,7 @@ export default function Configuracion({ storage, empresa, datos, refrescar }) {
         </div>
         <div className="note" style={{ margin: '8px 0' }}>{(REGIMENES[f.regimen] || {}).descripcion}</div>
         <div className="actions-row">
-          <button type="submit" className="btn primary-btn">{nueva ? 'Crear empresa' : 'Guardar cambios'}</button>
+          <button type="submit" className="btn primary-btn">{nueva || !empresa ? 'Crear empresa' : 'Guardar cambios'}</button>
           <button type="button" className="btn secondary-btn" onClick={() => { setNueva(true); setForm({ esNueva: true, razonSocial: '', ruc: '', regimen: 'RER', direccion: '', serieBoleta: 'B001', serieFactura: 'F001' }); }}>
             Nueva empresa
           </button>

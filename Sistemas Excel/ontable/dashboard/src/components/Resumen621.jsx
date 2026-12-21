@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { resumenTributario, etiquetaPeriodo, money, round2 } from '../lib/tax.js';
+import { generarCSVResumen621 } from '../lib/ple.js';
+import { descargarArchivo } from '../store-helpers.js';
 
 export default function Resumen621({ empresa, datos, periodo, refrescar, storage }) {
   const [saldo, setSaldo] = useState(empresa?.saldoAFavorIGV || 0);
@@ -47,22 +49,31 @@ export default function Resumen621({ empresa, datos, periodo, refrescar, storage
           <thead><tr><th>Concepto</th><th>Monto (S/)</th></tr></thead>
           <tbody>
             {fila('Ventas: base gravada', money(resumen.ventas.gravadas))}
-            {fila('Ventas: IGV', money(resumen.ventas.igv))}
             {fila('Ventas: exoneradas + inafectas', money(resumen.ventas.exoneradas + resumen.ventas.inafectas))}
             {fila('Compras: base gravada', money(resumen.compras.gravadas))}
-            {fila('Compras + gastos: IGV (credito fiscal)', money(resumen.igvCompras))}
+            {resumen.aplicaIGV ? (
+              <>
+                {fila('Ventas: IGV', money(resumen.ventas.igv))}
+                {fila('Compras + gastos: IGV (credito fiscal)', money(resumen.igvCompras))}
+                {fila('Saldo a favor anterior', money(resumen.saldoPrevio))}
+                {fila('IGV por pagar', money(resumen.igvPorPagar), true)}
+              </>
+            ) : fila('IGV', 'Incluido en la cuota mensual del NRUS')}
             {fila('Gastos del periodo', money(resumen.gastos.total))}
-            {fila('Saldo a favor anterior', money(resumen.saldoPrevio))}
-            {fila('IGV por pagar', money(resumen.igvPorPagar), true)}
             {fila(resumen.rentaMensualEtiqueta, money(resumen.rentaMensual), true)}
-            {fila('Total a declarar (IGV + renta)', `S/ ${money(resumen.totalPagar)}`, true)}
+            {fila(resumen.aplicaIGV ? 'Total a declarar (IGV + renta)' : 'Cuota mensual estimada', `S/ ${money(resumen.totalPagar)}`, true)}
             {fila('Vencimiento estimado', `${resumen.vencimiento} (confirmar calendario SUNAT)`)}
             {fila('Ganancia estimada (ventas - compras - gastos)', money(resumen.ganancia))}
-            {fila('Nuevo saldo a favor (proximo periodo)', money(resumen.nuevoSaldoAFavor))}
+            {resumen.aplicaIGV && fila('Nuevo saldo a favor (proximo periodo)', money(resumen.nuevoSaldoAFavor))}
           </tbody>
         </table>
       </div>
       <p className="note">Los gastos con factura gravada suman credito fiscal; los sin documento no. Verifica con tu contador antes de declarar.</p>
+      <div className="actions-row">
+        <button className="btn secondary-btn" onClick={() => descargarArchivo(
+          `ontable-resumen621-${periodo}.csv`, generarCSVResumen621(resumen, empresa), 'text/csv;charset=utf-8',
+        )}>Exportar resumen 621 (.csv)</button>
+      </div>
     </div>
   );
 }

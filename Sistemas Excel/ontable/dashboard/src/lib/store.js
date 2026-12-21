@@ -124,10 +124,11 @@ export function anularComprobante(adapter, empresaId, tipo, id) {
     c.estado = '9';
     adapter.guardarDatos(empresaId, datos);
     // revertir el efecto en stock del comprobante anulado (despues de guardar:
-    // ajustarStock recarga los datos y evita pisar el cambio de estado)
+    // ajustarStock recarga los datos y evita pisar el cambio de estado).
+    // No es estricto: la anulacion debe completarse aunque el stock quede negativo.
     if (c.productoId && c.cantidad) {
       const delta = tipo === 'ventas' ? c.cantidad : -c.cantidad; // devolver lo vendido, quitar lo comprado
-      ajustarStock(adapter, empresaId, c.productoId, delta, true);
+      ajustarStock(adapter, empresaId, c.productoId, delta, false);
     }
   }
   return c;
@@ -241,9 +242,29 @@ export function importarRespaldo(adapter, json) {
   if (!paquete || paquete.app !== 'ontable' || !Array.isArray(paquete.empresas)) {
     throw new Error('El archivo no es un respaldo valido de OnTable.');
   }
+  const ids = new Set();
+  for (const empresa of paquete.empresas) {
+    if (!empresa || typeof empresa !== 'object' || typeof empresa.id !== 'string' || !empresa.id ||
+        typeof empresa.razonSocial !== 'string') {
+      throw new Error('El respaldo contiene una empresa con datos incompletos.');
+    }
+    ids.add(empresa.id);
+  }
+  const datos = paquete.datos && typeof paquete.datos === 'object' && !Array.isArray(paquete.datos)
+    ? paquete.datos : {};
+  for (const [id, movimientos] of Object.entries(datos)) {
+    if (!ids.has(id) || !movimientos || typeof movimientos !== 'object' || Array.isArray(movimientos)) {
+      throw new Error('El respaldo contiene movimientos que no corresponden a ninguna empresa.');
+    }
+    for (const clave of ['ventas', 'compras', 'gastos', 'productos', 'categorias']) {
+      if (movimientos[clave] !== undefined && !Array.isArray(movimientos[clave])) {
+        throw new Error(`El respaldo tiene la seccion "${clave}" dañada.`);
+      }
+    }
+  }
   adapter.guardarEmpresas(paquete.empresas);
-  for (const [id, datos] of Object.entries(paquete.datos || {})) {
-    adapter.guardarDatos(id, datos);
+  for (const [id, movimientos] of Object.entries(datos)) {
+    adapter.guardarDatos(id, movimientos);
   }
   if (paquete.empresas.length > 0) adapter.activar(paquete.empresas[0].id);
   return paquete.empresas.length;

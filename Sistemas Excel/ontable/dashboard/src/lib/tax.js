@@ -106,12 +106,13 @@ export function calcularImporte(tipoOperacion, monto, conIgvIncluido = true) {
   return { gravadas: base, exoneradas: 0, inafectas: 0, igv, total: round2(base + igv) };
 }
 
-/* Suma comprobantes respetando el signo de NC/ND. Excluye anulados (estado '9'). */
+/* Suma comprobantes respetando el signo de NC/ND. Excluye anulados (estado '9').
+   Nota de credito (07) resta; nota de debito (08) suma. */
 export function sumarComprobantes(comprobantes) {
   const t = { gravadas: 0, exoneradas: 0, inafectas: 0, igv: 0, total: 0, cantidad: 0 };
   for (const c of comprobantes || []) {
     if (c.estado === '9') continue;
-    const signo = c.tipoDoc === '07' || c.tipoDoc === '08' ? -1 : 1;
+    const signo = c.tipoDoc === '07' ? -1 : 1;
     t.gravadas += signo * (c.gravadas || 0);
     t.exoneradas += signo * (c.exoneradas || 0);
     t.inafectas += signo * (c.inafectas || 0);
@@ -137,6 +138,7 @@ export function resumenTributario(empresa, ventas, compras, gastos, periodoYYYYM
   const c = sumarComprobantes(compras);
   const regimen = REGIMENES[empresa.regimen] || REGIMENES.RG;
   const uit = UIT[parseInt(periodoYYYYMM.slice(0, 4), 10)] || UIT[2025];
+  const aplicaIGV = regimen.igv !== false;
 
   const totalGastos = round2((gastos || []).filter((g) => g.estado !== '9').reduce((s, g) => s + (g.total || 0), 0));
   const igvGastos = round2((gastos || []).filter((g) => g.estado !== '9').reduce((s, g) => s + (g.igv || 0), 0));
@@ -146,8 +148,9 @@ export function resumenTributario(empresa, ventas, compras, gastos, periodoYYYYM
   const igvCompras = round2(c.igv + igvGastos);
   const igvNeto = round2(igvVentas - igvCompras);
   const saldoPrevio = round2(saldoAFavorAnterior || 0);
-  const igvPorPagar = igvNeto - saldoPrevio > 0 ? round2(igvNeto - saldoPrevio) : 0;
-  const nuevoSaldoAFavor = igvNeto - saldoPrevio > 0 ? 0 : round2(saldoPrevio - igvNeto);
+  /* El Nuevo RUS no declara IGV por separado: su cuota mensual ya lo incluye. */
+  const igvPorPagar = aplicaIGV && igvNeto - saldoPrevio > 0 ? round2(igvNeto - saldoPrevio) : 0;
+  const nuevoSaldoAFavor = !aplicaIGV ? 0 : igvNeto - saldoPrevio > 0 ? 0 : round2(saldoPrevio - igvNeto);
 
   const rentaMensual = regimen.rentaMensual(ingresosNetos);
   const ganancia = round2(ingresosNetos - (c.gravadas + c.exoneradas + c.inafectas) - totalGastos);
@@ -163,6 +166,7 @@ export function resumenTributario(empresa, ventas, compras, gastos, periodoYYYYM
     gastos: { total: totalGastos, igv: igvGastos, cantidad: (gastos || []).filter((g) => g.estado !== '9').length },
     ingresosNetos,
     igvVentas, igvCompras, igvNeto, saldoPrevio, igvPorPagar, nuevoSaldoAFavor,
+    aplicaIGV,
     rentaMensual, rentaMensualEtiqueta: regimen.rentaMensualEtiqueta,
     ganancia,
     totalPagar: round2(igvPorPagar + rentaMensual),
@@ -171,11 +175,13 @@ export function resumenTributario(empresa, ventas, compras, gastos, periodoYYYYM
   };
 }
 
-/* El periodo se declara en el mes siguiente (mayo se declara en junio). */
+/* El periodo se declara en el mes siguiente (mayo se declara en junio).
+   Se limita al ultimo dia real del mes para no desbordar a marzo cuando el
+   vencimiento cae en febrero. */
 export function vencimientoDePeriodo(yyyymm, dia) {
   const anio = parseInt(yyyymm.slice(0, 4), 10);
   const mes = parseInt(yyyymm.slice(4, 6), 10);
-  const fecha = new Date(anio, mes, dia); // mes siguiente
+  const fecha = new Date(anio, mes, 1); // mes siguiente
   const ultimoDia = new Date(fecha.getFullYear(), fecha.getMonth() + 1, 0).getDate();
   const diaFinal = Math.min(dia, ultimoDia);
   return `${String(diaFinal).padStart(2, '0')}/${String(fecha.getMonth() + 1).padStart(2, '0')}/${fecha.getFullYear()}`;

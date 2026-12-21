@@ -428,6 +428,13 @@ h2 i {
   color: var(--gray-500);
 }
 
+/* Referencia del comprobante original en notas de credito/debito */
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
 /* Formularios de una sola columna */
 .single-col {
   grid-template-columns: 1fr;

@@ -27,13 +27,13 @@ export default function Libros({ storage, empresa, datos, periodo }) {
       <div className="actions-row">
         <button className="btn primary-btn" onClick={() => exportar(
           null,
-          pleNombreArchivo(empresa, periodo, '070200'),
+          pleNombreArchivo(empresa, periodo, '070000'),
           generarPLEVentas(empresa, ventas, periodo),
           ventas, 'PLE 14.1 Registro de Ventas',
         )}>PLE Registro de Ventas (.txt)</button>
         <button className="btn primary-btn" onClick={() => exportar(
           null,
-          pleNombreArchivo(empresa, periodo, '080200'),
+          pleNombreArchivo(empresa, periodo, '080000'),
           generarPLECompras(empresa, compras, periodo),
           compras, 'PLE 8.1 Registro de Compras',
         )}>PLE Registro de Compras (.txt)</button>

@@ -26,6 +26,10 @@ export default function Movimientos({ storage, empresa, datos, periodo, refresca
       conIgv: true,
       productoId: '',
       cantidad: '1',
+      refFecha: '',
+      refTipoDoc: '01',
+      refSerie: '',
+      refNumero: '',
     };
   }
 
@@ -60,8 +64,13 @@ export default function Movimientos({ storage, empresa, datos, periodo, refresca
       registro = { ...base, categoria: form.categoria || 'General', descripcion: form.descripcion,
         proveedor: form.contraparte, docTipo: form.docTipo, docNum: form.docNum || '-', tipoOperacion: form.tipoOperacion };
     } else {
+      const esNota = form.tipoDoc === '07' || form.tipoDoc === '08';
       registro = { ...base, tipoDoc: form.tipoDoc, serie: form.serie.toUpperCase(), numero: parseInt(form.numero, 10) || 0,
         docTipo: form.docTipo, docNum: form.docNum || '-',
+        fechaDocRef: esNota ? form.refFecha : '',
+        tipoDocRef: esNota ? form.refTipoDoc : '',
+        serieRef: esNota ? String(form.refSerie || '').toUpperCase() : '',
+        numeroRef: esNota ? (parseInt(form.refNumero, 10) || '') : '',
         [tipo === 'ventas' ? 'cliente' : 'proveedor']: form.contraparte };
       if (form.productoId) {
         const cantidad = parseInt(form.cantidad, 10) || 0;
@@ -122,6 +131,19 @@ export default function Movimientos({ storage, empresa, datos, periodo, refresca
               </div>
               <div><label>Serie</label><input value={form.serie} onChange={set('serie')} placeholder="F001 / B001" required /></div>
               <div><label>Numero</label><input type="number" min="1" value={form.numero} onChange={set('numero')} required /></div>
+              {(form.tipoDoc === '07' || form.tipoDoc === '08') && (
+                <>
+                  <div><label>Fecha comp. original</label><input type="date" value={form.refFecha} onChange={set('refFecha')} /></div>
+                  <div>
+                    <label>Tipo comp. original</label>
+                    <select value={form.refTipoDoc} onChange={set('refTipoDoc')}>
+                      <option value="01">Factura</option><option value="03">Boleta</option>
+                    </select>
+                  </div>
+                  <div><label>Serie original</label><input value={form.refSerie} onChange={set('refSerie')} /></div>
+                  <div><label>Numero original</label><input type="number" min="1" value={form.refNumero} onChange={set('refNumero')} /></div>
+                </>
+              )}
             </>
           )}
           <div>

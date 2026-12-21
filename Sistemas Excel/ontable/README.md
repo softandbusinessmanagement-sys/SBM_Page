@@ -230,14 +230,16 @@ el adaptador, no el sistema.
 
 ## Versión vanilla (raíz)
 
-Todo corre en el navegador, sin build ni dependencias propias (solo Chart.js y
-Font Awesome por CDN, y el CSS heredado del proyecto de inventario de donde
-salió esto).
+Todo corre en el navegador, sin build ni dependencias propias: Chart.js y Font
+Awesome se sirven desde copias locales (`vendor/` y `assets/vendor/`), junto con
+el CSS heredado del proyecto de inventario de donde salió esto.
 
 ```
 ontable/
 ├── index.html            La interfaz completa (una sola página, secciones con tabs)
 ├── css/estilo.css        Estilos
+├── vendor/               Copias locales de librerías del navegador (Chart.js)
+├── tests/                Pruebas del núcleo (Node)
 ├── js/
 │   ├── tax.js            Regímenes, IGV, cálculo de importes, sumas, resumen 621
 │   ├── ple.js            Generadores de PLE 14.1 / 8.1, CSV y resumen
@@ -255,10 +257,29 @@ Algunos detalles de implementación por si quieres meterle mano:
   calculados, no el importe crudo, para que los libros y el resumen no dependan
   de recálculos.
 - **Separación de capas:** `tax.js` y `ple.js` no tocan el DOM ni el
-  localStorage. Se pueden probar solos con Node (`node --check` y un script corto
-  bastan) y son la parte que conviene cubrir con pruebas si el proyecto crece.
+  localStorage. Las pruebas de `tests/` los cargan en Node y cubren cálculos,
+  PLE, CSV, inventario y respaldos (`npm test` desde la raíz del repositorio).
 - **Fechas:** se guardan en formato ISO (`2025-05-10`) y se convierten a
   `dd/mm/aaaa` solo al exportar.
+- **Notas de crédito/débito:** referencian el comprobante original (fecha, tipo,
+  serie y número), que se exporta en el PLE. En los totales la nota de crédito
+  resta y la de débito suma.
+
+## Pruebas
+
+Desde la raíz del repositorio:
+
+```bash
+npm test
+```
+
+Incluye las suites de OnTable en `tests/`: núcleo tributario y PLE de ambas
+versiones, inventario, movimientos de stock, anulaciones y validación de
+respaldos. Para probar solo OnTable:
+
+```bash
+node --test "Sistemas Excel/ontable/tests/vanilla-core.test.js" "Sistemas Excel/ontable/tests/dashboard-core.test.mjs"
+```
 
 ## Limitaciones actuales (sin adornos)
 
@@ -267,8 +288,8 @@ Algunos detalles de implementación por si quieres meterle mano:
   emisor electrónico en el SEE-SOL de SUNAT.
 - El PLE no incluye carátula ni valida contra la estructura oficial del periodo.
 - No lleva planilla (PDT 601), detracciones ni retenciones.
-- No hay control de stock ni de cuentas por cobrar; eso era del sistema anterior
-  y puede volver después si hace falta.
+- La versión vanilla no incluye inventario; el dashboard sí (productos, stock,
+  mínimos y valorización). Siguen pendientes las cuentas por cobrar y por pagar.
 - Los datos de una empresa todavía no se sincronizan solos entre navegadores:
   el traspaso es por archivo (respaldo JSON, Excel o PLE/CSV) o a mano con la
   sincronización de Google Sheets (subir/restaurar desde Configuración).

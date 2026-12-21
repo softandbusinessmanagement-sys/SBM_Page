@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OnTable - Gestion de ventas y documentos contables</title>
     <link rel="stylesheet" href="css/estilo.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="vendor/chart.umd.min.js"></script>
 
     <meta name="description" content="Demo de ventas y documentos contables: operaciones, IGV y libros PLE en el navegador.">
     <link rel="canonical" href="https://www.sbmtech.pe/Sistemas%20Excel/ontable/index.html">
@@ -99,6 +98,15 @@
                             <label for="v_numero">Numero</label>
                             <input type="number" id="v_numero" min="1" placeholder="1" required>
                         </div>
+                        <div class="form-group full-width ref-fields" id="v_refFields" style="display:none;">
+                            <label>Comprobante que modifica (nota de credito o debito)</label>
+                            <div class="ref-grid">
+                                <input type="date" id="v_refFecha" aria-label="Fecha del comprobante original">
+                                <select id="v_refTipo" aria-label="Tipo del comprobante original"><option value="01">Factura</option><option value="03">Boleta</option></select>
+                                <input type="text" id="v_refSerie" placeholder="Serie original" aria-label="Serie del comprobante original">
+                                <input type="number" id="v_refNumero" min="1" placeholder="Numero original" aria-label="Numero del comprobante original">
+                            </div>
+                        </div>
                         <div class="form-group">
                             <label for="v_docTipo">Doc. del cliente</label>
                             <select id="v_docTipo"></select>
@@ -166,6 +174,15 @@
                         <div class="form-group">
                             <label for="c_numero">Numero</label>
                             <input type="number" id="c_numero" min="1" placeholder="1" required>
+                        </div>
+                        <div class="form-group full-width ref-fields" id="c_refFields" style="display:none;">
+                            <label>Comprobante que modifica (nota de credito o debito)</label>
+                            <div class="ref-grid">
+                                <input type="date" id="c_refFecha" aria-label="Fecha del comprobante original">
+                                <select id="c_refTipo" aria-label="Tipo del comprobante original"><option value="01">Factura</option><option value="03">Boleta</option></select>
+                                <input type="text" id="c_refSerie" placeholder="Serie original" aria-label="Serie del comprobante original">
+                                <input type="number" id="c_refNumero" min="1" placeholder="Numero original" aria-label="Numero del comprobante original">
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="c_docTipo">Doc. del proveedor</label>

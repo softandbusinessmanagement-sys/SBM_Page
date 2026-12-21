@@ -31,12 +31,20 @@ function hoyISO() {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+/* Los nombres, series y documentos pueden venir de un respaldo importado:
+   se escapan antes de insertarlos como HTML. */
+function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+}
+
 function displayStatus(elementId, type, message) {
     const el = document.getElementById(elementId);
     if (!el) return;
     el.style.display = 'block';
     el.className = `status-message ${type}`;
-    el.innerHTML = `<i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : type === 'warning' ? 'exclamation-triangle' : 'info'}-circle"></i> ${message}`;
+    el.innerHTML = `<i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : type === 'warning' ? 'exclamation-triangle' : 'info'}-circle"></i> ${escapeHtml(message)}`;
 }
 
 function descargarArchivo(nombre, contenido, mime) {
@@ -53,7 +61,7 @@ function comprobantesDelPeriodo(tipo) {
     const empresa = empresaActiva();
     if (!empresa) return [];
     const datos = cargarDatos(empresa.id);
-    return datos[tipo].filter(c => periodoDeFecha(new Date(c.fecha + 'T00:00:00')) === periodoActual);
+    return (datos[tipo] || []).filter(c => c.fecha && periodoDeFecha(new Date(c.fecha + 'T00:00:00')) === periodoActual);
 }
 
 /* ---------- inicializacion ---------- */
@@ -136,7 +144,8 @@ function setupFormularios() {
         });
     });
 
-    // auto-numeracion al elegir comprobante
+    // auto-numeracion al elegir comprobante (solo ventas: en compras la serie
+    // y el numero son los del proveedor, no los de nuestra empresa)
     const autocompletar = (prefix) => {
         const empresa = empresaActiva();
         if (!empresa) return;
@@ -146,8 +155,15 @@ function setupFormularios() {
             document.getElementById(`${prefix}_numero`).value = tipoDoc === '01' ? empresa.correlativoFactura : empresa.correlativoBoleta;
         }
     };
+    document.getElementById('v_tipoDoc').addEventListener('change', () => autocompletar('v'));
+
+    // las notas de credito/debito referencian el comprobante que modifican
+    const toggleRef = (prefix) => {
+        const esNota = ['07', '08'].includes(document.getElementById(`${prefix}_tipoDoc`).value);
+        document.getElementById(`${prefix}_refFields`).style.display = esNota ? '' : 'none';
+    };
     ['v', 'c'].forEach(prefix => {
-        document.getElementById(`${prefix}_tipoDoc`).addEventListener('change', () => autocompletar(prefix));
+        document.getElementById(`${prefix}_tipoDoc`).addEventListener('change', () => toggleRef(prefix));
     });
 
     document.getElementById('ventaForm').addEventListener('submit', (e) => guardarComprobante(e, 'ventas'));
@@ -213,6 +229,7 @@ function guardarComprobante(e, tipo) {
     const monto = parseFloat(document.getElementById(`${prefix}_monto`).value);
     const tipoOp = document.getElementById(`${prefix}_tipoOp`).value;
     const importe = calcularImporte(tipoOp, monto, true);
+    const esNota = tipoDoc === '07' || tipoDoc === '08';
 
     agregarComprobante(empresa.id, tipo, {
         fecha: document.getElementById(`${prefix}_fecha`).value,
@@ -226,7 +243,11 @@ function guardarComprobante(e, tipo) {
         exoneradas: importe.exoneradas,
         inafectas: importe.inafectas,
         igv: importe.igv,
-        total: importe.total
+        total: importe.total,
+        fechaDocRef: esNota ? document.getElementById(`${prefix}_refFecha`).value : '',
+        tipoDocRef: esNota ? document.getElementById(`${prefix}_refTipo`).value : '',
+        serieRef: esNota ? document.getElementById(`${prefix}_refSerie`).value.trim().toUpperCase() : '',
+        numeroRef: esNota ? (parseInt(document.getElementById(`${prefix}_refNumero`).value, 10) || '') : ''
     });
 
     // avanzar correlativo solo para boletas/facturas emitidas por la empresa
@@ -238,6 +259,12 @@ function guardarComprobante(e, tipo) {
         `${TIPO_DOC_CPE[tipoDoc]} registrado(a): S/ ${money(importe.total)}`);
     e.target.reset();
     document.getElementById(`${prefix}_fecha`).value = hoyISO();
+    // conservar el tipo de comprobante para que la serie y el correlativo
+    // del siguiente registro se completen solos
+    const tipoSelect = document.getElementById(`${prefix}_tipoDoc`);
+    tipoSelect.value = tipoDoc;
+    tipoSelect.dispatchEvent(new Event('change'));
+    document.getElementById(`${prefix}_preview`).textContent = 'Base S/ 0.00 + IGV S/ 0.00';
     renderTabla(tipo);
 }
 
@@ -254,12 +281,12 @@ function renderTabla(tipo) {
         const nombre = tipo === 'ventas' ? c.cliente : c.proveedor;
         const acciones = anulado
             ? '<span class="badge badge-danger">Anulado</span>'
-            : `<button class="btn danger-btn" data-anular="${c.id}" data-tipo="${tipo}">Anular</button>`;
+            : `<button class="btn danger-btn" data-anular="${escapeHtml(c.id)}" data-tipo="${tipo}">Anular</button>`;
         return `<tr style="${anulado ? 'opacity:.5;' : ''}">
-            <td>${c.fecha}</td>
-            <td>${TIPO_DOC_CPE[c.tipoDoc] || c.tipoDoc}</td>
-            <td>${c.serie}-${c.numero}</td>
-            <td>${nombre || '-'}</td>
+            <td>${escapeHtml(c.fecha)}</td>
+            <td>${escapeHtml(TIPO_DOC_CPE[c.tipoDoc] || c.tipoDoc)}</td>
+            <td>${escapeHtml(c.serie)}-${escapeHtml(c.numero)}</td>
+            <td>${escapeHtml(nombre || '-')}</td>
             <td>${money(c.gravadas)}</td>
             <td>${money(c.igv)}</td>
             <td>${money(c.total)}</td>
@@ -336,14 +363,14 @@ function renderLibros() {
     const ventas = comprobantesDelPeriodo('ventas');
     const compras = comprobantesDelPeriodo('compras');
     document.getElementById('libroVentasBody').innerHTML = ventas.length ? ventas.map(v => `
-        <tr><td>${v.fecha}</td><td>${TIPO_DOC_CPE[v.tipoDoc]}</td><td>${v.serie}-${v.numero}</td>
-        <td>${v.docTipo}-${v.docNum}</td><td>${v.cliente}</td><td>${money(v.gravadas)}</td>
+        <tr><td>${escapeHtml(v.fecha)}</td><td>${escapeHtml(TIPO_DOC_CPE[v.tipoDoc] || v.tipoDoc)}</td><td>${escapeHtml(v.serie)}-${escapeHtml(v.numero)}</td>
+        <td>${escapeHtml(v.docTipo)}-${escapeHtml(v.docNum)}</td><td>${escapeHtml(v.cliente)}</td><td>${money(v.gravadas)}</td>
         <td>${money(v.igv)}</td><td>${money(v.total)}</td>
         <td>${v.estado === '9' ? 'Anulado' : 'Activo'}</td></tr>`).join('')
         : '<tr><td colspan="9">Sin registros.</td></tr>';
     document.getElementById('libroComprasBody').innerHTML = compras.length ? compras.map(c => `
-        <tr><td>${c.fecha}</td><td>${TIPO_DOC_CPE[c.tipoDoc]}</td><td>${c.serie}-${c.numero}</td>
-        <td>${c.docTipo}-${c.docNum}</td><td>${c.proveedor}</td><td>${money(c.gravadas)}</td>
+        <tr><td>${escapeHtml(c.fecha)}</td><td>${escapeHtml(TIPO_DOC_CPE[c.tipoDoc] || c.tipoDoc)}</td><td>${escapeHtml(c.serie)}-${escapeHtml(c.numero)}</td>
+        <td>${escapeHtml(c.docTipo)}-${escapeHtml(c.docNum)}</td><td>${escapeHtml(c.proveedor)}</td><td>${money(c.gravadas)}</td>
         <td>${money(c.igv)}</td><td>${money(c.total)}</td>
         <td>${c.estado === '9' ? 'Anulado' : 'Activo'}</td></tr>`).join('')
         : '<tr><td colspan="9">Sin registros.</td></tr>';
@@ -362,7 +389,7 @@ function exportarPLE(tipo) {
         const contenido = esVentas
             ? generarPLEVentas(empresa, lista, periodoActual)
             : generarPLECompras(empresa, lista, periodoActual);
-        const libro = esVentas ? '070200' : '080200';
+        const libro = esVentas ? '070000' : '080000';
         descargarArchivo(pleNombreArchivo(empresa, periodoActual, libro), contenido);
         displayStatus('statusLibros', 'success', `${esVentas ? 'PLE 14.1' : 'PLE 8.1'} generado: ${lista.length} registro(s).`);
     };
@@ -397,6 +424,12 @@ function calcularResumen621() {
 
     const cont = document.getElementById('resumenResultado');
     cont.classList.remove('hidden');
+    const filasIgv = resumen.aplicaIGV
+        ? `<tr><td>Ventas: IGV</td><td>${money(resumen.ventas.igv)}</td></tr>
+                    <tr><td>Compras: IGV (credito fiscal)</td><td>${money(resumen.compras.igv)}</td></tr>
+                    <tr><td>Saldo a favor anterior</td><td>${money(resumen.saldoPrevio)}</td></tr>
+                    <tr><td><b>IGV por pagar</b></td><td><b>${money(resumen.igvPorPagar)}</b></td></tr>`
+        : `<tr><td>IGV</td><td>Incluido en la cuota mensual del NRUS</td></tr>`;
     cont.innerHTML = `
         <h3>${etiquetaPeriodo(periodo)} - ${(REGIMENES[empresa.regimen] || {}).nombre}</h3>
         <div class="data-table-container">
@@ -404,16 +437,13 @@ function calcularResumen621() {
                 <thead><tr><th>Concepto</th><th>Monto (S/)</th></tr></thead>
                 <tbody>
                     <tr><td>Ventas: base gravada</td><td>${money(resumen.ventas.gravadas)}</td></tr>
-                    <tr><td>Ventas: IGV</td><td>${money(resumen.ventas.igv)}</td></tr>
                     <tr><td>Ventas: exoneradas + inafectas</td><td>${money(resumen.ventas.exoneradas + resumen.ventas.inafectas)}</td></tr>
                     <tr><td>Compras: base gravada</td><td>${money(resumen.compras.gravadas)}</td></tr>
-                    <tr><td>Compras: IGV (credito fiscal)</td><td>${money(resumen.compras.igv)}</td></tr>
-                    <tr><td>Saldo a favor anterior</td><td>${money(resumen.saldoPrevio)}</td></tr>
-                    <tr><td><b>IGV por pagar</b></td><td><b>${money(resumen.igvPorPagar)}</b></td></tr>
+                    ${filasIgv}
                     <tr><td>${resumen.rentaMensualEtiqueta}</td><td><b>${money(resumen.rentaMensual)}</b></td></tr>
-                    <tr><td><b>Total a declarar (IGV + renta)</b></td><td><b>S/ ${money(resumen.totalPagar)}</b></td></tr>
+                    <tr><td><b>${resumen.aplicaIGV ? 'Total a declarar (IGV + renta)' : 'Cuota mensual estimada'}</b></td><td><b>S/ ${money(resumen.totalPagar)}</b></td></tr>
                     <tr><td>Vencimiento estimado (FV 621)</td><td>${resumen.vencimiento} <span class="badge badge-warning">estimado</span></td></tr>
-                    <tr><td>Nuevo saldo a favor (proximo periodo)</td><td>${money(resumen.nuevoSaldoAFavor)}</td></tr>
+                    ${resumen.aplicaIGV ? `<tr><td>Nuevo saldo a favor (proximo periodo)</td><td>${money(resumen.nuevoSaldoAFavor)}</td></tr>` : ''}
                 </tbody>
             </table>
         </div>`;
@@ -432,7 +462,7 @@ function poblarSelectorEmpresas() {
     const empresas = listarEmpresas();
     const sel = document.getElementById('empresaSelect');
     sel.innerHTML = empresas.length
-        ? empresas.map(e => `<option value="${e.id}">${e.razonSocial} (${e.ruc || 'sin RUC'})</option>`).join('')
+        ? empresas.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.razonSocial)} (${escapeHtml(e.ruc || 'sin RUC')})</option>`).join('')
         : '<option value="">Sin empresas</option>';
     const activa = empresaActiva();
     if (activa) sel.value = activa.id;

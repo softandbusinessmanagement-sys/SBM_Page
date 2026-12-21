@@ -148,9 +148,29 @@ function importarRespaldo(json) {
   if (!paquete || paquete.app !== 'ontable' || !Array.isArray(paquete.empresas)) {
     throw new Error('El archivo no es un respaldo valido de OnTable.');
   }
+  const ids = new Set();
+  for (const empresa of paquete.empresas) {
+    if (!empresa || typeof empresa !== 'object' || typeof empresa.id !== 'string' || !empresa.id ||
+        typeof empresa.razonSocial !== 'string') {
+      throw new Error('El respaldo contiene una empresa con datos incompletos.');
+    }
+    ids.add(empresa.id);
+  }
+  const datos = paquete.datos && typeof paquete.datos === 'object' && !Array.isArray(paquete.datos)
+    ? paquete.datos : {};
+  for (const [id, movimientos] of Object.entries(datos)) {
+    if (!ids.has(id) || !movimientos || typeof movimientos !== 'object' || Array.isArray(movimientos)) {
+      throw new Error('El respaldo contiene movimientos que no corresponden a ninguna empresa.');
+    }
+    for (const clave of ['ventas', 'compras', 'gastos', 'productos', 'categorias']) {
+      if (movimientos[clave] !== undefined && !Array.isArray(movimientos[clave])) {
+        throw new Error(`El respaldo tiene la seccion "${clave}" dañada.`);
+      }
+    }
+  }
   guardarEmpresas(paquete.empresas);
-  for (const [id, datos] of Object.entries(paquete.datos || {})) {
-    storeSetJSON(STORE_KEYS.datos(id), datos);
+  for (const [id, movimientos] of Object.entries(datos)) {
+    storeSetJSON(STORE_KEYS.datos(id), movimientos);
   }
   if (paquete.empresas.length > 0) activarEmpresa(paquete.empresas[0].id);
   return paquete.empresas.length;
