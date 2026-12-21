@@ -49,7 +49,7 @@
     if (googleLogin) googleLogin.disabled = true;
     showMessage(
       authMessage,
-      'La cuenta todavía no está configurada. Intenta nuevamente más tarde o escríbenos por WhatsApp.',
+      'El acceso con Google estará disponible muy pronto. Estamos terminando de configurar tu cuenta; mientras tanto puedes escribirnos por WhatsApp.',
       'error'
     );
     return;
