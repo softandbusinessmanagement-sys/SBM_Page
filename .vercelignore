@@ -12,6 +12,7 @@
 docs
 scripts
 tests
+supabase
 *.md
 **/*.md
 **/*.test.js

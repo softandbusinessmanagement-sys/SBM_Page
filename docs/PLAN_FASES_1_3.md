@@ -642,16 +642,16 @@ El secreto se guarda en Supabase, no en el frontend ni en el repositorio.
 
 ## 12. Secuencia recomendada
 
-| Hito | Dependencia | Resultado |
-|---|---|---|
-| 0. Cerrar Fase 0 | Push del commit `78b5bef` | Producción con logo original y Fase 0 verificada |
-| 1. Crear cuentas | Usuario | Supabase, Google Cloud, Mercado Pago y Resend disponibles |
-| 2. Fase 1A | Supabase | Auth, perfiles, RLS y catálogo |
-| 3. Fase 1B | Fase 1A | Academia, progreso y certificados |
-| 4. Fase 2A | Mercado Pago | Checkout, webhooks y accesos |
-| 5. Fase 2B | Contabilidad | Egresos, comprobantes internos y reportes |
-| 6. Fase 2C | Proveedor OSE | Facturación electrónica oficial |
-| 7. Fase 3 | Fases 1-2 | MFA, auditoría, perfil Google y madurez |
+| Hito | Dependencia | Resultado | Estado |
+|---|---|---|---|
+| 0. Cerrar Fase 0 | Push a `main` | Producción con logo original y Fase 0 verificada | Hecho (`474c27a`) |
+| 1. Crear cuentas | Usuario | Supabase, Google Cloud, Mercado Pago y Resend disponibles | Supabase creado; faltan las demás |
+| 2. Fase 1A | Supabase | Auth, perfiles, RLS y catálogo | Migraciones `0001` y `0002` listas; faltan claves rotadas, Google OAuth y publicar la publishable key |
+| 3. Fase 1B | Fase 1A | Academia, progreso y certificados | Esquema y RLS listos en `0002`; falta contenido, aula y flujo de emisión |
+| 4. Fase 2A | Mercado Pago | Checkout, webhooks y accesos | Pendiente de cuenta Mercado Pago |
+| 5. Fase 2B | Contabilidad | Egresos, comprobantes internos y reportes | Pendiente |
+| 6. Fase 2C | Proveedor OSE | Facturación electrónica oficial | Pendiente de proveedor, series y correlativos |
+| 7. Fase 3 | Fases 1-2 | MFA, auditoría, perfil Google y madurez | Base de roles/auditoría/perfil Google iniciada en `0001` |
 
 No se fijan fechas en este documento porque dependen de la creación de cuentas,
 la definición de precios y la revisión legal/contable.
@@ -660,19 +660,23 @@ la definición de precios y la revisión legal/contable.
 
 ## 13. Preguntas abiertas
 
-1. ¿Cuál es el texto completo de la minuta y quién es el representante legal
-   (nombre, DNI y cargo)?
-2. ¿Cuál es la actividad económica/CIIU principal?
+1. ~~¿Cuál es el texto completo de la minuta y quién es el representante legal
+   (nombre, DNI y cargo)?~~ Resuelto: Joseph Eduardo Huatuco Buendia,
+   Titular-Gerente; ver `docs/PERFIL_LEGAL_2026.md`.
+2. ¿Cuál es la actividad económica/CIIU principal? (pendiente de ficha RUC)
 3. ¿El dominio está registrado en PuntoPe o Punto.pe? ¿Quién administra el DNS?
-4. ¿Cuáles serán los precios de los primeros cuatro cursos y de los paquetes de
-   invitaciones?
+4. ~~¿Cuáles serán los precios de los primeros cuatro cursos y de los paquetes de
+   invitaciones?~~ Hay precios de referencia en el catálogo; falta aprobar alcance
+   y confirmar con contabilidad.
 5. ¿Qué funciones Pro se activarán primero y con qué límites?
 6. ¿Los cursos serán en vivo, grabados o mixtos? ¿Dónde se alojarán los videos?
-7. ¿Quién firmará los certificados y con qué cargo?
+7. ~~¿Quién firmará los certificados y con qué cargo?~~ Resuelto: el gerente,
+   Joseph Eduardo Huatuco Buendia, Titular-Gerente.
 8. ¿Qué correos serán administradores y qué rol tendrá cada uno?
 9. ¿La cuenta de Mercado Pago será solo pagos únicos o también suscripciones?
-10. ¿Qué reglas de reembolso se aplicarán a cursos, herramientas, servicios e
-    invitaciones?
+10. ~~¿Qué reglas de reembolso se aplicarán a cursos, herramientas, servicios e
+    invitaciones?~~ Política publicada en `reembolsos.html`; falta revisión legal
+    y confirmación comercial final.
 11. ¿Se emitirá boleta/factura por toda venta o solo cuando el cliente la
     solicite?
 12. ¿Se migrarán los reclamos de Redis a Supabase para gestionarlos desde el

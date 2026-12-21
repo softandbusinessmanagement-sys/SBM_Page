@@ -63,15 +63,26 @@ La **Fase 0** (saneamiento de la base) está implementada en el repositorio:
 - Pruebas automatizadas, validadores de enlaces/SEO y flujo de CI en GitHub
   Actions sin dependencias npm.
 
-La Fase 0 está commiteada y desplegada en producción (commit `a8c03a4`). El
-commit `78b5bef`, que restaura el logo original de la empresa y documenta la
-seguridad de Google Apps Script, está pendiente de push. Con ese push se cierra
-la parte de código de la Fase 0; para que contacto y Libro de Reclamaciones
-funcionen en producción aún faltan Resend (con dominio verificado) y Upstash
-Redis configurados en Vercel. La **Fase 1** (plataforma de producto con
-Supabase) está en planificación; ver el
-[Plan de implementación Fases 1-3](docs/PLAN_FASES_1_3.md) y el
-[Catálogo comercial y académico](docs/CATALOGO_COMERCIAL_2026.md).
+La Fase 0 está cerrada en código y publicada: commits `a8c03a4`, `78b5bef`
+(logo original) y `474c27a` (documentación y catálogo), con `main` sincronizado
+con `origin/main`. En producción se verificaron `/`, `/robots.txt`,
+`/sitemap.xml`, `/privacidad.html`, `/libro-reclamaciones.html` y
+`/tools/excelpro/` (HTTP 200), el logo PNG activo y las APIs con validación de
+entrada. Para que contacto y Libro de Reclamaciones procesen envíos reales aún
+faltan Resend (con dominio verificado) y Upstash Redis configurados en Vercel.
+
+La **Fase 1** (plataforma de producto con Supabase) está en curso: el proyecto
+Supabase ya existe y se prepararon las migraciones
+`0001_profiles_roles.sql` (perfiles, roles, permisos, auditoría y RLS) y
+`0002_catalog_academy.sql` (catálogo, precios, Academy, inscripciones, progreso
+y certificados), además de la página `cuenta.html` con acceso Google y el
+esquema de configuración pública. Antes de continuar hay que rotar las claves
+expuestas, aplicar las migraciones, configurar Google OAuth y publicar la nueva
+publishable key en `assets/js/supabase-config.js`. Ver el
+[Plan de implementación Fases 1-3](docs/PLAN_FASES_1_3.md), la
+[guía de Supabase](supabase/README.md), el
+[Catálogo comercial y académico](docs/CATALOGO_COMERCIAL_2026.md) y el
+[Perfil legal](docs/PERFIL_LEGAL_2026.md).
 
 ## Demos interactivas
 
@@ -242,9 +253,15 @@ Los validadores están en `scripts/check-links.mjs` y
   solo desde backend/webhooks; el frontend nunca decide el acceso por sí solo;
   los datos sensibles de contacto o reclamaciones no se guardan en
   `localStorage`.
-- **Estado:** planificada. El detalle técnico y el modelo de datos están en
-  [docs/PLAN_FASES_1_3.md](docs/PLAN_FASES_1_3.md). Requiere crear el proyecto
-  Supabase, configurar Google OAuth, aplicar migraciones y definir precios.
+- **Estado:** en curso. Proyecto Supabase creado; migraciones `0001` (perfiles,
+  roles, permisos, auditoría y configuración) y `0002` (catálogo, Academy,
+  inscripciones, progreso y certificados) listas. La página `cuenta.html` y
+  `assets/js/account.js` implementan acceso con Google, perfil editable y cierre
+  de sesión. Falta rotar claves, ejecutar las migraciones, configurar Google
+  OAuth, cargar la publishable key y completar contenido del aula y panel.
+  Detalle técnico y modelo de datos en
+  [docs/PLAN_FASES_1_3.md](docs/PLAN_FASES_1_3.md); pasos en
+  [supabase/README.md](supabase/README.md).
 
 ### Fase 2 — Monetización, facturación y administración (decisión: Mercado Pago)
 
@@ -260,10 +277,12 @@ Los validadores están en `scripts/check-links.mjs` y
   oficiales. La integración con un OSE (Nubefact, Facturalo, Bizlinks u otro) se
   hará cuando el usuario elija proveedor, series y correlativos.
 - **Tributación:** régimen MYPE; precios al público con IGV 18% incluido.
-- **Reembolsos:** se alinean con la política publicada y con Mercado Pago;
-  faltan reglas concretas por tipo de producto.
+- **Reembolsos:** la política publicada en `reembolsos.html` ya está adaptada a
+  la normativa peruana, al IGV y a Mercado Pago, con reglas por tipo de producto.
+  Queda revisión legal y confirmación de las reglas comerciales finales.
 - **Estado:** planificada; no iniciada. Depende de la cuenta de Mercado Pago y
-  de la revisión legal/contable.
+  de la revisión legal/contable. Los precios de referencia ya están en el
+  catálogo comercial, pendientes de aprobación y publicación.
 
 ### Fase 3 — Acceso seguro y cuentas Google
 
@@ -273,8 +292,9 @@ Los validadores están en `scripts/check-links.mjs` y
 - **Alumnos y clientes:** registro e inicio de sesión con Google; perfil
   editable (nombre, teléfono, foto, preferencias) con campos restringidos
   (correo, rol, pagos, certificados) y RLS.
-- **Estado:** planificada; la base de autenticación se implementa desde la
-  Fase 1 y la Fase 3 completa MFA, auditoría y gestión de datos personales.
+- **Estado:** base iniciada en la Fase 1: perfiles, roles, permisos, RLS,
+  auditoría y trigger de creación de perfil. Faltan MFA para administradores,
+  panel de administración, invitaciones controladas y acciones de auditoría.
 
 ### Analítica
 
@@ -326,7 +346,13 @@ documentación, pruebas, scripts internos, markdown y código fuente no servido
 
 Variables de entorno necesarias en Vercel:
 
-- `RESEND_API_KEY`: clave privada de Resend.
+- `SUPABASE_URL`: URL del proyecto Supabase
+  (`https://hlzviundqqvrdhdrfmno.supabase.co`).
+- `SUPABASE_PUBLISHABLE_KEY`: publishable key pública (se usa también en
+  `assets/js/supabase-config.js`).
+- `SUPABASE_SECRET_KEY`: secret key/`service_role`, solo para funciones backend;
+  nunca en el navegador ni en el repositorio.
+- `RESEND_API_KEY`: clave privada de Resend (rotar la que fue compartida).
 - `CONTACT_FROM_EMAIL`: remitente verificado en Resend para contacto.
 - `CONTACT_TO_EMAIL` (opcional): destinatario de contacto; por defecto
   `sbm.tech.eirl@gmail.com`.
@@ -346,12 +372,14 @@ Pasos recomendados para publicar:
 
 1. Configurar las variables de entorno en Vercel (Preview y Production).
 2. Verificar el dominio remitente en Resend.
-3. Hacer push del commit pendiente `78b5bef` (logo original) y confirmar el
-   despliegue automático de Vercel. La Fase 0 ya está publicada con el commit
-   `a8c03a4`.
+3. Confirmar que `main` está desplegado en Vercel (último commit de Fase 0:
+   `474c27a`) y completar la rotación de claves de Supabase y Resend.
 4. Comprobar en producción: cabeceras CSP/HSTS en `/`, `/libro-reclamaciones.html`,
    `/tools/excelpro/` y demos; envío real de contacto; envío real de reclamo con
    constancia; respuestas 404/308 esperadas; `robots.txt` y `sitemap.xml`.
+5. Para habilitar `cuenta.html`: aplicar la migración de Supabase, configurar
+   Google OAuth y reemplazar el marcador de `assets/js/supabase-config.js` por
+   la publishable key nueva.
 
 Nunca publiques claves privadas en el navegador, en el repositorio ni en
 variables `VITE_*`. La analítica de producción queda pendiente de proveedor.
@@ -363,6 +391,8 @@ configuran porque esas cuentas no existen.
 
 - [Catálogo comercial y académico](docs/CATALOGO_COMERCIAL_2026.md)
 - [Plan de implementación Fases 1-3](docs/PLAN_FASES_1_3.md)
+- [Perfil legal de SBM TECH](docs/PERFIL_LEGAL_2026.md)
+- [Puesta en marcha de Supabase](supabase/README.md)
 - [Seguridad de Google Apps Script](docs/SEGURIDAD_APPS_SCRIPT.md)
 
 ## Contacto

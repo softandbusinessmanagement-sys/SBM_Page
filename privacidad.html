@@ -63,6 +63,26 @@
             <td>Permitir el funcionamiento de la herramienta y conservar borradores o configuraciones en tu propio equipo.</td>
           </tr>
           <tr>
+            <td>Cuenta y acceso con Google</td>
+            <td>Correo electrónico, nombre, foto de perfil, identificador de la cuenta de Google, teléfono y ciudad (opcionales), rol asignado, fecha de acceso y registros de sesión.</td>
+            <td>Crear y administrar tu cuenta, autenticarte con Google, gestionar tus cursos, compras, certificados y permisos de acceso.</td>
+          </tr>
+          <tr>
+            <td>SBM Academy</td>
+            <td>Inscripciones, avance en lecciones, evaluaciones, proyectos, calificaciones y datos del certificado privado.</td>
+            <td>Prestar el servicio formativo, emitir constancias o certificados privados y permitir su verificación.</td>
+          </tr>
+          <tr>
+            <td>Pagos, pedidos y facturación</td>
+            <td>Producto o servicio, importe, moneda, fecha, estado del pago, referencia de Mercado Pago, datos del comprobante y datos de facturación. SBM TECH no almacena el número completo de tarjeta ni la clave de seguridad; esos datos los procesa Mercado Pago.</td>
+            <td>Procesar pagos y reembolsos, emitir comprobantes, llevar contabilidad y cumplir obligaciones tributarias.</td>
+          </tr>
+          <tr>
+            <td>Administración y auditoría</td>
+            <td>Correo, rol, registros de acciones administrativas, direcciones IP y datos técnicos de seguridad. Los administradores usan correo y contraseña con verificación en dos pasos (MFA).</td>
+            <td>Controlar accesos, investigar incidentes, prevenir fraude y mantener trazabilidad de cambios.</td>
+          </tr>
+          <tr>
             <td>Registros técnicas del servidor</td>
             <td>Dirección IP, datos técnicos de la solicitud, fecha y hora, y registros de seguridad.</td>
             <td>Seguridad, prevención de abuso, diagnóstico de errores y cumplimiento legal.</td>
@@ -78,8 +98,11 @@
       <h2>4. Encargados y terceros</h2>
       <p>Para operar el sitio podemos utilizar proveedores que actúan como encargados del tratamiento o prestadores de infraestructura:</p>
       <ul>
-        <li><strong>Vercel:</strong> alojamiento y ejecución de funciones serverless.</li>
-        <li><strong>Resend:</strong> envío de correos transaccionales y de contacto.</li>
+        <li><strong>Supabase:</strong> autenticación, base de datos, almacenamiento de archivos y funciones de backend. La sesión se guarda en tu navegador para mantenerte identificado.</li>
+        <li><strong>Google:</strong> inicio de sesión con OAuth para alumnos y clientes. Google no comparte tu contraseña con SBM TECH.</li>
+        <li><strong>Mercado Pago:</strong> procesamiento de pagos, suscripciones, reembolsos y contracargos. Mercado Pago trata los datos de tu medio de pago como responsable independiente conforme a sus propias políticas.</li>
+        <li><strong>Vercel:</strong> alojamiento del sitio y ejecución de funciones serverless.</li>
+        <li><strong>Resend:</strong> envío de correos transaccionales, de contacto y de notificaciones.</li>
         <li><strong>Upstash Redis:</strong> limitación de frecuencia y almacenamiento de claims del Libro de Reclamaciones.</li>
         <li><strong>Google Fonts y cdnjs / jsDelivr:</strong> carga de tipografías y bibliotecas estáticas desde CDN.</li>
         <li><strong>Unsplash:</strong> imágenes de stock utilizadas en el sitio.</li>
@@ -87,16 +110,16 @@
       <p>Estos proveedores pueden tratar datos fuera del Perú con medidas contractuales de protección. No vendemos ni cedemos tus datos personales a terceros con fines publicitarios.</p>
 
       <h2>5. Conservación</h2>
-      <p>Conservamos los datos de contacto mientras sean necesarios para atender tu solicitud y por el tiempo necesario para responsabilidades legales. Los registros del Libro de Reclamaciones se conservan por un plazo mínimo de cinco (5) años desde su registro, salvo que la normativa aplicable exija un plazo mayor. Los contadores y borradores en <em>localStorage</em> permanecen en tu navegador hasta que los elimines.</p>
+      <p>Conservamos los datos de tu cuenta mientras permanezca activa y por el tiempo necesario para atender obligaciones legales, tributarias y de seguridad. Los comprobantes y registros contables se conservan por el plazo mínimo exigido por la normativa tributaria (con carácter general, cinco años). Los registros del Libro de Reclamaciones se conservan por un plazo mínimo de cinco (5) años desde su registro, salvo que la normativa aplicable exija un plazo mayor. Si solicitas la eliminación de tu cuenta, eliminaremos o anonimizaremos los datos que no estemos obligados a conservar; el código de verificación y los datos mínimos de un certificado emitido pueden mantenerse para permitir su validación pública. Los contadores y borradores en <em>localStorage</em> permanecen en tu navegador hasta que los elimines.</p>
 
       <h2>6. Derechos del titular</h2>
-      <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación, oposición, portabilidad y demás previstos en la Ley N.º 29733 enviando una solicitud a <a href="mailto:sbm.tech.eirl@gmail.com">sbm.tech.eirl@gmail.com</a> con el asunto «Derechos ARCO» e indicando tu nombre, documento de identidad y el derecho que deseas ejercer. También puedes acudir a la Autoridad Nacional de Protección de Datos Personales.</p>
+      <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación, oposición, portabilidad y demás previstos en la Ley N.º 29733 enviando una solicitud a <a href="mailto:sbm.tech.eirl@gmail.com">sbm.tech.eirl@gmail.com</a> con el asunto «Derechos ARCO» e indicando tu nombre, documento de identidad y el derecho que deseas ejercer. También puedes actualizar tu nombre, teléfono y ciudad desde <a href="cuenta.html">Mi cuenta</a>, o solicitar la eliminación de tu cuenta por correo. Puedes acudir a la Autoridad Nacional de Protección de Datos Personales.</p>
 
       <h2>7. Seguridad</h2>
-      <p>Aplicamos medidas técnicas y organizativas razonables para proteger los datos, como cifrado en tránsito (HTTPS), validación de entradas, limitación de frecuencia y restricción de orígenes en las APIs. Ningún sistema es absolutamente seguro; si detectamos un incidente relevante, actuaremos conforme a la normativa aplicable.</p>
+      <p>Aplicamos medidas técnicas y organizativas razonables para proteger los datos, como cifrado en tránsito (HTTPS), autenticación con Google para clientes, correo y contraseña con MFA para administradores, Row Level Security en Supabase, validación de entradas, limitación de frecuencia y restricción de orígenes en las APIs. Ningún sistema es absolutamente seguro; si detectamos un incidente relevante, actuaremos conforme a la normativa aplicable.</p>
 
       <h2>8. Cookies y almacenamiento local</h2>
-      <p>El sitio no utiliza cookies publicitarias ni de analítica propias. Consulta la <a href="cookies.html">Política de Cookies</a> para más detalles sobre almacenamiento local y recursos de terceros.</p>
+      <p>El sitio no utiliza cookies publicitarias ni de analítica propias. Supabase puede guardar la sesión de tu cuenta en el almacenamiento local de tu navegador para mantenerte identificado. Consulta la <a href="cookies.html">Política de Cookies</a> para más detalles sobre almacenamiento local y recursos de terceros.</p>
 
       <h2>9. Cambios</h2>
       <p>Podemos actualizar esta política para reflejar cambios legales o operativos. La fecha de última actualización se indicará al inicio del documento.</p>
