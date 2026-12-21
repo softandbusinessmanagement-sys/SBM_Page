@@ -1,7 +1,52 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STOCKCALC · SBM TECH</title><link rel="stylesheet" href="../../assets/css/tools.css"><link rel="stylesheet" href="../shared/tool-suite.css">
-    <meta name="description" content="Calcula tu punto de reposición, stock objetivo, cobertura, rotación anual y compra sugerida para tu inventario.">
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>STOCKCALC · Planificador de inventario | SBM TECH</title>
+    <meta name="description" content="Calcula punto de reposición, stock objetivo y compra sugerida para varios productos, con alertas de cobertura y exportación CSV.">
     <meta name="theme-color" content="#070b17">
     <link rel="canonical" href="https://www.sbmtech.pe/tools/stockcalc/">
     <link rel="icon" type="image/png" href="../../assets/images/logos/sbmtech-logo.png">
+    <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../shared/sbm-kit.css">
+    <link rel="stylesheet" href="../shared/sbm-apps.css">
     <link rel="stylesheet" href="../../assets/css/tool-legal.css">
-</head><body><div id="toolApp" data-tool="stockcalc"></div><script defer src="../shared/tool-suite.js"></script></body></html>
+</head>
+<body class="sbm-tool">
+<a class="sbm-skip" href="#app">Saltar al contenido</a>
+<header class="sbm-topbar">
+    <a class="sbm-brand" href="../../index.html">
+        <img src="../../assets/images/logos/sbmtech-logo.svg" alt="SBM TECH">
+        <span><strong>SBM TECH</strong><small>STOCKCALC</small></span>
+    </a>
+    <div class="sbm-topbar-center">
+        <span class="sbm-local-pill"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Procesamiento local</span>
+    </div>
+    <a class="sbm-back" href="../../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Todas las herramientas</a>
+</header>
+<main id="app" class="sbm-shell">
+    <header class="sbm-hero">
+        <div>
+            <span class="sbm-eyebrow"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> STOCKCALC</span>
+            <h1>Evita quiebres de stock con <span>reposición calculada</span></h1>
+            <p>Registra tus productos, ventas diarias y tiempos de reposición. STOCKCALC prioriza qué comprar, cuánto y cuándo, con una hoja de trabajo editable y exportable.</p>
+        </div>
+        <div class="sbm-hero-meta">
+            <span class="sbm-chip sbm-chip-accent"><i class="fa-solid fa-wifi" aria-hidden="true"></i> Funciona sin cuenta</span>
+            <span class="sbm-chip"><i class="fa-solid fa-lock" aria-hidden="true"></i> Datos en tu navegador</span>
+        </div>
+    </header>
+    <div id="toolRoot">
+        <noscript><p class="sbm-note">Activa JavaScript para usar STOCKCALC.</p></noscript>
+    </div>
+</main>
+<footer class="tool-legal-footer" aria-label="Información legal">
+    <span>&copy; 2026 SBM TECH E.I.R.L. · RUC 20616631528 · <a href="../../privacidad.html">Privacidad</a> · <a href="../../terminos.html">Términos</a> · <a href="../../cookies.html">Cookies</a> · <a href="../../reembolsos.html">Reembolsos</a> · <a href="../../libro-reclamaciones.html">Libro de Reclamaciones</a></span>
+</footer>
+
+<script defer src="../shared/sbm-kit.js"></script>
+<script defer src="../shared/sbm-tool-logic.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

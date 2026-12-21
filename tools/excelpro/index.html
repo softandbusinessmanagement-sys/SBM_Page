@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EXCELPRO | SBM TECH</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="../../assets/css/tools.css">
     <style>
         /* EXCELPRO Specific Styles */
@@ -172,16 +172,13 @@
                 </div>
                 <div class="header-plans">
                     <div class="user-plan">
-                        <i class="fas fa-unlock" aria-hidden="true"></i>
-                        <span class="plan-name" id="currentPlan">Acceso completo</span>
+                        <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                        <span class="plan-name" id="currentPlan">Sin cuenta</span>
                     </div>
                 </div>
             </div>
         </div>
     </header>
-
-    <!-- Plan Selection Modal -->
-
 
     <!-- Main Content -->
     <main class="container">
@@ -197,7 +194,7 @@
             <div class="hero-stats">
                 <div class="stat-item">
                     <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
-                    <div class="stat-number">12+</div>
+                    <div class="stat-number">12</div>
                     <div class="stat-label">Herramientas</div>
                 </div>
                 <div class="stat-item">
@@ -229,7 +226,7 @@
                     <span class="category-count">(12)</span>
                 </button>
                 <button class="category-card tool-btn" data-cat="fusion" onclick="showTools('fusion')">
-                    <i class="fas fa-merge"></i>
+                    <i class="fas fa-object-group"></i>
                     <span>Fusión</span>
                     <span class="category-count">(2)</span>
                 </button>
@@ -274,7 +271,7 @@
                 <!-- Fusion Tools -->
                 <div class="tool-card card" data-cat="fusion" onclick="openTool('unir-excel')">
                     <h3 class="card-title">Unir Excel</h3>
-                    <p class="card-description">Combina múltiples archivos Excel en uno solo, manteniendo el formato original</p>
+                    <p class="card-description">Combina los datos de varias hojas Excel en una sola hoja de salida.</p>
                     <button class="btn btn-primary">
                         <i class="fas fa-rocket"></i> Usar
                     </button>
@@ -282,7 +279,7 @@
 
                 <div class="tool-card card" data-cat="fusion" onclick="openTool('unir-csv')">
                     <h3 class="card-title">Unir CSV</h3>
-                    <p class="card-description">Fusiona archivos CSV manteniendo los encabezados y el formato</p>
+                    <p class="card-description">Une archivos CSV con delimitador configurable y opción de encabezados.</p>
                     <button class="btn btn-primary">
                         <i class="fas fa-rocket"></i> Usar
                     </button>
@@ -388,7 +385,7 @@
                         <div class="stat-number" id="dailyOps">0</div>
                         <div class="stat-label">Operaciones hoy</div>
                     </div>
-                    <div class="stat-limit" id="dailyLimit">Sin límite</div>
+                    <div class="stat-limit" id="dailyLimit">Local</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-calendar-week"></i></div>
@@ -407,8 +404,8 @@
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
                     <div class="stat-info">
-                        <div class="stat-number"><span id="currentPlan2">Acceso completo</span></div>
-                        <div class="stat-label">Acceso</div>
+                        <div class="stat-number"><span id="currentPlan2">Sin cuenta</span></div>
+                        <div class="stat-label">Modalidad</div>
                     </div>
                 </div>
             </div>
@@ -475,15 +472,14 @@ function updateStats(){
     document.getElementById('dailyOps').textContent=S.daily;
     document.getElementById('weeklyOps').textContent=S.weekly;
     document.getElementById('monthlyOps').textContent=S.monthly;
-    document.getElementById('currentPlan').textContent='Acceso completo';
-    document.getElementById('currentPlan2').textContent='Acceso completo';
-    document.getElementById('dailyLimit').textContent='Sin límite';
+    document.getElementById('currentPlan').textContent='Sin cuenta';
+    document.getElementById('currentPlan2').textContent='Sin cuenta';
+    document.getElementById('dailyLimit').textContent='Local';
 }
 
 // Reset
 function resetStats(){ if(!confirm('¿Reiniciar?'))return; S.daily=0;S.weekly=0;S.monthly=0;S.lastResetDate=new Date().toISOString(); saveState(); updateStats(); notify('Reiniciado','Contadores a cero'); }
 
-// Select plan
 // Close modals
 function closeModal(id){ document.getElementById(id).classList.remove('active'); }
 function closeWorkspace(){ document.getElementById('workspace').classList.remove('active'); S.files=[]; document.body.style.overflow='auto'; }
@@ -609,17 +605,31 @@ function parseCSV(text,delim=','){
         if(ch==='"'){
             if(quoted&&text[i+1]==='"'){ cell+='"'; i++; }
             else quoted=!quoted;
-        } else if(ch===delim&&!quoted){ row.push(cell.trim()); cell=''; }
+        } else if(ch===delim&&!quoted){ row.push(cell); cell=''; }
         else if((ch==='\n'||ch==='\r')&&!quoted){
             if(ch==='\r'&&text[i+1]==='\n') i++;
-            row.push(cell.trim()); cell='';
+            row.push(cell); cell='';
             if(row.some(value=>value!=='')) rows.push(row);
             row=[];
         } else cell+=ch;
     }
-    row.push(cell.trim());
+    row.push(cell);
     if(row.some(value=>value!=='')) rows.push(row);
     return rows;
+}
+
+function detectCsvDelimiter(text){
+    const sample=String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/).slice(0,8).join('\n');
+    const candidates=[',',';','\t']; let best=',',bestScore=-1;
+    for(const delimiter of candidates){
+        let score=0,quoted=false;
+        for(const character of sample){
+            if(character==='"') quoted=!quoted;
+            else if(!quoted&&character===delimiter) score++;
+        }
+        if(score>bestScore){best=delimiter;bestScore=score;}
+    }
+    return best;
 }
 
 // Read file as text
@@ -660,7 +670,7 @@ function updateFileList(){
     const fl=document.getElementById('fileList'); if(!fl)return; fl.replaceChildren();
     S.files.forEach((f,i)=>{
         const item=document.createElement('div'); item.style.cssText='display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:8px;margin-top:10px';
-        const icon=document.createElement('span'); icon.textContent='📄';
+        const icon=document.createElement('i'); const ext=f.name.split('.').pop().toLowerCase(); icon.className=ext==='csv'?'fas fa-file-csv':'fas fa-file-excel'; icon.style.cssText='color:var(--primary);font-size:18px';
         const details=document.createElement('div'); details.style.flex='1';
         const filename=document.createElement('div'); filename.textContent=f.name;
         const size=document.createElement('div'); size.style.cssText='color:var(--text2);font-size:12px'; size.textContent=formatSize(f.size);
@@ -719,7 +729,7 @@ async function doUnirExcel(){
 }
 
 function loadUnirCSV(parent){
-    parent.innerHTML=`<h3>📄 Archivos CSV</h3><p style="color:var(--text2);margin-bottom:20px">Combina múltiples CSV en uno solo.</p><div id="upUnirCSV"></div><div id="filesUnirCSV" style="margin-top:20px"></div><div style="margin-top:20px"><label>Delimitador: <select id="csvDelim"><option value=",">Coma (,)</option><option value=";">Punto y coma (;)</option><option value="\t">Tabulador</option></select></label><br><label class="checkbox" style="margin-top:10px"><input type="checkbox" id="csvHeaders" checked> Incluir encabezados</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doUnirCSV()" class="btn btn-primary">📄 Unir CSV</button></div>`;
+    parent.innerHTML=`<h3><i class="fas fa-file-csv"></i> Archivos CSV</h3><p style="color:var(--text2);margin-bottom:20px">Combina múltiples CSV en uno solo.</p><div id="upUnirCSV"></div><div id="filesUnirCSV" style="margin-top:20px"></div><div style="margin-top:20px"><label>Delimitador: <select id="csvDelim"><option value=",">Coma (,)</option><option value=";">Punto y coma (;)</option><option value="\t">Tabulador</option></select></label><br><label class="checkbox" style="margin-top:10px"><input type="checkbox" id="csvHeaders" checked> Incluir encabezados</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doUnirCSV()" class="btn btn-primary"><i class="fas fa-file-csv"></i> Unir CSV</button></div>`;
     createUpload(document.getElementById('upUnirCSV'),{accept:'.csv',multiple:true,onFiles:updateFileList}); createFileList(document.getElementById('filesUnirCSV'));
 }
 
@@ -782,7 +792,7 @@ async function doDividirExcel(){
 }
 
 function loadDividirCSV(parent){
-    parent.innerHTML=`<h3><i class="fas fa-box-open"></i> Archivo CSV</h3><p style="color:var(--text2);margin-bottom:20px">Divide un CSV en partes.</p><div id="upDivCSV"></div><div id="filesDivCSV" style="margin-top:20px"></div><div style="margin-top:20px"><label>Filas por archivo: <input type="number" id="csvRows" value="1000"></label><br><label class="checkbox" style="margin-top:10px"><input type="checkbox" id="csvIncHeaders" checked> Incluir encabezados</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doDividirCSV()" class="btn btn-primary"><i class="fas fa-box-open"></i> Dividir</button></div>`;
+    parent.innerHTML=`<h3><i class="fas fa-box-open"></i> Archivo CSV</h3><p style="color:var(--text2);margin-bottom:20px">Divide un CSV en partes. El separador (coma, punto y coma o tabulador) se detecta automáticamente.</p><div id="upDivCSV"></div><div id="filesDivCSV" style="margin-top:20px"></div><div style="margin-top:20px"><label>Filas por archivo: <input type="number" id="csvRows" value="1000"></label><br><label class="checkbox" style="margin-top:10px"><input type="checkbox" id="csvIncHeaders" checked> Incluir encabezados</label></div><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button onclick="closeWorkspace()" class="btn btn-ghost"><i class="fas fa-times"></i> Cancelar</button><button onclick="doDividirCSV()" class="btn btn-primary"><i class="fas fa-box-open"></i> Dividir</button></div>`;
     createUpload(document.getElementById('upDivCSV'),{accept:'.csv',multiple:false,onFiles:updateFileList}); createFileList(document.getElementById('filesDivCSV'));
 }
 
@@ -791,7 +801,7 @@ async function doDividirCSV(){
     const rows=Number.parseInt(document.getElementById('csvRows').value,10); const headers=document.getElementById('csvIncHeaders').checked;
     if(!Number.isInteger(rows)||rows<1){ notify('Error','Indica una cantidad de filas mayor que cero.'); return; }
     try{
-        const f=S.files[0]; const content=await readText(f); const allRows=parseCSV(content,',');
+        const f=S.files[0]; const content=await readText(f); const allRows=parseCSV(content,detectCsvDelimiter(content));
         if(allRows.length===0){ notify('Error','No hay datos'); return; }
         const parts=[]; const header=headers?allRows[0]:null; const data=headers?allRows.slice(1):allRows;
         for(let i=0;i<data.length;i+=rows){ const chunk=data.slice(i,i+rows); if(header)chunk.unshift(header); parts.push(chunk); }
@@ -850,10 +860,10 @@ async function doDeduplicar(){
     try{
         const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
         let headers,data;
-        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,detectCsvDelimiter(content)); headers=rows[0]; data=rows.slice(1); }
         else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
         const uniqueMap=new Map(); const uniqueData=[];
-        for(const row of data){ const key=row.join('|'); if(!uniqueMap.has(key)){ uniqueMap.set(key,true); uniqueData.push(row); } else if(!keepFirst){ const idx=uniqueData.findIndex(r=>r.join('|')===key); if(idx!==-1) uniqueData[idx]=row; } }
+        for(const row of data){ const key=JSON.stringify(row); if(!uniqueMap.has(key)){ uniqueMap.set(key,true); uniqueData.push(row); } else if(!keepFirst){ const idx=uniqueData.findIndex(r=>JSON.stringify(r)===key); if(idx!==-1) uniqueData[idx]=row; } }
         const result=[headers,...uniqueData];
         if(ext==='csv') downloadCSV(result,`deduplicado_${f.name}`); else{ const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(result),'Deduplicado'); downloadWB(wb,`deduplicado_${f.name}`); }
         closeWorkspace();
@@ -871,7 +881,7 @@ async function doLimpiar(){
     try{
         const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
         let headers,data;
-        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,detectCsvDelimiter(content)); headers=rows[0]; data=rows.slice(1); }
         else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
         const cleanedData=data.map(row=>row.map(cell=>{ let c=cell; if(typeof c==='string'&&trim) c=c.trim(); if(typeof c==='string'&&caseOpt==='upper') c=c.toUpperCase(); else if(typeof c==='string'&&caseOpt==='lower') c=c.toLowerCase(); else if(typeof c==='string'&&caseOpt==='title') c=c.toLowerCase().replace(/\b\w/g,l=>l.toUpperCase()); return c; }))
             .filter(row=>!empty||row.some(cell=>cell!==''&&cell!==null&&cell!==undefined));
@@ -931,7 +941,7 @@ async function doEstadisticas(){
     try{
         const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
         let headers,data;
-        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,detectCsvDelimiter(content)); headers=rows[0]; data=rows.slice(1); }
         else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
         if(!headers?.length){ notify('Error','El archivo no contiene una fila de encabezados.'); return; }
         const metrics=[
@@ -961,7 +971,7 @@ async function doValidar(){
     try{
         const f=S.files[0]; const ext=f.name.split('.').pop().toLowerCase();
         let headers,data;
-        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,','); headers=rows[0]; data=rows.slice(1); }
+        if(ext==='csv'){ const content=await readText(f); const rows=parseCSV(content,detectCsvDelimiter(content)); headers=rows[0]; data=rows.slice(1); }
         else{ const wb=await loadWB(f); const sd=getJSON(wb,wb.SheetNames[0]); headers=sd[0]; data=sd.slice(1); }
         if(!headers?.length){ notify('Error','El archivo no contiene una fila de encabezados.'); return; }
         const docCols=[]; headers.forEach((h,i)=>{ const lh=String(h??'').toLowerCase(); if(lh.includes('ruc')||lh.includes('dni')||lh.includes('documento')) docCols.push(i); });

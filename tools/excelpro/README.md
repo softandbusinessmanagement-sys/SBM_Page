@@ -1,6 +1,6 @@
 # EXCELPRO - Suite de Herramientas para Excel y CSV
 
-Suite completa de **12 herramientas** para procesar, transformar y analizar archivos Excel y CSV directamente en tu navegador. **100% local**, sin servidores, sin subidas a la nube.
+Suite de **12 herramientas** para procesar, transformar y analizar archivos Excel y CSV directamente en tu navegador. Los archivos se procesan localmente, sin cuenta ni subidas a la nube; el servidor HTTP solo entrega la aplicación y sus recursos estáticos.
 
 ## 📁 Estructura
 
@@ -15,15 +15,8 @@ tools/excelpro/
 
 ## 🚀 Cómo usar
 
-### Opción 1: Firefox (Recomendado)
-Firefox permite cargar recursos desde `file://` sin bloqueos.
-
-```
-Abre: file:///home/joseph/Escritorio/SBM_Tech/tools/excelpro/index.html
-```
-
-### Opción 2: Chrome con servidor local
-Chrome bloquea recursos desde `file://`. Usa el servidor local desde la raíz del repositorio:
+### Iniciar el sitio local
+Sirve el repositorio desde la raíz para que el catálogo, las fuentes y las librerías locales se carguen correctamente.
 
 ```bash
 python3 -m http.server 8000
@@ -45,8 +38,8 @@ python3 -m http.server 8000
 - **CSV a Excel**: Convierte archivos CSV a formato Excel
 
 ### 🧹 Limpieza (2)
-- **Deduplicar**: Elimina registros duplicados de Excel o CSV
-- **Limpiar Datos**: Recorta espacios, normaliza texto (mayúsculas/minúsculas)
+- **Deduplicar**: Elimina registros duplicados sin confundir valores que contienen separadores
+- **Limpiar Datos**: Recorta espacios, normaliza texto (mayúsculas/minúsculas); detecta delimitadores CSV comunes
 
 ### 🔍 Análisis (3)
 - **Comparar Excel**: Encuentra diferencias entre dos archivos Excel
@@ -64,7 +57,7 @@ Todas las herramientas están habilitadas sin planes, cuotas diarias ni límites
 
 - ✅ **100% Local**: Todos los cálculos ocurren en tu navegador
 - ✅ **Sin Subidas**: Ningún archivo es enviado a internet
-- ✅ **Sin Servidores**: No se requiere conexión a internet (excepto para cargar SheetJS en Chrome con servidor local)
+- ✅ **Sin backend**: No hay procesamiento ni almacenamiento de archivos en un servidor
 - ✅ **Sin Rastreo**: No se recopilan datos de uso
 
 ## 📦 Requisitos
@@ -110,7 +103,7 @@ Todas las herramientas están habilitadas sin planes, cuotas diarias ni límites
 - Sirve la carpeta por HTTP y recarga la página
 
 ### No se puede procesar un archivo
-- Comprueba que sea un archivo XLSX, XLS o CSV válido
+- Comprueba que sea un archivo XLSX, XLS o CSV válido; las operaciones de CSV mantienen el contenido entrecomillado y detectan automáticamente coma, punto y coma o tabulador donde corresponde
 - Los archivos de más de 100 MB superan el límite técnico del procesamiento local
 - Prueba con un archivo más pequeño si el dispositivo no dispone de memoria suficiente
 

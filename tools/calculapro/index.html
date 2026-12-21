@@ -6,7 +6,7 @@
     <title>CALCULAPRO - Suite de Calculadoras Financieras</title>
     <script src="calculapro-core.js"></script>
     <link rel="stylesheet" href="../../assets/css/tools.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
     <style>
         :root {
             --primary: #00E5FF;--primary-dark: #00B8E6;--accent: #00FF88;
@@ -77,7 +77,7 @@
 <header class="header"><div class="container"><div class="header-content">
 <a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Volver a SBM TECH</span></a>
 <div class="header-brand"><div class="tool-logo"><i class="fas fa-calculator"></i><span class="tool-name">CALCULAPRO</span></div><p class="tool-tagline">Suite de Calculadoras Financieras</p></div>
-<div class="header-plans"><div class="user-plan"><i class="fas fa-unlock" aria-hidden="true"></i><span class="plan-name" id="currentPlan">Acceso completo</span></div></div></div></div></header>
+<div class="header-plans"><div class="user-plan"><i class="fas fa-shield-halved" aria-hidden="true"></i><span class="plan-name" id="currentPlan">Sin cuenta</span></div></div></div></div></header>
 
 <main class="container">
 <section class="hero"><h1 class="hero-title">Resuelve cálculos cotidianos con <span class="accent">CALCULAPRO</span></h1>
@@ -96,10 +96,10 @@
 </div></section>
 <section class="stats-section"><h2 class="section-title">Tu actividad en este dispositivo</h2>
 <div class="stats-grid">
-<div class="stat-card"><div class="stat-icon"><i class="fas fa-calculator"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Cálculos hoy</div></div><div class="stat-limit" id="dailyLimit">Sin límites</div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-calculator"></i></div><div class="stat-info"><div class="stat-number" id="dailyOps">0</div><div class="stat-label">Cálculos hoy</div></div><div class="stat-limit" id="dailyLimit">Local</div></div>
 <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><div class="stat-number" id="weeklyOps">0</div><div class="stat-label">Cálculos esta semana</div></div></div>
 <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><div class="stat-number" id="monthlyOps">0</div><div class="stat-label">Cálculos este mes</div></div></div>
-<div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Acceso completo</span></div><div class="stat-label">Acceso</div></div></div>
+<div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-number"><span id="currentPlan2">Sin cuenta</span></div><div class="stat-label">Modalidad</div></div></div>
 </div><button onclick="resetStats()" class="btn btn-ghost"><i class="fas fa-redo"></i> Reiniciar Contador</button></section>
 </main>
 <div id="workspace" class="workspace"><div class="workspace-content"><div class="workspace-header"><h2 class="workspace-title" id="workspaceTitle">Herramienta</h2><button onclick="closeWorkspace()"><i class="fas fa-times"></i></button></div><div class="workspace-body" id="workspaceBody"></div></div></div>
@@ -130,9 +130,9 @@ function updateStats() {
  document.getElementById('dailyOps').textContent = S.daily;
  document.getElementById('weeklyOps').textContent = S.weekly;
  document.getElementById('monthlyOps').textContent = S.monthly;
- document.getElementById('currentPlan').textContent = 'Acceso completo';
- document.getElementById('currentPlan2').textContent = 'Acceso completo';
- document.getElementById('dailyLimit').textContent = 'Sin límites';
+ document.getElementById('currentPlan').textContent = 'Sin cuenta';
+ document.getElementById('currentPlan2').textContent = 'Sin cuenta';
+ document.getElementById('dailyLimit').textContent = 'Local';
 }
 function resetStats() { if(!confirm('¿Reiniciar contadores?')) return; S.daily = 0; S.weekly = 0; S.monthly = 0; saveState(); updateStats(); notify('Reiniciado', 'Contadores puestos a cero'); }
 function closeWorkspace() { document.getElementById('workspace').classList.remove('active'); document.body.style.overflow = 'auto'; S.files = []; }

@@ -5,7 +5,7 @@
     const MAX_TOTAL_BYTES = 100 * 1024 * 1024;
     const MAX_PAGES_FOR_EXPORT = 100;
     const MAX_PAGES_FOR_ORGANIZING = 200;
-    const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const PDFJS_WORKER = '../../assets/vendor/pdfjs/pdf.worker.min.js';
     const TOOL_GROUPS = [
         {
             label: 'ORGANIZAR PDF',
@@ -509,7 +509,7 @@
 
     async function loadPdf(file, options = {}) {
         if (!window.PDFLib) {
-            throw new Error('No se pudo cargar el procesador PDF. Revisa tu conexión a internet y vuelve a intentarlo.');
+            throw new Error('No se pudo cargar el procesador PDF local. Recarga la página e inténtalo otra vez.');
         }
         try {
             return await PDFLib.PDFDocument.load(await file.arrayBuffer(), {
@@ -553,7 +553,7 @@
     function requireLibraries(names) {
         for (const [name, value] of Object.entries(names)) {
             if (!value) {
-                throw new Error(`No se pudo cargar ${name}. Revisa la conexión a internet e inténtalo otra vez.`);
+                throw new Error(`No se pudo cargar ${name} desde los recursos locales. Recarga la página e inténtalo otra vez.`);
             }
         }
     }
@@ -646,12 +646,13 @@
         const source = await loadPdf(file);
         const pages = Core.parsePageRanges(document.getElementById('pmPageRange').value, source.getPageCount());
         downloadPdf(await createPdfFromPages(source, pages), outputName('paginas-extraidas'));
-        showStatus(`Se extrajeron ${pages.length} páginas.`, 'success', 100);
+        const pageLabel = pages.length === 1 ? 'página' : 'páginas';
+        showStatus(`Se extrajeron ${pages.length} ${pageLabel}.`, 'success', 100);
     }
 
     async function pdfJsDocument(file) {
         if (!window.pdfjsLib) {
-            throw new Error('No se pudo cargar el visor PDF. Revisa tu conexión a internet y vuelve a intentarlo.');
+            throw new Error('No se pudo cargar el visor PDF local. Recarga la página e inténtalo otra vez.');
         }
         pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
         try {

@@ -1,0 +1,7 @@
+Librerías locales usadas por PDFMASTER (procesamiento en el navegador):
+
+- pdf-lib 1.17.1 · MIT · https://github.com/Hopding/pdf-lib
+- PDF.js 3.11.174 (pdf.min.js y pdf.worker.min.js) · Apache-2.0 · https://github.com/mozilla/pdf.js
+- JSZip 3.10.1 · MIT/GPLv3 · https://github.com/Stuk/jszip
+
+Se incluyen copias locales para que las herramientas funcionen sin depender de CDN externos.

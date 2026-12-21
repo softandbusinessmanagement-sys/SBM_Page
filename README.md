@@ -315,8 +315,8 @@ consentimiento cuando exista cuenta.
   modelos externos de IA.
 - Las calculadoras muestran estimaciones y LEGALDOC genera borradores; revisa
   tasas, normas y documentos antes de usarlos para tomar decisiones.
-- PDFMASTER y QRBUSINESS cargan dependencias desde CDN. DOCUPRO también requiere
-  una biblioteca CDN para ciertas exportaciones.
+- PDFMASTER y QRBUSINESS sirven sus dependencias desde el repositorio. DOCUPRO
+  requiere conexión a internet para cargar jsPDF y sus complementos desde CDN.
 - El formulario de contacto usa `api/contact.js` para validar y enviar mensajes
   mediante Resend, con límite de frecuencia en Upstash Redis. El contenido del
   mensaje no se almacena en la aplicación; también prepara un mensaje de
