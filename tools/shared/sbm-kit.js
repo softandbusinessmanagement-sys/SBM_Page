@@ -156,12 +156,14 @@
   @media print{body{padding:0}.print-toolbar{display:none}@page{margin:15mm}}
   ${extraCss}
 </style></head><body>
-<div class="print-toolbar"><button type="button" onclick="window.print()">Imprimir / Guardar PDF</button><button type="button" class="secondary" onclick="window.close()">Cerrar</button></div>
+<div class="print-toolbar"><button type="button" data-print>Imprimir / Guardar PDF</button><button type="button" class="secondary" data-close>Cerrar</button></div>
 <div class="print-sheet">${bodyHtml}</div>
 </body></html>`;
     win.document.open();
     win.document.write(doc);
     win.document.close();
+    win.document.querySelector('[data-print]')?.addEventListener('click', () => win.print());
+    win.document.querySelector('[data-close]')?.addEventListener('click', () => win.close());
     win.focus();
     return true;
   };

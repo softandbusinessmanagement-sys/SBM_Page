@@ -4,7 +4,7 @@
   "private": true,
   "description": "Sitio web, demos interactivas y herramientas digitales de SBM TECH E.I.R.L.",
   "scripts": {
-    "test": "node --test tests/contact-api.test.js tests/complaints-api.test.js tools/shared/sbm-tool-logic.test.js tools/calculapro/calculapro-core.test.js tools/cotizapro/cotizapro-core.test.js tools/pdfmaster/pdfmaster-core.test.js \"Sistemas Excel/ontable/tests/vanilla-core.test.js\" \"Sistemas Excel/ontable/tests/dashboard-core.test.mjs\" \"Sistemas Excel/demos-rubros/rubros.test.js\" \"Sistemas Excel/farmacia-inventario/tests/backend.test.cjs\" \"Sistemas Excel/gimnasio-gestion/tests/gym-domain.test.cjs\"",
+    "test": "node --test tests/security-static.test.js tests/contact-api.test.js tests/complaints-api.test.js tools/shared/sbm-tool-logic.test.js tools/calculapro/calculapro-core.test.js tools/cotizapro/cotizapro-core.test.js tools/pdfmaster/pdfmaster-core.test.js \"Sistemas Excel/ontable/tests/vanilla-core.test.js\" \"Sistemas Excel/ontable/tests/dashboard-core.test.mjs\" \"Sistemas Excel/demos-rubros/rubros.test.js\" \"Sistemas Excel/farmacia-inventario/tests/backend.test.cjs\" \"Sistemas Excel/gimnasio-gestion/tests/gym-domain.test.cjs\"",
     "check:links": "node scripts/check-links.mjs",
     "check:quality": "node scripts/check-quality.mjs",
     "check": "npm run check:links && npm run check:quality",

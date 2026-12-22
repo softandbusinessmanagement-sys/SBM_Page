@@ -4,6 +4,10 @@
 
 // Global variables
 let selectedDocType = null;
+function escapeAttr(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
 let businessInfo = {
     name: '',
     address: '',
@@ -220,31 +224,31 @@ function createQuotationForm(docType) {
             <div class="form-group">
                 <label class="form-label" for="businessName">Nombre de la Empresa *</label>
                 <input type="text" id="businessName" class="form-input" 
-                       value="${businessInfo.name || ''}" 
+                       value="${escapeAttr(businessInfo.name)}" 
                        placeholder="Ej: SBM TECH E.I.R.L." required>
             </div>
             <div class="form-group">
                 <label class="form-label" for="businessTaxId">RUC / DNI *</label>
                 <input type="text" id="businessTaxId" class="form-input" 
-                       value="${businessInfo.taxId || ''}" 
+                       value="${escapeAttr(businessInfo.taxId)}" 
                        placeholder="Ej: 20123456789" required>
             </div>
             <div class="form-group">
                 <label class="form-label" for="businessAddress">Dirección</label>
                 <input type="text" id="businessAddress" class="form-input" 
-                       value="${businessInfo.address || ''}" 
+                       value="${escapeAttr(businessInfo.address)}" 
                        placeholder="Ej: Calle Real 123, Huancayo">
             </div>
             <div class="form-group">
                 <label class="form-label" for="businessPhone">Teléfono</label>
                 <input type="tel" id="businessPhone" class="form-input" 
-                       value="${businessInfo.phone || ''}" 
+                       value="${escapeAttr(businessInfo.phone)}" 
                        placeholder="Ej: +51 973 012 326">
             </div>
             <div class="form-group">
                 <label class="form-label" for="businessEmail">Email</label>
                 <input type="email" id="businessEmail" class="form-input" 
-                       value="${businessInfo.email || ''}" 
+                       value="${escapeAttr(businessInfo.email)}" 
                        placeholder="Ej: contacto@empresa.com">
             </div>
         </div>
@@ -307,7 +311,7 @@ function createQuotationForm(docType) {
         <div id="itemsContainer">
             <!-- Items will be added here -->
         </div>
-        <button type="button" class="add-row-btn" onclick="addItem()">
+        <button type="button" class="add-row-btn" data-onclick="addItem()">
             <i class="fas fa-plus"></i> Agregar Ítem
         </button>
     `;
@@ -335,15 +339,15 @@ function createQuotationForm(docType) {
     templateSection.innerHTML = `
         <h3 class="form-section-title"><i class="fas fa-palette"></i> Plantilla</h3>
         <div class="template-options">
-            <div class="template-option selected" data-template="classica" onclick="selectTemplate(this, 'classica')">
+            <div class="template-option selected" data-template="classica" data-onclick="selectTemplate(this, 'classica')">
                 <i class="fas fa-file"></i>
                 <span class="sr-only">Clásica</span>
             </div>
-            <div class="template-option" data-template="moderna" onclick="selectTemplate(this, 'moderna')">
+            <div class="template-option" data-template="moderna" data-onclick="selectTemplate(this, 'moderna')">
                 <i class="fas fa-file-alt"></i>
                 <span class="sr-only">Moderna</span>
             </div>
-            <div class="template-option" data-template="ejecutiva" onclick="selectTemplate(this, 'ejecutiva')">
+            <div class="template-option" data-template="ejecutiva" data-onclick="selectTemplate(this, 'ejecutiva')">
                 <i class="fas fa-file-pdf"></i>
                 <span class="sr-only">Ejecutiva</span>
             </div>
@@ -390,12 +394,12 @@ function addItem() {
     row.className = 'row-item';
     row.innerHTML = `
         <input type="text" class="form-input" placeholder="Descripción del producto/servicio" 
-               onchange="updateItemTotals(this)">
+               data-onchange="updateItemTotals(this)">
         <input type="number" class="form-input" placeholder="Cantidad" min="1" value="1" 
-               onchange="updateItemTotals(this)">
+               data-onchange="updateItemTotals(this)">
         <input type="number" class="form-input" placeholder="Precio unitario" min="0" step="0.01" value="0" 
-               onchange="updateItemTotals(this)">
-        <button class="remove-row" onclick="removeItem(this)">
+               data-onchange="updateItemTotals(this)">
+        <button class="remove-row" data-onclick="removeItem(this)">
             <i class="fas fa-times"></i>
         </button>
     `;
@@ -475,17 +479,17 @@ function createServiceOrderForm() {
                 <div class="form-group">
                     <label class="form-label" for="soBusinessName">Nombre de la Empresa *</label>
                     <input type="text" id="soBusinessName" class="form-input" 
-                           value="${businessInfo.name || ''}" placeholder="Ej: SBM TECH E.I.R.L." required>
+                           value="${escapeAttr(businessInfo.name)}" placeholder="Ej: SBM TECH E.I.R.L." required>
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="soBusinessTaxId">RUC *</label>
                     <input type="text" id="soBusinessTaxId" class="form-input" 
-                           value="${businessInfo.taxId || ''}" placeholder="Ej: 20123456789" required>
+                           value="${escapeAttr(businessInfo.taxId)}" placeholder="Ej: 20123456789" required>
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="soBusinessEmail">Email</label>
                     <input type="email" id="soBusinessEmail" class="form-input" 
-                           value="${businessInfo.email || ''}" placeholder="Ej: contacto@empresa.com">
+                           value="${escapeAttr(businessInfo.email)}" placeholder="Ej: contacto@empresa.com">
                 </div>
             </div>
         </div>
@@ -543,11 +547,11 @@ function createServiceOrderForm() {
         <div class="form-section">
             <h3 class="form-section-title"><i class="fas fa-palette"></i> Plantilla</h3>
             <div class="template-options">
-                <div class="template-option selected" data-template="classica" onclick="selectTemplate(this, 'classica')">
+                <div class="template-option selected" data-template="classica" data-onclick="selectTemplate(this, 'classica')">
                     <i class="fas fa-file"></i>
                     <span class="sr-only">Clásica</span>
                 </div>
-                <div class="template-option" data-template="moderna" onclick="selectTemplate(this, 'moderna')">
+                <div class="template-option" data-template="moderna" data-onclick="selectTemplate(this, 'moderna')">
                     <i class="fas fa-file-alt"></i>
                     <span class="sr-only">Moderna</span>
                 </div>
@@ -595,7 +599,7 @@ function createContractForm() {
                 <div class="form-group">
                     <label class="form-label" for="contractParty1">Parte 1 *</label>
                     <input type="text" id="contractParty1" class="form-input" 
-                           value="${businessInfo.name || ''}" 
+                           value="${escapeAttr(businessInfo.name)}" 
                            placeholder="Ej: SBM TECH E.I.R.L." required>
                 </div>
                 <div class="form-group">
@@ -611,7 +615,7 @@ function createContractForm() {
             <div id="contractClauses">
                 <!-- Clauses will be added here -->
             </div>
-            <button type="button" class="add-row-btn" onclick="addClause()">
+            <button type="button" class="add-row-btn" data-onclick="addClause()">
                 <i class="fas fa-plus"></i> Agregar Cláusula
             </button>
         </div>
@@ -619,11 +623,11 @@ function createContractForm() {
         <div class="form-section">
             <h3 class="form-section-title"><i class="fas fa-palette"></i> Plantilla</h3>
             <div class="template-options">
-                <div class="template-option selected" data-template="legal" onclick="selectTemplate(this, 'legal')">
+                <div class="template-option selected" data-template="legal" data-onclick="selectTemplate(this, 'legal')">
                     <i class="fas fa-file-contract"></i>
                     <span class="sr-only">Legal</span>
                 </div>
-                <div class="template-option" data-template="simple" onclick="selectTemplate(this, 'simple')">
+                <div class="template-option" data-template="simple" data-onclick="selectTemplate(this, 'simple')">
                     <i class="fas fa-file"></i>
                     <span class="sr-only">Simple</span>
                 </div>
@@ -650,7 +654,7 @@ function addClause() {
     row.innerHTML = `
         <textarea class="form-input form-textarea" placeholder="Ej: La parte 1 se compromete a..." 
                   style="width: 100%; grid-column: 1 / -1;" required></textarea>
-        <button class="remove-row" onclick="removeClause(this)">
+        <button class="remove-row" data-onclick="removeClause(this)">
             <i class="fas fa-times"></i>
         </button>
     `;
@@ -680,12 +684,12 @@ function createLetterForm() {
                 <div class="form-group">
                     <label class="form-label" for="letterBusinessName">Nombre de la Empresa *</label>
                     <input type="text" id="letterBusinessName" class="form-input" 
-                           value="${businessInfo.name || ''}" placeholder="Ej: SBM TECH E.I.R.L." required>
+                           value="${escapeAttr(businessInfo.name)}" placeholder="Ej: SBM TECH E.I.R.L." required>
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="letterBusinessAddress">Dirección *</label>
                     <input type="text" id="letterBusinessAddress" class="form-input" 
-                           value="${businessInfo.address || ''}" placeholder="Ej: Calle Real 123, Huancayo" required>
+                           value="${escapeAttr(businessInfo.address)}" placeholder="Ej: Calle Real 123, Huancayo" required>
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="letterDate">Fecha *</label>
@@ -737,11 +741,11 @@ function createLetterForm() {
         <div class="form-section">
             <h3 class="form-section-title"><i class="fas fa-palette"></i> Plantilla</h3>
             <div class="template-options">
-                <div class="template-option selected" data-template="formal" onclick="selectTemplate(this, 'formal')">
+                <div class="template-option selected" data-template="formal" data-onclick="selectTemplate(this, 'formal')">
                     <i class="fas fa-envelope-open-text"></i>
                     <span class="sr-only">Formal</span>
                 </div>
-                <div class="template-option" data-template="casual" onclick="selectTemplate(this, 'casual')">
+                <div class="template-option" data-template="casual" data-onclick="selectTemplate(this, 'casual')">
                     <i class="fas fa-envelope"></i>
                     <span class="sr-only">Casual</span>
                 </div>
@@ -769,13 +773,13 @@ function createCertificateForm() {
                 <div class="form-group">
                     <label class="form-label" for="certBusinessName">Nombre *</label>
                     <input type="text" id="certBusinessName" class="form-input" 
-                           value="${businessInfo.name || ''}" 
+                           value="${escapeAttr(businessInfo.name)}" 
                            placeholder="Ej: SBM TECH E.I.R.L." required>
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="certBusinessAddress">Dirección</label>
                     <input type="text" id="certBusinessAddress" class="form-input" 
-                           value="${businessInfo.address || ''}" 
+                           value="${escapeAttr(businessInfo.address)}" 
                            placeholder="Ej: Huancayo, Perú">
                 </div>
             </div>
@@ -829,11 +833,11 @@ function createCertificateForm() {
         <div class="form-section">
             <h3 class="form-section-title"><i class="fas fa-palette"></i> Plantilla</h3>
             <div class="template-options">
-                <div class="template-option selected" data-template="elegant" onclick="selectTemplate(this, 'elegant')">
+                <div class="template-option selected" data-template="elegant" data-onclick="selectTemplate(this, 'elegant')">
                     <i class="fas fa-certificate"></i>
                     <span class="sr-only">Elegante</span>
                 </div>
-                <div class="template-option" data-template="minimal" onclick="selectTemplate(this, 'minimal')">
+                <div class="template-option" data-template="minimal" data-onclick="selectTemplate(this, 'minimal')">
                     <i class="fas fa-file"></i>
                     <span class="sr-only">Mínimalista</span>
                 </div>

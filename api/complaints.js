@@ -235,10 +235,20 @@ function validateSubmission(body) {
 }
 
 function getClientIp(req) {
+  // Vercel sobrescribe estas cabeceras con la IP real del cliente; no las puede falsificar el visitante.
+  for (const header of ['x-vercel-forwarded-for', 'x-real-ip']) {
+    const value = req.headers[header];
+    const candidate = typeof value === 'string' ? value.split(',')[0].trim() : '';
+    if (candidate && isIP(candidate)) {
+      return candidate;
+    }
+  }
+
   const forwardedFor = req.headers['x-forwarded-for'];
   if (typeof forwardedFor !== 'string') {
     return '';
   }
+
   const addresses = forwardedFor.split(',').map((address) => address.trim());
   const trustedProxyAddress = addresses.at(-1);
   return trustedProxyAddress && isIP(trustedProxyAddress) ? trustedProxyAddress : '';

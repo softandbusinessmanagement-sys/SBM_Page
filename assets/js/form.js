@@ -522,8 +522,8 @@ function showNotification(type, title, message, duration = 5000) {
     }
     
     // Sanitize message content
-    const sanitizedTitle = sanitizeInput(title, 'text');
-    const sanitizedMessage = sanitizeInput(message, 'text');
+    const safeTitle = String(title ?? '');
+    const safeMessage = String(message ?? '');
     
     // Create notification container if it doesn't exist
     let container = document.querySelector('.notification-container');
@@ -554,11 +554,14 @@ function showNotification(type, title, message, duration = 5000) {
     notification.innerHTML = `
         <i class="fas ${iconMap[type]} notification-icon" style="color: ${colorMap[type]}"></i>
         <div class="notification-message">
-            <div class="notification-title" style="color: #fff; font-weight: 600; margin-bottom: 0.25rem;">${sanitizedTitle}</div>
-            <div class="notification-text" style="color: #c0c0d8; font-size: 0.875rem;">${sanitizedMessage}</div>
+            <div class="notification-title" style="color: #fff; font-weight: 600; margin-bottom: 0.25rem;"></div>
+            <div class="notification-text" style="color: #c0c0d8; font-size: 0.875rem;"></div>
         </div>
         <button class="notification-close" style="color: #c0c0d8; background: none; border: none; cursor: pointer; font-size: 1rem;" aria-label="Cerrar">&times;</button>
     `;
+    
+    notification.querySelector('.notification-title').textContent = safeTitle;
+    notification.querySelector('.notification-text').textContent = safeMessage;
     
     // Style the notification
     notification.style.cssText = `

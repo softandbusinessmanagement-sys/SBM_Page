@@ -5,6 +5,15 @@
 **Tipo de análisis:** auditoría técnica, funcional, de producto, de contenidos, legal/SEO y de infraestructura.  
 **Naturaleza de los porcentajes:** son estimaciones ponderadas por evidencia verificable, no una métrica exacta. La rúbrica se explica en la sección 2.
 
+> **Actualización 22-dic-2026.** Este diagnóstico es del 20-dic y algunas cifras ya cambiaron:
+> hoy hay **95 pruebas** (antes 38), **CI en GitHub Actions** (tests, enlaces, calidad y gitleaks),
+> páginas legales y Libro de Reclamaciones publicados, y migraciones de Supabase con RLS verificadas por prueba.
+> Endurecimiento aplicado: CSP **sin `unsafe-inline` en `script-src`** (scripts y manejadores en línea de
+> CALCULAPRO, EXCELPRO y DocuPro movidos a archivos con delegación de eventos), supabase-js servido localmente,
+> IP del cliente tomada de `x-vercel-forwarded-for`/`x-real-ip` para el rate limit, y escapado de datos en DocuPro y notificaciones.
+> Pendiente: rotar claves de Supabase/Resend, retención de reclamos (5 años, coherente con `privacidad.html`)
+> y pruebas E2E.
+
 ---
 
 ## 1. Veredicto ejecutivo
