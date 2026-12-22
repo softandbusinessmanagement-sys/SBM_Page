@@ -165,7 +165,8 @@ actuales se mantienen gratuitas hasta definir sus funciones Pro.
 
 | Proyecto | Descripción | Enlace |
 |---|---|---|
-| GMSchool | Plataforma de gestión académica para instituciones educativas. | [Visitar sitio](https://gmschool.pe/) |
+| GMSchool · IEP Gabriela Mistral | Plataforma web institucional para la IEP Gabriela Mistral: servicios educativos, matrícula, comunidad, galería, repositorio y asistente de WhatsApp. | [Visitar sitio](https://gmschool.pe/) |
+| FILAM Centroplast | Sitio corporativo y catálogo digital de tuberías y accesorios de PVC/HDPE: productos, descargas técnicas, contacto y área de cliente. | [Visitar sitio](https://www.filamcentroplast.com.pe/) |
 | Sistema de Ventas – Taller Buendía | Aplicación de escritorio para ventas, clientes, contratos e inventario. | [Solicitar información](https://www.sbmtech.pe/#contact) |
 | Sistema de Inventario en C++ | Gestión de inventario con listas enlazadas, operaciones CRUD, búsqueda y ordenamiento. | [Consultar](https://www.sbmtech.pe/#contact) |
 | docx2pdf | Conversión de documentos y archivos a PDF en el navegador. | [Abrir aplicación](https://docx2pdf-jet.vercel.app/) |
