@@ -91,7 +91,7 @@ conexiones a sistemas productivos ni guardan operaciones reales.
 
 | Demo | Qué puedes explorar | Acceso |
 |---|---|---|
-| DMA GYM | Cuatro propuestas web, un panel de gestión y un prototipo móvil para socios con rutinas guiadas. | [Abrir propuestas DMA GYM](Sistemas%20Excel/gimnasio-gestion/dma-demos/index.html) |
+| DMA GYM | Cuatro diseños web, planes comerciales, un panel de gestión y un prototipo móvil para socios con rutinas guiadas. | [Abrir propuestas DMA GYM](Sistemas%20Excel/gimnasio-gestion/dma-demos/index.html) |
 | Inventario y ventas | Productos, movimientos de inventario y operaciones de venta. | [Ver demo](Sistemas%20Excel/demo-experience.html?demo=inventory) |
 | Inventario para botica | Medicamentos, reposiciones, existencias y ventas. | [Ver demo](Sistemas%20Excel/demo-experience.html?demo=pharmacy) |
 | Gestión veterinaria | Historial clínico por paciente, atenciones, descuentos, farmacia y ventas de Petshop. | [Ver presentación](Sistemas%20Excel/demo-experience.html?demo=veterinary) · [Abrir demo del sistema](Sistemas%20Excel/veterinaria-inventario/demo.html) |
