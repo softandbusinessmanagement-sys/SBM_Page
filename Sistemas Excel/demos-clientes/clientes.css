@@ -21,6 +21,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img, svg { display: block; max-width: 100%; }
+img { height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
@@ -129,7 +130,7 @@ body { color: var(--ink); background: var(--bg); }
 .nav-toggle { display: none; width: 40px; height: 40px; place-items: center; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--card); }
 
 /* ---------- Botones ---------- */
-.btn-solid, .btn-line {
+.btn-solid, .btn-line, .btn-accent {
   display: inline-flex;
   min-height: 46px;
   align-items: center;
@@ -434,7 +435,7 @@ body { color: var(--ink); background: var(--bg); }
 @media (max-width: 460px) {
   .hero-collage-small { width: 42%; border-width: 4px; }
   .client-hero h1 { font-size: 34px; }
-  .hero-actions .btn-solid, .hero-actions .btn-line { width: 100%; }
+  .hero-actions .btn-solid, .hero-actions .btn-line, .hero-actions .btn-accent { width: 100%; }
   .client-header { gap: 8px; padding-inline: 12px; }
   .client-brand strong { font-size: 13px; }
   .client-brand small { font-size: 8px; }
