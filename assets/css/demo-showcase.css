@@ -248,3 +248,85 @@
         transition: none;
     }
 }
+
+/* ---------- Demos personalizadas por cliente ---------- */
+.personal-demos {
+    margin-bottom: 2rem;
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid rgba(0, 229, 255, .16);
+    border-radius: var(--border-radius-2xl);
+    background:
+        radial-gradient(ellipse at 92% 0%, rgba(0, 229, 255, .1), transparent 24rem),
+        linear-gradient(135deg, rgba(18, 18, 42, .92), rgba(10, 10, 26, .96));
+}
+
+.personal-demos-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.personal-demos-head h3 {
+    margin: 6px 0 0;
+    color: var(--text-primary);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    letter-spacing: -.02em;
+}
+
+.personal-demos-head p {
+    max-width: 380px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+.personal-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.personal-demo-card {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .035);
+    transition: transform .2s, border-color .2s, background .2s;
+}
+
+.personal-demo-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--demo-color) 70%, transparent);
+    background: rgba(255, 255, 255, .06);
+}
+
+.personal-demo-icon {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    border-radius: 11px;
+    color: #fff;
+    background: var(--demo-color);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--demo-color) 35%, transparent);
+    font-size: 15px;
+}
+
+.personal-demo-text { min-width: 0; flex: 1; }
+.personal-demo-text strong { display: block; overflow: hidden; color: var(--text-primary); font-size: .92rem; text-overflow: ellipsis; white-space: nowrap; }
+.personal-demo-text small { display: block; overflow: hidden; margin-top: 2px; color: var(--text-muted); font-size: .74rem; text-overflow: ellipsis; white-space: nowrap; }
+.personal-demo-arrow { flex: 0 0 auto; color: var(--demo-color); font-size: 12px; transition: transform .2s; }
+.personal-demo-card:hover .personal-demo-arrow { transform: translateX(3px); }
+
+@media (max-width: 900px) {
+    .personal-demo-grid { grid-template-columns: minmax(0, 1fr); }
+}

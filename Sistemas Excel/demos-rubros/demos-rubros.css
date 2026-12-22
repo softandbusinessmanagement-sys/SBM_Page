@@ -28,8 +28,7 @@ h1, h2, h3, p { margin-top: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--c) 65%, #fff); outline-offset: 3px; }
 
-/* ---------------- Catálogo ---------------- */
-.catalog-page { min-height: 100vh; color: #eef1f8; background: var(--navy); }
+/* ---------------- Catálogo ---------------- */.catalog-page { min-height: 100vh; color: #eef1f8; background: var(--navy); }
 .catalog-shell { width: min(1240px, 100%); margin: 0 auto; padding: 0 24px; }
 .catalog-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; border-bottom: 1px solid rgba(255, 255, 255, .09); }
 .catalog-brand { display: inline-flex; align-items: center; gap: 12px; }
@@ -56,6 +55,12 @@ h1, h2, h3, p { margin-top: 0; }
 .catalog-search input { width: 100%; min-height: 52px; padding: 0 18px 0 45px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 12px; outline: 0; color: #fff; background: rgba(255, 255, 255, .06); font-size: 14px; }
 .catalog-search input::placeholder { color: #8e99af; }
 .catalog-search input:focus { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(0, 229, 255, .12); }
+
+.client-demo-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 18px 0 0; }
+.client-demo-label { display: inline-flex; align-items: center; gap: 7px; margin-right: 4px; color: #8e99af; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.client-demo-label i { color: var(--cyan); }
+.client-demo-strip a { display: inline-flex; min-height: 32px; align-items: center; gap: 6px; padding: 0 11px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; color: #d4dcea; background: rgba(255, 255, 255, .04); font-size: 10px; font-weight: 700; }
+.client-demo-strip a:hover { border-color: var(--cyan); color: var(--cyan); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 30px; }
 .chip { display: inline-flex; min-height: 36px; align-items: center; gap: 7px; padding: 0 13px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; color: #c4ccdc; background: transparent; font-size: 11px; font-weight: 700; }
