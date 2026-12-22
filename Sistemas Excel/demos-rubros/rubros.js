@@ -18,7 +18,7 @@
     gastronomia: {
       sistema: 'Pedidos y caja',
       kpi: ['Ventas de hoy', 'Pedidos', 'Ticket promedio', 'Por cobrar'],
-      columnas: ['Pedido', 'Mesa', 'Total', 'Estado'],
+      columnas: ['Cliente', 'Mesa', 'Total', 'Estado'],
       campos: [['cliente', 'Cliente', 'text'], ['detalle', 'Mesa', 'text'], ['monto', 'Total (S/)', 'number']],
       modulos: [['inicio', 'Inicio', 'fa-house'], ['registros', 'Pedidos', 'fa-receipt'], ['caja', 'Caja', 'fa-cash-register'], ['config', 'Configuración', 'fa-gear']],
       gastos: [['Alquiler del local', 600], ['Servicios (luz y agua)', 180], ['Insumos', 240]],

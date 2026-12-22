@@ -3,67 +3,156 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b16">
-  <meta name="description" content="Demos web y sistemas de gestión por rubro: restaurante, hotel, botica, colegio, ferretería, gimnasio y más. Explora la demo de tu negocio.">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="Demos web y sistemas de gestión por rubro: restaurante, hotel, botica, colegio, ferretería, gimnasio y más. Explora la landing y el sistema de tu negocio.">
   <title>Demos por rubro | SBM TECH</title>
   <link rel="icon" type="image/png" href="../../assets/images/logos/sbmtech-logo.png">
   <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="demos-rubros.css?v=f589dba">
+  <link rel="stylesheet" href="demos-rubros.css?v=20261222a">
 </head>
 <body class="catalog-page">
   <header class="catalog-header">
-    <div class="catalog-shell" style="display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%">
-      <a class="catalog-brand" href="../../index.html">
+    <div class="catalog-shell catalog-header-inner">
+      <a class="catalog-brand" href="../../index.html" aria-label="SBM TECH, ir al sitio principal">
         <img src="../../assets/images/logos/sbmtech-logo.png" alt="" width="42" height="42">
         <span><strong>SBM TECH</strong><small>Demos por rubro</small></span>
       </a>
-      <div class="catalog-header-links">
-        <a href="../../index.html">Ir al sitio principal</a>
+      <nav class="catalog-header-nav" aria-label="Navegación del catálogo">
+        <a href="#demos-reales">Demos reales</a>
+        <a href="#catalogo">Catálogo</a>
         <a class="catalog-back" href="../../index.html#demos"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a demos</a>
-      </div>
+      </nav>
     </div>
   </header>
 
   <main>
     <section class="catalog-hero">
-      <div class="catalog-shell">
-        <p class="catalog-eyebrow">Demos interactivas · SBM TECH</p>
-        <h1>Encuentra la demo de <em>tu negocio</em>.</h1>
-        <p>Explora cómo se vería la web de tu rubro y prueba un panel de gestión con datos de ejemplo. Cada demo conserva la identidad del negocio: si es una landing, se ve como una landing; si es un sistema, se opera como un sistema.</p>
-        <div class="catalog-search">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input id="rubroSearch" type="search" placeholder="Busca tu rubro: restaurante, hotel, botica, colegio…" aria-label="Buscar por rubro o negocio" autocomplete="off">
+      <div class="catalog-shell catalog-hero-grid">
+        <div class="catalog-hero-copy">
+          <p class="catalog-eyebrow">Demos interactivas · SBM TECH</p>
+          <h1>Encuentra la demo de <em>tu negocio</em>.</h1>
+          <p class="catalog-hero-lead">Explora cómo se vería la web de tu rubro y prueba un panel de gestión con datos de ejemplo. Cada demo incluye una landing y un sistema pensados para la operación real del negocio.</p>
+          <div class="catalog-search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="rubroSearch" type="search" placeholder="Busca tu rubro: restaurante, hotel, botica, colegio…" aria-label="Buscar por rubro o negocio" autocomplete="off">
+          </div>
+          <ul class="catalog-stats" aria-label="Contenido del catálogo">
+            <li><strong>23</strong><span>rubros</span></li>
+            <li><strong>7</strong><span>sectores</span></li>
+            <li><strong>Landing + sistema</strong><span>en cada demo</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-preview" aria-hidden="true">
+          <div class="hero-preview-window">
+            <div class="hero-preview-bar">
+              <span></span><span></span><span></span>
+              <small>sbmtech.pe / demos</small>
+            </div>
+            <div class="hero-preview-media">
+              <img src="assets/fotos/restaurante.webp" alt="" width="800" height="500" decoding="async">
+              <span class="hero-preview-tag"><i class="fa-solid fa-bowl-food"></i> Restaurante</span>
+            </div>
+            <div class="hero-preview-body">
+              <small>Demo de landing</small>
+              <strong>Restaurante El Mantaro</strong>
+              <p>Sabor de casa, atención de barrio.</p>
+            </div>
+          </div>
+          <div class="hero-preview-panel">
+            <div class="hero-preview-panel-head">
+              <span>Ventas de hoy</span>
+              <i class="fa-solid fa-arrow-trend-up"></i>
+            </div>
+            <strong>S/ 1,240.00</strong>
+            <div class="hero-mini-bars">
+              <span style="height:42%"></span><span style="height:68%"></span><span style="height:52%"></span><span style="height:88%"></span><span style="height:74%"></span><span style="height:96%"></span>
+            </div>
+            <small><i class="fa-solid fa-circle"></i> Sistema de gestión · demo</small>
+          </div>
         </div>
       </div>
     </section>
 
     <div class="catalog-shell">
-      <div class="client-demo-strip" aria-label="Demos reales personalizadas">
-        <span class="client-demo-label"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Demos reales personalizadas</span>
-        <a href="../demos-clientes/isla-turunas.html">Isla de las Turunas</a>
-        <a href="../demos-clientes/casa-del-chef.html">La Casa del Chef</a>
-        <a href="../demos-clientes/confort-hotel.html">Confort Hotel</a>
-        <span class="client-demo-note">Válidas por 12 días · <a href="https://wa.me/51973012326?text=Hola%20SBM%20TECH%2C%20quiero%20mi%20demo%20personalizada%20gratis" target="_blank" rel="noopener noreferrer">solicita la tuya gratis</a></span>
-      </div>
-      <div id="rubroChips" class="chips" role="group" aria-label="Filtrar por categoría"></div>
-      <div class="catalog-meta">
-        <span id="rubroCount" aria-live="polite"></span>
-        <span>23 rubros · landing y sistema</span>
-      </div>
-      <div id="rubroGrid" class="rubro-grid"></div>
-      <p id="rubroEmpty" class="catalog-empty" hidden>No encontramos ese rubro. Prueba con otra palabra o escríbenos por WhatsApp.</p>
+      <section class="real-demos" id="demos-reales" aria-labelledby="realDemosTitle">
+        <div class="real-demos-head">
+          <div>
+            <p class="catalog-eyebrow">Trabajos reales</p>
+            <h2 id="realDemosTitle">Demos personalizadas de nuestros clientes</h2>
+            <p class="real-demos-lead">Tres negocios reales, con sus fotos, carta, habitaciones y canales de atención. Así se ve un proyecto hecho a medida.</p>
+          </div>
+          <p class="real-demos-notice">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            <span>Tiene validez por 12 días. <a href="https://wa.me/51973012326?text=Hola%20SBM%20TECH%2C%20quiero%20mi%20demo%20personalizada%20gratis" target="_blank" rel="noopener noreferrer">Solicita tu demo personalizada <span>gratis <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></span>
+          </p>
+        </div>
+        <div class="real-demos-grid">
+          <a class="real-card" href="../demos-clientes/isla-turunas.html">
+            <div class="real-card-media">
+              <img src="../demos-clientes/assets/turunas/card.webp" alt="Piscinas y áreas verdes de Isla de las Turunas" width="600" height="400" loading="lazy" decoding="async">
+              <span class="real-card-badge">Caso real</span>
+            </div>
+            <div class="real-card-body">
+              <small>La Merced, Chanchamayo</small>
+              <h3>Isla de las Turunas</h3>
+              <span class="real-card-link">Ver demo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+          <a class="real-card" href="../demos-clientes/casa-del-chef.html">
+            <div class="real-card-media">
+              <img src="../demos-clientes/assets/chef/card.webp" alt="Carta y ambiente de La Casa del Chef" width="550" height="367" loading="lazy" decoding="async">
+              <span class="real-card-badge">Caso real</span>
+            </div>
+            <div class="real-card-body">
+              <small>Restaurante y eventos</small>
+              <h3>La Casa del Chef</h3>
+              <span class="real-card-link">Ver demo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+          <a class="real-card" href="../demos-clientes/confort-hotel.html">
+            <div class="real-card-media">
+              <img src="../demos-clientes/assets/hotel/card.webp" alt="Habitaciones y piscina de Confort Hotel" width="600" height="400" loading="lazy" decoding="async">
+              <span class="real-card-badge">Caso real</span>
+            </div>
+            <div class="real-card-body">
+              <small>Pichanaki, Junín</small>
+              <h3>Confort Hotel</h3>
+              <span class="real-card-link">Ver demo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="catalog-block" id="catalogo" aria-labelledby="catalogoTitle">
+        <div class="catalog-block-head">
+          <div>
+            <p class="catalog-eyebrow">Catálogo de demos</p>
+            <h2 id="catalogoTitle">Explora por rubro</h2>
+          </div>
+          <p>Cada rubro es un negocio ficticio de ejemplo. Entra a la landing para ver la web y al sistema para probar el panel de gestión.</p>
+        </div>
+        <div class="catalog-toolbar">
+          <div id="rubroChips" class="chips" role="group" aria-label="Filtrar por categoría"></div>
+          <div class="catalog-meta">
+            <span id="rubroCount" aria-live="polite"></span>
+          </div>
+        </div>
+        <div id="rubroGrid" class="rubro-grid"></div>
+        <p id="rubroEmpty" class="catalog-empty" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> No encontramos ese rubro. Prueba con otra palabra o <a href="https://wa.me/51973012326?text=Hola%20SBM%20TECH%2C%20quiero%20una%20demo%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">escríbenos por WhatsApp</a>.</p>
+      </section>
     </div>
   </main>
 
   <footer class="catalog-footer">
-    <div class="catalog-shell" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;width:100%">
+    <div class="catalog-shell catalog-footer-inner">
       <span>© 2026 SBM TECH E.I.R.L. · Demos con datos ficticios</span>
-      <span><a href="../../index.html">sbmtech.pe</a> · <a href="../../privacidad.html">Privacidad</a> · <a href="../../terminos.html">Términos</a></span>
+      <span>Fotos de referencia: Wikimedia Commons · <a href="../../index.html">sbmtech.pe</a> · <a href="../../privacidad.html">Privacidad</a> · <a href="../../terminos.html">Términos</a></span>
     </div>
   </footer>
 
-  <script src="rubros.js"></script>
-  <script src="fotos.js"></script>
-  <script src="app.js"></script>
+  <script src="rubros.js?v=20261222a"></script>
+  <script src="fotos.js?v=20261222a"></script>
+  <script src="app.js?v=20261222a"></script>
 </body>
 </html>
