@@ -117,6 +117,32 @@
     });
   }
 
+  /* Galería con visor ampliado (si el navegador admite <dialog>). */
+  function setupGallery() {
+    const dialog = $('.photo-dialog');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    const image = $('.photo-dialog-img', dialog);
+    const caption = $('.photo-dialog-caption', dialog);
+    const closeButton = $('.photo-dialog-close', dialog);
+    const close = () => { if (dialog.open) dialog.close(); };
+    $$('[data-lightbox]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const thumb = $('img', link);
+        if (image) {
+          image.src = link.getAttribute('href') || '';
+          image.alt = (thumb && thumb.alt) || link.dataset.caption || '';
+        }
+        if (caption) caption.textContent = link.dataset.caption || (thumb && thumb.alt) || '';
+        dialog.showModal();
+      });
+    });
+    if (closeButton) closeButton.addEventListener('click', close);
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+  }
+
   function init() {
     setupNav();
     setupYear();
@@ -124,6 +150,7 @@
     setupBookings();
     setupInquiries();
     setupQr();
+    setupGallery();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

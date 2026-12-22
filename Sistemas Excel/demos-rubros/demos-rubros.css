@@ -183,7 +183,7 @@ h1, h2, h3, p { margin-top: 0; }
 .real-demos-notice a { color: var(--cyan-soft); font-weight: 700; }
 .real-demos-notice a span { white-space: nowrap; }
 .real-demos-notice a:hover { text-decoration: underline; }
-.real-demos-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.real-demos-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .real-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255, 255, 255, .1); border-radius: 16px; background: rgba(255, 255, 255, .045); transition: transform .22s, border-color .22s, background .22s, box-shadow .22s; }
 .real-card:hover { border-color: rgba(0, 217, 245, .45); background: rgba(255, 255, 255, .07); box-shadow: 0 20px 42px rgba(0, 0, 0, .28); transform: translateY(-3px); }
 .real-card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #111a2b; }
@@ -575,6 +575,9 @@ h1, h2, h3, p { margin-top: 0; }
   #systemNav button { width: auto; min-width: max-content; min-height: 36px; padding: 0 12px; font-size: 11px; }
   #systemNav button.is-active { box-shadow: inset 0 -2px var(--c); }
   .kpi-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .real-demos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .catalog-shell { padding: 0 20px; }
