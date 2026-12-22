@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="Demos web y sistemas de gestión por rubro: restaurante, hotel, botica, colegio, ferretería, gimnasio y más. Explora la demo de tu negocio.">
+  <title>Demos por rubro | SBM TECH</title>
+  <link rel="icon" type="image/png" href="../../assets/images/logos/sbmtech-logo.png">
+  <link rel="stylesheet" href="demos-rubros.css">
+</head>
+<body class="catalog-page">
+  <header class="catalog-header">
+    <div class="catalog-shell" style="display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%">
+      <a class="catalog-brand" href="../../index.html">
+        <img src="../../assets/images/logos/sbmtech-logo.png" alt="" width="42" height="42">
+        <span><strong>SBM TECH</strong><small>Demos por rubro</small></span>
+      </a>
+      <div class="catalog-header-links">
+        <a href="../../index.html">Ir al sitio principal</a>
+        <a class="catalog-back" href="../../index.html#demos"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a demos</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="catalog-hero">
+      <div class="catalog-shell">
+        <p class="catalog-eyebrow">Demos interactivas · SBM TECH</p>
+        <h1>Encuentra la demo de <em>tu negocio</em>.</h1>
+        <p>Explora cómo se vería la web de tu rubro y prueba un panel de gestión con datos de ejemplo. Cada demo conserva la identidad del negocio: si es una landing, se ve como una landing; si es un sistema, se opera como un sistema.</p>
+        <div class="catalog-search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="rubroSearch" type="search" placeholder="Busca tu rubro: restaurante, hotel, botica, colegio…" aria-label="Buscar por rubro o negocio" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <div class="catalog-shell">
+      <div id="rubroChips" class="chips" role="group" aria-label="Filtrar por categoría"></div>
+      <div class="catalog-meta">
+        <span id="rubroCount" aria-live="polite"></span>
+        <span>23 rubros · landing y sistema</span>
+      </div>
+      <div id="rubroGrid" class="rubro-grid"></div>
+      <p id="rubroEmpty" class="catalog-empty" hidden>No encontramos ese rubro. Prueba con otra palabra o escríbenos por WhatsApp.</p>
+    </div>
+  </main>
+
+  <footer class="catalog-footer">
+    <div class="catalog-shell" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;width:100%">
+      <span>© 2026 SBM TECH E.I.R.L. · Demos con datos ficticios</span>
+      <span><a href="../../index.html">sbmtech.pe</a> · <a href="../../privacidad.html">Privacidad</a> · <a href="../../terminos.html">Términos</a></span>
+    </div>
+  </footer>
+
+  <script src="rubros.js"></script>
+  <script src="fotos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
