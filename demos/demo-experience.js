@@ -7,7 +7,7 @@
       description: 'Una vista ordenada de productos, compras y ventas para tomar decisiones con mayor claridad.',
       stageName: 'Inventario y movimientos',
       caption: 'Control operativo · Existencias · Ventas',
-      target: 'inventario-main/index.html',
+      target: '../sistemas/inventario-main/index.html',
       image: '../assets/images/demos/clothing-inventory.svg',
       features: ['Productos y existencias', 'Compras y ventas', 'Panel de control'],
       scenes: [
@@ -23,7 +23,7 @@
       description: 'Organiza el catálogo de medicamentos, registra las ventas y detecta cuándo toca reponer.',
       stageName: 'Gestión diaria de farmacia',
       caption: 'Catálogo · Reposición · Resúmenes',
-      target: 'farmacia-inventario/index.html',
+      target: '../sistemas/farmacia-inventario/index.html',
       image: '../assets/images/demos/peruvian-pharmacy.svg',
       features: ['Medicamentos y categorías', 'Alertas de stock bajo', 'Registro de ventas'],
       scenes: [
@@ -39,7 +39,7 @@
       description: 'Una presentación de los módulos para pacientes, atenciones, hospitalización y tienda.',
       stageName: 'Cuidado veterinario',
       caption: 'Pacientes · Atenciones · Petshop',
-      target: 'veterinaria-inventario/demo.html',
+      target: '../sistemas/veterinaria-inventario/demo.html',
       image: '../assets/images/demos/veterinary-care.webp',
       features: ['Clientes y mascotas', 'Atenciones y hospitalización', 'Inventario y petshop'],
       scenes: [
@@ -55,7 +55,7 @@
       description: 'Conoce una herramienta para registrar operaciones y revisar reportes de ventas, compras e IGV.',
       stageName: 'Ventas y reportes',
       caption: 'Operaciones · IGV · Libros PLE',
-      target: 'ontable/index.html',
+      target: '../sistemas/ontable/index.html',
       image: '../assets/images/demos/ontable-operations.svg',
       features: ['Registro de operaciones', 'Resumen de IGV', 'Exportaciones y libros PLE'],
       scenes: [
@@ -71,7 +71,7 @@
       description: 'Explora un sistema integral para clientes, membresías, pagos, asistencia, caja e inventario.',
       stageName: 'Gestión integral de gimnasio',
       caption: 'Membresías · Acceso · Caja · Inventario',
-      target: 'gimnasio-gestion/demo.html',
+      target: '../sistemas/gimnasio-gestion/demo.html',
       image: '../assets/images/demos/gym-floor.webp',
       features: ['Clientes y membresías', 'Pagos y control de acceso', 'Inventario, ventas y caja'],
       scenes: [

@@ -6,12 +6,12 @@ repositorio.
 
 ## Estado actual del repositorio
 
-- `Sistemas Excel/inventario-main/script.js` ya no contiene una URL de
+- `sistemas/inventario-main/script.js` ya no contiene una URL de
   implementación hardcodeada. La URL se configura en el navegador y se guarda en
   `localStorage` con la clave `sbm:inventario:scriptUrl`.
-- `Sistemas Excel/inventario-main/sg.js` conserva el marcador
+- `sistemas/inventario-main/sg.js` conserva el marcador
   `REEMPLAZA_CON_TU_SPREADSHEET_ID`; no se sirve en producción
-  (`/Sistemas%20Excel/inventario-main/sg.js` responde `404`).
+  (`/sistemas/inventario-main/sg.js` responde `404`).
 - El despliegue actual no incluye el endpoint antiguo en `script.js`.
 - El historial de Git conserva versiones anteriores de `script.js` con la URL
   antigua y de `sg.js` con el ID de hoja. Esos valores deben considerarse
@@ -90,7 +90,7 @@ de Git:
 grep -R "AKfycb" --exclude-dir=.git --exclude-dir=node_modules .
 
 # El código de Apps Script no debe servirse
-curl -I "https://www.sbmtech.pe/Sistemas%20Excel/inventario-main/sg.js"
+curl -I "https://www.sbmtech.pe/sistemas/inventario-main/sg.js"
 # Esperado: 404
 
 # La nueva URL debe estar configurada solo en el navegador

@@ -278,7 +278,7 @@ versiones, inventario, movimientos de stock, anulaciones y validación de
 respaldos. Para probar solo OnTable:
 
 ```bash
-node --test "Sistemas Excel/ontable/tests/vanilla-core.test.js" "Sistemas Excel/ontable/tests/dashboard-core.test.mjs"
+node --test "sistemas/ontable/tests/vanilla-core.test.js" "sistemas/ontable/tests/dashboard-core.test.mjs"
 ```
 
 ## Limitaciones actuales (sin adornos)

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const skippedParts = new Set(['.git', 'node_modules', '.github', 'docs', 'tests', 'scripts', 'coverage']);
-const skippedPrefixes = ['Sistemas Excel/ontable/dashboard'];
+const skippedPrefixes = ['sistemas/ontable/dashboard'];
 
 const normalizePath = (value) => value.split(sep).join('/');
 

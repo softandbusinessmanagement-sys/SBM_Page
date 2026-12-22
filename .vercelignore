@@ -23,13 +23,7 @@ package.json
 package-lock.json
 
 # Internal source / server-side Apps Script code not served by the website
-Sistemas Excel/ontable/dashboard
-Sistemas Excel/inventario-main/sg.js
+sistemas/ontable/dashboard
+sistemas/inventario-main/sg.js
 **/Code.gs
 **/apps-script
-tools/shared/auth
-tools/shared/subscriptions
-tools/shared/config
-tools/shared/types
-tools/shared/ui
-tools/shared/firebase.ts

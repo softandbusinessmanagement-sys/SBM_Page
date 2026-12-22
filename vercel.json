@@ -65,5 +65,87 @@
       "source": "/api/complaints",
       "destination": "/api/complaints.js"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/Sistemas%20Excel/demos-clientes/:path*",
+      "destination": "/demos/clientes/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas Excel/demos-clientes/:path*",
+      "destination": "/demos/clientes/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas%20Excel/demos-rubros/:path*",
+      "destination": "/demos/rubros/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas Excel/demos-rubros/:path*",
+      "destination": "/demos/rubros/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas%20Excel/demo-experience.html",
+      "destination": "/demos/demo-experience.html",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas Excel/demo-experience.html",
+      "destination": "/demos/demo-experience.html",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas%20Excel/farmacia-inventario/:path*",
+      "destination": "/sistemas/farmacia-inventario/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas Excel/farmacia-inventario/:path*",
+      "destination": "/sistemas/farmacia-inventario/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas%20Excel/gimnasio-gestion/:path*",
+      "destination": "/sistemas/gimnasio-gestion/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas Excel/gimnasio-gestion/:path*",
+      "destination": "/sistemas/gimnasio-gestion/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas%20Excel/inventario-main/:path*",
+      "destination": "/sistemas/inventario-main/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas Excel/inventario-main/:path*",
+      "destination": "/sistemas/inventario-main/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas%20Excel/ontable/:path*",
+      "destination": "/sistemas/ontable/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas Excel/ontable/:path*",
+      "destination": "/sistemas/ontable/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas%20Excel/veterinaria-inventario/:path*",
+      "destination": "/sistemas/veterinaria-inventario/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Sistemas Excel/veterinaria-inventario/:path*",
+      "destination": "/sistemas/veterinaria-inventario/:path*",
+      "permanent": true
+    }
   ]
 }

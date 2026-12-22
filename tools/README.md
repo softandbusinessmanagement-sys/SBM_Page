@@ -27,7 +27,7 @@ Las veinte herramientas del catálogo tienen un flujo de navegador local. No req
 
 ## Diseño y organización
 
-Las 20 herramientas comparten la base oscura azul marino de SBM TECH, con cian eléctrico y violeta como colores de marca; cada herramienta tiene un acento azul o violeta propio para distinguir acciones, estados e iconografía. Los encabezados muestran el isotipo oficial junto al icono representativo de cada herramienta, y el catálogo principal retoma sus acentos. Los estilos comunes están en `../assets/css/tools.css`; diez herramientas reutilizan los formularios y componentes de `shared/tool-suite.css` y `shared/tool-suite.js`. Las otras diez conservan sus flujos propios y siguen la misma identidad. Las vistas de documentos y las áreas de previsualización imprimible pueden conservar tonos de papel para representar fielmente el resultado exportado.
+Las 20 herramientas comparten la base oscura azul marino de SBM TECH, con cian eléctrico y violeta como colores de marca; cada herramienta tiene un acento azul o violeta propio para distinguir acciones, estados e iconografía. Los encabezados muestran el isotipo oficial junto al icono representativo de cada herramienta, y el catálogo principal retoma sus acentos. Quince herramientas usan el kit compartido (`shared/sbm-kit.css`, `shared/sbm-apps.css` y `shared/sbm-kit.js`), mientras que cinco (`calculapro`, `cotizapro`, `excelpro`, `menupro`, `pdfmaster`) usan `../assets/css/tools.css` y sus propios flujos. Las vistas de documentos y las áreas de previsualización imprimible pueden conservar tonos de papel para representar fielmente el resultado exportado.
 
 El lenguaje de cada pantalla describe el alcance real: las herramientas de IA basadas en plantillas no se presentan como modelos de IA, los documentos se identifican como borradores cuando corresponde y las estimaciones no se anuncian como resultados exactos. Los formularios compartidos incluyen validación nativa para los campos esenciales y límites no negativos en entradas numéricas.
 
@@ -46,7 +46,7 @@ El lenguaje de cada pantalla describe el alcance real: las herramientas de IA ba
 - Las calculadoras de construcción, detracción y beneficios laborales muestran aproximaciones. Confirma normas, tasas, medidas y especificaciones aplicables antes de tomar decisiones.
 - DOCUPRO usa jsPDF desde CDN. Sin conexión, las exportaciones que dependen de esa biblioteca no se pueden generar.
 
-Los archivos de `shared/auth`, `shared/subscriptions` y `shared/config` son una base de integración Firebase que no está conectada. Para añadir cuentas reales, sincronización, pagos o prestaciones con IA hace falta configurar y desplegar servicios backend y sus credenciales.
+Para añadir cuentas reales, sincronización, pagos o prestaciones con IA hace falta configurar y desplegar servicios backend y sus credenciales (ver `supabase/` y `AGENTS.md`).
 
 ## Abrir localmente
 

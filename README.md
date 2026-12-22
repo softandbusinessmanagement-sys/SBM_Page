@@ -50,7 +50,7 @@ navegador.
 La **Fase 0** (saneamiento de la base) está implementada en el repositorio:
 
 - Limpieza de archivos duplicados, restos de servidores locales, CSS/JS sin uso
-  y carpetas heredadas; `Sistemas Excel/ontable` pasó a ser código versionado
+  y carpetas heredadas; `sistemas/ontable` pasó a ser código versionado
   normal y se retiró el repositorio duplicado `inventario-repo`.
 - Retiro de secretos del código servido: la URL de Google Apps Script de
   `inventario-main` se configura ahora en el navegador y el ID de hoja en
@@ -91,17 +91,17 @@ conexiones a sistemas productivos ni guardan operaciones reales.
 
 | Demo | Qué puedes explorar | Acceso |
 |---|---|---|
-| DMA GYM | Cuatro diseños web, planes comerciales, un panel de gestión y un prototipo móvil para socios con rutinas guiadas. | [Abrir propuestas DMA GYM](Sistemas%20Excel/gimnasio-gestion/dma-demos/index.html) |
-| Demos por rubro | Landing y sistema de gestión interactivo para 23 rubros (restaurante, hotel, botica, colegio, ferretería, gimnasio, veterinaria y más), con datos ficticios. | [Explorar catálogo](Sistemas%20Excel/demos-rubros/index.html) |
-| Inventario y ventas | Productos, movimientos de inventario y operaciones de venta. | [Ver demo](Sistemas%20Excel/demo-experience.html?demo=inventory) |
-| Inventario para botica | Medicamentos, reposiciones, existencias y ventas. | [Ver demo](Sistemas%20Excel/demo-experience.html?demo=pharmacy) |
-| Gestión veterinaria | Historial clínico por paciente, atenciones, descuentos, farmacia y ventas de Petshop. | [Ver presentación](Sistemas%20Excel/demo-experience.html?demo=veterinary) · [Abrir demo del sistema](Sistemas%20Excel/veterinaria-inventario/demo.html) |
-| OnTable | Registro de operaciones y consulta de reportes de IGV y libros PLE. | [Ver demo](Sistemas%20Excel/demo-experience.html?demo=ontable) |
+| DMA GYM | Cuatro diseños web, planes comerciales, un panel de gestión y un prototipo móvil para socios con rutinas guiadas. | [Abrir propuestas DMA GYM](sistemas/gimnasio-gestion/dma-demos/index.html) |
+| Demos por rubro | Landing y sistema de gestión interactivo para 23 rubros (restaurante, hotel, botica, colegio, ferretería, gimnasio, veterinaria y más), con datos ficticios. | [Explorar catálogo](demos/rubros/index.html) |
+| Inventario y ventas | Productos, movimientos de inventario y operaciones de venta. | [Ver demo](demos/demo-experience.html?demo=inventory) |
+| Inventario para botica | Medicamentos, reposiciones, existencias y ventas. | [Ver demo](demos/demo-experience.html?demo=pharmacy) |
+| Gestión veterinaria | Historial clínico por paciente, atenciones, descuentos, farmacia y ventas de Petshop. | [Ver presentación](demos/demo-experience.html?demo=veterinary) · [Abrir demo del sistema](sistemas/veterinaria-inventario/demo.html) |
+| OnTable | Registro de operaciones y consulta de reportes de IGV y libros PLE. | [Ver demo](demos/demo-experience.html?demo=ontable) |
 
 El panel de DMA GYM funciona con información ficticia y conserva los cambios
-solo durante la sesión. La [propuesta de app para socios](Sistemas%20Excel/gimnasio-gestion/dma-demos/app-socios.html)
+solo durante la sesión. La [propuesta de app para socios](sistemas/gimnasio-gestion/dma-demos/app-socios.html)
 es un prototipo de navegación; no crea cuentas, valida membresías ni guarda
-rutinas reales. Consulta el [README de la demo de gestión](Sistemas%20Excel/gimnasio-gestion/README.md)
+rutinas reales. Consulta el [README de la demo de gestión](sistemas/gimnasio-gestion/README.md)
 para conocer su alcance y configuración.
 
 ## Catálogo de herramientas
@@ -197,7 +197,7 @@ El **Libro de Reclamaciones** es un formulario real que envía la reclamación a
 El canal queda operativo en producción solo cuando estén configuradas las
 variables indicadas en [Configuración de entorno y despliegue](#configuracion-de-entorno-y-despliegue)
 y el dominio de envío esté verificado en Resend. La vista de reclamaciones de
-DMA GYM (`Sistemas Excel/gimnasio-gestion/dma-demos/reclamaciones.html`) sigue
+DMA GYM (`sistemas/gimnasio-gestion/dma-demos/reclamaciones.html`) sigue
 siendo una demostración sin envío ni almacenamiento; no es un canal oficial.
 
 Los textos legales son borradores técnicos basados en la información registrada
@@ -326,7 +326,7 @@ consentimiento cuando exista cuenta.
 - El prototipo de Firebase en `tools/shared/` no está integrado, la
   autenticación está deshabilitada y esos archivos quedan excluidos del
   despliegue. Se reemplazará por Supabase en la Fase 1.
-- En `Sistemas Excel/inventario-main`, la URL del despliegue de Google Apps
+- En `sistemas/inventario-main`, la URL del despliegue de Google Apps
   Script se guarda en el navegador (`localStorage`, clave
   `sbm:inventario:scriptUrl`) y debe tener el formato
   `https://script.google.com/macros/s/.../exec`. `sg.js` conserva el marcador

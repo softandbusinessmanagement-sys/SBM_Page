@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const normalizePath = (value) => value.split(sep).join('/');
 const skippedParts = new Set(['.git', 'node_modules', '.github', 'docs', 'tests', 'scripts', 'coverage']);
-const skippedPrefixes = ['Sistemas Excel/ontable/dashboard'];
+const skippedPrefixes = ['sistemas/ontable/dashboard'];
 
 function isSkipped(relativePath) {
   const normalized = normalizePath(relativePath);
@@ -38,16 +38,16 @@ const publicSeoPages = [
   'cookies.html',
   'reembolsos.html',
   'libro-reclamaciones.html',
-  'Sistemas Excel/demo-experience.html',
+  'demos/demo-experience.html',
   ...readdirSync(join(root, 'tools'))
     .filter((entry) => statSync(join(root, 'tools', entry)).isDirectory() && entry !== 'shared')
     .map((entry) => `tools/${entry}/index.html`)
     .filter((relativePath) => existsSync(join(root, relativePath))),
-  'Sistemas Excel/farmacia-inventario/index.html',
-  'Sistemas Excel/gimnasio-gestion/index.html',
-  'Sistemas Excel/veterinaria-inventario/index.html',
-  'Sistemas Excel/ontable/index.html',
-  'Sistemas Excel/inventario-main/index.html',
+  'sistemas/farmacia-inventario/index.html',
+  'sistemas/gimnasio-gestion/index.html',
+  'sistemas/veterinaria-inventario/index.html',
+  'sistemas/ontable/index.html',
+  'sistemas/inventario-main/index.html',
 ];
 
 function stripCode(html) {

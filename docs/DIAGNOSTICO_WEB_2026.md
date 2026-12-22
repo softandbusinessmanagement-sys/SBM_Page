@@ -124,7 +124,7 @@ Todas están enlazadas desde la portada. Hay dos grupos: **10 con suite comparti
 | **Veterinaria y petshop** (`veterinaria-inventario`) | Demo local con datos ficticios, localStorage, restablecer demo, boletas internas, reportes CSV. | Funcional e interactiva. |
 | **OnTable** (`ontable/`) | App vanilla + dashboard React/Vite. | **Rota en producción: 404** porque la carpeta es un gitlink sin `.gitmodules` y no se despliega. |
 
-`Sistemas Excel/demo-experience.html` no es una demo en sí: es una presentación animada de ~1,75 s (3 escenas) que luego enlaza a la app correspondiente. Las demos de inventario, farmacia y OnTable dependen de ese enlace.
+`demos/demo-experience.html` no es una demo en sí: es una presentación animada de ~1,75 s (3 escenas) que luego enlaza a la app correspondiente. Las demos de inventario, farmacia y OnTable dependen de ese enlace.
 
 ### 3.4 Portafolio
 
@@ -156,12 +156,12 @@ Todas están enlazadas desde la portada. Hay dos grupos: **10 con suite comparti
 |---|---|
 | `https://www.sbmtech.pe/` | 200, Vercel, HSTS, CSP, XFO, nosniff |
 | `/tools/excelpro/index.html` | 200, CSP de herramientas |
-| `/Sistemas%20Excel/ontable/index.html` | **404** |
-| `/Sistemas%20Excel/inventario-main/estilo-mejorado.css` | **404** |
+| `/sistemas/ontable/index.html` | **404** |
+| `/sistemas/inventario-main/estilo-mejorado.css` | **404** |
 | `/robots.txt` | **404** |
 | `/sitemap.xml` | **404** |
 | `/libro-reclamaciones.html` | 200, **sin CSP** |
-| `/Sistemas%20Excel/demo-experience.html?demo=ontable` | 200, **sin CSP**; su botón de lanzamiento lleva al 404 de OnTable |
+| `/demos/demo-experience.html?demo=ontable` | 200, **sin CSP**; su botón de lanzamiento lleva al 404 de OnTable |
 | `/api/contact` (GET) | 405 correcto (solo POST) |
 | `/README.md` | 404 (no expuesto) |
 
@@ -171,8 +171,8 @@ Todas están enlazadas desde la portada. Hay dos grupos: **10 con suite comparti
 
 ### 4.1 Bloqueantes críticos (P0)
 
-1. **OnTable roto en producción.** `Sistemas Excel/ontable` y `Sistemas Excel/inventario-repo` están registrados como gitlinks (`modo 160000`) sin `.gitmodules`. En un clon o despliegue normal quedan vacíos. Verificado: `https://www.sbmtech.pe/Sistemas%20Excel/ontable/index.html` → 404. Además, `inventario-repo` apunta al remoto de un tercero (`edgarromerodev/inventario`) y no tiene licencia declarada.
-2. **Endpoint de Apps Script expuesto.** `Sistemas Excel/inventario-main/script.js` y `Sistemas Excel/inventario-repo/script.js` contienen una URL `/exec` real de Google Apps Script y `sg.js` contiene un `SPREADSHEET_ID` real. Está publicado en el sitio. Hay que **rotar/revocar** la implementación, retirar el ID y mover la configuración a variables de entorno o configuración local del usuario.
+1. **OnTable roto en producción.** `sistemas/ontable` y `Sistemas Excel/inventario-repo` están registrados como gitlinks (`modo 160000`) sin `.gitmodules`. En un clon o despliegue normal quedan vacíos. Verificado: `https://www.sbmtech.pe/sistemas/ontable/index.html` → 404. Además, `inventario-repo` apunta al remoto de un tercero (`edgarromerodev/inventario`) y no tiene licencia declarada.
+2. **Endpoint de Apps Script expuesto.** `sistemas/inventario-main/script.js` y `Sistemas Excel/inventario-repo/script.js` contienen una URL `/exec` real de Google Apps Script y `sg.js` contiene un `SPREADSHEET_ID` real. Está publicado en el sitio. Hay que **rotar/revocar** la implementación, retirar el ID y mover la configuración a variables de entorno o configuración local del usuario.
 3. **Libro de Reclamaciones no operativo.** `libro-reclamaciones.html` es una vista previa: no envía, no guarda, no genera constancia y lo advierte en pantalla. Para vender productos o cursos en Perú se necesita un canal real con registro, constancia y conservación (Ley 29571).
 4. **Sin páginas legales.** No hay Política de Privacidad, Términos y Condiciones, Política de Cookies, Política de Reembolso/Cancelación ni aviso de tratamiento de datos (Ley 29733). Imposible vender cursos o suscripciones sin esto.
 5. **Sin CI ni control de calidad automatizado.** No hay `.github/workflows`, `package.json` raíz, linter, formateador ni verificación de enlaces. Las pruebas se ejecutan a mano. No hay pruebas E2E.
@@ -229,9 +229,9 @@ ESTUDIAI es una herramienta de tarjetas de estudio, no un LMS.
 | Backups y pruebas viejas | `tools/excelpro/index.html.backup2` (92 KB), `test.html`, `prueba_rapida.html`, `servidor.py`, `iniciar.bat` |
 | PDFs duplicados | `inventario-main/...pdf` y `inventario-repo/...pdf` (2,1 MB cada uno, mismo hash) |
 | Directorio de build versionado | `Sistemas Excel/.vite/deps/` |
-| Archivo ajeno | `Sistemas Excel/veterinaria-inventario/Untitled-1.js` (easter egg de Quokka) |
+| Archivo ajeno | `sistemas/veterinaria-inventario/Untitled-1.js` (easter egg de Quokka) |
 | Imagen duplicada | `assets/images/Foto de perfil.jpg` = `assets/images/hero/Perfil.jpeg` (86 KB) |
-| `node_modules` local | 68 MB en `Sistemas Excel/ontable/dashboard/node_modules` (ignorado por git, pero infla el workspace) |
+| `node_modules` local | 68 MB en `sistemas/ontable/dashboard/node_modules` (ignorado por git, pero infla el workspace) |
 | Subrepos anidados | 2 gitlinks sin `.gitmodules` (`ontable`, `inventario-repo`) |
 | CSS muerto | `holiday-showcase.css` (923 líneas), `intelligent-ux.css` (1.057), `christmas-campaign.css` (420): 2.400 líneas sin referencias |
 | JS muerto | `initChristmasCarousel()` en `main.js` sin elemento en el DOM |
@@ -286,7 +286,7 @@ El orden importa: **primero infraestructura y confianza; después monetización;
 Objetivo: que todo lo publicado funcione y sea seguro de escalar.
 
 1. **Resolver OnTable y los gitlinks**
-   - Convertir `Sistemas Excel/ontable` e `inventario-repo` en carpetas normales del repo (o submódulos reales con `.gitmodules` y URL propia).
+   - Convertir `sistemas/ontable` e `inventario-repo` en carpetas normales del repo (o submódulos reales con `.gitmodules` y URL propia).
    - Decidir si `inventario-repo` (repo de tercero) se conserva; si sí, aislarlo con su licencia y sin endpoint propio.
    - Verificar que todos los targets de `demo-experience.js` respondan 200 en producción.
 2. **Revocar el endpoint expuesto**
@@ -510,7 +510,7 @@ Hacerlo en ese orden evita reconstruir dos veces y convierte las 20 herramientas
 ### Fase 0 ejecutada en el repositorio (pendiente de commit/despliegue)
 
 - Limpieza: eliminado `Sistemas Excel/inventario-repo` (gitlink duplicado) y
-  convertido `Sistemas Excel/ontable` a archivos versionados normales; retirados
+  convertido `sistemas/ontable` a archivos versionados normales; retirados
   archivos sueltos, PDFs duplicados, CSS/JS sin uso, `.vite`, `node_modules` y
   `dashboard/dist`; documentación histórica movida a `docs/archive/2025/`.
 - Seguridad: URL de Apps Script fuera de `inventario-main/script.js` (ahora se
