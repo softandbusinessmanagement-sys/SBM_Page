@@ -1,0 +1,12 @@
+title = "SBM TECH gitleaks"
+
+[extend]
+useDefault = true
+
+# Librerías de terceros minificadas (falsos positivos, p. ej. "fetchWithAuth").
+[[allowlists]]
+description = "Vendor minificado"
+paths = [
+  '''assets/vendor/.*''',
+  '''.*\.min\.js''',
+]
