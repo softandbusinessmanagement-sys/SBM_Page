@@ -195,6 +195,22 @@ body { color: var(--ink); background: var(--bg); }
   text-align: right;
 }
 
+/* Collage de fotos reales del negocio */
+.hero-collage { position: relative; }
+.hero-collage-main { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow); }
+.hero-collage-small { position: absolute; right: -8px; bottom: -10px; width: 38%; aspect-ratio: 1; object-fit: cover; border: 6px solid var(--bg); border-radius: 18px; box-shadow: var(--shadow-sm); }
+.theme-confort .hero-collage-small { border-color: var(--deep); }
+.hero-collage figcaption { bottom: 10px; left: 10px; right: auto; }
+.hero-collage:has(.hero-collage-small) figcaption { bottom: auto; top: 10px; left: 10px; }
+
+/* Galería de fotos reales */
+.photo-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+.photo-gallery figure { position: relative; overflow: hidden; margin: 0; border-radius: 13px; background: var(--soft); }
+.photo-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s; }
+.photo-gallery figure:hover img { transform: scale(1.045); }
+.photo-gallery figcaption { position: absolute; inset: auto 0 0; padding: 20px 10px 8px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .68)); font-size: 8.5px; line-height: 1.4; }
+.split-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
 /* ---------- Franja de servicios ---------- */
 .client-strip {
   display: flex;
@@ -280,6 +296,8 @@ body { color: var(--ink); background: var(--bg); }
 .room-top::after { position: absolute; inset: 0; background: radial-gradient(ellipse at 90% 0%, rgba(255, 255, 255, .2), transparent 60%); content: ""; }
 .room-top i { position: relative; z-index: 1; font-size: 26px; opacity: .92; }
 .room-top .room-floor { position: absolute; top: 12px; right: 12px; z-index: 1; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, .16); font-size: 8px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.room-top.has-photo { background-size: cover; background-position: center; }
+.room-top.has-photo::before { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 16, 26, .04), rgba(6, 16, 26, .72)); content: ""; }
 .room-body { display: flex; flex: 1; flex-direction: column; padding: 17px; }
 .room-body h3 { margin-bottom: 4px; font-size: 15px; }
 .room-body p { margin-bottom: 10px; color: var(--muted); font-size: 11.5px; line-height: 1.55; }
@@ -399,6 +417,7 @@ body { color: var(--ink); background: var(--bg); }
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  .photo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .client-nav { display: none; position: absolute; top: 72px; right: 12px; left: 12px; flex-direction: column; align-items: stretch; gap: 2px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--shadow-sm); }
   .client-nav.is-open { display: flex; }
   .client-nav a { padding: 11px 12px; }
@@ -413,6 +432,7 @@ body { color: var(--ink); background: var(--bg); }
   .client-strip { justify-content: flex-start; }
 }
 @media (max-width: 460px) {
+  .hero-collage-small { width: 42%; border-width: 4px; }
   .client-hero h1 { font-size: 34px; }
   .hero-actions .btn-solid, .hero-actions .btn-line { width: 100%; }
   .client-header { gap: 8px; padding-inline: 12px; }

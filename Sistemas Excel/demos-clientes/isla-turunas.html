@@ -46,73 +46,10 @@
           <li><i class="fa-solid fa-users" aria-hidden="true"></i> Grupos y colegios</li>
         </ul>
       </div>
-      <figure class="hero-art">
-        <svg viewBox="0 0 560 440" role="img" aria-label="Ilustración de palmeras, tobogán y piscina">
-          <defs>
-            <linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c8f4e2"/>
-              <stop offset="1" stop-color="#8fe0cf"/>
-            </linearGradient>
-            <linearGradient id="tWater" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#2bb3b8"/>
-              <stop offset="1" stop-color="#0d7a8c"/>
-            </linearGradient>
-            <linearGradient id="tSlide" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f7d154"/>
-              <stop offset="1" stop-color="#f0a92b"/>
-            </linearGradient>
-          </defs>
-          <rect width="560" height="440" rx="28" fill="url(#tSky)"/>
-          <circle cx="452" cy="78" r="42" fill="#f9cf4b" opacity=".95"/>
-          <circle cx="452" cy="78" r="60" fill="#f9cf4b" opacity=".2"/>
-          <path d="M0 300 Q140 274 280 300 T560 296 V440 H0 Z" fill="#b6ead4"/>
-          <g transform="translate(70 96)">
-            <path d="M44 234 C30 176 46 126 66 88" stroke="#7c5a34" stroke-width="14" fill="none" stroke-linecap="round"/>
-            <g fill="#0f7a5c">
-              <path d="M66 88 C28 70 2 84 -20 114 C22 116 50 106 66 88 Z"/>
-              <path d="M66 88 C104 60 138 66 160 92 C122 106 88 104 66 88 Z"/>
-              <path d="M66 88 C62 50 40 28 8 18 C16 54 38 78 66 88 Z"/>
-              <path d="M66 88 C90 52 118 38 150 40 C132 74 100 88 66 88 Z"/>
-              <path d="M66 88 C56 116 34 130 2 136 C22 102 42 86 66 88 Z"/>
-            </g>
-            <g fill="#0a9e7d" opacity=".7">
-              <path d="M66 88 C40 88 20 100 8 118 C32 116 52 104 66 88 Z"/>
-              <path d="M66 88 C88 92 108 82 124 62 C100 68 80 76 66 88 Z"/>
-            </g>
-            <g fill="#8a5a2b">
-              <circle cx="62" cy="94" r="7"/>
-              <circle cx="74" cy="100" r="6"/>
-            </g>
-          </g>
-          <g transform="translate(392 118)">
-            <path d="M0 0 h58 v10 h-58 Z" fill="#e0a22b"/>
-            <path d="M10 10 v150 M48 10 v150" stroke="#c78b1f" stroke-width="5"/>
-            <path d="M10 52 h38 M10 94 h38 M10 136 h38" stroke="#c78b1f" stroke-width="4"/>
-            <path d="M58 6 C100 50 96 126 42 164" stroke="#e0a22b" stroke-width="24" fill="none" stroke-linecap="round"/>
-            <path d="M58 6 C100 50 96 126 42 164" stroke="url(#tSlide)" stroke-width="17" fill="none" stroke-linecap="round"/>
-            <path d="M70 14 C106 58 102 122 52 158" stroke="#fbe7a6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
-          </g>
-          <ellipse cx="300" cy="330" rx="196" ry="58" fill="url(#tWater)"/>
-          <ellipse cx="300" cy="326" rx="196" ry="54" fill="#1aa3b0" opacity=".35"/>
-          <g stroke="#d8fbf5" stroke-width="4" stroke-linecap="round" opacity=".8" fill="none">
-            <path d="M158 330 q22 -10 44 0 t44 0"/>
-            <path d="M330 356 q22 -10 44 0 t44 0"/>
-            <path d="M240 380 q22 -10 44 0 t44 0"/>
-          </g>
-          <g transform="translate(420 330)">
-            <circle r="30" fill="#f26b6b"/>
-            <circle r="16" fill="#fbe9d8"/>
-            <g stroke="#fbe9d8" stroke-width="7" fill="none" opacity=".9">
-              <path d="M-30 0 a30 30 0 0 1 13 -25"/>
-              <path d="M30 0 a30 30 0 0 1 -13 25"/>
-            </g>
-          </g>
-          <g transform="translate(120 372)">
-            <path d="M0 12 q30 -26 60 0" stroke="#0d6e5a" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <circle cx="60" cy="4" r="8" fill="#0d6e5a"/>
-          </g>
-        </svg>
-        <figcaption>Ilustración de referencia · se reemplaza con fotos del recreo</figcaption>
+      <figure class="hero-art hero-collage">
+        <img class="hero-collage-main" src="assets/turunas/hero-piscina.webp" alt="Piscina principal de Isla de las Turunas rodeada de palmeras y montañas" width="1000" height="750">
+        <img class="hero-collage-small" src="assets/turunas/hero-tobogan.webp" alt="Tobogán y piscina infantil del recreo" width="474" height="474">
+        <figcaption>Fotos: Facebook oficial de Isla de las Turunas y Tripadvisor</figcaption>
       </figure>
     </section>
 
@@ -166,6 +103,25 @@
           <a class="tag" href="#clases">Ver horarios</a>
         </article>
       </div>
+
+      <div class="photo-gallery" aria-label="Fotos de Isla de las Turunas">
+        <figure>
+          <img src="assets/turunas/piscina-adultos.webp" alt="Piscina para adultos con palmeras alrededor" width="640" height="480" loading="lazy" decoding="async">
+          <figcaption>Piscina principal</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/turunas/piscina-ninos.webp" alt="Piscina con escalones y zona para niños" width="640" height="480" loading="lazy" decoding="async">
+          <figcaption>Zona de piscina</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/turunas/terraza.webp" alt="Terraza y piscina rodeadas de árboles" width="474" height="356" loading="lazy" decoding="async">
+          <figcaption>Terraza y jardines</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/turunas/jardin.webp" alt="Áreas verdes del recreo" width="474" height="356" loading="lazy" decoding="async">
+          <figcaption>Áreas verdes</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="client-section is-soft" id="clases">
@@ -183,46 +139,7 @@
           <a class="btn-solid" href="https://wa.me/51942600089?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20clases%20de%20nataci%C3%B3n" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar clases</a>
         </div>
         <div class="split-art">
-          <svg viewBox="0 0 520 360" role="img" aria-label="Ilustración de una piscina con carriles, escalera y flotador">
-            <defs>
-              <linearGradient id="sPool" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#5cc6cf"/>
-                <stop offset="1" stop-color="#167c95"/>
-              </linearGradient>
-            </defs>
-            <rect width="520" height="360" fill="#e4f6ef"/>
-            <circle cx="436" cy="62" r="36" fill="#f9cf4b"/>
-            <path d="M0 138 H520 V360 H0 Z" fill="#d8efe4"/>
-            <rect x="40" y="146" width="440" height="168" rx="22" fill="url(#sPool)"/>
-            <g stroke="#d8fbf5" stroke-width="4" stroke-linecap="round" opacity=".55" fill="none">
-              <path d="M70 190 q22 -10 44 0 t44 0 t44 0 t44 0 t44 0 t44 0"/>
-              <path d="M52 232 q22 -10 44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0"/>
-              <path d="M80 274 q22 -10 44 0 t44 0 t44 0 t44 0 t44 0 t44 0"/>
-            </g>
-            <g stroke="#a9e4ea" stroke-width="2" opacity=".5" fill="none">
-              <path d="M62 210 H458"/><path d="M62 254 H458"/>
-            </g>
-            <g transform="translate(424 178)" stroke="#eaf7f8" stroke-width="7" fill="none" stroke-linecap="round">
-              <path d="M0 0 v104"/><path d="M28 0 v104"/>
-              <path d="M0 22 h28"/><path d="M0 48 h28"/><path d="M0 74 h28"/>
-            </g>
-            <g transform="translate(138 236)">
-              <circle r="30" fill="#f26b6b"/>
-              <circle r="15" fill="#fbe9d8"/>
-              <g stroke="#fbe9d8" stroke-width="7" fill="none" opacity=".9">
-                <path d="M-30 0 a30 30 0 0 1 13 -25"/>
-                <path d="M30 0 a30 30 0 0 1 -13 25"/>
-              </g>
-            </g>
-            <g fill="#0f7a5c" transform="translate(52 52)">
-              <path d="M0 0 C-36 -14 -62 0 -84 28 C-44 30 -16 20 0 0 Z"/>
-              <path d="M0 0 C38 -26 70 -20 92 4 C56 18 22 16 0 0 Z"/>
-              <path d="M0 0 C-4 -36 -26 -56 -58 -64 C-50 -30 -28 -10 0 0 Z"/>
-            </g>
-            <g fill="#0a9e7d" opacity=".7" transform="translate(52 52)">
-              <path d="M0 0 C-26 0 -46 12 -58 30 C-34 28 -14 16 0 0 Z"/>
-            </g>
-          </svg>
+          <img src="assets/turunas/natacion.webp" alt="Personas disfrutando de la piscina del recreo" width="474" height="356" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -316,7 +233,7 @@
   <footer class="client-footer">
     <span>© <span data-year>2026</span> Isla de las Turunas · La Merced, Chanchamayo</span>
     <span>Demo creada por <strong>SBM TECH</strong> · <a href="https://www.sbmtech.pe/" target="_blank" rel="noopener noreferrer">sbmtech.pe</a></span>
-    <p class="demo-disclaimer">Página de demostración con datos públicos y de referencia. Las fotos, precios, horarios de clases y actividades habilitadas se confirman con el recreo antes de publicarse.</p>
+    <p class="demo-disclaimer">Página de demostración con datos públicos y de referencia. Fotos de las redes oficiales del recreo y de Tripadvisor; se reemplazan por material propio. Precios, horarios de clases y actividades habilitadas se confirman con Isla de las Turunas antes de publicarse.</p>
   </footer>
 
   <a class="wa-float" href="https://wa.me/51942600089" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>

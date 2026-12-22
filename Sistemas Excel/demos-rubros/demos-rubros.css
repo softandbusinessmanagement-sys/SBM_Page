@@ -61,6 +61,9 @@ h1, h2, h3, p { margin-top: 0; }
 .client-demo-label i { color: var(--cyan); }
 .client-demo-strip a { display: inline-flex; min-height: 32px; align-items: center; gap: 6px; padding: 0 11px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; color: #d4dcea; background: rgba(255, 255, 255, .04); font-size: 10px; font-weight: 700; }
 .client-demo-strip a:hover { border-color: var(--cyan); color: var(--cyan); }
+.client-demo-note { margin-left: auto; color: #8e99af; font-size: 10px; }
+.client-demo-note a { display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; color: var(--cyan); background: none; font-size: inherit; }
+.client-demo-note a:hover { text-decoration: underline; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 30px; }
 .chip { display: inline-flex; min-height: 36px; align-items: center; gap: 7px; padding: 0 13px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; color: #c4ccdc; background: transparent; font-size: 11px; font-weight: 700; }
