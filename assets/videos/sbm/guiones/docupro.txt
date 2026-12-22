@@ -1,0 +1,15 @@
+pantalla: Cotizaciones y contratos *en minutos*
+voz: ¿Cuánto tardas en armar una cotización?
+
+foto: tool-docupro.jpg
+pantalla: Cotización, proforma y *orden de servicio*
+nota: Interfaz real de SBM TECH
+voz: DOCUPRO genera cotizaciones, proformas, órdenes de servicio y contratos.
+
+foto: tool-docupro-2.jpg
+pantalla: Tu documento *listo para imprimir*
+nota: Interfaz real de SBM TECH
+voz: Completa los datos y revisa el documento en tiempo real. Imprímelo o guárdalo en PDF.
+
+pantalla: Pide tu demo de *DOCUPRO*
+voz: Pide tu demo de DOCUPRO en sbmtech.pe.

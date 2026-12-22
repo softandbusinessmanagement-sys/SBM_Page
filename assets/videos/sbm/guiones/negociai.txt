@@ -1,0 +1,15 @@
+pantalla: ¿Tu idea de negocio *cuadra*?
+voz: ¿Tu idea de negocio cuadra?
+
+foto: tool-negociai.jpg
+pantalla: Estructura tu idea y *estima ventas*
+nota: Interfaz real de SBM TECH
+voz: NEGOCIAI estructura tu idea y estima tus ventas.
+
+foto: tool-negociai-2.jpg
+pantalla: Cuánto vender para cubrir *tus costos*
+nota: Interfaz real de SBM TECH
+voz: Calcula cuánto necesitas vender para cubrir tus costos fijos.
+
+pantalla: Valida tu idea en *sbmtech.pe*
+voz: Valida tu idea en sbmtech.pe.

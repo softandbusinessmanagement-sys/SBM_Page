@@ -1,0 +1,15 @@
+pantalla: Datos que *no quieres subir*
+voz: Trabajas con datos que no quieres subir.
+
+foto: tool-coderai.jpg
+pantalla: JSON, regex, SQL *y texto*
+nota: Interfaz real de SBM TECH
+voz: CODERAI valida JSON, prueba regex, crea SQL y transforma texto.
+
+foto: tool-coderai-2.jpg
+pantalla: Todo local, *nada se ejecuta*
+nota: Interfaz real de SBM TECH
+voz: Todo pasa en tu navegador y no ejecuta el código que pegas.
+
+pantalla: Prueba CODERAI en *sbmtech.pe*
+voz: Prueba CODERAI en sbmtech.pe.

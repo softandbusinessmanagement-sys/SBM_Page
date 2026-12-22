@@ -1,0 +1,15 @@
+pantalla: Tu carta, *en tu propia web*
+voz: Tu carta, en tu propia web.
+
+foto: tool-menupro.jpg
+pantalla: Categorías, platos *y precios*
+nota: Interfaz real de SBM TECH
+voz: MENUPRO diseña tu carta con categorías, platos y precios.
+
+foto: tool-menupro-2.jpg
+pantalla: Descarga una carta *en HTML*
+nota: Interfaz real de SBM TECH
+voz: Y la descarga en HTML lista para alojar en tu sitio.
+
+pantalla: Pide tu demo de *MENUPRO*
+voz: Pide tu demo de MENUPRO en sbmtech.pe.

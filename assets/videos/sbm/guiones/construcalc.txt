@@ -1,0 +1,15 @@
+pantalla: Antes de comprar materiales, *calcula*
+voz: Antes de comprar materiales, calcula.
+
+foto: tool-construcalc.jpg
+pantalla: Concreto, ladrillos, pintura *y pisos*
+nota: Interfaz real de SBM TECH
+voz: CONSTRUCALC estima concreto, ladrillos, pintura, pisos y presupuesto por metro cuadrado.
+
+foto: tool-construcalc-2.jpg
+pantalla: Cantidades y costo *de tu partida*
+nota: Interfaz real de SBM TECH
+voz: Ingresa tus medidas y obtén cantidades con desperdicio y un costo estimado.
+
+pantalla: Construye mejor con *CONSTRUCALC*
+voz: Construye mejor con CONSTRUCALC, en sbmtech.pe.

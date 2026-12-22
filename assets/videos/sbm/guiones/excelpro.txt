@@ -1,0 +1,15 @@
+pantalla: ¿Todavía peleas con *Excel*?
+voz: ¿Todavía peleas con tus archivos de Excel?
+
+foto: tool-excelpro.jpg
+pantalla: 12 herramientas, *un solo lugar*
+nota: Interfaz real de SBM TECH
+voz: EXCELPRO reúne doce herramientas para Excel y CSV en un solo lugar.
+
+foto: tool-excelpro-2.jpg
+pantalla: Limpia, une y convierte *sin subir nada*
+nota: Interfaz real de SBM TECH
+voz: Une archivos, quita duplicados y convierte formatos. Todo en tu navegador.
+
+pantalla: Pruébalo en *sbmtech.pe*
+voz: Pruébalo en sbmtech.pe. Hecho en Huancayo, para todo el Perú.

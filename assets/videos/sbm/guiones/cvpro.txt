@@ -1,0 +1,15 @@
+pantalla: Tu currículum, *bien presentado*
+voz: Tu currículum, bien presentado.
+
+foto: tool-cvpro.jpg
+pantalla: Experiencia, educación *y habilidades*
+nota: Interfaz real de SBM TECH
+voz: CVPRO ordena tu experiencia, educación y habilidades.
+
+foto: tool-cvpro-2.jpg
+pantalla: Vista previa y *guardado en PDF*
+nota: Interfaz real de SBM TECH
+voz: Revisa la vista previa y guárdalo en PDF.
+
+pantalla: Arma tu CV en *sbmtech.pe*
+voz: Arma tu CV en sbmtech.pe.

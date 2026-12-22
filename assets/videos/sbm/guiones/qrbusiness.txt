@@ -1,0 +1,15 @@
+pantalla: Un QR que abre *tu negocio*
+voz: Un QR que abre tu negocio.
+
+foto: tool-qrbusiness.jpg
+pantalla: WhatsApp, web, Wi-Fi *y contacto*
+nota: Interfaz real de SBM TECH
+voz: QRBUSINESS genera códigos para WhatsApp, tu web, tu Wi-Fi o tu tarjeta de contacto.
+
+foto: tool-qrbusiness-2.jpg
+pantalla: Colores, logo *y descarga PNG o SVG*
+nota: Interfaz real de SBM TECH
+voz: Personaliza colores y logo, y descárgalo listo para imprimir.
+
+pantalla: Genera tu QR en *sbmtech.pe*
+voz: Genera tu QR en sbmtech.pe.

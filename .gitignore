@@ -66,3 +66,6 @@ coverage/
 # Local overrides
 local.css
 custom.css
+
+# Videos finales para redes (se conservan en local; las versiones web sí se publican)
+Videos SBM/

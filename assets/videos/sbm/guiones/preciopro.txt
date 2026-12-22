@@ -1,0 +1,15 @@
+pantalla: ¿Estás ganando *lo que crees*?
+voz: ¿Estás ganando lo que crees?
+
+foto: tool-preciopro.jpg
+pantalla: Precio, margen *e IGV*
+nota: Interfaz real de SBM TECH
+voz: PRECIOPRO calcula precio de venta, utilidad, margen e IGV.
+
+foto: tool-preciopro-2.jpg
+pantalla: Desde tus costos, *sin adivinar*
+nota: Interfaz real de SBM TECH
+voz: Parte de tus costos directos e indirectos y decide con números.
+
+pantalla: Precios con cabeza. *sbmtech.pe*
+voz: Precios con cabeza, en sbmtech.pe.

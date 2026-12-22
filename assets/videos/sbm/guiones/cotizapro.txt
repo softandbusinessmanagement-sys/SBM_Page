@@ -1,0 +1,15 @@
+pantalla: Una cotización que *se ve profesional*
+voz: Una cotización que se ve profesional.
+
+foto: tool-cotizapro.jpg
+pantalla: Cliente, ítems e *IGV automático*
+nota: Interfaz real de SBM TECH
+voz: COTIZAPRO arma cotizaciones con ítems, subtotales e IGV automático.
+
+foto: tool-cotizapro-2.jpg
+pantalla: Edita, imprime *y exporta a PDF*
+nota: Interfaz real de SBM TECH
+voz: Edita cantidades, revisa el total y expórtala en PDF.
+
+pantalla: Pide tu demo de *COTIZAPRO*
+voz: Pide tu demo de COTIZAPRO en sbmtech.pe.

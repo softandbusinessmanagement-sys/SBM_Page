@@ -1,0 +1,15 @@
+pantalla: ¿Le pides bien lo que quieres *a la IA*?
+voz: ¿Le pides bien lo que quieres a la IA?
+
+foto: tool-promptia.jpg
+pantalla: Prompts estructurados *para tu equipo*
+nota: Interfaz real de SBM TECH
+voz: PROMPTIA construye prompts estructurados para programación, marketing y contenido.
+
+foto: tool-promptia-2.jpg
+pantalla: Copia, pega y *mejora respuestas*
+nota: Interfaz real de SBM TECH
+voz: Define audiencia, estilo y detalles, y copia el prompt en el asistente que prefieras.
+
+pantalla: Mejores prompts en *sbmtech.pe*
+voz: Mejores prompts en sbmtech.pe.

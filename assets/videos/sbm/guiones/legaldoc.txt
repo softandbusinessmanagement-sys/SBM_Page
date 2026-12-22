@@ -1,0 +1,15 @@
+pantalla: Cartas y actas *sin empezar de cero*
+voz: Cartas y actas sin empezar de cero.
+
+foto: tool-legaldoc.jpg
+pantalla: Cartas, constancias *y actas*
+nota: Interfaz real de SBM TECH
+voz: LEGALDOC prepara borradores de cartas, constancias, actas y comunicaciones internas.
+
+foto: tool-legaldoc-2.jpg
+pantalla: Vista imprimible *para revisar*
+nota: Interfaz real de SBM TECH
+voz: Revísalo con calma antes de usarlo y imprímelo cuando esté listo.
+
+pantalla: Pide tu demo de *LEGALDOC*
+voz: Pide tu demo de LEGALDOC en sbmtech.pe.

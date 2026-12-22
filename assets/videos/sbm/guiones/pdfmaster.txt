@@ -1,0 +1,15 @@
+pantalla: Tus PDF, *en orden*
+voz: Tus PDF, en orden.
+
+foto: tool-pdfmaster.jpg
+pantalla: Une, divide y *reordena páginas*
+nota: Interfaz real de SBM TECH
+voz: PDFMASTER une, divide y reordena las páginas de tus documentos.
+
+foto: tool-pdfmaster-2.jpg
+pantalla: Extrae texto, exporta a PNG *y firma*
+nota: Interfaz real de SBM TECH
+voz: También extrae texto, exporta una página a imagen y agrega tu firma visible.
+
+pantalla: Todo en tu navegador. *sbmtech.pe*
+voz: Todo en tu navegador, en sbmtech.pe.

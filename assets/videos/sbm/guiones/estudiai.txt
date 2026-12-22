@@ -1,0 +1,15 @@
+pantalla: Estudiar con tarjetas *funciona*
+voz: Estudiar con tarjetas funciona.
+
+foto: tool-estudiai.jpg
+pantalla: Tus preguntas y respuestas *en tarjetas*
+nota: Interfaz real de SBM TECH
+voz: ESTUDIAI convierte tus preguntas y respuestas en tarjetas.
+
+foto: tool-estudiai-2.jpg
+pantalla: Práctica generada *de tu material*
+nota: Interfaz real de SBM TECH
+voz: Y arma una práctica con preguntas basadas en tu propio material.
+
+pantalla: Estudia mejor con *sbmtech.pe*
+voz: Estudia mejor con ESTUDIAI, en sbmtech.pe.

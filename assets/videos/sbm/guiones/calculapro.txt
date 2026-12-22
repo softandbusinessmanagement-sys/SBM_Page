@@ -1,0 +1,15 @@
+pantalla: Los números de tu negocio *sin enredos*
+voz: Los números de tu negocio, sin enredos.
+
+foto: tool-calculapro.jpg
+pantalla: IGV, cuotas y *rentabilidad*
+nota: Interfaz real de SBM TECH
+voz: CALCULAPRO calcula IGV, cuotas de préstamo, rentabilidad y comisiones.
+
+foto: tool-calculapro-2.jpg
+pantalla: Resultados claros *en segundos*
+nota: Interfaz real de SBM TECH
+voz: También interés compuesto, detracción estimada y una estimación simple de CTS.
+
+pantalla: Calcula mejor en *sbmtech.pe*
+voz: Calcula mejor en sbmtech.pe.

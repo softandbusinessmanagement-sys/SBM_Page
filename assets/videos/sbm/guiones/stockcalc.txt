@@ -1,0 +1,15 @@
+pantalla: ¿Cuándo *reponer* tu stock?
+voz: ¿Cuándo reponer tu stock?
+
+foto: tool-stockcalc.jpg
+pantalla: Punto de reposición *y cobertura*
+nota: Interfaz real de SBM TECH
+voz: STOCKCALC estima el punto de reposición, la cobertura y la rotación.
+
+foto: tool-stockcalc-2.jpg
+pantalla: Tu *compra sugerida*
+nota: Interfaz real de SBM TECH
+voz: Y te sugiere cuánto comprar y cuánto vale tu stock.
+
+pantalla: Ordena tu stock en *sbmtech.pe*
+voz: Ordena tu stock en sbmtech.pe.

@@ -1,0 +1,15 @@
+pantalla: Un solo enlace para *todo*
+voz: Un solo enlace para todo.
+
+foto: tool-linkpro.jpg
+pantalla: WhatsApp, correo, redes *y tu web*
+nota: Interfaz real de SBM TECH
+voz: LINKPRO crea enlaces de WhatsApp, correo, sitios y redes.
+
+foto: tool-linkpro-2.jpg
+pantalla: Mensaje predefinido *y QR*
+nota: Interfaz real de SBM TECH
+voz: Con mensaje predefinido y un QR listo para compartir.
+
+pantalla: Crea tu enlace en *sbmtech.pe*
+voz: Crea tu enlace en sbmtech.pe.

@@ -1,0 +1,15 @@
+pantalla: Publicar sin ideas *es agotador*
+voz: Publicar sin ideas es agotador.
+
+foto: tool-marketingai.jpg
+pantalla: Facebook, Instagram *y productos*
+nota: Interfaz real de SBM TECH
+voz: MARKETINGAI prepara borradores para Facebook, Instagram y descripciones de productos.
+
+foto: tool-marketingai-2.jpg
+pantalla: Hashtags y *tu tono de marca*
+nota: Interfaz real de SBM TECH
+voz: Ingresa tus datos, ajusta el tono y ten el borrador listo para revisar.
+
+pantalla: Pide tu demo de *MARKETINGAI*
+voz: Pide tu demo de MARKETINGAI en sbmtech.pe.

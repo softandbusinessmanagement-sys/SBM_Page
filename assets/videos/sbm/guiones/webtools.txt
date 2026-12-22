@@ -1,0 +1,15 @@
+pantalla: Herramientas rápidas *sin instalar nada*
+voz: Herramientas rápidas, sin instalar nada.
+
+foto: tool-webtools.jpg
+pantalla: JSON, Base64, palabras *y claves*
+nota: Interfaz real de SBM TECH
+voz: WEBTOOLS PRO valida JSON, convierte URL y Base64, cuenta palabras y genera claves.
+
+foto: tool-webtools-2.jpg
+pantalla: Colores y más *en tu navegador*
+nota: Interfaz real de SBM TECH
+voz: También procesa colores y otras tareas, sin subir tus datos.
+
+pantalla: Úsala en *sbmtech.pe*
+voz: Úsala en sbmtech.pe.

@@ -1,0 +1,15 @@
+pantalla: Tu tarjeta profesional *en un enlace*
+voz: Tu tarjeta profesional en un enlace.
+
+foto: tool-biopro.jpg
+pantalla: Perfil y enlaces *de contacto*
+nota: Interfaz real de SBM TECH
+voz: BIOPRO arma tu tarjeta con perfil y enlaces de contacto.
+
+foto: tool-biopro-2.jpg
+pantalla: Descárgala en HTML *y alójala*
+nota: Interfaz real de SBM TECH
+voz: La descargas en HTML y la alojas donde quieras.
+
+pantalla: Crea tu tarjeta en *sbmtech.pe*
+voz: Crea tu tarjeta en sbmtech.pe.

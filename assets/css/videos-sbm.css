@@ -1,0 +1,54 @@
+/* ============================================================
+   SBM TECH · Destacado de la galería de videos de productos
+   ============================================================ */
+.tools-video-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 22px;
+  padding: 16px 20px;
+  border: 1px solid rgba(0, 229, 255, .25);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(138, 43, 226, .22), transparent 18rem),
+    linear-gradient(120deg, rgba(0, 229, 255, .1), rgba(255, 255, 255, .03));
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.tools-video-banner:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 229, 255, .5);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
+}
+.tools-video-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border-radius: 13px;
+  color: #04101f;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  font-size: 19px;
+}
+.tools-video-text { flex: 1; min-width: 0; }
+.tools-video-text strong { display: block; font-size: 15px; }
+.tools-video-text small { display: block; margin-top: 3px; color: var(--text-muted); font-size: 12.5px; line-height: 1.5; }
+.tools-video-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .tools-video-banner { align-items: flex-start; flex-wrap: wrap; }
+  .tools-video-text { flex: 1 1 calc(100% - 62px); }
+  .tools-video-cta { margin-left: 62px; }
+}
