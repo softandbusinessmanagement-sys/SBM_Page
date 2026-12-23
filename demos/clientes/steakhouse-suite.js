@@ -1,8 +1,8 @@
 /* =========================================================
-   THE STEAKHOUSE · Suite de 3 vías
-   Vía 1: Landing + Carta QR (simple y compacta)
-   Vía 2: Personalizado Intermedio (Vista Cliente + Vista Personal sincronizadas)
-   Vía 3: Sistema Completo a Medida (alcance bajo pedido)
+   THE STEAKHOUSE · Lógica compartida entre:
+   - the-steakhouse-landing.html (carta compacta + buscador)
+   - the-steakhouse-carta.html   (Vista Cliente: pedidos)
+   - the-steakhouse-personal.html (Vista Personal: pedidos, mesas, carta, caja)
    ========================================================= */
 (function () {
   'use strict';
@@ -10,8 +10,30 @@
   const WHATSAPP_NUMBER = '51916096796';
   const STORAGE_KEY = 'sbm_steakhouse_demo_v2';
   const CHANNEL_NAME = 'sbm_steakhouse_demo_sync';
+  const PAGE_ROLE = document.body.dataset.steakPage || 'landing';
+
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  // Catálogo base para que Vista Personal funcione incluso abierta en pestaña aparte
+  const FALLBACK_CATALOG = [
+    { id: 'item-0', name: 'Panecillos Grill', basePrice: 39 },
+    { id: 'item-1', name: 'Chorizos Grill Out', basePrice: 37 },
+    { id: 'item-2', name: 'Entraña Swift', basePrice: 59 },
+    { id: 'item-3', name: 'Selva Slim', basePrice: 47 },
+    { id: 'item-4', name: 'Steakhouse Soft', basePrice: 65 },
+    { id: 'item-5', name: 'Steakhouse Grill', basePrice: 179 },
+    { id: 'item-7', name: 'Steakhouse para Uno', basePrice: 129 },
+    { id: 'item-8', name: 'Steakhouse para Dos', basePrice: 189 },
+    { id: 'item-9', name: 'Cuatro Carnes', basePrice: 369 },
+    { id: 'item-10', name: 'Steakhouse King', basePrice: 485 },
+    { id: 'item-11', name: 'Chicken Premium', basePrice: 79 },
+    { id: 'item-12', name: 'Ribs BBQ', basePrice: 97 },
+    { id: 'item-13', name: 'Picaña', basePrice: 67 },
+    { id: 'item-14', name: 'Lomo fino', basePrice: 67 },
+    { id: 'item-15', name: 'Bife ancho', basePrice: 67 },
+    { id: 'item-17', name: 'Entraña fina', basePrice: 89 },
+  ];
 
   function parsePrice(text) {
     const match = String(text || '').replace(',', '.').match(/(\d+(?:\.\d+)?)/);
@@ -29,8 +51,7 @@
     return node;
   }
 
-  // Extraer platos reales directamente desde #carta
-  const menuItems = $$('#carta .menu-item').map((node, index) => {
+  const domItems = $$('#carta .menu-item').map((node, index) => {
     const titleEl = $('h3', node);
     const badgeEl = $('small', titleEl);
     const rawTitle = titleEl ? titleEl.textContent : `Plato ${index + 1}`;
@@ -50,7 +71,9 @@
     };
   });
 
-  if (!menuItems.length) return;
+  const menuItems = domItems.length
+    ? domItems
+    : FALLBACK_CATALOG.map((c) => ({ ...c, price: c.basePrice, soldOut: false }));
 
   const defaultOrders = [
     {
@@ -83,7 +106,7 @@
     } catch { /* ignore */ }
     return {
       orders: defaultOrders,
-      overrides: {}, // id -> { price, soldOut }
+      overrides: {},
       shiftSales: 486,
       closedCount: 3,
     };
@@ -99,12 +122,13 @@
     if (broadcast && channel) channel.postMessage({ type: 'sync', store });
   }
 
-  function applyOverridesToMenu() {
+  function applyOverrides() {
     menuItems.forEach((item) => {
       const ov = store.overrides[item.id] || {};
       item.price = typeof ov.price === 'number' && ov.price > 0 ? ov.price : item.basePrice;
       item.soldOut = Boolean(ov.soldOut);
 
+      if (!item.node) return;
       if (item.priceEl) item.priceEl.textContent = `S/ ${item.price}`;
       item.node.classList.toggle('is-soldout', item.soldOut);
       if (item.addBtn) item.addBtn.disabled = item.soldOut;
@@ -119,87 +143,41 @@
     });
   }
 
-  if (channel) {
-    channel.addEventListener('message', (event) => {
-      if (event.data && event.data.type === 'sync' && event.data.store) {
-        store = event.data.store;
-        applyOverridesToMenu();
-        renderCart();
-        updateRoleBadges();
-        if (state.via === 'intermedio' && state.role === 'personal') renderStaffView();
-      }
+  // ---------- 1. Carta compacta (arranca en Especialidades) + Buscador ----------
+  if (domItems.length) {
+    const searchInput = $('#shMenuSearch');
+    const menuTabs = $$('.menu-tab');
+
+    const getActiveCategory = () => $('.menu-tab.is-active')?.dataset.menuTab || 'especialidades';
+
+    const applyMenuFilter = () => {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      const cat = getActiveCategory();
+      domItems.forEach((item) => {
+        const catOk = q ? true : (cat === 'todo' || item.category === cat);
+        const textOk = !q || item.node.textContent.toLowerCase().includes(q);
+        item.node.hidden = !(catOk && textOk);
+      });
+    };
+
+    const defaultTab = menuTabs.find((t) => t.dataset.menuTab === 'especialidades');
+    if (defaultTab) {
+      menuTabs.forEach((t) => {
+        const active = t === defaultTab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-pressed', String(active));
+      });
+      applyMenuFilter();
+    }
+
+    if (searchInput) searchInput.addEventListener('input', applyMenuFilter);
+    menuTabs.forEach((tab) => {
+      tab.addEventListener('click', () => window.setTimeout(applyMenuFilter, 0));
     });
   }
 
-  const state = {
-    via: 'landing',     // 'landing' | 'intermedio' | 'sistema'
-    role: 'cliente',    // 'cliente' | 'personal'
-    staffTab: 'pedidos',// 'pedidos' | 'tomar' | 'carta'
-    draftTable: 'Mesa 1 · Salón',
-    draftItems: [],
-    cart: new Map(),    // id -> qty
-  };
-
-  // ---------- 1. Carta compacta por defecto (arranca en Especialidades) + Buscador ----------
-  const searchInput = $('#shMenuSearch');
-  const menuTabs = $$('.menu-tab');
-
-  function getActiveCategory() {
-    return $('.menu-tab.is-active')?.dataset.menuTab || 'especialidades';
-  }
-
-  function applyMenuFilter() {
-    const q = (searchInput?.value || '').trim().toLowerCase();
-    const cat = getActiveCategory();
-    menuItems.forEach((item) => {
-      const catOk = q ? true : (cat === 'todo' || item.category === cat);
-      const textOk = !q || item.node.textContent.toLowerCase().includes(q);
-      item.node.hidden = !(catOk && textOk);
-    });
-  }
-
-  // Cambiar tab inicial de "Todo" a "Especialidades" para que la carta no sea gigante al abrir
-  const defaultTab = menuTabs.find((t) => t.dataset.menuTab === 'especialidades');
-  if (defaultTab) {
-    menuTabs.forEach((t) => {
-      const active = t === defaultTab;
-      t.classList.toggle('is-active', active);
-      t.setAttribute('aria-pressed', String(active));
-    });
-    applyMenuFilter();
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener('input', applyMenuFilter);
-  }
-  menuTabs.forEach((tab) => {
-    tab.addEventListener('click', () => window.setTimeout(applyMenuFilter, 0));
-  });
-
-  // ---------- 2. Botón limpio "+ Pedir" en #carta (solo Vista Cliente de Vía 2) ----------
-  menuItems.forEach((item) => {
-    const wrap = el('div', 'sh-client-order-wrap');
-    wrap.hidden = true;
-
-    const addBtn = el('button', 'sh-add-btn', '+ Pedir');
-    addBtn.type = 'button';
-    addBtn.addEventListener('click', () => {
-      if (item.soldOut) return;
-      state.cart.set(item.id, (state.cart.get(item.id) || 0) + 1);
-      renderCart();
-    });
-
-    wrap.appendChild(addBtn);
-    const infoBox = item.node.firstElementChild;
-    if (infoBox) infoBox.appendChild(wrap);
-
-    item.orderWrap = wrap;
-    item.addBtn = addBtn;
-  });
-
-  applyOverridesToMenu();
-
-  // ---------- 3. Carrito flotante del comensal ----------
+  // ---------- 2. Vista Cliente (the-steakhouse-carta.html) ----------
+  const cart = new Map();
   const cartBar = $('#shCartBar');
   const cartTitle = $('#shCartTitle');
   const cartDetail = $('#shCartDetail');
@@ -212,7 +190,7 @@
     const items = [];
     let total = 0;
     let count = 0;
-    state.cart.forEach((qty, id) => {
+    cart.forEach((qty, id) => {
       const item = menuItems.find((m) => m.id === id);
       if (!item || qty <= 0 || item.soldOut) return;
       count += qty;
@@ -223,9 +201,9 @@
   }
 
   function renderCart() {
-    if (!cartBar) return;
+    if (!cartBar || PAGE_ROLE !== 'cliente') return;
     const { items, total, count } = buildCartPayload();
-    cartBar.hidden = !(state.via === 'intermedio' && state.role === 'cliente' && count > 0);
+    cartBar.hidden = count === 0;
     if (cartTitle) cartTitle.textContent = `Tu pedido · ${count} ${count === 1 ? 'plato' : 'platos'} · ${formatSoles(total)}`;
     if (cartDetail) {
       const summary = items.slice(0, 3).map((i) => `${i.qty}x ${i.name}`).join(' · ');
@@ -233,149 +211,103 @@
     }
   }
 
-  if (cartSubmitBtn) {
-    cartSubmitBtn.addEventListener('click', () => {
-      const { items, total } = buildCartPayload();
-      if (!items.length) return;
-      const now = new Date();
-      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      store.orders.unshift({
-        id: `ord-${Date.now().toString().slice(-4)}`,
-        table: cartChannel ? cartChannel.value : 'Mesa 1',
-        source: 'cliente',
-        status: 'Pendiente',
-        items,
-        total,
-        createdAt: hhmm,
+  if (PAGE_ROLE === 'cliente' && domItems.length) {
+    domItems.forEach((item) => {
+      const wrap = el('div', 'sh-client-order-wrap');
+      const addBtn = el('button', 'sh-add-btn', '+ Pedir');
+      addBtn.type = 'button';
+      addBtn.addEventListener('click', () => {
+        if (item.soldOut) return;
+        cart.set(item.id, (cart.get(item.id) || 0) + 1);
+        renderCart();
       });
-      saveStore();
-      state.cart.clear();
-      renderCart();
-      updateRoleBadges();
-      if (cartDetail) {
+      wrap.appendChild(addBtn);
+      const infoBox = item.node.firstElementChild;
+      if (infoBox) infoBox.appendChild(wrap);
+      item.addBtn = addBtn;
+    });
+
+    if (cartSubmitBtn) {
+      cartSubmitBtn.addEventListener('click', () => {
+        const { items, total } = buildCartPayload();
+        if (!items.length) return;
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        store.orders.unshift({
+          id: `ord-${Date.now().toString().slice(-4)}`,
+          table: cartChannel ? cartChannel.value : 'Mesa 1 · Salón',
+          source: 'cliente',
+          status: 'Pendiente',
+          items,
+          total,
+          createdAt: hhmm,
+        });
+        saveStore();
+        cart.clear();
         cartBar.hidden = false;
-        if (cartTitle) cartTitle.textContent = 'Pedido enviado a cocina (demo)';
-        cartDetail.textContent = 'Cambia a "Vista Personal" arriba para verlo entrar en vivo.';
+        if (cartTitle) cartTitle.textContent = 'Pedido enviado a cocina';
+        if (cartDetail) cartDetail.textContent = 'Ya aparece en vivo en la Vista Personal.';
         window.setTimeout(renderCart, 3500);
-      }
-    });
+      });
+    }
+
+    if (cartSendBtn) {
+      cartSendBtn.addEventListener('click', () => {
+        const { items, total } = buildCartPayload();
+        if (!items.length) return;
+        const channelLabel = cartChannel ? cartChannel.value : 'Mesa 1';
+        const lines = items.map((i) => `• ${i.qty}x ${i.name} — ${formatSoles(i.price * i.qty)}`);
+        const msg = `Hola THE STEAKHOUSE, envío mi pedido (${channelLabel}):\n\n${lines.join('\n')}\n\nTotal estimado: ${formatSoles(total)}`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      });
+    }
+
+    if (cartClearBtn) {
+      cartClearBtn.addEventListener('click', () => {
+        cart.clear();
+        renderCart();
+      });
+    }
   }
 
-  if (cartSendBtn) {
-    cartSendBtn.addEventListener('click', () => {
-      const { items, total } = buildCartPayload();
-      if (!items.length) return;
-      const channelLabel = cartChannel ? cartChannel.value : 'Mesa 1';
-      const lines = items.map((i) => `• ${i.qty}x ${i.name} — ${formatSoles(i.price * i.qty)}`);
-      const msg = `Hola THE STEAKHOUSE, envío mi pedido (${channelLabel}):\n\n${lines.join('\n')}\n\nTotal estimado: ${formatSoles(total)}`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    });
-  }
+  applyOverrides();
 
-  if (cartClearBtn) {
-    cartClearBtn.addEventListener('click', () => {
-      state.cart.clear();
-      renderCart();
-    });
-  }
-
-  // ---------- 4. Selector de Vías (1, 2, 3) y Roles (Cliente / Personal) ----------
-  const roleBar = $('#shRoleBar');
-  const staffView = $('#shStaffView');
+  // ---------- 3. Vista Personal (the-steakhouse-personal.html) ----------
   const staffBody = $('#shStaffBody');
-  const staffOrdersBadge = $('#shStaffOrdersBadge');
-  const sysDialog = $('#shSystemDialog');
-  const sysClose = $('#shSysClose');
+  const staffBadge = $('#shStaffOrdersBadge');
+  let staffTab = 'pedidos';
+  let draftTable = 'Mesa 1 · Salón';
+  let draftItems = [];
 
-  function updateRoleBadges() {
-    const activeOrders = store.orders.filter((o) => o.status !== 'Cobrado').length;
-    if (staffOrdersBadge) staffOrdersBadge.textContent = String(activeOrders);
+  function updateStaffBadge() {
+    if (!staffBadge) return;
+    staffBadge.textContent = String(store.orders.filter((o) => o.status !== 'Cobrado').length);
   }
 
-  function syncUI() {
-    $$('[data-sh-via]').forEach((card) => {
-      card.classList.toggle('is-active', card.dataset.shVia === state.via);
-    });
-
-    const isIntermedio = state.via === 'intermedio';
-    if (roleBar) roleBar.hidden = !isIntermedio;
-
-    $$('[data-sh-role]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.shRole === state.role);
-    });
-
-    const showStaff = isIntermedio && state.role === 'personal';
-    if (staffView) staffView.hidden = !showStaff;
-
-    const showClientOrder = isIntermedio && state.role === 'cliente';
-    menuItems.forEach((item) => {
-      if (item.orderWrap) item.orderWrap.hidden = !showClientOrder;
-    });
-
-    renderCart();
-    updateRoleBadges();
-    if (showStaff) renderStaffView();
-  }
-
-  $$('[data-sh-via]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const via = btn.dataset.shVia;
-      if (via === 'sistema') {
-        if (sysDialog && !sysDialog.open) sysDialog.showModal();
-        return;
-      }
-      state.via = via;
-      if (via === 'intermedio') {
-        state.role = 'cliente';
-      }
-      syncUI();
-      if (via === 'intermedio') {
-        const carta = $('#carta');
-        if (carta) carta.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  $$('[data-sh-role]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.role = btn.dataset.shRole;
-      syncUI();
-      if (state.role === 'cliente') {
-        const carta = $('#carta');
-        if (carta) carta.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  if (sysClose && sysDialog) {
-    sysClose.addEventListener('click', () => sysDialog.close());
-    sysDialog.addEventListener('click', (e) => {
-      if (e.target === sysDialog) sysDialog.close();
+  if (PAGE_ROLE === 'personal' && staffBody) {
+    $$('[data-staff-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        staffTab = tab.dataset.staffTab;
+        $$('[data-staff-tab]').forEach((t) => t.classList.toggle('is-active', t === tab));
+        renderStaff();
+      });
     });
   }
 
-  // ---------- 5. Vista Personal (Pedidos en vivo, Tomar pedido, Editar carta) ----------
-  $$('[data-staff-tab]').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      state.staffTab = tab.dataset.staffTab;
-      $$('[data-staff-tab]').forEach((t) => t.classList.toggle('is-active', t === tab));
-      renderStaffView();
-    });
-  });
-
-  function renderStaffView() {
-    if (!staffBody) return;
+  function renderStaff() {
+    if (PAGE_ROLE !== 'personal' || !staffBody) return;
+    updateStaffBadge();
     staffBody.replaceChildren();
 
-    const pending = store.orders.filter((o) => o.status !== 'Cobrado');
-    const openSum = pending.reduce((s, o) => s + Number(o.total || 0), 0);
+    const activeOrders = store.orders.filter((o) => o.status !== 'Cobrado');
+    const openSum = activeOrders.reduce((s, o) => s + Number(o.total || 0), 0);
 
     const kpis = el('div', 'sh-staff-kpis');
     [
-      ['Pedidos activos', String(pending.length)],
+      ['Pedidos activos', String(activeOrders.length)],
       ['Consumo por cobrar', formatSoles(openSum)],
-      ['Cuentas cobradas', String(store.closedCount)],
-      ['Venta simulada del turno', formatSoles(store.shiftSales)],
+      ['Cuentas cobradas hoy', String(store.closedCount)],
+      ['Venta del turno', formatSoles(store.shiftSales)],
     ].forEach(([label, val]) => {
       const box = el('div', 'sh-kpi');
       box.append(el('small', '', label), el('strong', '', val));
@@ -383,13 +315,13 @@
     });
     staffBody.appendChild(kpis);
 
-    if (state.staffTab === 'pedidos') {
-      if (!pending.length) {
-        staffBody.appendChild(el('p', '', 'No hay pedidos activos. Envía uno desde "Vista Cliente" o toma uno nuevo en la pestaña "Tomar pedido".'));
+    if (staffTab === 'pedidos') {
+      if (!activeOrders.length) {
+        staffBody.appendChild(el('p', '', 'No hay pedidos activos. Envía uno desde Vista Cliente o toma uno nuevo en "Mesas y Mozo".'));
         return;
       }
       const grid = el('div', 'sh-orders-grid');
-      pending.forEach((order) => {
+      activeOrders.forEach((order) => {
         const card = el('article', 'sh-order-card');
         const top = el('div', 'sh-order-top');
         top.append(
@@ -409,7 +341,6 @@
           : order.status === 'En parrilla'
             ? 'Marcar listo'
             : 'Cobrar y cerrar';
-
         const btn = el('button', 'sh-btn-primary', nextLabel);
         btn.type = 'button';
         btn.addEventListener('click', () => {
@@ -421,64 +352,66 @@
             store.closedCount += 1;
           }
           saveStore();
-          updateRoleBadges();
-          renderStaffView();
+          renderStaff();
         });
         foot.appendChild(btn);
 
-        card.append(top, el('small', '', `Origen: ${order.source === 'cliente' ? 'QR / Celular del cliente' : 'Tomado por personal'}`), list, foot);
+        card.append(top, el('small', '', `Origen: ${order.source === 'cliente' ? 'QR / Celular del cliente' : 'Tomado por mozo'}`), list, foot);
         grid.appendChild(card);
       });
       staffBody.appendChild(grid);
-    } else if (state.staffTab === 'tomar') {
-      const split = el('div', 'sh-staff-new-grid');
+    } else if (staffTab === 'mesas') {
+      const tables = ['Mesa 1 · Salón', 'Mesa 2 · Terraza', 'Mesa 3 · Salón', 'Mesa 4 · Barra', 'Mesa 5 · Familia', 'Mesa 6 · Jardín', 'Mesa 7 · VIP', 'Delivery · WhatsApp'];
+      const tGrid = el('div', 'sh-tables-grid');
+      tables.forEach((lbl) => {
+        const activeCount = activeOrders.filter((o) => o.table === lbl).length;
+        const tile = el('button', `sh-table-tile${lbl === draftTable ? ' is-selected' : ''}`);
+        tile.type = 'button';
+        tile.append(el('strong', '', lbl), el('small', '', activeCount ? `${activeCount} pedido(s) activo(s)` : 'Disponible'));
+        tile.addEventListener('click', () => {
+          draftTable = lbl;
+          renderStaff();
+        });
+        tGrid.appendChild(tile);
+      });
+      staffBody.appendChild(tGrid);
 
+      const split = el('div', 'sh-staff-new-grid');
       const left = el('div', 'sh-panel');
-      left.appendChild(el('h4', '', 'Platos rápidos de THE STEAKHOUSE'));
+      left.appendChild(el('h4', '', `Agregar platos a ${draftTable}`));
       const qGrid = el('div', 'sh-quick-items');
-      menuItems.slice(0, 14).forEach((item) => {
+      menuItems.forEach((item) => {
         const btn = el('button', 'sh-quick-item');
         btn.type = 'button';
         btn.disabled = item.soldOut;
         btn.append(el('span', '', item.soldOut ? `${item.name} (Agotado)` : item.name), el('strong', '', `S/ ${item.price}`));
         btn.addEventListener('click', () => {
-          const found = state.draftItems.find((i) => i.name === item.name);
+          const found = draftItems.find((i) => i.name === item.name);
           if (found) found.qty += 1;
-          else state.draftItems.push({ name: item.name, price: item.price, qty: 1 });
-          renderStaffView();
+          else draftItems.push({ name: item.name, price: item.price, qty: 1 });
+          renderStaff();
         });
         qGrid.appendChild(btn);
       });
       left.appendChild(qGrid);
 
       const right = el('div', 'sh-panel');
-      right.appendChild(el('h4', '', 'Nueva comanda de mozo'));
-
-      const tableSel = el('select', 'sh-cart-select');
-      ['Mesa 1 · Salón', 'Mesa 2 · Terraza', 'Mesa 3 · Salón', 'Mesa 4 · Barra', 'Mesa 5 · Familia', 'Delivery · WhatsApp'].forEach((lbl) => {
-        const opt = el('option', '', lbl);
-        opt.value = lbl;
-        if (lbl === state.draftTable) opt.selected = true;
-        tableSel.appendChild(opt);
-      });
-      tableSel.addEventListener('change', () => { state.draftTable = tableSel.value; });
-      right.appendChild(tableSel);
-
+      right.appendChild(el('h4', '', `Comanda para ${draftTable}`));
       const list = el('ul', 'sh-order-items');
-      list.style.margin = '12px 0';
-      if (!state.draftItems.length) {
-        list.appendChild(el('li', '', 'Selecciona platos de la izquierda para armar el pedido.'));
+      if (!draftItems.length) {
+        list.appendChild(el('li', '', 'Toca los platos de la izquierda para armar el pedido.'));
       } else {
-        state.draftItems.forEach((it, idx) => {
+        draftItems.forEach((it, idx) => {
           const row = el('li', '');
           row.style.display = 'flex';
           row.style.justifyContent = 'space-between';
+          row.style.alignItems = 'center';
           row.append(el('span', '', `${it.qty}x ${it.name} (${formatSoles(it.price * it.qty)})`));
           const rm = el('button', 'sh-btn-secondary', 'Quitar');
           rm.type = 'button';
           rm.addEventListener('click', () => {
-            state.draftItems.splice(idx, 1);
-            renderStaffView();
+            draftItems.splice(idx, 1);
+            renderStaff();
           });
           row.appendChild(rm);
           list.appendChild(row);
@@ -486,40 +419,35 @@
       }
       right.appendChild(list);
 
-      if (state.draftItems.length) {
-        const total = state.draftItems.reduce((s, i) => s + i.price * i.qty, 0);
-        const sendBtn = el('button', 'sh-btn-primary', `Enviar comanda · ${formatSoles(total)}`);
+      if (draftItems.length) {
+        const total = draftItems.reduce((s, i) => s + i.price * i.qty, 0);
+        const sendBtn = el('button', 'sh-btn-primary', `Enviar a cocina · ${formatSoles(total)}`);
         sendBtn.type = 'button';
+        sendBtn.style.marginTop = '14px';
         sendBtn.addEventListener('click', () => {
           const now = new Date();
           const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
           store.orders.unshift({
             id: `ord-${Date.now().toString().slice(-4)}`,
-            table: state.draftTable,
+            table: draftTable,
             source: 'personal',
             status: 'Pendiente',
-            items: state.draftItems.map((x) => ({ ...x })),
+            items: draftItems.map((x) => ({ ...x })),
             total,
             createdAt: hhmm,
           });
-          state.draftItems = [];
-          state.staffTab = 'pedidos';
+          draftItems = [];
+          staffTab = 'pedidos';
           $$('[data-staff-tab]').forEach((t) => t.classList.toggle('is-active', t.dataset.staffTab === 'pedidos'));
           saveStore();
-          updateRoleBadges();
-          renderStaffView();
+          renderStaff();
         });
         right.appendChild(sendBtn);
       }
 
       split.append(left, right);
       staffBody.appendChild(split);
-    } else if (state.staffTab === 'carta') {
-      const info = el('p', '', 'Los cambios que hagas aquí (precio o agotado) se reflejan al instante en la Vista Cliente sin mezclar controles en la carta pública.');
-      info.style.marginBottom = '12px';
-      info.style.color = '#cbbba9';
-      staffBody.appendChild(info);
-
+    } else if (staffTab === 'carta') {
       const list = el('div', 'sh-catalog-admin');
       menuItems.forEach((item) => {
         const row = el('div', 'sh-admin-row');
@@ -535,7 +463,7 @@
           const val = Number(priceInput.value);
           if (val > 0) {
             store.overrides[item.id] = { ...(store.overrides[item.id] || {}), price: val };
-            applyOverridesToMenu();
+            applyOverrides();
             saveStore();
           }
         });
@@ -545,17 +473,70 @@
         stockBtn.addEventListener('click', () => {
           const next = !item.soldOut;
           store.overrides[item.id] = { ...(store.overrides[item.id] || {}), soldOut: next };
-          applyOverridesToMenu();
+          applyOverrides();
           saveStore();
-          renderStaffView();
+          renderStaff();
         });
 
         row.append(priceInput, stockBtn);
         list.appendChild(row);
       });
       staffBody.appendChild(list);
+    } else if (staffTab === 'caja') {
+      if (!activeOrders.length) {
+        staffBody.appendChild(el('p', '', 'No hay cuentas pendientes por cobrar en este turno.'));
+        return;
+      }
+      const grid = el('div', 'sh-orders-grid');
+      activeOrders.forEach((order) => {
+        const card = el('article', 'sh-order-card');
+        card.append(
+          el('strong', '', order.table),
+          el('p', '', `Precuenta: ${formatSoles(order.total)}`)
+        );
+        const sel = el('select', 'sh-cart-select');
+        ['Yape / Plin', 'Efectivo', 'Tarjeta POS'].forEach((m) => {
+          const opt = el('option', '', m);
+          opt.value = m;
+          sel.appendChild(opt);
+        });
+        const payBtn = el('button', 'sh-btn-primary', `Cobrar ${formatSoles(order.total)}`);
+        payBtn.type = 'button';
+        payBtn.addEventListener('click', () => {
+          order.status = 'Cobrado';
+          store.shiftSales += Number(order.total || 0);
+          store.closedCount += 1;
+          saveStore();
+          renderStaff();
+        });
+        card.append(sel, payBtn);
+        grid.appendChild(card);
+      });
+      staffBody.appendChild(grid);
     }
   }
 
-  syncUI();
+  if (channel) {
+    channel.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'sync' && event.data.store) {
+        store = event.data.store;
+        applyOverrides();
+        renderCart();
+        renderStaff();
+      }
+    });
+  }
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY && event.newValue) {
+      try {
+        store = JSON.parse(event.newValue);
+        applyOverrides();
+        renderCart();
+        renderStaff();
+      } catch { /* ignore */ }
+    }
+  });
+
+  renderStaff();
 })();
