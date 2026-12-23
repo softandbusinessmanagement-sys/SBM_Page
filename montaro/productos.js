@@ -89,3 +89,6 @@ const COLECCIONES = [
   { id:'oficina', nombre:'Oficina', ids:['blazer','oxford','chino','alto','derby','blanca','pbotella','salon'] },
   { id:'fin-de-semana', nombre:'Fin de semana', ids:['bomber','indigo','azul','chukka','vfloral','ftartan','mercedita','vichy'] }
 ];
+
+// Prendas con etiqueta de novedad en el catálogo.
+const NUEVOS = ['tweed','pmarfil','blazer','vfloral'];

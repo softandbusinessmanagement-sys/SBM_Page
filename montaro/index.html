@@ -18,6 +18,12 @@ button,.b{font:500 16px/1.2 "Hanken Grotesk",sans-serif;min-height:46px;padding:
 input,select{font:16px "Hanken Grotesk",sans-serif;min-height:46px;width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:0}label{font-weight:500;font-size:15px;display:block}label>input,label>select{margin-top:5px;font-weight:400}
 @keyframes sube{from{opacity:0;transform:translateY(34px)}}@keyframes lado{from{transform:translateX(100%)}}@keyframes late{50%{transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.trust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-block:16px;border-bottom:1px solid var(--line);font-size:14px}
+.trust span{display:flex;align-items:baseline;gap:7px}
+.trust b{font-family:"Tenor Sans",serif;font-weight:400}
+.it .ph{position:relative}
+.it .ph .tag{position:absolute;top:8px;left:8px;z-index:1;padding:2px 8px;border-radius:2px;background:var(--wine);color:#fff;font-size:12px;line-height:1.6}
+@media(max-width:700px){.trust{justify-content:flex-start;gap:6px 18px;font-size:13px}}
 .sbm-foot{display:flex;align-items:center;gap:6px;margin-top:8px}.sbm-foot img{border-radius:4px}.sbm-foot a{color:inherit}
 </style></head><body>
 <style>
@@ -31,7 +37,7 @@ header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px so
 </style>
 <div class="aviso" id="aviso"></div>
 <header><div class="w h"><button class="men" id="men" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-<nav class="nav" id="nav" aria-label="Principal"><a href="#mujer">Mujer</a><a href="#hombre">Hombre</a><a href="#conjuntos">Conjuntos</a><a href="#calzado">Calzado</a><a href="#envios">Envíos</a></nav>
+<nav class="nav" id="nav" aria-label="Principal"><a href="#mujer">Mujer</a><a href="#hombre">Hombre</a><a href="#conjuntos">Conjuntos</a><a href="#ofertas">Ofertas</a><a href="#calzado">Calzado</a><a href="#envios">Envíos</a></nav>
 <a class="logo" href="#inicio"><svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2 28V8l11 13L20 5l7 16L38 8v20"/></svg><span class="marca">Montaro</span></a>
 <div class="ic"><button id="lupa" aria-label="Buscar" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></button><a class="fv" href="#favoritos" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.5 3 8.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.6C21 14.500 12 20 12 20z"/></svg><i id="nf" hidden></i></a><button id="bolsa" aria-label="Ver pedido"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="nb" hidden></i></button></div></div>
 <div class="w" id="busca" hidden><input id="q" type="search" placeholder="Buscar falda, blazer, marfil…" aria-label="Buscar productos"></div></header>
@@ -50,12 +56,19 @@ header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px so
 .como{background:var(--wine);color:#fff}.pasos{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.pasos li{border-top:1px solid #ffffff80;padding-top:14px}.pasos b{display:block;font:400 21px/1.2 "Tenor Sans",serif;margin-bottom:6px}@media(max-width:760px){.pasos{grid-template-columns:1fr 1fr}}
 </style>
 <div data-v="inicio" id="inicio"><section class="hero"><a href="#mujer"><img src="img/tweed3.webp" alt="Chaqueta de tweed, blusa y pantalón marfil"><span>Mujer<small>Ver colección</small></span></a><a href="#hombre"><img src="img/oxford3.webp" alt="Chompa gris, camisa celeste y chino caqui"><span>Hombre<small>Ver colección</small></span></a></section>
+<section class="w trust" aria-label="Servicios de la tienda">
+<span><b>Envío</b> Huancayo y todo el Perú</span>
+<span><b>Cambios</b> 2 días para avisar</span>
+<span><b>Pago</b> Yape, Plin o transferencia</span>
+<span><b>Atención</b> WhatsApp directo</span>
+</section>
 <section class="w sec"><div class="intro"><h1>Ropa elegante, elegida para vestir en Huancayo</h1><p>Compra una prenda o el conjunto completo. Confirmamos tu talla antes de cobrarte y la entregamos revisada, planchada y bien empacada.</p></div></section>
 <section class="w"><div class="cats" id="cats"></div></section>
 <section class="w sec"><div class="tt"><h2>Conjuntos ya combinados</h2><a class="b" href="#conjuntos">Ver los 6</a></div><div class="g c3" id="hc"></div></section>
 <section class="como"><div class="w sec"><h2>Así funciona tu pedido</h2><ol class="pasos"><li><b>Eliges</b>Prendas, tallas y forma de entrega.</li><li><b>Confirmamos</b>Revisamos que haya tu talla. Todavía no pagas.</li><li><b>Adelantas</b>Separas con el <span class="ad"></span> y compramos tus prendas.</li><li><b>Recibes</b>Si confirmas hoy, <span class="fe"></span>.</li></ol></div></section>
 <section class="w sec"><div class="tt"><h2>Colecciones</h2><a class="b" href="#todo">Ver todo</a></div><div class="g c3" id="hcol"></div></section>
-<section class="w sec"><div class="tt"><h2>Prendas para empezar</h2><a class="b" href="#todo">Ver todo</a></div><div class="g" id="hp"></div></section></div>
+<section class="w sec"><div class="tt"><h2>Prendas para empezar</h2><a class="b" href="#todo">Ver todo</a></div><div class="g" id="hp"></div></section>
+<section class="w sec" id="vistos-sec" hidden><div class="tt"><h2>Vistos recientemente</h2></div><div class="g" id="hv"></div></section></div>
 
 <style>.fi{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:20px 0 26px}.fi label{flex:1 1 140px;max-width:220px;font-size:14px}.fi button{border-color:var(--line)}.mig{padding-top:24px}.mig a{text-underline-offset:3px}</style>
 <div data-v="lista" class="w sec" style="padding-top:28px" hidden id="lista"><h1 id="lt"></h1><p class="small" id="ln" style="margin-top:8px" aria-live="polite"></p><div class="fi" id="fi"><label>Categoría<select id="fcat"></select></label><label>Talla<select id="ftal"></select></label><label>Color<select id="fcol"></select></label><label>Línea y precio<select id="fpre"><option value="">Todas</option><option value="0-109">Esencial · hasta S/ 109</option><option value="110-169">Old money · S/ 110 a 169</option><option value="170-999">Premium · desde S/ 170</option></select></label><label>Ordenar<select id="ford"><option value="">Recomendados</option><option value="a">Precio menor</option><option value="d">Precio mayor</option></select></label><button id="flim">Limpiar</button></div><div class="g" id="lg"></div></div>
@@ -85,12 +98,12 @@ dialog{border:0;padding:0;margin:0 0 0 auto;width:min(500px,100vw);max-width:100
 .su{background:light-dark(#f3efec,#2a211e);padding:14px 16px;margin:20px 0 12px}.su div{display:flex;justify-content:space-between;gap:12px}.su .t{font-size:20px;font-weight:600;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 #ok{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;z-index:20;max-width:90vw}
 </style>
-<footer><div class="w sec ft"><div><h3 class="marca" style="font-size:28px">Montaro</h3><p>Huancayo, Junín, Perú</p><p>WhatsApp <span class="tel"></span></p><p class="small" id="mu" style="margin-top:12px;max-width:44ch">Tienda en preparación: fotos, precios, medidas, tarifas y plazos son de muestra.</p><p class="small sbm-foot"><img src="../assets/images/logos/sbmtech-logo.png" alt="" width="18" height="18"><span>Operado por <a href="https://www.sbmtech.pe/">SBM TECH</a></span></p></div><nav aria-label="Ayuda"><h3>Ayuda</h3><a href="#envios">Envíos</a><a href="#tallas">Guía de tallas</a><a href="#cambios">Pagos y cambios</a></nav><nav aria-label="Marca"><h3>Montaro</h3><a href="#nosotros">La marca</a><a href="#favoritos">Favoritos</a><a href="#privacidad">Privacidad</a><a href="#reclamaciones">Libro de Reclamaciones</a></nav></div></footer>
+<footer><div class="w sec ft"><div><h3 class="marca" style="font-size:28px">Montaro</h3><p>Huancayo, Junín, Perú</p><p>WhatsApp <span class="tel"></span></p><p class="small" id="mu" style="margin-top:12px;max-width:44ch">Tienda en preparación: fotos, precios, medidas, tarifas y plazos son de muestra.</p><p class="small"><a href="https://wa.me/51973012326?text=Hola%20Montaro%2C%20quiero%20recibir%20novedades" target="_blank" rel="noopener noreferrer">Recibe novedades por WhatsApp &rarr;</a></p><p class="small">Pagos: Yape, Plin, transferencia y tarjeta al recibir.</p><p class="small sbm-foot"><img src="../assets/images/logos/sbmtech-logo.png" alt="" width="18" height="18"><span>Operado por <a href="https://www.sbmtech.pe/">SBM TECH</a></span></p></div><nav aria-label="Ayuda"><h3>Ayuda</h3><a href="#envios">Envíos</a><a href="#tallas">Guía de tallas</a><a href="#cambios">Pagos y cambios</a></nav><nav aria-label="Marca"><h3>Montaro</h3><a href="#nosotros">La marca</a><a href="#favoritos">Favoritos</a><a href="#privacidad">Privacidad</a><a href="#reclamaciones">Libro de Reclamaciones</a></nav></div></footer>
 <dialog id="ca" aria-labelledby="ct"><div class="dh"><h2 id="ct" style="font-size:24px">Tu pedido</h2><button id="cx">Cerrar</button></div><div class="db"><div id="vac" style="padding:26px 0"><p>Todavía no agregas prendas.</p><button class="p" id="vx" style="margin-top:16px">Seguir viendo</button></div><div id="lle"><div id="ls"></div><label class="ck"><input type="checkbox" id="reg"><span id="regt"></span></label>
 <fieldset class="ra" id="env"><legend>Medio de envío</legend></fieldset><fieldset class="ra" id="pag"><legend>Cómo quieres pagar</legend><label class="o"><input type="radio" name="pg" value="a" checked><span>Adelanto del <span class="ad"></span><small>El saldo al recibir, o antes de enviar por agencia.</small></span></label><label class="o"><input type="radio" name="pg" value="t"><span>Pago completo<small>Un solo pago cuando confirmemos tu talla.</small></span></label></fieldset>
 <div class="f2"><label>Medio de pago<select id="mp"><option>Yape</option><option>Plin</option><option>Transferencia</option></select></label><label>Tu nombre<input id="nom" autocomplete="name"></label></div><label id="ldi" style="margin-top:14px"><span id="dit"></span><input id="dis" autocomplete="off"></label>
 <div class="su" id="su"></div><p class="small">Se abre WhatsApp con tu pedido escrito y tú lo envías. No pagas nada hasta que confirmemos tu talla. <a href="#privacidad" class="ce">Privacidad</a> · <a href="#reclamaciones" class="ce">Libro de Reclamaciones</a></p><p class="err" id="ce" role="alert"></p><a class="b p an" id="wa" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a><button class="an" id="cp" style="margin-top:10px">Copiar pedido</button></div></div></dialog>
 <div id="ok" role="status" hidden></div>
-<span id="todo" hidden></span><span id="calzado" hidden></span><span id="conjuntos" hidden></span><span id="hombre" hidden></span><span id="mujer" hidden></span><span id="favoritos" hidden></span>
+<span id="todo" hidden></span><span id="ofertas" hidden></span><span id="calzado" hidden></span><span id="conjuntos" hidden></span><span id="hombre" hidden></span><span id="mujer" hidden></span><span id="favoritos" hidden></span>
 <script src="productos.js"></script>
 <script src="app.js"></script></body></html>
