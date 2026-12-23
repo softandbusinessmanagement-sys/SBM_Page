@@ -1,0 +1,6 @@
+TIENDA MONTARO
+1. Sube toda esta carpeta (index.html, productos.js e img) a tu hosting.
+2. Precios, tallas, envíos, feriados y número de WhatsApp se cambian en productos.js.
+3. Para cambiar una foto, reemplaza el archivo en img con el mismo nombre (.webp).
+4. Antes de abrir: pon tus fotos y precios reales, razón social, RUC y el enlace del Libro de Reclamaciones, y cambia muestra a false.
+Las fotos de muestra vienen de clothing-dataset-small (licencia CC0, uso libre). No son tus prendas: no vendas con ellas.
