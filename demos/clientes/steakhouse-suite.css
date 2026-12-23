@@ -2,6 +2,10 @@
    THE STEAKHOUSE · Selector de 3 vías + Modo Intermedio (Cliente / Personal)
    ========================================================= */
 
+[hidden] {
+  display: none !important;
+}
+
 .sh-chooser {
   background: #120b08;
   border-bottom: 1px solid rgba(214, 168, 92, .24);
