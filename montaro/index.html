@@ -63,7 +63,7 @@ header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px so
 .it:hover .ph img{transform:scale(1.035)}.ph img{width:100%;height:100%;object-fit:contain;transition:transform .6s}.it:hover .ph img{transform:scale(1.06)}
 .it b{display:block;margin-top:12px;font-family:"Tenor Sans",serif;font-size:17px;font-weight:400;line-height:1.3}.it .pr{display:block;margin-top:3px;color:var(--soft);font-size:14px;font-weight:500}.it s{font-weight:400;color:var(--soft);margin-left:6px}
 .co{position:absolute;top:6px;right:6px;border:0;min-width:44px;min-height:44px;padding:9px;color:#1d1512}.co svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.6}.co[aria-pressed=true] svg{fill:var(--wine);stroke:var(--wine)}
-.tt{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.cats a{text-decoration:none;text-align:center;font-weight:500}.cats .ph{aspect-ratio:1;margin-bottom:8px}.cats a:hover img{transform:scale(1.07)}@media(max-width:760px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tt{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.cats a{text-decoration:none;text-align:center;font-weight:500}.cats .ph{aspect-ratio:1;margin-bottom:8px}.cats a:hover img{transform:scale(1.07)}@media(max-width:760px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .como{background:var(--wine);color:#fff}.pasos{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.pasos li{border-top:1px solid #ffffff80;padding-top:14px}.pasos b{display:block;font:400 21px/1.2 "Tenor Sans",serif;margin-bottom:6px}@media(max-width:760px){.pasos{grid-template-columns:1fr 1fr}}
 </style>
 <div data-v="inicio" id="inicio"><section class="hero"><a href="#mujer"><img src="img/tweed3.webp" alt="Chaqueta de tweed, blusa y pantalón marfil"><span>Mujer<small>Ver colección</small></span></a><a href="#hombre"><img src="img/oxford3.webp" alt="Chompa gris, camisa celeste y chino caqui"><span>Hombre<small>Ver colección</small></span></a></section>
@@ -73,19 +73,24 @@ header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px so
 <span><b>Pago</b> Yape, Plin o transferencia</span>
 <span><b>Atención</b> WhatsApp directo</span>
 </section>
-<section class="w sec"><div class="intro"><h1>Ropa elegante, elegida para vestir en Huancayo</h1><p>Compra una prenda o el conjunto completo. Confirmamos tu talla antes de cobrarte y la entregamos revisada, planchada y bien empacada.</p></div></section>
+<section class="w sec"><div class="intro"><div><p class="kick">Montaro · Huancayo</p><h1>Ropa elegante, elegida para vestir en <em>Huancayo</em></h1></div><p>Compra una prenda o el conjunto completo. Confirmamos tu talla antes de cobrarte y la entregamos revisada, planchada y bien empacada.</p></div></section>
 <section class="w"><div class="cats" id="cats"></div></section>
-<section class="w sec"><div class="tt"><h2>Conjuntos ya combinados</h2><a class="b" href="#conjuntos">Ver los 6</a></div><div class="g c3" id="hc"></div></section>
-<section class="como"><div class="w sec"><h2>Así funciona tu pedido</h2><ol class="pasos"><li><b>Eliges</b>Prendas, tallas y forma de entrega.</li><li><b>Confirmamos</b>Revisamos que haya tu talla. Todavía no pagas.</li><li><b>Adelantas</b>Separas con el <span class="ad"></span> y compramos tus prendas.</li><li><b>Recibes</b>Si confirmas hoy, <span class="fe"></span>.</li></ol></div></section>
-<section class="w sec"><div class="tt"><h2>Colecciones</h2><a class="b" href="#todo">Ver todo</a></div><div class="g c3" id="hcol"></div></section>
-<section class="w sec"><div class="tt"><h2>Prendas para empezar</h2><a class="b" href="#todo">Ver todo</a></div><div class="g" id="hp"></div></section>
-<section class="w sec" id="vistos-sec" hidden><div class="tt"><h2>Vistos recientemente</h2></div><div class="g" id="hv"></div></section></div>
+<section class="w sec"><div class="tt"><div><p class="kick">Outfits</p><h2>Conjuntos ya <em>combinados</em></h2></div><a class="b" href="#conjuntos">Ver los 6</a></div><div class="g c3" id="hc"></div></section>
+<section class="como"><div class="w sec"><p class="kick">Compra</p><h2>Así funciona tu <em>pedido</em></h2><ol class="pasos"><li><b>Eliges</b>Prendas, tallas y forma de entrega.</li><li><b>Confirmamos</b>Revisamos que haya tu talla. Todavía no pagas.</li><li><b>Adelantas</b>Separas con el <span class="ad"></span> y compramos tus prendas.</li><li><b>Recibes</b>Si confirmas hoy, <span class="fe"></span>.</li></ol></div></section>
+<section class="w sec"><div class="tt"><div><p class="kick">Colección</p><h2>Colecciones <em>curadas</em></h2></div><a class="b" href="#todo">Ver todo</a></div><div class="g c3" id="hcol"></div></section>
+<section class="w sec"><div class="tt"><div><p class="kick">Más vendidos</p><h2>Prendas para <em>empezar</em></h2></div><a class="b" href="#todo">Ver todo</a></div><div class="g" id="hp"></div></section>
+<section class="w sec"><div class="tt"><div><p class="kick">Revista</p><h2>Guía de estilo <em>old money</em></h2></div><a class="b" href="#old-money">Ver la revista</a></div><div class="g c3">
+<a class="rev" href="#old-money"><span class="ph"><img loading="lazy" src="img/tweed3.webp" alt="Conjunto en tonos marfil"></span><small>Estilo old money</small><b>Menos prendas, mejor elegidas</b></a>
+<a class="rev" href="#tallas"><span class="ph"><img loading="lazy" src="img/oxford3.webp" alt="Conjunto de chompa, camisa y chino"></span><small>Tallas y medidas</small><b>Cómo pedir tu talla sin equivocarte</b></a>
+<a class="rev" href="#nosotros"><span class="ph"><img loading="lazy" src="img/noche3.webp" alt="Conjunto azul noche"></span><small>La marca</small><b>Por qué elegimos pocas prendas</b></a>
+</div></section>
+<section class="w sec" id="vistos-sec" hidden><div class="tt"><div><p class="kick">Tu historial</p><h2>Vistos <em>recientemente</em></h2></div></div><div class="g" id="hv"></div></section></div>
 
 <style>.fi{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:20px 0 26px}.fi label{flex:1 1 140px;max-width:220px;font-size:14px}.fi button{border-color:var(--line)}.mig{padding-top:24px}.mig a{text-underline-offset:3px}</style>
 <div data-v="lista" class="w sec" style="padding-top:28px" hidden id="lista"><h1 id="lt"></h1><p class="small" id="ln" style="margin-top:8px" aria-live="polite"></p><div class="fi" id="fi"><label>Categoría<select id="fcat"></select></label><label>Talla<select id="ftal"></select></label><label>Color<select id="fcol"></select></label><label>Línea y precio<select id="fpre"><option value="">Todas</option><option value="0-109">Esencial · hasta S/ 109</option><option value="110-169">Old money · S/ 110 a 169</option><option value="170-999">Premium · desde S/ 170</option></select></label><label>Ordenar<select id="ford"><option value="">Recomendados</option><option value="a">Precio menor</option><option value="d">Precio mayor</option></select></label><button id="flim">Limpiar</button></div><div class="g" id="lg"></div></div>
 
 <style>
-.pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start}.ga{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ga.baja{max-width:460px;margin-inline:auto}.ga.baja .zo{display:none}.ga .ph:first-child{grid-column:1/-1;aspect-ratio:1}.zo img{transform:scale(2.3);transform-origin:50% 38%}.ga .zo:hover img{transform:scale(2.7)}.ga .zo.z2 img{transform-origin:42% 62%}
+.pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start}.ga{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ga.baja{max-width:400px;margin-inline:auto}.ga.baja .zo{display:none}.ga .ph:first-child{grid-column:1/-1;aspect-ratio:1}.zo img{transform:scale(2.3);transform-origin:50% 38%}.ga .zo:hover img{transform:scale(2.7)}.ga .zo.z2 img{transform-origin:42% 62%}
 .pd .pr{font-size:24px;font-weight:600;margin:10px 0 14px}.pd .pr s{font-weight:400;font-size:17px;color:var(--soft);margin-left:8px}.ta{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:18px 0 0}.ta legend{font-weight:500;margin-bottom:8px;padding:0}.ta label{position:relative}.ta input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.ta span{display:flex;min-width:50px;min-height:46px;align-items:center;justify-content:center;border:1px solid var(--line);padding:6px 12px}.ta input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ta input:focus-visible+span{outline:3px solid #d2566b;outline-offset:2px}
 .ck{display:flex;gap:10px;align-items:center;min-height:46px;font-weight:400}.ck input{width:21px;min-height:21px;height:21px;margin:0;flex:none;accent-color:var(--wine)}.err{color:light-dark(#b3142d,#ff9ba6);font-weight:600;min-height:26px;padding-top:4px}.an{width:100%}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:14px 0;font-weight:500}details p,details ul{padding-bottom:16px;margin:0;color:var(--soft)}.pz{display:flex;gap:12px;align-items:center;margin-top:16px}.pz .ph{width:76px;flex:none}.pz fieldset{margin:0}
@@ -163,5 +168,52 @@ dialog{border:0;padding:0;margin:0 0 0 auto;width:min(500px,100vw);max-width:100
 <div class="su" id="su"></div><p class="small">Se abre WhatsApp con tu pedido escrito y tú lo envías. No pagas nada hasta que confirmemos tu talla. <a href="#privacidad" class="ce">Privacidad</a> · <a href="#reclamaciones" class="ce">Libro de Reclamaciones</a></p><p class="err" id="ce" role="alert"></p><a class="b p an" id="wa" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a><button class="an" id="cp" style="margin-top:10px">Copiar pedido</button></div></div></dialog>
 <div id="ok" role="status" hidden></div>
 <span id="todo" hidden></span><span id="ofertas" hidden></span><span id="col-old-money" hidden></span><span id="calzado" hidden></span><span id="conjuntos" hidden></span><span id="hombre" hidden></span><span id="mujer" hidden></span><span id="favoritos" hidden></span>
+<style id="oldmoney-theme">
+/* Identidad editorial: crema, verde profundo y dorado */
+:root{color-scheme:light;--bg:#fcfbf8;--ink:#172f28;--soft:#5d625b;--line:#e2dfd6;--tile:#f3efe6;--card:#fff;--wine:#172f28;--winet:#8a6a3a;--sky:#ebe2d3;--sand:#e9e2d5;--gold:#8a6a3a;--cream:#fcfbf8}
+body{background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+h1,h2,h3,.logo,.it b,.pasos b,.trust b,.rev b{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+h1 em,h2 em{font-style:italic}
+h1{font-size:clamp(34px,4.8vw,54px);line-height:1.05}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08}
+.kick{font:600 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.aviso{background:var(--ink);color:var(--cream);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+.nav a{font-size:14px;letter-spacing:.02em}
+.nav a:hover,.nav a[aria-current]{border-color:var(--gold)}
+.logo{font-size:26px;letter-spacing:.1em;text-transform:uppercase}
+.logo svg{color:var(--gold)}
+.ic i{background:var(--gold)}
+.p{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.p:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.b:hover{border-color:var(--gold);color:var(--gold)}
+.hero a{color:var(--ink)}
+.hero a:first-child{background:#ebe2d3}
+.hero a:last-child{background:#e4dccd}
+.hero span{font-family:Georgia,serif}
+.hero small{font:500 13px Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;display:block;width:max-content;margin-top:10px}
+.trust{border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.trust b{color:var(--ink);font-weight:400}
+.ph{background:#fff;border:1px solid var(--line);padding:2%}
+.it .ph .tag{background:var(--ink);color:var(--cream);letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.it b{font-size:18px}
+.it .pr{color:var(--ink)}
+.co{color:var(--ink)}
+.cats a{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.como{background:var(--tile);color:var(--ink)}
+.pasos li{border-top:1px solid var(--gold)}
+.pasos b{font-size:22px}
+footer{background:var(--ink)!important;color:var(--cream)}
+footer .small{color:#c9c4b8}
+footer h3{color:#e9dfcc;font-family:Georgia,serif}
+.rev{text-decoration:none;display:block}
+.rev .ph{aspect-ratio:4/3;margin-bottom:12px}
+.rev small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.rev b{display:block;margin-top:6px;font:400 19px/1.25 Georgia,serif}
+.tt{align-items:center}
+input,select{background:#fff;border:1px solid var(--line)}
+input:focus,select:focus{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
 <script src="productos.js"></script>
 <script src="app.js"></script></body></html>
