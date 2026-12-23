@@ -24,8 +24,8 @@ const ENVIOS = [
   { id:'peru', nombre:'Agencia al resto del Perú', precio:18, dias:[2,5], pide:'Ciudad y región', nota:'Recoges en la agencia con tu DNI.' }
 ];
 const TALLAS = {
-  'Mujer': { 'Abrigos y blazers':['XS','S','M','L'], 'Chompas':['XS','S','M','L'], 'Camisas y blusas':['XS','S','M','L'], 'Vestidos':['XS','S','M','L'], 'Faldas':['XS','S','M','L'], 'Pantalones':['26','28','30','32'], 'Calzado':['35','36','37','38','39'] },
-  'Hombre': { 'Abrigos y blazers':['S','M','L','XL'], 'Chompas':['S','M','L','XL'], 'Camisas y blusas':['S','M','L','XL'], 'Pantalones':['28','30','32','34','36'], 'Calzado':['39','40','41','42','43'] }
+  'Mujer': { 'Abrigos y blazers':['XS','S','M','L'], 'Chompas':['XS','S','M','L'], 'Camisas y blusas':['XS','S','M','L'], 'Vestidos':['XS','S','M','L'], 'Faldas':['XS','S','M','L'], 'Pantalones':['26','28','30','32'], 'Calzado':['35','36','37','38','39'], 'Accesorios':['Única'] },
+  'Hombre': { 'Abrigos y blazers':['S','M','L','XL'], 'Chompas':['S','M','L','XL'], 'Camisas y blusas':['S','M','L','XL'], 'Pantalones':['28','30','32','34','36'], 'Calzado':['39','40','41','42','43'], 'Accesorios':['Única'] }
 };
 // id = nombre de la foto en la carpeta img (id.webp)
 const PRODUCTOS = [
@@ -71,7 +71,39 @@ const PRODUCTOS = [
   ['derby','Derby negros','Hombre','Calzado',199,'Negro','Punta redonda y cordones finos.'],
   ['derbyvino','Derby vino','Hombre','Calzado',199,'Rojo','Color profundo y costura decorada.'],
   ['botin','Botines negros','Hombre','Calzado',209,'Negro','Caña media con elástico lateral.'],
-  ['chukka','Chukka negras','Hombre','Calzado',199,'Negro','Bota baja de cordones, entre formal y casual.']
+  ['chukka','Chukka negras','Hombre','Calzado',199,'Negro','Bota baja de cordones, entre formal y casual.'],
+  ['polo-arena','Polo piqué blanco','Hombre','Camisas y blusas',99,'Blanco','Cuello estructurado y manga corta. El polo que se ve cuidado sin esfuerzo.'],
+  ['polo-tabaco','Polo de punto tabaco','Hombre','Camisas y blusas',109,'Marrón','Punto fino en tono tabaco, con botones nacarados y caída recta.'],
+  ['polo-oliva','Polo piqué oliva','Hombre','Camisas y blusas',99,'Verde','Verde apagado que combina con chino arena y con jean.'],
+  ['polo-marino','Polo marino','Hombre','Camisas y blusas',99,'Azul','Azul profundo con bolsillo discreto. Formal de día, relajado de noche.'],
+  ['camisa-nieve','Camisa Oxford blanca','Hombre','Camisas y blusas',119,'Blanco','Algodón firme y cuello que mantiene la forma. La base de todo.'],
+  ['camisa-cielo','Camisa Oxford celeste','Hombre','Camisas y blusas',119,'Azul','Celeste suave, entallada lo justo para ir suelta o bajo chompa.'],
+  ['cuello-carbon','Cuello alto carbón','Hombre','Chompas',119,'Gris','Punto fino que abriga sin volumen. Perfecto bajo un blazer.'],
+  ['chompa-v','Chompa cuello V negra','Hombre','Chompas',109,'Negro','Escote en V para dejar ver la camisa. Sobria y fácil de combinar.'],
+  ['chino-arena','Chino arena','Hombre','Pantalones',119,'Beige','Pierna recta y tono arena. Se lleva con mocasín o con derby.'],
+  ['chino-gris','Pantalón de vestir gris','Hombre','Pantalones',129,'Gris','Caída limpia y raya discreta. Formal sin sentirse rígido.'],
+  ['jean-crema','Jean crema recto','Hombre','Pantalones',129,'Marfil','Crudo lavado y pierna recta. Menos informal que un jean clásico.'],
+  ['blazer-lino','Blazer de lino marrón','Hombre','Abrigos y blazers',219,'Marrón','Hombro suave y dos botones. Se arremanga para el fin de semana.'],
+  ['derby-cuero','Derby de cuero marrón','Hombre','Calzado',199,'Marrón','Cuero mate y punta redonda. El zapato que combina con todo.'],
+  ['mocasin-arena','Mocasín arena','Hombre','Calzado',189,'Beige','Sin cordones y muy cómodo. Para el club, la oficina y la cena.'],
+  ['mocasin-cuero','Mocasín de cuero','Hombre','Calzado',189,'Marrón','Cuero oscuro con detalle tejido. Se gasta mejor con los años.'],
+  ['cinturon-cuero','Cinturón de cuero','Hombre','Accesorios',79,'Marrón','Hebilla simple y cuero grueso. El detalle que ordena el look.'],
+  ['corbata-burdeos','Corbata burdeos','Hombre','Accesorios',59,'Rojo','Ancho clásico en tono vino. Con camisa blanca, siempre.'],
+  ['reloj-clasico','Reloj clásico','Hombre','Accesorios',249,'Marrón','Esfera clara y correa de cuero. Sin complicaciones a la vista.'],
+  ['vestido-crema','Vestido crema','Mujer','Vestidos',159,'Marfil','Corte suave y caída fluida. Se ve bien con bailarinas o botín.'],
+  ['vestido-negro','Vestido negro sin mangas','Mujer','Vestidos',169,'Negro','Silueta limpia y cintura marcada. El negro que nunca falla.'],
+  ['blusa-cielo','Blusa celeste','Mujer','Camisas y blusas',99,'Azul','Cuello abierto y manga larga. Fresca con pantalón claro.'],
+  ['blusa-arena','Top de punto arena','Mujer','Camisas y blusas',95,'Beige','Punto suave y escote redondo. Para usar solo o bajo un blazer.'],
+  ['falda-negra','Falda negra','Mujer','Faldas',109,'Negro','Corte fluido y cintura cómoda. De día con sandalia, de noche con tacón.'],
+  ['falda-crema','Falda crema','Mujer','Faldas',109,'Marfil','Tono marfil y vuelo suave. Combina con todo tu clóset claro.'],
+  ['cardigan-negro','Cárdigan negro','Mujer','Chompas',119,'Negro','Tejido medio y botones al centro. La capa que siempre sirve.'],
+  ['trench-crema','Trench crema','Mujer','Abrigos y blazers',239,'Marfil','Cinturón ancho y solapa clásica. Abrigo de entretiempo elegante.'],
+  ['blazer-mujer','Blazer negro entallado','Mujer','Abrigos y blazers',199,'Negro','Hombro firme y cintura ajustada. Formal con falda o jean.'],
+  ['bolso-arena','Bolso tote arena','Mujer','Accesorios',149,'Beige','Estructurado y amplio. Entra laptop, agenda y lo que haga falta.'],
+  ['bolso-cuero','Bolso de cuero marrón','Mujer','Accesorios',179,'Marrón','Cuero suave y asas cortas. Se ve mejor mientras se usa.'],
+  ['bolso-noche','Bolso estructurado marrón','Mujer','Accesorios',169,'Marrón','Forma firme y tamaño justo. Para la oficina o una cena.'],
+  ['tacon-clasico','Tacón clásico negro','Mujer','Calzado',159,'Negro','Punta suave y taco medio. El zapato de vestir que no cansa.'],
+  ['panuelo-oliva','Pañuelo oliva','Mujer','Accesorios',59,'Verde','Estampado discreto en tonos bosque. Al cuello o en el bolso.']
 ].map(([id,nombre,para,cat,precio,color,desc]) => ({ id,nombre,para,cat,precio,color,desc }));
 // prendas = ids de arriba; foto = nombre en la carpeta img
 const CONJUNTOS = [
@@ -85,12 +117,15 @@ const CONJUNTOS = [
 
 // Colecciones curadas: se muestran en la portada y abren su propio listado.
 const COLECCIONES = [
-  { id:'old-money', nombre:'Old Money', ids:['tweed','marfil','pmarfil','trenza','oxford','derby','cardigan','ftabaco'] },
-  { id:'oficina', nombre:'Oficina', ids:['blazer','oxford','chino','alto','derby','blanca','pbotella','salon'] },
-  { id:'fin-de-semana', nombre:'Fin de semana', ids:['bomber','indigo','azul','chukka','vfloral','ftartan','mercedita','vichy'] },
-  { id:'noche', nombre:'Noche', ids:['cruzado','vnegro','salon','alto','negro','botin'] },
-  { id:'basicos', nombre:'Básicos', ids:['blanca','oxford','chino','fino','marfil','vichy'] }
+  { id:'old-money', nombre:'Old Money', ids:['tweed','marfil','pmarfil','trenza','oxford','derby','cardigan','ftabaco','polo-tabaco','chino-arena','mocasin-cuero','trench-crema'] },
+  { id:'oficina', nombre:'Oficina', ids:['blazer','oxford','chino','alto','derby','blanca','pbotella','salon','camisa-cielo','chino-gris','bolso-noche','reloj-clasico','blazer-mujer'] },
+  { id:'fin-de-semana', nombre:'Fin de semana', ids:['bomber','indigo','azul','chukka','vfloral','ftartan','mercedita','vichy','jean-crema','mocasin-arena','polo-arena','falda-crema','panuelo-oliva'] },
+  { id:'noche', nombre:'Noche', ids:['cruzado','vnegro','salon','alto','negro','botin','vestido-negro','tacon-clasico','bolso-cuero','corbata-burdeos'] },
+  { id:'basicos', nombre:'Básicos', ids:['blanca','oxford','chino','fino','marfil','vichy','camisa-nieve','polo-arena','cuello-carbon','blusa-cielo','falda-negra'] }
 ];
 
 // Prendas con etiqueta de novedad en el catálogo.
-const NUEVOS = ['tweed','pmarfil','blazer','vfloral'];
+const NUEVOS = ['tweed','pmarfil','blazer','vfloral','polo-tabaco','camisa-nieve','trench-crema','bolso-arena','blazer-lino'];
+
+// Fotos de menor resolución: la ficha las muestra en tamaño contenido.
+const FOTOS_BAJAS = ['polo-arena','polo-tabaco','polo-oliva','polo-marino','camisa-nieve','camisa-cielo','cuello-carbon','chompa-v','chino-arena','chino-gris','jean-crema','blazer-lino','derby-cuero','mocasin-arena','mocasin-cuero','cinturon-cuero','corbata-burdeos','reloj-clasico','vestido-crema','vestido-negro','blusa-cielo','blusa-arena','falda-negra','falda-crema','cardigan-negro','trench-crema','blazer-mujer','bolso-arena','bolso-cuero','bolso-noche','tacon-clasico','panuelo-oliva'];

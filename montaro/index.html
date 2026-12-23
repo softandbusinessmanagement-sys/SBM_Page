@@ -23,6 +23,9 @@ input,select{font:16px "Hanken Grotesk",sans-serif;min-height:46px;width:100%;pa
 .swatch span{display:block;height:64px;border:1px solid var(--line)}
 .swatch small{display:block;margin-top:6px;color:var(--soft);font-size:12px}
 .om-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.capsula{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin:14px 0 26px}
+.capsula h3{font-size:18px;margin-bottom:6px}
+@media(max-width:640px){.capsula{grid-template-columns:1fr}}
 @media(max-width:600px){.swatch{width:calc(50% - 7px)}}
 .trust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-block:16px;border-bottom:1px solid var(--line);font-size:14px}
 .trust span{display:flex;align-items:baseline;gap:7px}
@@ -82,7 +85,7 @@ header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px so
 <div data-v="lista" class="w sec" style="padding-top:28px" hidden id="lista"><h1 id="lt"></h1><p class="small" id="ln" style="margin-top:8px" aria-live="polite"></p><div class="fi" id="fi"><label>Categoría<select id="fcat"></select></label><label>Talla<select id="ftal"></select></label><label>Color<select id="fcol"></select></label><label>Línea y precio<select id="fpre"><option value="">Todas</option><option value="0-109">Esencial · hasta S/ 109</option><option value="110-169">Old money · S/ 110 a 169</option><option value="170-999">Premium · desde S/ 170</option></select></label><label>Ordenar<select id="ford"><option value="">Recomendados</option><option value="a">Precio menor</option><option value="d">Precio mayor</option></select></label><button id="flim">Limpiar</button></div><div class="g" id="lg"></div></div>
 
 <style>
-.pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start}.ga{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ga .ph:first-child{grid-column:1/-1;aspect-ratio:1}.zo img{transform:scale(2.3);transform-origin:50% 38%}.ga .zo:hover img{transform:scale(2.7)}.ga .zo.z2 img{transform-origin:42% 62%}
+.pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start}.ga{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ga.baja{max-width:460px;margin-inline:auto}.ga.baja .zo{display:none}.ga .ph:first-child{grid-column:1/-1;aspect-ratio:1}.zo img{transform:scale(2.3);transform-origin:50% 38%}.ga .zo:hover img{transform:scale(2.7)}.ga .zo.z2 img{transform-origin:42% 62%}
 .pd .pr{font-size:24px;font-weight:600;margin:10px 0 14px}.pd .pr s{font-weight:400;font-size:17px;color:var(--soft);margin-left:8px}.ta{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:18px 0 0}.ta legend{font-weight:500;margin-bottom:8px;padding:0}.ta label{position:relative}.ta input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.ta span{display:flex;min-width:50px;min-height:46px;align-items:center;justify-content:center;border:1px solid var(--line);padding:6px 12px}.ta input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ta input:focus-visible+span{outline:3px solid #d2566b;outline-offset:2px}
 .ck{display:flex;gap:10px;align-items:center;min-height:46px;font-weight:400}.ck input{width:21px;min-height:21px;height:21px;margin:0;flex:none;accent-color:var(--wine)}.err{color:light-dark(#b3142d,#ff9ba6);font-weight:600;min-height:26px;padding-top:4px}.an{width:100%}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:14px 0;font-weight:500}details p,details ul{padding-bottom:16px;margin:0;color:var(--soft)}.pz{display:flex;gap:12px;align-items:center;margin-top:16px}.pz .ph{width:76px;flex:none}.pz fieldset{margin:0}
@@ -117,6 +120,25 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 <li>Colores neutros primero; un solo acento por outfit.</li>
 <li>La prenda planchada y el zapato limpio son la mitad del look.</li>
 <li>Compra por conjunto, no por impulso: si no combina con dos prendas que ya tienes, no la compres.</li>
+</ul>
+<h2>La cápsula que alcanza</h2>
+<p class="small">Con esto se arman casi todos los outfits. No hace falta comprarlo todo: empieza por una pieza de cada grupo.</p>
+<div class="capsula">
+<div><h3>Hombre</h3><ul>
+<li>Blazer azul marino</li><li>Camisa Oxford blanca y celeste</li><li>Polo de punto neutro</li><li>Chompa fina de cuello redondo</li><li>Chino arena y pantalón gris</li><li>Mocasín de cuero y derby</li><li>Cinturón de cuero y reloj clásico</li>
+</ul></div>
+<div><h3>Mujer</h3><ul>
+<li>Trench o abrigo camel</li><li>Blusa de seda o camisa blanca</li><li>Cárdigan de punto</li><li>Pantalón sastero neutro</li><li>Falda midi plisada</li><li>Vestido negro y vestido claro</li><li>Bolso estructurado y tacón medio</li>
+</ul></div>
+</div>
+<h2>Cómo reconocer calidad</h2>
+<ul>
+<li>Composición a la vista: algodón, lino, lana o cuero antes que sintéticos.</li>
+<li>Costuras derechas, sin hilos sueltos, y refuerzos donde la prenda jala.</li>
+<li>Botones firmes y ojales limpios; cierres que corren sin trabarse.</li>
+<li>Tela que recupera su forma al estirarla y no transpira de más.</li>
+<li>Forro y etiqueta bien cosidos: el interior dice mucho del exterior.</li>
+<li>Si puedes, pruébatela y camina. La comodidad también es parte del corte.</li>
 </ul>
 <div class="om-actions">
 <a class="b p" href="#col-old-money">Ver la colección Old Money</a>
