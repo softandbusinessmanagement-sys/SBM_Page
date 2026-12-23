@@ -181,3 +181,29 @@ test('rejects invalid fields without calling external services', async () => {
     assert.equal(requestCount, 0);
   });
 });
+
+test('accepts submissions with only nombre, WhatsApp y mensaje', async () => {
+  await withEnvironment(configuredEnvironment(), async () => {
+    const requests = [];
+    global.fetch = async (url, options) => {
+      requests.push({ url, options });
+      return url.endsWith('/pipeline')
+        ? { ok: true, json: async () => [{ result: 1 }, { result: 1 }] }
+        : { ok: true };
+    };
+
+    const res = await invoke({
+      body: {
+        nombre: 'Ana Pérez',
+        phone: '+51 987 654 321',
+        mensaje: 'Quiero una página para mi restaurante.',
+        website: '',
+      },
+    });
+
+    assert.equal(res.statusCode, 200);
+    const email = JSON.parse(requests[1].options.body);
+    assert.match(email.text, /WhatsApp: \+51 987 654 321/);
+    assert.equal('reply_to' in email, false);
+  });
+});

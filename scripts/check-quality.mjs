@@ -33,6 +33,7 @@ const htmlByPath = new Map(htmlFiles.map((file) => [normalizePath(relative(root,
 
 const publicSeoPages = [
   'index.html',
+  'servicios.html',
   'privacidad.html',
   'terminos.html',
   'cookies.html',

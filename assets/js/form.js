@@ -121,16 +121,13 @@ function initContactForm() {
 
 function buildContactWhatsAppUrl(form) {
     const values = new FormData(form);
-    const subject = form.querySelector('#subject').selectedOptions[0].textContent.trim();
     const message = [
         'Hola SBM TECH, envío mi consulta desde el formulario de la web.',
         '',
         `Nombre: ${values.get('nombre')}`,
-        `Correo: ${values.get('email')}`,
-        `Teléfono: ${values.get('phone') || 'No indicado'}`,
-        `Asunto: ${subject}`,
+        `WhatsApp: ${values.get('phone')}`,
         '',
-        'Mensaje:',
+        'Necesito:',
         values.get('mensaje')
     ].join('\n');
 
@@ -221,7 +218,7 @@ function validateField(field) {
     
     // Check phone format
     if (field.id === 'phone' || field.name === 'phone') {
-        // Phone is optional, so only validate if it has value
+        // El campo puede ser obligatorio (lo define el HTML), aquí validamos el formato.
         if (value) {
             // Remove all non-digit characters for validation
             const digitsOnly = value.replace(/\D/g, '');

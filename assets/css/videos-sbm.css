@@ -52,3 +52,20 @@
   .tools-video-text { flex: 1 1 calc(100% - 62px); }
   .tools-video-cta { margin-left: 62px; }
 }
+
+/* Servicios destacados con precio en la portada */
+.service-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    margin: 0 0 8px;
+    color: var(--primary);
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1;
+}
+.service-price small { color: var(--text-muted); font-size: .8rem; font-weight: 600; }
+.services-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.service-features li { align-items: flex-start; }
+.service-features li i { margin-top: .3rem; }

@@ -62,16 +62,16 @@ function cleanField(value, maxLength) {
 
 function validateSubmission(body) {
   const nombre = cleanField(body.nombre, 50);
-  const email = cleanField(body.email, 254);
+  const email = cleanField(body.email ?? '', 254);
   const phone = cleanField(body.phone ?? '', 20);
-  const subject = cleanField(body.subject, 30);
+  const subject = cleanField(body.subject ?? 'consulta', 30);
   const mensaje = cleanField(body.mensaje, 1000);
   const website = cleanField(body.website ?? '', 200);
 
   if (
     !nombre || nombre.length < 2 ||
-    !email || !EMAIL_PATTERN.test(email) ||
-    phone === null || (phone && !/^[+()\d\s-]{7,20}$/.test(phone)) ||
+    email === null || (email && !EMAIL_PATTERN.test(email)) ||
+    !phone || !/^[+()\d\s-]{7,20}$/.test(phone) ||
     !subject || !Object.hasOwn(SUBJECTS, subject) ||
     !mensaje || mensaje.length < 10 ||
     website === null || website !== ''
@@ -145,27 +145,31 @@ async function sendEmail(submission) {
     throw new Error('Contact email service is not configured.');
   }
 
+  const mensaje = {
+    from,
+    to: [to],
+    subject: `Contacto web SBM TECH - ${SUBJECTS[submission.subject]}`,
+    text: [
+      `Nombre: ${submission.nombre}`,
+      `WhatsApp: ${submission.phone}`,
+      ...(submission.email ? [`Email: ${submission.email}`] : []),
+      `Asunto: ${SUBJECTS[submission.subject]}`,
+      '',
+      'Mensaje:',
+      submission.mensaje,
+    ].join('\n'),
+  };
+  if (submission.email) {
+    mensaje.reply_to = submission.email;
+  }
+
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: submission.email,
-      subject: `Contacto web SBM TECH - ${SUBJECTS[submission.subject]}`,
-      text: [
-        `Nombre: ${submission.nombre}`,
-        `Email: ${submission.email}`,
-        `Teléfono: ${submission.phone || 'No indicado'}`,
-        `Asunto: ${SUBJECTS[submission.subject]}`,
-        '',
-        'Mensaje:',
-        submission.mensaje,
-      ].join('\n'),
-    }),
+    body: JSON.stringify(mensaje),
   });
 
   if (!response.ok) {
