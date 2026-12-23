@@ -131,3 +131,21 @@
     .team-dialog-profile { flex-direction: column; align-items: flex-start; gap: 12px; }
     .team-dialog-photo { width: 76px; height: 76px; flex-basis: 76px; }
 }
+
+.team-photo-initials {
+    display: grid;
+    place-items: center;
+    color: #04121a;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    font-size: .8rem;
+    font-weight: 800;
+}
+.team-dialog-initials {
+    display: grid;
+    place-items: center;
+    color: #04121a;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+.team-dialog-initials[hidden] { display: none; }

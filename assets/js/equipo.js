@@ -24,12 +24,24 @@
                 { href: 'https://www.linkedin.com/in/hans-anderson-ordo%C3%B1ez-molinero-699a19381/', label: 'LinkedIn', icono: 'fa-brands fa-linkedin-in' },
                 { href: 'https://github.com/hanserlodev', label: 'GitHub', icono: 'fa-brands fa-github' }
             ]
+        },
+        ohanna: {
+            nombre: 'Ohanna Angela Quintana Veliz',
+            rol: 'Jefa contable · SBM TECH',
+            foto: '',
+            iniciales: 'OQ',
+            bio: 'Jefa contable de SBM TECH. Estudia Contabilidad y realiza asesorías y consultorías externas para emprendedores y pequeñas empresas. Acompaña el orden contable, las obligaciones tributarias y la lectura financiera del negocio.',
+            especialidades: ['Contabilidad', 'Tributación', 'Planillas', 'Estados financieros', 'Conciliaciones'],
+            enlaces: [
+                { href: 'https://wa.me/51915040122', label: 'WhatsApp 915 040 122', icono: 'fa-brands fa-whatsapp' }
+            ]
         }
     };
 
     const dialog = document.getElementById('teamDialog');
     if (!dialog || typeof dialog.showModal !== 'function') return;
     const foto = document.getElementById('teamDialogPhoto');
+    const iniciales = document.getElementById('teamDialogInitials');
     const nombre = document.getElementById('teamDialogName');
     const rol = document.getElementById('teamDialogRole');
     const bio = document.getElementById('teamDialogBio');
@@ -39,8 +51,17 @@
     function abrir(clave) {
         const perfil = PERFILES[clave];
         if (!perfil) return;
-        foto.src = perfil.foto;
-        foto.alt = `Foto de ${perfil.nombre}`;
+        if (perfil.foto) {
+            foto.src = perfil.foto;
+            foto.alt = `Foto de ${perfil.nombre}`;
+            foto.hidden = false;
+            iniciales.hidden = true;
+        } else {
+            foto.hidden = true;
+            foto.alt = '';
+            iniciales.textContent = perfil.iniciales || '';
+            iniciales.hidden = false;
+        }
         nombre.textContent = perfil.nombre;
         rol.textContent = perfil.rol;
         bio.textContent = perfil.bio;

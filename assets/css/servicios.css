@@ -217,3 +217,22 @@
   .accounting-head { grid-template-columns: minmax(0, 1fr); }
   .accounting-advisor { max-width: 420px; }
 }
+
+/* Modalidades y contacto del equipo contable */
+.accounting-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--legal-accent);
+  font-size: .75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.accounting-phone:hover { text-decoration: underline; }
+.accounting-phone i { font-size: .8rem; }
+.accounting-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; margin-top: 18px; }
+.accounting-modes article { padding: 14px 16px; border: 1px dashed rgba(0, 212, 255, .28); border-radius: 12px; background: rgba(0, 212, 255, .04); }
+.accounting-modes h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 4px; font-size: .85rem; }
+.accounting-modes h3 i { color: var(--legal-accent); }
+.accounting-modes p { margin: 0; color: var(--legal-muted); font-size: .8rem; line-height: 1.55; }
