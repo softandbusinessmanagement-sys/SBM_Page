@@ -18,6 +18,12 @@ button,.b{font:500 16px/1.2 "Hanken Grotesk",sans-serif;min-height:46px;padding:
 input,select{font:16px "Hanken Grotesk",sans-serif;min-height:46px;width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:0}label{font-weight:500;font-size:15px;display:block}label>input,label>select{margin-top:5px;font-weight:400}
 @keyframes sube{from{opacity:0;transform:translateY(34px)}}@keyframes lado{from{transform:translateX(100%)}}@keyframes late{50%{transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.palette{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0 30px}
+.swatch{width:104px}
+.swatch span{display:block;height:64px;border:1px solid var(--line)}
+.swatch small{display:block;margin-top:6px;color:var(--soft);font-size:12px}
+.om-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+@media(max-width:600px){.swatch{width:calc(50% - 7px)}}
 .trust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-block:16px;border-bottom:1px solid var(--line);font-size:14px}
 .trust span{display:flex;align-items:baseline;gap:7px}
 .trust b{font-family:"Tenor Sans",serif;font-weight:400}
@@ -37,7 +43,7 @@ header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px so
 </style>
 <div class="aviso" id="aviso"></div>
 <header><div class="w h"><button class="men" id="men" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-<nav class="nav" id="nav" aria-label="Principal"><a href="#mujer">Mujer</a><a href="#hombre">Hombre</a><a href="#conjuntos">Conjuntos</a><a href="#ofertas">Ofertas</a><a href="#calzado">Calzado</a><a href="#envios">Envíos</a></nav>
+<nav class="nav" id="nav" aria-label="Principal"><a href="#mujer">Mujer</a><a href="#hombre">Hombre</a><a href="#old-money">Old Money</a><a href="#conjuntos">Conjuntos</a><a href="#ofertas">Ofertas</a><a href="#calzado">Calzado</a></nav>
 <a class="logo" href="#inicio"><svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2 28V8l11 13L20 5l7 16L38 8v20"/></svg><span class="marca">Montaro</span></a>
 <div class="ic"><button id="lupa" aria-label="Buscar" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></button><a class="fv" href="#favoritos" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.5 3 8.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.6C21 14.500 12 20 12 20z"/></svg><i id="nf" hidden></i></a><button id="bolsa" aria-label="Ver pedido"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="nb" hidden></i></button></div></div>
 <div class="w" id="busca" hidden><input id="q" type="search" placeholder="Buscar falda, blazer, marfil…" aria-label="Buscar productos"></div></header>
@@ -90,6 +96,34 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 <article data-v="cambios" class="w sec tx" hidden id="cambios"><h1>Pagos, cambios y devoluciones</h1><h2>Pagos</h2><p>Primero confirmamos tu talla. Luego separas con el <span class="ad"></span> por Yape, Plin o transferencia, o pagas todo si prefieres. El saldo se paga al recibir, o antes de enviar por agencia.</p><h2>No hay tu talla</h2><p>Te ofrecemos otra opción. Si ya pagaste, te devolvemos el adelanto completo.</p><h2>No te quedó</h2><p>Avísanos dentro de los 2 días de recibido, con la prenda sin uso, y coordinamos un cambio de talla. El envío del cambio lo pagas tú.</p><h2>Llegó fallada o distinta</h2><p>La cambiamos o te devolvemos tu dinero, y nosotros pagamos el envío.</p><h2>Prendas con iniciales</h2><p>Se cambian solo por falla o error nuestro.</p></article>
 <article data-v="privacidad" id="privacidad" class="w sec tx" hidden><h1>Privacidad</h1><p style="margin-top:14px">Esta web no crea cuentas ni guarda tus datos en un servidor. Tu pedido y tus favoritos quedan en este navegador hasta que los borres.</p><h2>Qué datos usamos</h2><p>Tu nombre y tu distrito o ciudad van en el mensaje que tú envías. Por WhatsApp te pedimos la dirección, y el DNI solo si hace falta para la boleta o la agencia. Los usamos para atender tu pedido y no te mandamos promociones sin tu permiso.</p><h2>Tus derechos</h2><p>Puedes pedir ver, corregir o borrar tus datos escribiendo al <span class="tel"></span>.</p><p>Responsable: <span class="rs"></span>, RUC <span class="ruc"></span>.</p></article>
 <article data-v="reclamaciones" id="reclamaciones" class="w sec tx" hidden><h1>Libro de Reclamaciones</h1><p style="margin-top:14px" id="li"></p><p>Los reclamos se responden por escrito en un plazo máximo de 15 días hábiles.</p></article>
+<article data-v="old-money" id="old-money" class="w sec tx" hidden>
+<p class="small mig" style="padding:0 0 16px"><a href="#inicio">Montaro</a> / Old Money</p>
+<h1>Old Money: menos prendas, mejor elegidas</h1>
+<p style="margin-top:14px;max-width:70ch">La estética old money no va de marcas visibles: va de silencio, buen corte y prendas que combinan entre sí. En Montaro elegimos piezas en marfil, camel, azul marino y verde bosque para que con pocas puedas vestirte bien muchas veces.</p>
+<div class="palette" aria-label="Paleta de colores old money">
+<div class="swatch"><span style="background:#efe9dd"></span><small>Marfil</small></div>
+<div class="swatch"><span style="background:#c9b79c"></span><small>Camel</small></div>
+<div class="swatch"><span style="background:#1f2a44"></span><small>Azul marino</small></div>
+<div class="swatch"><span style="background:#2f4a3a"></span><small>Verde bosque</small></div>
+<div class="swatch"><span style="background:#6b1a2a"></span><small>Vino</small></div>
+</div>
+<h2>Las piezas que sostienen el look</h2>
+<p class="small">Blazer, punto, camisa Oxford, chino recto y calzado de cuero. Si una prenda no combina con dos de estas, no entra al clóset.</p>
+<div class="g c3" id="omg"></div>
+<h2>Reglas simples</h2>
+<ul>
+<li>Menos logos y más textura: tweed, punto, algodón y cuero.</li>
+<li>El corte importa más que la marca: hombro, cintura y largo.</li>
+<li>Colores neutros primero; un solo acento por outfit.</li>
+<li>La prenda planchada y el zapato limpio son la mitad del look.</li>
+<li>Compra por conjunto, no por impulso: si no combina con dos prendas que ya tienes, no la compres.</li>
+</ul>
+<div class="om-actions">
+<a class="b p" href="#col-old-money">Ver la colección Old Money</a>
+<a class="b" href="#mujer">Mujer</a>
+<a class="b" href="#hombre">Hombre</a>
+</div>
+</article>
 <article data-v="nosotros" class="w sec tx" hidden id="nosotros"><h1>La marca</h1><p style="margin-top:14px">Montaro nace en Huancayo. El nombre une el monte y el río Mantaro, y la M del logo dibuja sus cerros.</p><p>Elegimos prendas que se combinan entre sí, para que con pocas puedas vestirte bien muchas veces. Cada una se mide, se revisa y se plancha antes de llegar a ti.</p></article>
 </main>
 <style>
@@ -106,6 +140,6 @@ dialog{border:0;padding:0;margin:0 0 0 auto;width:min(500px,100vw);max-width:100
 <div class="f2"><label>Medio de pago<select id="mp"><option>Yape</option><option>Plin</option><option>Transferencia</option></select></label><label>Tu nombre<input id="nom" autocomplete="name"></label></div><label id="ldi" style="margin-top:14px"><span id="dit"></span><input id="dis" autocomplete="off"></label>
 <div class="su" id="su"></div><p class="small">Se abre WhatsApp con tu pedido escrito y tú lo envías. No pagas nada hasta que confirmemos tu talla. <a href="#privacidad" class="ce">Privacidad</a> · <a href="#reclamaciones" class="ce">Libro de Reclamaciones</a></p><p class="err" id="ce" role="alert"></p><a class="b p an" id="wa" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a><button class="an" id="cp" style="margin-top:10px">Copiar pedido</button></div></div></dialog>
 <div id="ok" role="status" hidden></div>
-<span id="todo" hidden></span><span id="ofertas" hidden></span><span id="calzado" hidden></span><span id="conjuntos" hidden></span><span id="hombre" hidden></span><span id="mujer" hidden></span><span id="favoritos" hidden></span>
+<span id="todo" hidden></span><span id="ofertas" hidden></span><span id="col-old-money" hidden></span><span id="calzado" hidden></span><span id="conjuntos" hidden></span><span id="hombre" hidden></span><span id="mujer" hidden></span><span id="favoritos" hidden></span>
 <script src="productos.js"></script>
 <script src="app.js"></script></body></html>

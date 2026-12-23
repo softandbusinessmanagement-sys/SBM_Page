@@ -87,7 +87,9 @@ const CONJUNTOS = [
 const COLECCIONES = [
   { id:'old-money', nombre:'Old Money', ids:['tweed','marfil','pmarfil','trenza','oxford','derby','cardigan','ftabaco'] },
   { id:'oficina', nombre:'Oficina', ids:['blazer','oxford','chino','alto','derby','blanca','pbotella','salon'] },
-  { id:'fin-de-semana', nombre:'Fin de semana', ids:['bomber','indigo','azul','chukka','vfloral','ftartan','mercedita','vichy'] }
+  { id:'fin-de-semana', nombre:'Fin de semana', ids:['bomber','indigo','azul','chukka','vfloral','ftartan','mercedita','vichy'] },
+  { id:'noche', nombre:'Noche', ids:['cruzado','vnegro','salon','alto','negro','botin'] },
+  { id:'basicos', nombre:'Básicos', ids:['blanca','oxford','chino','fino','marfil','vichy'] }
 ];
 
 // Prendas con etiqueta de novedad en el catálogo.
