@@ -29,19 +29,45 @@
     return Math.floor((end.getTime() - start.getTime()) / 86400000);
   }
 
+  const CLOSED_STATUSES = ['Inactiva', 'Anulada', 'Finalizada'];
+
+  function membershipClosed(membership) {
+    return CLOSED_STATUSES.includes(membership.status);
+  }
+
+  function membershipBlocked(membership) {
+    return membershipClosed(membership) || membership.status === 'Suspendida';
+  }
+
   function membershipStatus(membership, today) {
-    if (['Inactiva', 'Anulada', 'Suspendida'].includes(membership.status)) return membership.status;
+    if (membershipBlocked(membership)) return membership.status;
     if (Number(membership.paid) < Number(membership.amount)) return 'Pago pendiente';
     const remaining = daysBetween(today, membership.end);
     if (remaining === null || remaining < 0) return 'Vencida';
     return remaining <= 7 ? 'Por vencer' : 'Activa';
   }
 
+  function membershipRemainingDays(membership, today) {
+    if (membershipClosed(membership)) return 0;
+    const remaining = daysBetween(today, membership.end);
+    return remaining === null ? 0 : Math.max(0, remaining);
+  }
+
+  /* Valor no consumido de una membresía, para cambiarla de plan o compensarla. */
+  function membershipCredit(membership, today) {
+    const totalDays = daysBetween(membership.start, membership.end);
+    const paid = Math.max(0, Number(membership.paid) || 0);
+    if (!totalDays || totalDays <= 0 || !paid) return 0;
+    const remaining = membershipRemainingDays(membership, today);
+    const credit = Math.min(paid, (paid * remaining) / totalDays);
+    return Math.round(credit * 100) / 100;
+  }
+
   function canEnter(memberships, clientId, date) {
     return memberships.some((membership) => {
       if (membership.clientId !== clientId) return false;
       if (Number(membership.paid) < Number(membership.amount)) return false;
-      if (['Inactiva', 'Anulada', 'Suspendida'].includes(membership.status)) return false;
+      if (membershipBlocked(membership)) return false;
       if (String(membership.restrictions || '').trim()) return false;
       return membership.start <= date && membership.end >= date;
     });
@@ -51,7 +77,7 @@
     return memberships.find((membership) => (
       membership.clientId === clientId
       && Number(membership.paid) >= Number(membership.amount)
-      && !['Inactiva', 'Anulada', 'Suspendida'].includes(membership.status)
+      && !membershipBlocked(membership)
       && membership.start <= date && membership.end >= date
     ));
   }
@@ -119,5 +145,9 @@
     return Math.max(0, Number(membership.amount) - Number(membership.paid));
   }
 
-  return { activeMembershipFor, addDays, attendanceAccess, canClientEnter, canEnter, daysBetween, membershipStatus, outstandingBalance, parseDate, peakHours, stockOnHand };
+  return {
+    activeMembershipFor, addDays, attendanceAccess, canClientEnter, canEnter, daysBetween,
+    membershipBlocked, membershipClosed, membershipCredit, membershipRemainingDays,
+    membershipStatus, outstandingBalance, parseDate, peakHours, stockOnHand,
+  };
 }));

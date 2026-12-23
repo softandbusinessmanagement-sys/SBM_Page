@@ -193,6 +193,7 @@
       fields: [
         { name: 'date', label: 'Fecha', type: 'date', today: true, required: true },
         { name: 'type', label: 'Tipo', type: 'select', options: 'cashMovementTypes', required: true },
+        { name: 'area', label: 'Área', type: 'select', options: ['Gimnasio', 'Tienda', 'Operación'], defaultValue: 'Gimnasio', required: true, hint: 'Separa el dinero del gimnasio, de la tienda y de la operación.' },
         { name: 'concept', label: 'Concepto', required: true, maxlength: 140 },
         { name: 'amount', label: 'Importe (S/)', type: 'number', min: '.01', step: '.01', required: true },
         { name: 'method', label: 'Método', type: 'select', options: 'paymentMethods', required: true },
@@ -201,6 +202,7 @@
       ],
       columns: [
         { key: 'date', label: 'Fecha', type: 'date' },
+        { key: 'area', label: 'Área' },
         { key: 'type', label: 'Tipo', type: 'status' },
         { key: 'concept', label: 'Concepto' },
         { key: 'amount', label: 'Importe', type: 'money' },
@@ -371,6 +373,7 @@
         id: `CAJ-${payment.id}`,
         date: payment.date,
         type: 'Ingreso',
+        area: 'Gimnasio',
         concept: `Pago: ${payment.concept}`,
         amount: payment.paidAmount,
         method: payment.method,
@@ -381,13 +384,14 @@
         id: `CAJ-${sale.id}`,
         date: sale.date,
         type: 'Ingreso',
+        area: 'Tienda',
         concept: 'Venta de productos',
         amount: sale.total,
         method: sale.method,
         reference: sale.id,
         notes: '',
       })),
-      { id: 'CAJ-COM-0001', date: shift(-2), type: 'Egreso', concept: 'Compra de productos', amount: 80, method: 'Transferencia', reference: 'COM-0001', notes: '' },
+      { id: 'CAJ-COM-0001', date: shift(-2), type: 'Egreso', area: 'Tienda', concept: 'Compra de productos', amount: 80, method: 'Transferencia', reference: 'COM-0001', notes: '' },
     ];
     data.expenses = [
       { id: 'GAS-0001', date: shift(-2), category: 'Limpieza', description: 'Insumos de limpieza (demo)', amount: 24, supplierId: 'PROV-0001', method: 'Efectivo', status: 'Pagado' },
@@ -618,6 +622,10 @@
     const record = state[key].find((item) => item.id === editingRecordId) || {};
     const formFields = module.fields.map((field) => renderField(field, record[field.name])).join('');
     const columns = module.columns.map((column) => ({ ...column }));
+    const rowActions = key === 'clients' ? (item) => `
+      <button class="button button-quiet button-small" type="button" data-edit-record="clients" data-record-id="${escapeAttr(item.id)}">Editar</button>
+      <button class="button button-primary button-small" type="button" data-enroll-client="${escapeAttr(item.id)}">Inscribir</button>
+      <button class="button button-danger button-small" type="button" data-archive-record="clients" data-record-id="${escapeAttr(item.id)}">Archivar</button>` : null;
     return `<div class="module-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>${escapeHtml(module.title)}</h2><p>${escapeHtml(module.description)}</p></div></div>
       <div class="split-grid">
         <section class="panel">
@@ -632,7 +640,7 @@
         </section>
         <section class="panel">
           <div class="panel-heading"><div><p class="eyebrow">REGISTROS</p><h3>${escapeHtml(module.title)} registrados</h3></div><span class="status-pill">${state[key].length} total</span></div>
-          ${genericTable(key, state[key], columns)}
+          ${genericTable(key, state[key], columns, !rowActions, rowActions)}
         </section>
       </div>`;
   }
@@ -641,7 +649,14 @@
     const today = localDate();
     const currentMonth = today.slice(0, 7);
     const monthCash = state.cash.filter((item) => String(item.date).startsWith(currentMonth));
-    const income = monthCash.filter((item) => item.type === 'Ingreso').reduce((sum, item) => sum + Number(item.amount), 0);
+    const sumIn = (list) => list.filter((item) => item.type === 'Ingreso').reduce((sum, item) => sum + Number(item.amount), 0);
+    const sumOut = (list) => list.filter((item) => item.type === 'Egreso').reduce((sum, item) => sum + Number(item.amount), 0);
+    const areaCash = (area) => monthCash.filter((item) => cashArea(item) === area);
+    const income = sumIn(monthCash);
+    const cashOut = sumOut(monthCash);
+    const gymIncome = sumIn(areaCash('Gimnasio'));
+    const storeIncome = sumIn(areaCash('Tienda'));
+    const otherIncome = sumIn(areaCash('Operación'));
     const expenses = state.expenses.filter((item) => String(item.date).startsWith(currentMonth)).reduce((sum, item) => sum + Number(item.amount), 0);
     const activeMemberships = state.memberships.filter((item) => (
       currentMembershipStatus(item) === 'Activa' && clientFor(item.clientId)?.status === 'Activo'
@@ -657,8 +672,13 @@
     const todayEntries = state.attendances
       .filter((item) => item.date === today && item.result === 'Permitido')
       .sort((a, b) => String(b.time).localeCompare(String(a.time)));
-    const productSales = state.sales.filter((item) => String(item.date).startsWith(currentMonth)).reduce((sum, item) => sum + Number(item.total), 0);
     const charts = monthlyChartData();
+    const areaBars = [
+      { label: 'Gimnasio', value: gymIncome },
+      { label: 'Tienda', value: storeIncome },
+      { label: 'Operación', value: otherIncome },
+    ];
+    const maxArea = Math.max(1, ...areaBars.map((item) => item.value));
     const maxChart = Math.max(1, ...charts.map((item) => item.income));
     const recent = [...state.cash].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 6);
     const renewalRecords = state.memberships
@@ -674,13 +694,14 @@
         <article class="metric-card metric-danger"><span>Membresías vencidas</span><strong>${expired}</strong><small>Revisar renovaciones</small></article>
         <article class="metric-card metric-warning"><span>Por vencer</span><strong>${upcoming}</strong><small>Dentro de los próximos 7 días</small></article>
         <article class="metric-card"><span>Asistencias de hoy</span><strong>${todayAttendance}</strong><small>Ingresos permitidos</small></article>
-        <article class="metric-card"><span>Ingresos de caja este mes</span><strong>${money(income)}</strong><small>Pagos, ventas y otros ingresos</small></article>
-        <article class="metric-card"><span>Ventas de productos</span><strong>${money(productSales)}</strong><small>Ventas registradas este mes</small></article>
-        <article class="metric-card"><span>Gastos del mes</span><strong>${money(expenses)}</strong><small>Según el módulo de gastos</small></article>
-        <article class="metric-card"><span>Resultado operativo</span><strong>${money(income - expenses)}</strong><small>Ingresos de caja menos gastos</small></article>
+        <article class="metric-card"><span>Ingresos del gimnasio</span><strong>${money(gymIncome)}</strong><small>Membresías, pagos y servicios</small></article>
+        <article class="metric-card"><span>Ingresos de tienda</span><strong>${money(storeIncome)}</strong><small>Ventas de productos</small></article>
+        <article class="metric-card"><span>Egresos del mes</span><strong>${money(cashOut)}</strong><small>Compras y gastos pagados</small></article>
+        <article class="metric-card"><span>Resultado del mes</span><strong>${money(income - cashOut)}</strong><small>Ingresos menos egresos de caja</small></article>
       </div>
       <div class="dashboard-grid">
         <section class="chart-card"><h3>Ingresos mensuales</h3><div class="chart-bars">${charts.map((item) => `<div class="chart-column" title="${escapeAttr(`${item.label}: ${money(item.income)}`)}"><div class="chart-bar-wrap"><div class="chart-bar" style="height:${Math.max(3, (item.income / maxChart) * 100)}%"></div></div><span>${escapeHtml(item.label)}</span></div>`).join('')}</div></section>
+        <section class="chart-card"><h3>Ingresos del mes por área</h3><div class="chart-bars" style="grid-template-columns: repeat(3, minmax(0, 1fr));">${areaBars.map((item) => `<div class="chart-column" title="${escapeAttr(`${item.label}: ${money(item.value)}`)}"><div class="chart-bar-wrap"><div class="chart-bar" style="height:${Math.max(3, (item.value / maxArea) * 100)}%"></div></div><span>${escapeHtml(item.label)}</span></div>`).join('')}</div></section>
         <section class="chart-card"><h3>Horarios de mayor asistencia</h3><p class="form-hint">Ingresos permitidos de los últimos 30 días, por hora.</p><div class="chart-bars" style="grid-template-columns: repeat(${Math.max(1, peaks.length)}, minmax(0, 1fr));">${peaks.length ? peaks.map((item) => `<div class="chart-column" title="${escapeAttr(`${item.label}: ${item.count} ingresos`)}"><div class="chart-bar-wrap"><div class="chart-bar" style="height:${Math.max(3, (item.count / maxPeak) * 100)}%"></div></div><span>${escapeHtml(item.label)}</span></div>`).join('') : '<p class="empty">Sin asistencias registradas aún.</p>'}</div></section>
         <section class="chart-card"><h3>Clientes que ingresaron hoy</h3><div class="activity-list">${todayEntries.length ? todayEntries.map((item) => `<div class="activity-item"><div><strong>${escapeHtml(fullName(clientFor(item.clientId)) || 'Cliente')}</strong><small>Ingreso registrado</small></div><b>${escapeHtml(item.time)}</b></div>`).join('') : '<p class="empty">Todavía no hay ingresos hoy.</p>'}</div></section>
         <section class="chart-card"><h3>Renovaciones por atender</h3><div class="activity-list">${renewalRecords.length ? renewalRecords.map((item) => `<div class="activity-item"><div><strong>${escapeHtml(fullName(clientFor(item.clientId)) || 'Cliente')}</strong><small>${escapeHtml(planFor(item.planId)?.name || 'Membresía')} · vence ${formatDate(item.end)}</small></div>${statusPill(currentMembershipStatus(item))}</div>`).join('') : '<p class="empty">No hay renovaciones próximas.</p>'}</div></section>
@@ -700,9 +721,12 @@
     date.setMonth(date.getMonth() - 5);
     for (let index = 0; index < 6; index += 1) {
       const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-      const income = state.cash.filter((item) => item.type === 'Ingreso' && String(item.date).startsWith(month))
-        .reduce((sum, item) => sum + Number(item.amount), 0);
-      list.push({ month, income, label: date.toLocaleDateString('es-PE', { month: 'short' }).replace('.', '') });
+      const entries = state.cash.filter((item) => item.type === 'Ingreso' && String(item.date).startsWith(month));
+      const enArea = (area) => entries.filter((item) => cashArea(item) === area).reduce((sum, item) => sum + Number(item.amount), 0);
+      const gym = enArea('Gimnasio');
+      const store = enArea('Tienda');
+      const other = enArea('Operación');
+      list.push({ month, gym, store, other, income: gym + store + other, label: date.toLocaleDateString('es-PE', { month: 'short' }).replace('.', '') });
       date.setMonth(date.getMonth() + 1);
     }
     return list;
@@ -728,16 +752,22 @@
       { key: 'balance', label: 'Saldo', type: 'money' },
       { key: 'computedStatus', label: 'Estado', type: 'status' },
       { key: 'restrictions', label: 'Restricciones' },
-    ], false, (record) => (
-      record.status === 'Suspendida'
+    ], false, (record) => {
+      const closed = GymDomain.membershipClosed(record);
+      const toggle = closed ? '' : (record.status === 'Suspendida'
         ? `<button class="button button-quiet button-small" type="button" data-suspend-membership="${escapeAttr(record.id)}">Reactivar</button>`
-        : `<button class="button button-danger button-small" type="button" data-suspend-membership="${escapeAttr(record.id)}">Suspender</button>`
-    ));
-    return `<div class="module-heading"><div><p class="eyebrow">CLIENTES Y PLANES</p><h2>Membresías</h2><p>Al contratar un plan se calcula el vencimiento; los abonos se registran en Pagos. Puedes suspender una membresía o definir restricciones de acceso.</p></div></div>
+        : `<button class="button button-danger button-small" type="button" data-suspend-membership="${escapeAttr(record.id)}">Suspender</button>`);
+      const manage = closed ? '' : `<button class="button button-quiet button-small" type="button" data-manage-membership="${escapeAttr(record.id)}">Gestionar</button>`;
+      return toggle + manage;
+    });
+    const openMemberships = state.memberships.filter((item) => !GymDomain.membershipClosed(item));
+    const selectedMembership = filters.manageMembership || '';
+    const enrollClient = filters.enrollClient || '';
+    return `<div class="module-heading"><div><p class="eyebrow">CLIENTES Y PLANES</p><h2>Membresías</h2><p>Inscribe al cliente, calcula el vencimiento y gestiona el ciclo completo: renovar, cambiar de plan o finalizar. Los abonos se registran en Pagos.</p></div></div>
       <div class="split-grid">
         <section class="panel"><div class="panel-heading"><div><p class="eyebrow">NUEVA MEMBRESÍA</p><h3>Asignar plan</h3></div></div>
           <form class="form-grid" data-action-form="membership">
-            <label>Cliente<select name="clientId" required><option value="">Selecciona cliente</option>${clients.map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(item.dni)} · ${escapeHtml(fullName(item))}</option>`).join('')}</select></label>
+            <label>Cliente<select name="clientId" required><option value="">Selecciona cliente</option>${clients.map((item) => `<option value="${escapeAttr(item.id)}" ${item.id === enrollClient ? 'selected' : ''}>${escapeHtml(item.dni)} · ${escapeHtml(fullName(item))}</option>`).join('')}</select></label>
             <label>Plan<select name="planId" required><option value="">Selecciona plan</option>${plans.map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(item.name)} · ${escapeHtml(money(item.price))}</option>`).join('')}</select></label>
             <label>Fecha de inicio<input name="start" type="date" value="${localDate()}" required></label>
             <label>Abono inicial (S/)<input name="paidAmount" type="number" min="0" step=".01" value="0" required></label>
@@ -748,7 +778,26 @@
           </form>
         </section>
         <section class="panel"><div class="panel-heading"><div><p class="eyebrow">CONTRATOS</p><h3>Membresías registradas</h3></div><span class="status-pill">${state.memberships.length} total</span></div>${table}</section>
-      </div>`;
+      </div>
+      <section class="panel membership-manage">
+        <div class="panel-heading"><div><p class="eyebrow">CICLO DE VIDA</p><h3>Renovar, cambiar de plan o finalizar</h3></div><span class="status-pill">${openMemberships.length} abiertas</span></div>
+        <form class="form-grid" data-action-form="membership-manage">
+          <div class="fields-grid">
+            <label>Membresía<select name="membershipId" required><option value="">Selecciona membresía</option>${openMemberships.map((item) => `<option value="${escapeAttr(item.id)}" ${item.id === selectedMembership ? 'selected' : ''}>${escapeHtml(fullName(clientFor(item.clientId)))} · ${escapeHtml(planFor(item.planId)?.name || '')} · vence ${escapeHtml(item.end)} · ${escapeHtml(currentMembershipStatus(item))}</option>`).join('')}</select></label>
+            <label>Acción<select name="operation" required>
+              <option value="renovar">Renovar o extender</option>
+              <option value="cambiar">Cambiar de plan</option>
+              <option value="finalizar">Finalizar membresía</option>
+            </select></label>
+            <label>Plan nuevo<select name="planId"><option value="">Usar el mismo plan</option>${plans.map((item) => `<option value="${escapeAttr(item.id)}">${escapeHtml(item.name)} · ${escapeHtml(money(item.price))}</option>`).join('')}</select></label>
+            <label>Monto abonado ahora (S/)<input name="paidAmount" type="number" min="0" step=".01" value="0"></label>
+            ${configuredSelect('method', 'Método de pago', 'paymentMethods')}
+            <label>Motivo o nota<input name="reason" maxlength="160" placeholder="Ej.: pasa a plan anual"></label>
+          </div>
+          <p class="form-hint">Al cambiar de plan se cierra la membresía actual y el saldo no consumido se aplica a la nueva. Al renovar, la nueva empieza al terminar la actual. El dinero abonado genera su ingreso en la caja del gimnasio.</p>
+          <div class="form-actions"><button class="button button-primary" type="submit">Aplicar a la membresía</button></div>
+        </form>
+      </section>`;
   }
 
   function renderPayments() {
@@ -929,41 +978,148 @@
       </section>`;
   }
 
+  function reportData(month) {
+    const inMonth = (value) => String(value || '').startsWith(month);
+    const cash = state.cash.filter((item) => inMonth(item.date));
+    const area = (name) => cash.filter((item) => cashArea(item) === name);
+    const sum = (list, type) => list.filter((item) => item.type === type).reduce((total, item) => total + Number(item.amount || 0), 0);
+    const sales = state.sales.filter((item) => inMonth(item.date));
+    const saleIds = new Set(sales.map((item) => item.id));
+    const details = state.saleDetails.filter((item) => saleIds.has(item.saleId));
+    const gymCash = area('Gimnasio');
+    const storeCash = area('Tienda');
+    const operationCash = area('Operación');
+    return {
+      month,
+      cash,
+      gymCash,
+      storeCash,
+      operationCash,
+      gymIncome: sum(gymCash, 'Ingreso'),
+      gymOut: sum(gymCash, 'Egreso'),
+      storeIncome: sum(storeCash, 'Ingreso'),
+      storeOut: sum(storeCash, 'Egreso'),
+      operationIncome: sum(operationCash, 'Ingreso'),
+      operationOut: sum(operationCash, 'Egreso'),
+      income: sum(cash, 'Ingreso'),
+      cashOut: sum(cash, 'Egreso'),
+      payments: state.payments.filter((item) => inMonth(item.date)),
+      sales,
+      details,
+      purchases: state.purchases.filter((item) => inMonth(item.date)),
+      expenses: state.expenses.filter((item) => inMonth(item.date)),
+      memberships: state.memberships.filter((item) => inMonth(item.start)),
+      finalizadas: state.memberships.filter((item) => inMonth(item.closedAt)),
+      lowStock: state.products.filter((item) => item.status === 'Activo' && getStock(item) <= Number(item.minimumStock)),
+      salesTotal: sales.reduce((total, item) => total + Number(item.total || 0), 0),
+      salesCost: details.reduce((total, item) => total + Number(item.quantity) * Number(productFor(item.productId)?.cost || 0), 0),
+      newClients: state.clients.filter((item) => inMonth(item.joined)).length,
+      activeMemberships: state.memberships.filter((item) => currentMembershipStatus(item) === 'Activa').length,
+      expiredMemberships: state.memberships.filter((item) => currentMembershipStatus(item) === 'Vencida').length,
+    };
+  }
+
+  function movementDetail(entry) {
+    const reference = String(entry.reference || '');
+    if (reference.startsWith('PAG')) {
+      const payment = state.payments.find((item) => item.id === reference);
+      return payment ? `${fullName(clientFor(payment.clientId)) || 'Cliente'} · ${payment.concept}` : 'Pago de membresía';
+    }
+    if (reference.startsWith('VEN')) {
+      const sale = state.sales.find((item) => item.id === reference);
+      const items = state.saleDetails.filter((item) => item.saleId === reference);
+      return `${fullName(clientFor(sale?.clientId)) || 'Venta de mostrador'} · ${items.length} artículo(s)`;
+    }
+    if (reference.startsWith('COM')) {
+      const purchase = state.purchases.find((item) => item.id === reference);
+      return `${supplierFor(purchase?.supplierId)?.name || 'Compra'} · ${purchase?.status || ''}`;
+    }
+    return entry.notes || 'Movimiento manual';
+  }
+
+  function movementRows(month) {
+    const area = filters.movArea || 'Todas';
+    const type = filters.movType || 'Todos';
+    return state.cash
+      .filter((item) => String(item.date).startsWith(month))
+      .filter((item) => area === 'Todas' || cashArea(item) === area)
+      .filter((item) => type === 'Todos' || item.type === type)
+      .sort((a, b) => `${b.date}${b.id}`.localeCompare(`${a.date}${a.id}`))
+      .map((item) => ({ ...item, area: cashArea(item), detail: movementDetail(item) }));
+  }
+
   function renderReports() {
-    const selectedMonth = filters.reportMonth || localDate().slice(0, 7);
-    const entries = state.cash.filter((item) => String(item.date).startsWith(selectedMonth));
-    const income = entries.filter((item) => item.type === 'Ingreso').reduce((sum, item) => sum + Number(item.amount), 0);
-    const cashOut = entries.filter((item) => item.type === 'Egreso').reduce((sum, item) => sum + Number(item.amount), 0);
-    const operatingExpenses = state.expenses.filter((item) => String(item.date).startsWith(selectedMonth)).reduce((sum, item) => sum + Number(item.amount), 0);
-    const newClients = state.clients.filter((item) => String(item.joined).startsWith(selectedMonth)).length;
-    const membershipSales = state.memberships.filter((item) => String(item.start).startsWith(selectedMonth)).length;
-    const monthly = monthlyChartData();
-    const rows = entries.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
-    return `<div class="module-heading"><div><p class="eyebrow">ANÁLISIS</p><h2>Reportes</h2><p>Consulta ingresos, egresos, nuevos clientes, membresías y movimientos del período.</p></div></div>
-      <section class="panel"><div class="panel-heading summary-heading"><div><p class="eyebrow">PERÍODO</p><h3>Resumen financiero</h3></div>
-        <label class="month-filter">Mes<input type="month" data-report-month value="${escapeAttr(selectedMonth)}"></label>
+    const month = filters.reportMonth || localDate().slice(0, 7);
+    const data = reportData(month);
+    const rows = movementRows(month);
+    return `<div class="module-heading"><div><p class="eyebrow">ANÁLISIS</p><h2>Reportes</h2><p>Cada área se reporta por separado: gimnasio, tienda y movimientos de caja. Exporta solo lo que necesitas a Excel.</p></div></div>
+      <section class="panel"><div class="panel-heading summary-heading"><div><p class="eyebrow">PERÍODO</p><h3>Resumen general</h3></div>
+        <label class="month-filter">Mes<input type="month" data-report-month value="${escapeAttr(month)}"></label>
       </div>
       <div class="summary-cards">
-        <div class="summary-card"><span>Ingresos registrados en caja</span><strong>${money(income)}</strong></div>
-        <div class="summary-card"><span>Egresos de caja</span><strong>${money(cashOut)}</strong></div>
-        <div class="summary-card"><span>Flujo neto</span><strong>${money(income - cashOut)}</strong></div>
-        <div class="summary-card"><span>Gastos operativos</span><strong>${money(operatingExpenses)}</strong></div>
-        <div class="summary-card"><span>Clientes nuevos</span><strong>${newClients}</strong></div>
-        <div class="summary-card"><span>Membresías iniciadas</span><strong>${membershipSales}</strong></div>
+        <div class="summary-card"><span>Ingresos totales</span><strong>${money(data.income)}</strong></div>
+        <div class="summary-card"><span>Egresos totales</span><strong>${money(data.cashOut)}</strong></div>
+        <div class="summary-card"><span>Resultado del mes</span><strong>${money(data.income - data.cashOut)}</strong></div>
+        <div class="summary-card"><span>Gimnasio (neto)</span><strong>${money(data.gymIncome - data.gymOut)}</strong></div>
+        <div class="summary-card"><span>Tienda (neto)</span><strong>${money(data.storeIncome - data.storeOut)}</strong></div>
+        <div class="summary-card"><span>Operación (neto)</span><strong>${money(data.operationIncome - data.operationOut)}</strong></div>
       </div>
-      <div class="form-actions"><button class="button button-quiet" type="button" data-export-report>Descargar movimientos CSV</button></div>
+      <div class="form-actions">
+        <button class="button button-primary" type="button" data-export-excel="todo"><span aria-hidden="true">⬇</span> Excel completo con gráficos</button>
+        <button class="button button-quiet" type="button" data-export-report>CSV de movimientos</button>
+      </div>
       </section>
-      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">DETALLE</p><h3>Movimientos de caja</h3></div></div>
-        ${genericTable('report-cash', rows, [
-          { key: 'date', label: 'Fecha', type: 'date' }, { key: 'type', label: 'Tipo', type: 'status' },
-          { key: 'concept', label: 'Concepto' }, { key: 'amount', label: 'Importe', type: 'money' },
-          { key: 'method', label: 'Método' }, { key: 'reference', label: 'Referencia' },
+
+      <section class="panel report-area" id="report-gimnasio">
+        <div class="panel-heading"><div><p class="eyebrow">ÁREA 1 · GIMNASIO</p><h3>Membresías, pagos y clientes</h3></div><button class="button button-quiet button-small" type="button" data-export-excel="gimnasio">Excel del gimnasio</button></div>
+        <div class="summary-cards">
+          <div class="summary-card"><span>Ingresos del gimnasio</span><strong>${money(data.gymIncome)}</strong></div>
+          <div class="summary-card"><span>Egresos del gimnasio</span><strong>${money(data.gymOut)}</strong></div>
+          <div class="summary-card"><span>Membresías nuevas</span><strong>${data.memberships.length}</strong></div>
+          <div class="summary-card"><span>Clientes nuevos</span><strong>${data.newClients}</strong></div>
+          <div class="summary-card"><span>Activas / vencidas</span><strong>${data.activeMemberships} / ${data.expiredMemberships}</strong></div>
+          <div class="summary-card"><span>Membresías finalizadas</span><strong>${data.finalizadas.length}</strong></div>
+        </div>
+        ${genericTable('report-payments', data.payments, [
+          { key: 'date', label: 'Fecha', type: 'date' }, { key: 'clientId', label: 'Cliente', source: 'clients' },
+          { key: 'concept', label: 'Concepto' }, { key: 'paidAmount', label: 'Abono', type: 'money' },
+          { key: 'method', label: 'Método' }, { key: 'status', label: 'Estado', type: 'status' },
         ], false)}
       </section>
-      <section class="chart-card"><h3>Ingresos de los últimos seis meses</h3><div class="chart-bars">${monthly.map((item) => {
-        const maximum = Math.max(1, ...monthly.map((entry) => entry.income));
-        return `<div class="chart-column" title="${escapeAttr(`${item.label}: ${money(item.income)}`)}"><div class="chart-bar-wrap"><div class="chart-bar" style="height:${Math.max(3, (item.income / maximum) * 100)}%"></div></div><span>${escapeHtml(item.label)}</span></div>`;
-      }).join('')}</div></section>`;
+
+      <section class="panel report-area" id="report-tienda">
+        <div class="panel-heading"><div><p class="eyebrow">ÁREA 2 · TIENDA</p><h3>Ventas, compras y stock</h3></div><button class="button button-quiet button-small" type="button" data-export-excel="tienda">Excel de la tienda</button></div>
+        <div class="summary-cards">
+          <div class="summary-card"><span>Ventas de productos</span><strong>${money(data.salesTotal)}</strong></div>
+          <div class="summary-card"><span>Margen bruto estimado</span><strong>${money(data.salesTotal - data.salesCost)}</strong></div>
+          <div class="summary-card"><span>Compras del mes</span><strong>${money(data.purchases.reduce((total, item) => total + Number(item.total || 0), 0))}</strong></div>
+          <div class="summary-card"><span>Productos con stock bajo</span><strong>${data.lowStock.length}</strong></div>
+        </div>
+        ${genericTable('report-sales', data.sales.map((item) => ({ ...item, items: state.saleDetails.filter((detail) => detail.saleId === item.id).length })), [
+          { key: 'date', label: 'Fecha', type: 'date' }, { key: 'id', label: 'Venta' },
+          { key: 'clientId', label: 'Cliente', source: 'clients' }, { key: 'items', label: 'Artículos' },
+          { key: 'total', label: 'Total', type: 'money' }, { key: 'method', label: 'Método' },
+        ], false)}
+      </section>
+
+      <section class="panel report-area" id="report-movimientos">
+        <div class="panel-heading"><div><p class="eyebrow">ÁREA 3 · MOVIMIENTOS</p><h3>Detalle de caja</h3></div><button class="button button-quiet button-small" type="button" data-export-excel="movimientos">Excel de movimientos</button></div>
+        <div class="movement-filters">
+          <label>Área<select data-mov-filter="area">
+            ${['Todas', ...AREAS].map((item) => `<option ${item === (filters.movArea || 'Todas') ? 'selected' : ''}>${item}</option>`).join('')}
+          </select></label>
+          <label>Tipo<select data-mov-filter="type">
+            ${['Todos', 'Ingreso', 'Egreso'].map((item) => `<option ${item === (filters.movType || 'Todos') ? 'selected' : ''}>${item}</option>`).join('')}
+          </select></label>
+          <span class="movement-count">${rows.length} movimiento(s) · ${money(rows.reduce((total, item) => total + (item.type === 'Ingreso' ? Number(item.amount) : -Number(item.amount)), 0))} neto</span>
+        </div>
+        ${genericTable('report-movements', rows, [
+          { key: 'date', label: 'Fecha', type: 'date' }, { key: 'area', label: 'Área' },
+          { key: 'type', label: 'Tipo', type: 'status' }, { key: 'concept', label: 'Concepto' },
+          { key: 'detail', label: 'Detalle' }, { key: 'method', label: 'Método' },
+          { key: 'reference', label: 'Referencia' }, { key: 'amount', label: 'Importe', type: 'money' },
+        ], false)}
+      </section>`;
   }
 
   function renderConfiguration() {
@@ -1088,17 +1244,33 @@
     ));
   }
 
-  function addCashEntry({ type, concept, amount, date, method, reference, notes = '' }) {
-    state.cash.unshift({
+  const AREAS = ['Gimnasio', 'Tienda', 'Operación'];
+
+  /* Área de cada movimiento. Los registros antiguos (sin área) se deducen
+     del concepto y la referencia para que los reportes sigan cuadrando. */
+  function cashArea(entry) {
+    if (entry && AREAS.includes(entry.area)) return entry.area;
+    const concept = String(entry?.concept || '').toLocaleLowerCase();
+    const reference = String(entry?.reference || '').toUpperCase();
+    if (reference.startsWith('PAG') || concept.startsWith('pago') || concept.includes('membres')) return 'Gimnasio';
+    if (reference.startsWith('VEN') || reference.startsWith('COM') || concept.includes('venta de productos') || concept.includes('compra de productos')) return 'Tienda';
+    return 'Operación';
+  }
+
+  function addCashEntry({ type, concept, amount, date, method, reference, notes = '', area = '' }) {
+    const record = {
       id: makeId('CAJ'),
       date,
       type,
+      area: area || cashArea({ concept, reference }),
       concept,
       amount: Number(amount),
       method: method || 'Otro',
       reference: reference || '',
       notes,
-    });
+    };
+    state.cash.unshift(record);
+    return record;
   }
 
   async function loadRemoteState() {
@@ -1169,8 +1341,99 @@
         status: paid >= amount ? 'Pagado' : 'Parcial',
       };
       state.payments.unshift(payment);
-      addCashEntry({ type: 'Ingreso', concept: payment.concept, amount: paid, date: payment.date, method: payment.method, reference: payment.id });
+      addCashEntry({ type: 'Ingreso', area: 'Gimnasio', concept: payment.concept, amount: paid, date: payment.date, method: payment.method, reference: payment.id });
     }
+    filters.enrollClient = '';
+  }
+
+  async function handleMembershipManage(form) {
+    const values = formValues(form);
+    const membership = state.memberships.find((item) => item.id === values.membershipId);
+    if (!membership) throw new Error('Selecciona una membresía registrada.');
+    if (GymDomain.membershipClosed(membership)) throw new Error('Esa membresía ya está cerrada.');
+    const today = localDate();
+    const reason = String(values.reason || '').trim();
+
+    if (values.operation === 'finalizar') {
+      membership.status = 'Finalizada';
+      membership.endReason = reason || 'Finalizada por el gimnasio';
+      membership.closedAt = today;
+      filters.manageMembership = '';
+      return;
+    }
+
+    const plan = planFor(values.planId) || planFor(membership.planId);
+    if (!plan || plan.status !== 'Activo') throw new Error('Selecciona un plan activo.');
+    const extra = Number(values.paidAmount) || 0;
+    if (extra < 0 || extra > Number(plan.price)) throw new Error('El abono debe estar entre cero y el precio del plan.');
+    const start = values.operation === 'renovar' && membership.end >= today ? GymDomain.addDays(membership.end, 1) : today;
+    const credit = values.operation === 'cambiar' ? GymDomain.membershipCredit(membership, today) : 0;
+    const amount = Number(plan.price);
+    const end = GymDomain.addDays(start, Number(plan.durationDays));
+    const paid = Math.min(amount, Math.round((credit + extra) * 100) / 100);
+    if (!['renovar', 'cambiar'].includes(values.operation)) throw new Error('Selecciona una acción válida.');
+
+    const overlap = state.memberships.find((item) => (
+      item.id !== membership.id && item.clientId === membership.clientId
+      && !GymDomain.membershipClosed(item) && item.start <= end && item.end >= start
+    ));
+    if (overlap) throw new Error(`El cliente ya tiene la membresía ${overlap.id} en ese período.`);
+
+    const nueva = {
+      id: makeId('MEM'),
+      clientId: membership.clientId,
+      planId: plan.id,
+      start,
+      end,
+      amount,
+      paid,
+      status: paid >= amount ? 'Activa' : 'Pago pendiente',
+      restrictions: membership.restrictions || '',
+      previousMembershipId: membership.id,
+      notes: reason,
+    };
+    state.memberships.unshift(nueva);
+
+    if (values.operation === 'cambiar') {
+      membership.status = 'Finalizada';
+      membership.endReason = `Cambio de plan a ${plan.name}${reason ? `: ${reason}` : ''}`;
+      membership.closedAt = today;
+      membership.replacedBy = nueva.id;
+    } else {
+      membership.renewedBy = nueva.id;
+    }
+
+    if (extra > 0) {
+      const payment = {
+        id: makeId('PAG'),
+        clientId: membership.clientId,
+        membershipId: nueva.id,
+        concept: `${values.operation === 'cambiar' ? 'Cambio' : 'Renovación'} a ${plan.name}`,
+        amount,
+        paidAmount: extra,
+        dueDate: end,
+        date: today,
+        method: values.method,
+        status: paid >= amount ? 'Pagado' : 'Parcial',
+      };
+      state.payments.unshift(payment);
+      addCashEntry({ type: 'Ingreso', area: 'Gimnasio', concept: payment.concept, amount: extra, date: today, method: payment.method, reference: payment.id });
+    }
+    if (credit > 0) {
+      state.payments.unshift({
+        id: makeId('PAG'),
+        clientId: membership.clientId,
+        membershipId: nueva.id,
+        concept: 'Saldo a favor por cambio de plan',
+        amount,
+        paidAmount: credit,
+        dueDate: end,
+        date: today,
+        method: 'Saldo a favor',
+        status: 'Aplicado',
+      });
+    }
+    filters.manageMembership = '';
   }
 
   async function handlePayment(form) {
@@ -1198,7 +1461,7 @@
       status: membership && membership.paid < membership.amount ? 'Parcial' : 'Pagado',
     };
     state.payments.unshift(payment);
-    addCashEntry({ type: 'Ingreso', concept: payment.concept, amount, date: payment.date, method: payment.method, reference: payment.id });
+    addCashEntry({ type: 'Ingreso', area: 'Gimnasio', concept: payment.concept, amount, date: payment.date, method: payment.method, reference: payment.id });
   }
 
   function registerAttendance(client, date, time) {
@@ -1313,7 +1576,7 @@
         notes: 'Venta de productos',
       });
     });
-    addCashEntry({ type: 'Ingreso', concept: 'Venta de productos', amount: total, date: values.date, method: values.method, reference: saleId });
+    addCashEntry({ type: 'Ingreso', area: 'Tienda', concept: 'Venta de productos', amount: total, date: values.date, method: values.method, reference: saleId });
     draftCart = [];
   }
 
@@ -1366,7 +1629,7 @@
       reference: purchaseId,
       notes: `Compra a ${supplier.name}`,
     });
-    if (paid) addCashEntry({ type: 'Egreso', concept: 'Compra de productos', amount: total, date: values.date, method: values.method, reference: purchaseId });
+    if (paid) addCashEntry({ type: 'Egreso', area: 'Tienda', concept: 'Compra de productos', amount: total, date: values.date, method: values.method, reference: purchaseId });
   }
 
   async function handleSubmit(event) {
@@ -1380,7 +1643,7 @@
       await commitChange(() => {
         saveEntity(key, values);
         if (key === 'expenses' && values.status === 'Pagado') {
-          addCashEntry({ type: 'Egreso', concept: values.description, amount: values.amount, date: values.date, method: values.method, reference: '' });
+          addCashEntry({ type: 'Egreso', area: 'Operación', concept: values.description, amount: values.amount, date: values.date, method: values.method, reference: '' });
         }
       }, `${modules[key].title} guardado.`);
       return;
@@ -1397,6 +1660,7 @@
     }
     const handlers = {
       membership: handleMembership,
+      'membership-manage': handleMembershipManage,
       payment: handlePayment,
       attendance: handleAttendance,
       'fingerprint-scan': handleFingerprintScan,
@@ -1420,6 +1684,7 @@
     const previousCart = draftCart.map((item) => ({ ...item }));
     const successMessages = {
       membership: 'Membresía registrada.',
+      'membership-manage': 'Membresía actualizada.',
       payment: 'Pago registrado.',
       attendance: 'Asistencia verificada y registrada.',
       'fingerprint-scan': 'Huella identificada y asistencia registrada.',
@@ -1458,22 +1723,339 @@
 
   function exportReport() {
     const month = filters.reportMonth || localDate().slice(0, 7);
-    const rows = state.cash.filter((item) => String(item.date).startsWith(month));
+    const rows = movementRows(month);
     const csvRows = [
-      ['Fecha', 'Tipo', 'Concepto', 'Importe', 'Método', 'Referencia'],
-      ...rows.map((item) => [item.date, item.type, item.concept, item.amount, item.method, item.reference]),
+      ['Fecha', 'Área', 'Tipo', 'Concepto', 'Detalle', 'Importe', 'Método', 'Referencia'],
+      ...rows.map((item) => [item.date, item.area, item.type, item.concept, item.detail, item.amount, item.method, item.reference]),
     ];
     const csv = `\uFEFF${csvRows.map((row) => row.map(csvCell).join(';')).join('\r\n')}`;
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = `reporte-caja-${month}.csv`;
+    link.download = `movimientos-${month}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   }
 
   function csvCell(value) {
     return `"${String(value ?? '').replace(/"/g, '""')}"`;
+  }
+
+  let excelLoader = null;
+
+  function loadExcelJs() {
+    if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+    if (!excelLoader) {
+      excelLoader = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '../../assets/vendor/exceljs/exceljs.min.js';
+        script.onload = () => (window.ExcelJS ? resolve(window.ExcelJS) : reject(new Error('La librería no se inicializó.')));
+        script.onerror = () => reject(new Error('No se pudo cargar la librería de Excel.'));
+        document.head.append(script);
+      });
+    }
+    return excelLoader;
+  }
+
+  function chartPng(draw, width, height) {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    draw(canvas.getContext('2d'), width, height);
+    return canvas.toDataURL('image/png');
+  }
+
+  function barChartPng(items, title) {
+    return chartPng((c, W, H) => {
+      c.fillStyle = '#ffffff';
+      c.fillRect(0, 0, W, H);
+      c.fillStyle = '#0f172a';
+      c.font = '700 26px Segoe UI, Arial';
+      c.fillText(title, 30, 42);
+      const max = Math.max(1, ...items.map((item) => item.value));
+      const left = 40;
+      const bottom = H - 58;
+      const top = 86;
+      const chartHeight = bottom - top;
+      const slot = (W - left * 2) / Math.max(1, items.length);
+      const barWidth = Math.min(92, slot * 0.55);
+      items.forEach((item, index) => {
+        const height = Math.max(4, (item.value / max) * chartHeight);
+        const x = left + slot * index + (slot - barWidth) / 2;
+        const y = bottom - height;
+        const gradient = c.createLinearGradient(0, y, 0, bottom);
+        gradient.addColorStop(0, '#38bdf8');
+        gradient.addColorStop(1, '#0369a1');
+        c.fillStyle = gradient;
+        c.beginPath();
+        c.roundRect(x, y, barWidth, height, 10);
+        c.fill();
+        c.fillStyle = '#0f172a';
+        c.font = '600 18px Segoe UI, Arial';
+        c.textAlign = 'center';
+        c.fillText(item.label, x + barWidth / 2, bottom + 26);
+        c.fillStyle = '#0369a1';
+        c.font = '700 17px Segoe UI, Arial';
+        c.fillText(`S/ ${Math.round(item.value)}`, x + barWidth / 2, y - 10);
+      });
+      c.strokeStyle = '#e2e8f0';
+      c.beginPath();
+      c.moveTo(left, bottom);
+      c.lineTo(W - left, bottom);
+      c.stroke();
+    }, 900, 420);
+  }
+
+  function donutChartPng(items, title) {
+    return chartPng((c, W, H) => {
+      c.fillStyle = '#ffffff';
+      c.fillRect(0, 0, W, H);
+      c.fillStyle = '#0f172a';
+      c.font = '700 26px Segoe UI, Arial';
+      c.fillText(title, 30, 42);
+      const total = items.reduce((sum, item) => sum + item.value, 0);
+      const cx = 180;
+      const cy = 240;
+      const radius = 115;
+      let start = -Math.PI / 2;
+      items.forEach((item) => {
+        const angle = total ? (item.value / total) * Math.PI * 2 : 0;
+        c.beginPath();
+        c.moveTo(cx, cy);
+        c.arc(cx, cy, radius, start, start + angle);
+        c.closePath();
+        c.fillStyle = item.color;
+        c.fill();
+        start += angle;
+      });
+      c.beginPath();
+      c.arc(cx, cy, radius * 0.58, 0, Math.PI * 2);
+      c.fillStyle = '#ffffff';
+      c.fill();
+      c.fillStyle = '#0f172a';
+      c.textAlign = 'center';
+      c.font = '700 28px Segoe UI, Arial';
+      c.fillText(`S/ ${Math.round(total)}`, cx, cy + 4);
+      c.fillStyle = '#64748b';
+      c.font = '500 17px Segoe UI, Arial';
+      c.fillText('Ingresos del mes', cx, cy + 30);
+      c.textAlign = 'left';
+      items.forEach((item, index) => {
+        const y = 180 + index * 44;
+        c.fillStyle = item.color;
+        c.beginPath();
+        c.roundRect(340, y - 14, 20, 20, 6);
+        c.fill();
+        c.fillStyle = '#0f172a';
+        c.font = '600 18px Segoe UI, Arial';
+        c.fillText(item.label, 372, y + 2);
+        c.fillStyle = '#64748b';
+        c.font = '500 16px Segoe UI, Arial';
+        c.fillText(`S/ ${Math.round(item.value)}`, 372, y + 24);
+      });
+    }, 520, 420);
+  }
+
+  async function exportExcel(scope = 'todo') {
+    const month = filters.reportMonth || localDate().slice(0, 7);
+    const data = reportData(month);
+    showStatus('Generando el Excel con tus datos…', 'info');
+    try {
+      await loadExcelJs();
+      const wb = new window.ExcelJS.Workbook();
+      wb.creator = 'DMA GYM · SBM TECH';
+      wb.created = new Date();
+      const MONEY = '"S/ "#,##0.00';
+      const headerStyle = (cell) => {
+        cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
+        cell.alignment = { vertical: 'middle' };
+      };
+      const addTable = (name, columns, rows) => {
+        const ws = wb.addWorksheet(name, { views: [{ state: 'frozen', ySplit: 1 }] });
+        ws.columns = columns.map((column) => ({ header: column.header, key: column.key, width: column.width || 18 }));
+        rows.forEach((row) => ws.addRow(row));
+        ws.getRow(1).eachCell(headerStyle);
+        ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: columns.length } };
+        columns.forEach((column, index) => { if (column.money) ws.getColumn(index + 1).numFmt = MONEY; });
+        return ws;
+      };
+
+      const movs = (scope === 'gimnasio' ? data.gymCash : scope === 'tienda' ? data.storeCash : data.cash)
+        .slice()
+        .sort((a, b) => `${b.date}${b.id}`.localeCompare(`${a.date}${a.id}`))
+        .map((item) => ({
+          date: item.date,
+          area: cashArea(item),
+          type: item.type,
+          concept: item.concept,
+          detail: movementDetail(item),
+          method: item.method || '',
+          reference: item.reference || '',
+          amount: Number(item.amount) || 0,
+        }));
+      addTable('Movimientos', [
+        { header: 'Fecha', key: 'date', width: 12 },
+        { header: 'Área', key: 'area', width: 12 },
+        { header: 'Tipo', key: 'type', width: 10 },
+        { header: 'Concepto', key: 'concept', width: 30 },
+        { header: 'Detalle', key: 'detail', width: 42 },
+        { header: 'Método', key: 'method', width: 14 },
+        { header: 'Referencia', key: 'reference', width: 15 },
+        { header: 'Importe', key: 'amount', width: 14, money: true },
+      ], movs);
+
+      if (scope !== 'movimientos') {
+        if (scope !== 'tienda') {
+          addTable('Pagos', [
+            { header: 'Fecha', key: 'date', width: 12 },
+            { header: 'Cliente', key: 'client', width: 28 },
+            { header: 'Concepto', key: 'concept', width: 28 },
+            { header: 'Importe', key: 'amount', width: 13, money: true },
+            { header: 'Abono', key: 'paidAmount', width: 13, money: true },
+            { header: 'Método', key: 'method', width: 14 },
+            { header: 'Estado', key: 'status', width: 13 },
+          ], state.payments.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map((item) => ({
+            date: item.date, client: fullName(clientFor(item.clientId)) || 'Sin cliente', concept: item.concept,
+            amount: Number(item.amount) || 0, paidAmount: Number(item.paidAmount) || 0, method: item.method || '', status: item.status || '',
+          })));
+          addTable('Membresías', [
+            { header: 'Cliente', key: 'client', width: 26 },
+            { header: 'Plan', key: 'plan', width: 16 },
+            { header: 'Inicio', key: 'start', width: 12 },
+            { header: 'Vencimiento', key: 'end', width: 12 },
+            { header: 'Importe', key: 'amount', width: 13, money: true },
+            { header: 'Pagado', key: 'paid', width: 13, money: true },
+            { header: 'Saldo', key: 'balance', width: 13, money: true },
+            { header: 'Estado', key: 'status', width: 14 },
+            { header: 'Motivo de cierre', key: 'endReason', width: 30 },
+          ], state.memberships.map((item) => ({
+            client: fullName(clientFor(item.clientId)), plan: planFor(item.planId)?.name || '',
+            start: item.start, end: item.end, amount: Number(item.amount) || 0, paid: Number(item.paid) || 0,
+            balance: GymDomain.outstandingBalance(item), status: currentMembershipStatus(item), endReason: item.endReason || '',
+          })));
+          addTable('Clientes', [
+            { header: 'DNI', key: 'dni', width: 14 },
+            { header: 'Nombre', key: 'name', width: 30 },
+            { header: 'Teléfono', key: 'phone', width: 15 },
+            { header: 'Correo', key: 'email', width: 26 },
+            { header: 'Registro', key: 'joined', width: 12 },
+            { header: 'Estado', key: 'status', width: 12 },
+          ], state.clients.map((item) => ({
+            dni: item.dni, name: fullName(item), phone: item.phone || '', email: item.email || '', joined: item.joined, status: item.status,
+          })));
+        }
+        if (scope !== 'gimnasio') {
+          addTable('Ventas', [
+            { header: 'Fecha', key: 'date', width: 12 },
+            { header: 'Venta', key: 'id', width: 14 },
+            { header: 'Cliente', key: 'client', width: 26 },
+            { header: 'Artículos', key: 'items', width: 10 },
+            { header: 'Total', key: 'total', width: 13, money: true },
+            { header: 'Método', key: 'method', width: 14 },
+          ], data.sales.map((item) => ({
+            date: item.date, id: item.id, client: fullName(clientFor(item.clientId)) || 'Mostrador',
+            items: state.saleDetails.filter((detail) => detail.saleId === item.id).length,
+            total: Number(item.total) || 0, method: item.method || '',
+          })));
+          addTable('Detalle ventas', [
+            { header: 'Venta', key: 'sale', width: 14 },
+            { header: 'Producto', key: 'product', width: 26 },
+            { header: 'Cantidad', key: 'quantity', width: 10 },
+            { header: 'Precio', key: 'unitPrice', width: 12, money: true },
+            { header: 'Subtotal', key: 'subtotal', width: 12, money: true },
+            { header: 'Costo', key: 'cost', width: 12, money: true },
+            { header: 'Margen', key: 'margin', width: 12, money: true },
+          ], data.details.map((item) => {
+            const product = productFor(item.productId);
+            const cost = Number(item.quantity) * Number(product?.cost || 0);
+            return { sale: item.saleId, product: product?.name || item.productId, quantity: Number(item.quantity) || 0,
+              unitPrice: Number(item.unitPrice) || 0, subtotal: Number(item.subtotal) || 0, cost, margin: (Number(item.subtotal) || 0) - cost };
+          }));
+          addTable('Productos', [
+            { header: 'Código', key: 'code', width: 12 },
+            { header: 'Producto', key: 'name', width: 28 },
+            { header: 'Categoría', key: 'category', width: 16 },
+            { header: 'Costo', key: 'cost', width: 12, money: true },
+            { header: 'Precio', key: 'price', width: 12, money: true },
+            { header: 'Stock', key: 'stock', width: 10 },
+            { header: 'Mínimo', key: 'minimumStock', width: 10 },
+          ], state.products.map((item) => ({
+            code: item.code, name: item.name, category: item.category, cost: Number(item.cost) || 0,
+            price: Number(item.price) || 0, stock: getStock(item), minimumStock: Number(item.minimumStock) || 0,
+          })));
+        }
+      }
+
+      const ws = wb.addWorksheet('Resumen', { views: [{ showGridLines: false }] });
+      ws.columns = [{ width: 2 }, { width: 30 }, { width: 16 }, { width: 16 }, { width: 16 }, { width: 2 }];
+      ws.mergeCells('B2:E2');
+      ws.getCell('B2').value = 'DMA GYM · Reporte de gestión';
+      ws.getCell('B2').font = { bold: true, size: 20, color: { argb: 'FF0F172A' } };
+      ws.mergeCells('B3:E3');
+      ws.getCell('B3').value = `Período ${month} · generado el ${localDate()} · SBM TECH`;
+      ws.getCell('B3').font = { size: 11, color: { argb: 'FF64748B' } };
+      ['Área', 'Ingresos', 'Egresos', 'Neto'].forEach((value, index) => {
+        const cell = ws.getCell(5, index + 2);
+        cell.value = value;
+        headerStyle(cell);
+      });
+      const areas = scope === 'gimnasio' ? ['Gimnasio'] : scope === 'tienda' ? ['Tienda'] : ['Gimnasio', 'Tienda', 'Operación'];
+      areas.forEach((area, index) => {
+        const row = 6 + index;
+        ws.getCell(row, 2).value = area;
+        ws.getCell(row, 3).value = { formula: `SUMIFS(Movimientos!$H:$H,Movimientos!$B:$B,"${area}",Movimientos!$C:$C,"Ingreso")` };
+        ws.getCell(row, 4).value = { formula: `SUMIFS(Movimientos!$H:$H,Movimientos!$B:$B,"${area}",Movimientos!$C:$C,"Egreso")` };
+        ws.getCell(row, 5).value = { formula: `C${row}-D${row}` };
+        [3, 4, 5].forEach((col) => { ws.getCell(row, col).numFmt = MONEY; });
+      });
+      const totalRow = 6 + areas.length;
+      ws.getCell(totalRow, 2).value = 'Total';
+      ws.getCell(totalRow, 3).value = { formula: `SUM(C6:C${totalRow - 1})` };
+      ws.getCell(totalRow, 4).value = { formula: `SUM(D6:D${totalRow - 1})` };
+      ws.getCell(totalRow, 5).value = { formula: `C${totalRow}-D${totalRow}` };
+      [2, 3, 4, 5].forEach((col) => {
+        ws.getCell(totalRow, col).font = { bold: true };
+        if (col > 2) {
+          ws.getCell(totalRow, col).numFmt = MONEY;
+          ws.getCell(totalRow, col).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
+        }
+      });
+      ws.getCell(totalRow + 2, 2).value = 'Las celdas de Ingresos y Egresos son fórmulas: se recalculan si editas la hoja Movimientos.';
+      ws.getCell(totalRow + 2, 2).font = { italic: true, size: 10, color: { argb: 'FF64748B' } };
+
+      const charts = monthlyChartData();
+      const series = scope === 'gimnasio'
+        ? charts.map((item) => ({ label: item.label, value: item.gym }))
+        : scope === 'tienda'
+          ? charts.map((item) => ({ label: item.label, value: item.store }))
+          : charts.map((item) => ({ label: item.label, value: item.income }));
+      const barId = wb.addImage({ base64: barChartPng(series, 'Ingresos de los últimos 6 meses'), extension: 'png' });
+      ws.addImage(barId, { tl: { col: 1, row: totalRow + 4 }, ext: { width: 640, height: 300 } });
+      const donutId = wb.addImage({
+        base64: donutChartPng([
+          { label: 'Gimnasio', value: data.gymIncome, color: '#0ea5e9' },
+          { label: 'Tienda', value: data.storeIncome, color: '#f97316' },
+          { label: 'Operación', value: data.operationIncome, color: '#8b5cf6' },
+        ], 'Ingresos del mes por área'),
+        extension: 'png',
+      });
+      ws.addImage(donutId, { tl: { col: 1, row: totalRow + 20 }, ext: { width: 380, height: 300 } });
+
+      const buffer = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `dma-gym-${scope}-${month}.xlsx`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showStatus('Excel generado con hojas separadas, fórmulas y gráficos.', 'success');
+    } catch (error) {
+      showStatus(`No se pudo generar el Excel: ${error.message}`, 'error');
+    }
   }
 
   function toggleFingerprint(form) {
@@ -1521,6 +2103,19 @@
         await toggleMembershipSuspension(button.dataset.suspendMembership);
         return;
       }
+      if (button.hasAttribute('data-enroll-client')) {
+        filters.enrollClient = button.dataset.enrollClient;
+        filters.manageMembership = '';
+        editingRecordId = '';
+        renderView('memberships');
+        return;
+      }
+      if (button.hasAttribute('data-manage-membership')) {
+        filters.manageMembership = button.dataset.manageMembership;
+        filters.enrollClient = '';
+        renderView('memberships');
+        return;
+      }
       if (button.hasAttribute('data-edit-record')) {
         editRecord(button.dataset.editRecord, button.dataset.recordId);
         return;
@@ -1539,6 +2134,9 @@
         return;
       }
       if (button.hasAttribute('data-export-report')) exportReport();
+      if (button.hasAttribute('data-export-excel')) {
+        await exportExcel(button.dataset.exportExcel);
+      }
     });
 
     document.addEventListener('submit', handleSubmit);
@@ -1560,6 +2158,12 @@
       const month = event.target.closest('[data-report-month]');
       if (month) {
         filters.reportMonth = month.value;
+        renderView('reports');
+      }
+      const movFilter = event.target.closest('[data-mov-filter]');
+      if (movFilter) {
+        if (movFilter.dataset.movFilter === 'area') filters.movArea = movFilter.value;
+        else filters.movType = movFilter.value;
         renderView('reports');
       }
     });

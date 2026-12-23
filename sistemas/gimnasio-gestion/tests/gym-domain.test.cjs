@@ -143,3 +143,25 @@ test('invalid dates and durations fail explicitly', () => {
   assert.throws(() => GymDomain.addDays('2026-02-30', 30), /fecha o duración/);
   assert.throws(() => GymDomain.addDays('2026-12-01', 0), /fecha o duración/);
 });
+
+test('a finalized membership stops granting entry even inside its dates', () => {
+  const membership = {
+    clientId: 'CLI-1',
+    start: '2026-12-01',
+    end: '2026-12-31',
+    amount: 80,
+    paid: 80,
+    status: 'Finalizada',
+  };
+  assert.equal(GymDomain.membershipStatus(membership, '2026-12-02'), 'Finalizada');
+  assert.equal(GymDomain.canEnter([membership], 'CLI-1', '2026-12-02'), false);
+  assert.equal(GymDomain.membershipRemainingDays(membership, '2026-12-02'), 0);
+});
+
+test('membership credit values the unused days of a paid plan', () => {
+  const membership = { start: '2026-12-01', end: '2026-12-31', amount: 80, paid: 80, status: 'Activa' };
+  assert.equal(GymDomain.membershipCredit(membership, '2026-12-01'), 80);
+  assert.equal(GymDomain.membershipCredit(membership, '2026-12-16'), 40);
+  assert.equal(GymDomain.membershipCredit(membership, '2027-01-05'), 0);
+  assert.equal(GymDomain.membershipCredit({ ...membership, paid: 40 }, '2026-12-16'), 20);
+});

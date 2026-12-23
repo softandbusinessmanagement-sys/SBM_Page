@@ -37,6 +37,16 @@ personal, servicios, caja, gastos y reportes. La demo enlaza estos módulos:
   conservan el saldo pendiente. Además de activa, vencida y por vencer, una
   membresía puede quedar **suspendida** (bloquea el ingreso hasta reactivarla)
   y admite **restricciones de acceso** que también deniegan el paso.
+- Desde Clientes, el botón **Inscribir** lleva a Membresías con el cliente ya
+  seleccionado. El panel de **ciclo de vida** permite renovar (la nueva empieza
+  al terminar la actual), cambiar de plan (cierra la actual y aplica el saldo no
+  consumido a la nueva) o finalizar una membresía conservando su historial.
+- La caja separa cada movimiento por **área**: Gimnasio, Tienda u Operación.
+  Reportes muestra un bloque independiente para cada área, con sus propios
+  indicadores, tablas y filtros, y exporta cada una a un Excel distinto.
+- La exportación Excel usa ExcelJS (incluido en `assets/vendor/exceljs/`) y
+  genera hojas separadas, fórmulas, filtros y gráficos. También hay una
+  exportación CSV de movimientos detallados.
 - Los clientes pueden tener una **identificación biométrica simulada**: la
   demo genera solo un identificador de plantilla y registra el consentimiento
   del cliente (autorizado, revocado o sin registro). No se almacenan imágenes
@@ -81,6 +91,15 @@ Apps Script crea las hojas `DASHBOARD`, `CONFIGURACIÓN`, `CLIENTES`, `PLANES`,
 y de restricciones: si ya tenías una hoja conectada con la estructura
 anterior, crea una hoja nueva para esta versión; la app nunca modifica hojas
 con encabezados distintos.
+
+## Estructura y campos nuevos
+
+Las hojas de Google Sheets mantienen la estructura de columnas original. Los
+campos nuevos (área de caja, motivo de cierre, membresía reemplazada) funcionan
+en la demo local y en los reportes; en una hoja conectada se conservan el estado
+de la membresía, los pagos y el resto de columnas existentes. Si necesitas que
+todos los campos nuevos se guarden en Sheets, crea una hoja nueva con encabezados
+actualizados.
 
 ## Alcance y seguridad
 

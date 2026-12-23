@@ -186,3 +186,14 @@ label .form-hint { font-weight: 500; }
   .panel { padding: 15px; }
   .module-heading { align-items: flex-start; flex-direction: column; }
 }
+
+/* Reportes separados por área y gestión de membresías */
+.membership-manage, .report-area { margin-top: 18px; }
+.movement-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+.movement-filters label { display: grid; gap: 5px; color: #d0d0d5; font-size: 10px; font-weight: 700; }
+.movement-filters select { min-height: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.movement-count { margin-left: auto; align-self: center; color: var(--muted); font-size: 11px; }
+@media (max-width: 720px) {
+  .movement-count { margin-left: 0; width: 100%; }
+  .panel-heading { flex-wrap: wrap; }
+}

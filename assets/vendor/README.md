@@ -6,3 +6,4 @@ Librerías locales usadas por PDFMASTER (procesamiento en el navegador):
 
 Se incluyen copias locales para que las herramientas funcionen sin depender de CDN externos.
 - supabase-js 2.45.4 (UMD) · MIT · https://github.com/supabase/supabase-js (usado por cuenta.html)
+- ExcelJS 4.4.0 (exceljs.min.js) · MIT · https://github.com/exceljs/exceljs (exportación Excel del panel DMA GYM)
