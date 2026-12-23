@@ -1,0 +1,15 @@
+pantalla: ¿Tienes restaurante? *Mira esta demo*
+voz: ¿Tienes un negocio de comida? Mira esta demo.
+
+foto: demo-restaurante.jpg
+pantalla: *Sabor* de casa, atención de barrio
+nota: Demo interactiva de SBM TECH
+voz: Menú criollo, platos a la carta y pedidos para llevar en el corazón de Huancayo.
+
+foto: demo-restaurante-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: pedidos y caja.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

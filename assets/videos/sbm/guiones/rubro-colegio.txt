@@ -1,0 +1,15 @@
+pantalla: ¿Tienes colegio? *Mira esta demo*
+voz: ¿Tienes un colegio o academia? Mira esta demo.
+
+foto: demo-colegio.jpg
+pantalla: *Inicial,* primaria y secundaria
+nota: Demo interactiva de SBM TECH
+voz: Formación integral con talleres, seguimiento académico y actividades para familias.
+
+foto: demo-colegio-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: matrícula y pensiones.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

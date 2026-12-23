@@ -1,0 +1,15 @@
+pantalla: ¿Tienes transporte de pasajeros? *Mira esta demo*
+voz: ¿Tienes un negocio de servicios? Mira esta demo.
+
+foto: demo-transporte-pasajeros.jpg
+pantalla: *Viajes* interprovinciales y encomiendas
+nota: Demo interactiva de SBM TECH
+voz: Salidas diarias a Lima y provincias, con encomiendas y seguimiento de flota.
+
+foto: demo-transporte-pasajeros-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: reservas y caja.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

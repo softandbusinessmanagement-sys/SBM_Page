@@ -1,0 +1,15 @@
+pantalla: ¿Tienes clínica o consultorio médico? *Mira esta demo*
+voz: ¿Tienes una botica o consultorio? Mira esta demo.
+
+foto: demo-clinica-medica.jpg
+pantalla: *Atención* médica y laboratorio en un solo lugar
+nota: Demo interactiva de SBM TECH
+voz: Consultas por especialidad, laboratorio y seguimiento de cada paciente.
+
+foto: demo-clinica-medica-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: atención y citas.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

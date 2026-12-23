@@ -1,0 +1,15 @@
+pantalla: Hotel El Dorado *La Oroya*
+voz: Así se ve la web de Hotel El Dorado, en La Oroya.
+
+foto: cliente-hotel-el-dorado.jpg
+pantalla: El descanso que tu viaje *merece*
+nota: Demo real de SBM TECH
+voz: Habitaciones climatizadas, desayuno incluido y restaurante en La Oroya.
+
+foto: cliente-hotel-el-dorado-2.jpg
+pantalla: Cerca de la mina *Chinalco*
+nota: Demo real de SBM TECH
+voz: A 30 minutos de la mina Chinalco, con recepción las 24 horas.
+
+pantalla: Tu negocio puede *verse así*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

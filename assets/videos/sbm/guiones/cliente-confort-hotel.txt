@@ -1,0 +1,15 @@
+pantalla: Confort Hotel *Pichanaki*
+voz: Así se ve la web de Confort Hotel, en Pichanaki.
+
+foto: cliente-confort-hotel.jpg
+pantalla: Tu descanso *en la selva central*
+nota: Demo real de SBM TECH
+voz: Habitaciones matrimoniales, bungalows, ejecutiva y VIP panorámicas en Pichanaki.
+
+foto: cliente-confort-hotel-2.jpg
+pantalla: Piscina, restaurante y *recepción 24 horas*
+nota: Demo real de SBM TECH
+voz: Con piscina, restaurante y atención las 24 horas.
+
+pantalla: Tu negocio puede *verse así*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

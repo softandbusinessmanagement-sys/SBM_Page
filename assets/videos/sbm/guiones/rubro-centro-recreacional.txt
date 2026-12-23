@@ -1,0 +1,15 @@
+pantalla: ¿Tienes centro recreacional? *Mira esta demo*
+voz: ¿Tienes un hospedaje o recreo? Mira esta demo.
+
+foto: demo-centro-recreacional.jpg
+pantalla: *Piscina,* camping y días en familia
+nota: Demo interactiva de SBM TECH
+voz: Espacios al aire libre para paseos, cumpleaños y campamentos escolares.
+
+foto: demo-centro-recreacional-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: reservas y huéspedes.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

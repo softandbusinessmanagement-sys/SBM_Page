@@ -1,0 +1,15 @@
+pantalla: ¿Tienes departamentos y casas de descanso? *Mira esta demo*
+voz: ¿Tienes un hospedaje o recreo? Mira esta demo.
+
+foto: demo-casas-descanso.jpg
+pantalla: *Alojamiento* tranquilo en el Valle
+nota: Demo interactiva de SBM TECH
+voz: Casas equipadas para escapadas, familias o estancias de trabajo.
+
+foto: demo-casas-descanso-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: reservas y huéspedes.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

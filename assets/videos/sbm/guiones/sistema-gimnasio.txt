@@ -1,0 +1,15 @@
+pantalla: Tu gimnasio *bajo control*
+voz: ¿Cuántas membresías vencen esta semana?
+
+foto: sistema-gimnasio-gestion.jpg
+pantalla: Clientes, membresías *y caja*
+nota: Interfaz real del sistema
+voz: El panel reúne clientes activos, membresías vendidas, ingresos y gastos.
+
+foto: x-gimnasio-gestion-membresias.jpg
+pantalla: Vencimientos y pagos *a la vista*
+nota: Interfaz real del sistema
+voz: Asigna planes, controla vencimientos y registra cada pago.
+
+pantalla: Mira la demo en *sbmtech.pe*
+voz: Mira la demo en sbmtech.pe.

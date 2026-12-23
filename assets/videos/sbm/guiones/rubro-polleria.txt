@@ -1,0 +1,15 @@
+pantalla: ¿Tienes pollería? *Mira esta demo*
+voz: ¿Tienes un negocio de comida? Mira esta demo.
+
+foto: demo-polleria.jpg
+pantalla: *Pollo* a la brasa y parrillas al carbón
+nota: Demo interactiva de SBM TECH
+voz: Pollo a la brasa, parrilla, papas y ensaladas, para mesa o delivery.
+
+foto: demo-polleria-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: pedidos y caja.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

@@ -1,0 +1,15 @@
+pantalla: ¿Tienes taller mecánico? *Mira esta demo*
+voz: ¿Tienes un negocio de servicios? Mira esta demo.
+
+foto: demo-taller-mecanico.jpg
+pantalla: *Mantenimiento* y diagnóstico de tu vehículo
+nota: Demo interactiva de SBM TECH
+voz: Cambio de aceite, frenos, suspensión y escáner con atención de lunes a sábado.
+
+foto: demo-taller-mecanico-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: reservas y caja.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

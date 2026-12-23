@@ -1,0 +1,15 @@
+pantalla: ¿Tienes agencia de turismo? *Mira esta demo*
+voz: ¿Tienes un negocio de servicios? Mira esta demo.
+
+foto: demo-agencia-turismo.jpg
+pantalla: *Descubre* el Valle del Mantaro con guías locales
+nota: Demo interactiva de SBM TECH
+voz: Tours de un día, paquetes a la selva central y coordinación de grupos.
+
+foto: demo-agencia-turismo-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: reservas y caja.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

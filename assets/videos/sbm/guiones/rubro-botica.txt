@@ -1,0 +1,15 @@
+pantalla: ¿Tienes botica? *Mira esta demo*
+voz: ¿Tienes una botica o consultorio? Mira esta demo.
+
+foto: demo-botica.jpg
+pantalla: *Medicamentos* y atención cercana
+nota: Demo interactiva de SBM TECH
+voz: Medicamentos, control de presión y entrega a domicilio en Huancayo.
+
+foto: demo-botica-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: atención y citas.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

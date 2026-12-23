@@ -1,0 +1,15 @@
+pantalla: Tu veterinaria, *más ordenada*
+voz: ¿Tu veterinaria sigue en cuaderno?
+
+foto: x-veterinaria-demo.jpg
+pantalla: Atenciones, hospitalización *y finanzas*
+nota: Interfaz real del sistema
+voz: El panel reúne atenciones, pacientes internados, productos por reponer e ingresos.
+
+foto: x-veterinaria-clientes.jpg
+pantalla: Historial y clientes *en un solo lugar*
+nota: Interfaz real del sistema
+voz: Cada cliente con sus mascotas, su historial y sus atenciones.
+
+pantalla: Mira la demo en *sbmtech.pe*
+voz: Mira la demo en sbmtech.pe.

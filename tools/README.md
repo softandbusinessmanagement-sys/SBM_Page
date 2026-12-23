@@ -57,3 +57,7 @@ python3 -m http.server 8000
 ```
 
 Abre `http://localhost:8000` para el catálogo o las rutas indicadas en la tabla. Las librerías de las herramientas se sirven desde el propio repositorio.
+
+## Galería de videos
+
+`sbmvideos/` no es una herramienta: es la galería de videos verticales (9:16) de las herramientas, los 23 rubros, las demos de clientes y los sistemas de gestión. Las versiones web se guardan en `assets/videos/` y las finales para redes en la carpeta local `Videos SBM/`, fuera del repositorio. Los guiones editables viven en `assets/videos/sbm/guiones/`.

@@ -1,0 +1,15 @@
+pantalla: La contabilidad de tu negocio *en orden*
+voz: ¿Tus ventas y compras están en orden?
+
+foto: x-ontable-ventas.jpg
+pantalla: Ventas y compras *con IGV*
+nota: Interfaz real del sistema
+voz: Registra ventas y compras con comprobante, serie y número.
+
+foto: x-ontable-compras.jpg
+pantalla: Libros, PLE y *resumen 621*
+nota: Interfaz real del sistema
+voz: Genera tus libros, PLE y el resumen 621 para el periodo.
+
+pantalla: Mira la demo en *sbmtech.pe*
+voz: Mira la demo en sbmtech.pe.

@@ -1,0 +1,15 @@
+pantalla: ¿Tienes inmobiliaria o constructora? *Mira esta demo*
+voz: ¿Tienes una inmobiliaria o constructora? Mira esta demo.
+
+foto: demo-inmobiliaria.jpg
+pantalla: *Venta,* alquiler y construcción
+nota: Demo interactiva de SBM TECH
+voz: Departamentos, terrenos y casas con acompañamiento en todo el proceso.
+
+foto: demo-inmobiliaria-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: inmuebles y contratos.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

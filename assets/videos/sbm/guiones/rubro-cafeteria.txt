@@ -1,0 +1,15 @@
+pantalla: ¿Tienes cafetería? *Mira esta demo*
+voz: ¿Tienes un negocio de comida? Mira esta demo.
+
+foto: demo-cafeteria.jpg
+pantalla: *Café* de especialidad y postres de casa
+nota: Demo interactiva de SBM TECH
+voz: Café tostado local, postres y un espacio tranquilo para trabajar o reunirse.
+
+foto: demo-cafeteria-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: pedidos y caja.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

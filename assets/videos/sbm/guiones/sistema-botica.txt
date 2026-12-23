@@ -1,0 +1,15 @@
+pantalla: Tu botica *en orden*
+voz: ¿Llevas el inventario de tu botica en cuaderno?
+
+foto: x-farmacia-inventario-form.jpg
+pantalla: Medicamentos, precios *y stock mínimo*
+nota: Interfaz real del sistema
+voz: Registra cada medicamento con su precio, stock mínimo y categoría.
+
+foto: x-farmacia-inventario-ventas.jpg
+pantalla: Ventas y reposición *en un panel*
+nota: Interfaz real del sistema
+voz: Controla las ventas, el stock bajo y tus resúmenes del mes.
+
+pantalla: Mira la demo en *sbmtech.pe*
+voz: Mira la demo en sbmtech.pe.

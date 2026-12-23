@@ -1,0 +1,15 @@
+pantalla: Tu inventario, *sin cuaderno*
+voz: ¿Todavía llevas tu inventario en cuaderno?
+
+foto: x-inventario-main-form.jpg
+pantalla: Productos y *categorías*
+nota: Interfaz real del sistema
+voz: Registra productos con su precio de compra, precio de venta y stock inicial.
+
+foto: x-inventario-main-ventas.jpg
+pantalla: Ventas que *descuentan stock*
+nota: Interfaz real del sistema
+voz: Cada venta resta existencias y actualiza tus resúmenes.
+
+pantalla: Mira la demo en *sbmtech.pe*
+voz: Mira la demo en sbmtech.pe.

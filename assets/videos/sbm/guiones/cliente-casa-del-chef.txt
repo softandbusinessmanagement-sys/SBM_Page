@@ -1,0 +1,15 @@
+pantalla: La Casa del Chef *Concepción*
+voz: Así se ve la web de La Casa del Chef, en Concepción.
+
+foto: cliente-casa-del-chef.jpg
+pantalla: Comida de casa, jardín *y piscina*
+nota: Demo real de SBM TECH
+voz: Trucha, ceviche, parrilla y postres caseros en Concepción.
+
+foto: cliente-casa-del-chef-2.jpg
+pantalla: Espacios para matrimonios *y eventos*
+nota: Demo real de SBM TECH
+voz: Muestra su jardín, piscina y espacios para matrimonios y eventos.
+
+pantalla: Tu negocio puede *verse así*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

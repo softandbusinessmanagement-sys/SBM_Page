@@ -1,0 +1,15 @@
+pantalla: ¿Tienes gimnasio? *Mira esta demo*
+voz: ¿Tienes un negocio de servicios? Mira esta demo.
+
+foto: demo-gimnasio.jpg
+pantalla: *Entrena* con plan y acompañamiento
+nota: Demo interactiva de SBM TECH
+voz: Musculación, clases grupales y asesoría para empezar con buen pie.
+
+foto: demo-gimnasio-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: reservas y caja.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

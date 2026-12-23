@@ -1,0 +1,15 @@
+pantalla: ¿Tienes mueblería? *Mira esta demo*
+voz: ¿Tienes una tienda o negocio? Mira esta demo.
+
+foto: demo-muebleria.jpg
+pantalla: *Muebles* para tu casa y oficina
+nota: Demo interactiva de SBM TECH
+voz: Salas, dormitorios y muebles a medida con entrega en la ciudad.
+
+foto: demo-muebleria-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: ventas e inventario.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

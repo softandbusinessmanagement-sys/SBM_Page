@@ -1,0 +1,15 @@
+pantalla: ¿Tienes academia? *Mira esta demo*
+voz: ¿Tienes un colegio o academia? Mira esta demo.
+
+foto: demo-academia.jpg
+pantalla: *Refuerzo* escolar y preparación preuniversitaria
+nota: Demo interactiva de SBM TECH
+voz: Clases en grupos pequeños, nivelación por temas y acompañamiento a cada estudiante.
+
+foto: demo-academia-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: matrícula y pensiones.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

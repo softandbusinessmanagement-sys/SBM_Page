@@ -1,0 +1,15 @@
+pantalla: THE STEAKHOUSE *Selva Central*
+voz: Así se ve la web de THE STEAKHOUSE, en La Merced.
+
+foto: cliente-the-steakhouse.jpg
+pantalla: Cortes al fuego *en la selva*
+nota: Demo real de SBM TECH
+voz: Cortes oxapampinos y argentinos, chorizos artesanales y vinos en La Merced.
+
+foto: cliente-the-steakhouse-2.jpg
+pantalla: Carta digital, QR *y reservas*
+nota: Demo real de SBM TECH
+voz: La web incluye su carta completa, un QR para mesas y reservas por WhatsApp.
+
+pantalla: Tu negocio puede *verse así*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

@@ -1,0 +1,15 @@
+pantalla: ¿Tienes local de eventos? *Mira esta demo*
+voz: ¿Tienes un negocio de servicios? Mira esta demo.
+
+foto: demo-local-eventos.jpg
+pantalla: *Bodas,* cumpleaños y reuniones
+nota: Demo interactiva de SBM TECH
+voz: Salón equipado, catering y coordinación para tu evento.
+
+foto: demo-local-eventos-sistema.jpg
+pantalla: Web + *sistema de gestión*
+nota: Panel real de la demo
+voz: La demo incluye tu web y un sistema de gestión: reservas y caja.
+
+pantalla: Pide tu demo *gratis*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.

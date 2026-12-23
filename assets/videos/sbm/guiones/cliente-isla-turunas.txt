@@ -1,0 +1,15 @@
+pantalla: Isla de las Turunas *La Merced*
+voz: Así se ve la web de Isla de las Turunas, en La Merced.
+
+foto: cliente-isla-turunas.jpg
+pantalla: Un día de piscina y aventura *en la naturaleza*
+nota: Demo real de SBM TECH
+voz: Piscinas, toboganes, canchas y circuito de aventura para toda la familia.
+
+foto: cliente-isla-turunas-2.jpg
+pantalla: Reserva para grupos *por WhatsApp*
+nota: Demo real de SBM TECH
+voz: La página muestra sus espacios y te conecta por WhatsApp para reservar.
+
+pantalla: Tu negocio puede *verse así*
+voz: Pide tu demo personalizada gratis en sbmtech.pe.
