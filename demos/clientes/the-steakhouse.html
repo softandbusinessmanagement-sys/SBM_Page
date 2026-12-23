@@ -9,8 +9,19 @@
   <title>THE STEAKHOUSE - Selva Central | Parrilla, carta digital y reservas</title>
   <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="clientes.css?v=20261222c">
+  <link rel="stylesheet" href="steakhouse-suite.css?v=20261222a">
 </head>
 <body class="theme-steakhouse">
+  <div class="sh-suite-bar" aria-label="Niveles de solución para THE STEAKHOUSE">
+    <div class="sh-suite-bar-inner">
+      <span class="sh-suite-label"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Propuestas SBM TECH</span>
+      <div class="sh-suite-pills" role="group" aria-label="Elegir nivel de demostración">
+        <button class="sh-pill is-active" type="button" data-sh-mode="landing">1. Landing + Carta QR</button>
+        <button class="sh-pill" type="button" data-sh-mode="intermedio">2. Personalizado (Pedidos + Editor)</button>
+        <button class="sh-pill" type="button" data-sh-mode="sistema">3. Sistema (Mesas, Parrilla y Caja)</button>
+      </div>
+    </div>
+  </div>
   <header class="client-header">
     <a class="client-brand" href="#inicio" aria-label="THE STEAKHOUSE - Selva Central, inicio">
       <span class="brand-mark"><i class="fa-solid fa-fire" aria-hidden="true"></i></span>
@@ -21,6 +32,7 @@
       <a href="#cortes">Cortes</a>
       <a href="#carta">Carta</a>
       <a href="#galeria">Galería</a>
+      <a href="#propuestas">Propuestas</a>
       <a href="#reserva">Reservas</a>
       <a href="#ubicacion">Ubicación</a>
     </nav>
@@ -163,6 +175,16 @@
             <h2>La carta</h2>
           </div>
           <p>La carta completa del restaurante, con precios en soles. Escanea el QR en tu mesa o filtra por categoría. La disponibilidad del día se consulta por WhatsApp.</p>
+        </div>
+
+        <div class="sh-menu-tools">
+          <div class="sh-menu-search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="shMenuSearch" placeholder="Buscar corte, entrada, vino o cóctel..." aria-label="Buscar en la carta">
+          </div>
+          <button class="sh-editor-toggle" type="button" id="shEditorToggle" hidden>
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Simular edición de carta
+          </button>
         </div>
 
         <div class="menu-tabs" role="group" aria-label="Filtrar la carta">
@@ -610,6 +632,56 @@
       <p class="steak-gallery-credit">Fotos tomadas de la carta del restaurante. Se reemplazan por material propio del local.</p>
     </section>
 
+    <section class="sh-proposals" id="propuestas">
+      <div class="sh-proposals-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Propuestas para THE STEAKHOUSE</span>
+            <h2>Tres formas de trabajar juntos</h2>
+          </div>
+          <p>Desde la web con carta QR lista para sus mesas, hasta un flujo de pedidos por WhatsApp o el sistema completo de salón, parrilla y caja.</p>
+        </div>
+
+        <div class="sh-tier-grid">
+          <article class="sh-tier-card is-selected" data-tier="landing">
+            <span class="sh-tier-tag">Nivel 1 · Presencia y QR</span>
+            <h3>Landing + Carta QR</h3>
+            <p>Ideal para que el cliente escanee el QR de la mesa y vea precios y fotos al instante sin descargar PDF.</p>
+            <ul class="sh-tier-list">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Carta digital filtrable por categorías y buscador</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Galería de cortes, cócteles y reseñas reales</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Reserva directa a su WhatsApp + mapa de La Merced</li>
+            </ul>
+            <button class="sh-tier-btn" type="button" data-sh-mode="landing">Ver modo Landing</button>
+          </article>
+
+          <article class="sh-tier-card" data-tier="intermedio">
+            <span class="sh-tier-tag">Nivel 2 · Personalizado Intermedio</span>
+            <h3>Pedidos + Carta Editable</h3>
+            <p>Sus clientes arman su pedido desde la mesa o delivery con total calculado, y usted actualiza precios o agotados sin programar.</p>
+            <ul class="sh-tier-list">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Botón “+ Agregar” en toda la carta con total en soles</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Envío del pedido ordenado al WhatsApp (Mesa / Delivery)</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Simulador de edición de precios y platos agotados</li>
+            </ul>
+            <button class="sh-tier-btn" type="button" data-sh-mode="intermedio">Probar en la carta ahora</button>
+          </article>
+
+          <article class="sh-tier-card" data-tier="sistema">
+            <span class="sh-tier-tag">Nivel 3 · Operación Completa</span>
+            <h3>Sistema de Mesas, Parrilla y Caja</h3>
+            <p>Control completo del salón: abra mesas, envíe comandas a parrilla/barra y cobre con precuenta y cierre de turno.</p>
+            <ul class="sh-tier-list">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Mapa de mesas en vivo (Libre / Ocupada) + Delivery</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Pantalla de Parrilla / Cocina por estado de comanda</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Precuenta y cobro en caja (Yape, Plin, Efectivo, POS)</li>
+            </ul>
+            <button class="sh-tier-btn" type="button" data-sh-mode="sistema">Abrir panel del sistema</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="client-section is-soft steak-booking-section" id="reserva">
       <div class="section-head">
         <div>
@@ -729,8 +801,43 @@
     <p class="photo-dialog-caption" id="photoDialogCaption">Foto de THE STEAKHOUSE</p>
   </dialog>
 
+  <div class="sh-cart-bar" id="shCartBar" hidden aria-live="polite">
+    <div class="sh-cart-summary">
+      <strong id="shCartTitle">Tu pedido · 0 ítems · S/ 0.00</strong>
+      <span id="shCartDetail">Agrega platos desde la carta</span>
+    </div>
+    <div class="sh-cart-actions">
+      <select class="sh-cart-select" id="shCartChannel" aria-label="Tipo de pedido">
+        <option value="Mesa 1">Mesa 1</option>
+        <option value="Mesa 2">Mesa 2</option>
+        <option value="Mesa 3">Mesa 3</option>
+        <option value="Para llevar">Para llevar</option>
+        <option value="Delivery La Merced">Delivery La Merced</option>
+      </select>
+      <button class="sh-cart-send" type="button" id="shCartSend"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar pedido</button>
+      <button class="sh-cart-clear" type="button" id="shCartClear">Limpiar</button>
+    </div>
+  </div>
+
+  <dialog class="sh-system-dialog" id="shSystemDialog" aria-labelledby="shSysTitle">
+    <div class="sh-sys-head">
+      <div class="sh-sys-title">
+        <strong id="shSysTitle">THE STEAKHOUSE · Sistema de Gestión (Demo en vivo)</strong>
+        <small>Mesas, comandas a parrilla/barra y caja · Datos de demostración en esta sesión</small>
+      </div>
+      <div class="sh-sys-tabs" role="tablist">
+        <button class="sh-sys-tab is-active" type="button" data-sys-tab="mesas">Mesas y Comandas</button>
+        <button class="sh-sys-tab" type="button" data-sys-tab="cocina">Parrilla / Cocina</button>
+        <button class="sh-sys-tab" type="button" data-sys-tab="caja">Caja y Turno</button>
+      </div>
+      <button class="sh-sys-close" type="button" id="shSysClose" aria-label="Cerrar panel"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="sh-sys-body" id="shSysBody"></div>
+  </dialog>
+
   <a class="wa-float" href="https://wa.me/51916096796" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
   <script src="assets/qrcode.min.js" defer></script>
   <script src="clientes.js?v=20261222b" defer></script>
+  <script src="steakhouse-suite.js?v=20261222a" defer></script>
 </body>
 </html>
