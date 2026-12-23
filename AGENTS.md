@@ -67,7 +67,7 @@ Sitio web corporativo, catálogo de **20 herramientas web locales**, **demos por
 
 ## 4. Orden y capas de CSS
 No agregues selectores duplicados sin revisar qué capa carga cada página:
-1. **Landing (`index.html`):** carga en orden `styles.css` (base/layout) -> `animations.css` -> `components.css` -> `ux-ui-enhancements.css` -> `demo-showcase.css` -> `videos.css` -> `videos-sbm.css` (destacado de la galería de videos).
+1. **Landing (`index.html`):** carga en orden `styles.css` (base/layout) -> `animations.css` -> `components.css` -> `ux-ui-enhancements.css` -> `demo-showcase.css` -> `videos.css` -> `videos-sbm.css` (destacado de la galería de videos) -> `equipo.css` (equipo en «Sobre nosotros»).
 2. **Páginas legales y cuenta:** `legal.css` -> `platform.css` (solo `cuenta.html`), o `complaints-book.css` (solo `libro-reclamaciones.html`).
 3. **Herramientas (`tools/`):**
    - **15 herramientas** usan `tools/shared/sbm-kit.css` + `tools/shared/sbm-apps.css` + `assets/css/tool-legal.css`.
