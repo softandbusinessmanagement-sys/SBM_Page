@@ -742,24 +742,241 @@
 }
 
 @media (max-width: 960px) {
-  .sh-hub-grid,
-  .sh-staff-layout,
-  .sh-staff-kpis,
-  .sh-orders-grid,
-  .sh-staff-new-grid,
-  .sh-tables-grid,
-  .sh-quick-items {
+  .sh-hub-grid {
     grid-template-columns: 1fr;
   }
 
+  .sh-staff-layout {
+    grid-template-columns: 1fr;
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
   .sh-sidebar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
     border-right: 0;
     border-bottom: 1px solid rgba(214, 168, 92, .18);
+    position: sticky;
+    top: 0;
+    z-index: 40;
   }
+
+  .sh-sidebar-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(20, 12, 9, .96);
+    border-top: 1px solid rgba(214, 168, 92, .28);
+    backdrop-filter: blur(12px);
+  }
+
+  .sh-side-btn {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 50px;
+    padding: 6px 4px;
+    font-size: 11px;
+    text-align: center;
+    position: relative;
+  }
+
+  .sh-side-btn span {
+    flex: 0;
+  }
+
+  .sh-side-btn .sh-badge-count {
+    position: absolute;
+    top: 4px;
+    right: 14%;
+    padding: 1px 5px;
+    font-size: 10px;
+  }
+
+  .sh-sidebar-foot {
+    margin-top: 0;
+    display: flex;
+    gap: 6px;
+  }
+
+  .sh-sidebar-foot .sh-nav-pill {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+
+  .sh-staff-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .sh-kpi {
+    padding: 12px;
+  }
+
+  .sh-kpi strong {
+    font-size: 18px;
+  }
+
+  .sh-tables-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sh-orders-grid,
+  .sh-staff-new-grid,
+  .sh-quick-items {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Controles UX móviles del Panel Personal ---------- */
+.sh-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sh-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sh-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sh-filter-pill {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: #1a100c;
+  color: #cbbba9;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sh-filter-pill.is-active {
+  background: #d6a85c;
+  border-color: #d6a85c;
+  color: #1b110d;
+}
+
+.sh-order-card.status-pending {
+  border-left: 4px solid #f59e0b;
+}
+
+.sh-order-card.status-grill {
+  border-left: 4px solid #f97316;
+}
+
+.sh-order-card.status-ready {
+  border-left: 4px solid #22c55e;
+}
+
+.sh-order-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sh-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sh-step-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: #261812;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.sh-pay-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 4px 0;
+}
+
+.sh-pay-pill {
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: #120b08;
+  color: #cbbba9;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sh-pay-pill.is-active {
+  border-color: #d6a85c;
+  background: rgba(214, 168, 92, .18);
+  color: #f3d299;
+}
+
+.sh-price-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #cbbba9;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.sh-history-list {
+  margin-top: 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.sh-history-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #1a100c;
+  border: 1px solid rgba(255, 255, 255, .08);
+  font-size: 13px;
 }
 
 @media (max-width: 560px) {
   .sh-hub-actions.is-split {
     grid-template-columns: 1fr;
+  }
+
+  .sh-admin-row {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .sh-admin-row > span {
+    grid-column: 1 / -1;
+    font-weight: 700;
   }
 }

@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#120b08">
-  <meta name="description" content="THE STEAKHOUSE - Selva Central: panel operativo del personal para recibir pedidos de mesa, tomar comandas, controlar parrilla y gestionar la carta.">
+  <meta name="description" content="THE STEAKHOUSE - Selva Central: panel operativo del personal optimizado para celular y escritorio para recibir pedidos, gestionar mesas y editar la carta.">
   <meta name="robots" content="noindex">
   <title>THE STEAKHOUSE | Vista Personal (Panel del Local)</title>
   <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="clientes.css?v=20261222c">
-  <link rel="stylesheet" href="steakhouse-suite.css?v=20261222c">
+  <link rel="stylesheet" href="steakhouse-suite.css?v=20261222d">
 </head>
 <body class="theme-steakhouse sh-staff-body" data-steak-page="personal">
   <div class="sh-staff-layout">
@@ -22,32 +22,32 @@
         </div>
       </div>
 
-      <nav class="sh-sidebar-nav" role="tablist">
+      <nav class="sh-sidebar-nav" role="tablist" aria-label="Módulos del personal">
         <button class="sh-side-btn is-active" type="button" data-staff-tab="pedidos">
           <i class="fa-solid fa-bell-concierge" aria-hidden="true"></i>
-          <span>Pedidos y Parrilla</span>
+          <span>Pedidos</span>
           <em class="sh-badge-count" id="shStaffOrdersBadge">0</em>
         </button>
         <button class="sh-side-btn" type="button" data-staff-tab="mesas">
           <i class="fa-solid fa-utensils" aria-hidden="true"></i>
-          <span>Mesas y Mozo</span>
+          <span>Mesas</span>
         </button>
         <button class="sh-side-btn" type="button" data-staff-tab="carta">
           <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-          <span>Editar Carta</span>
+          <span>Carta</span>
         </button>
         <button class="sh-side-btn" type="button" data-staff-tab="caja">
           <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
-          <span>Caja y Turno</span>
+          <span>Caja</span>
         </button>
       </nav>
 
       <div class="sh-sidebar-foot">
         <a class="sh-nav-pill" href="the-steakhouse-carta.html" target="_blank" rel="noopener noreferrer">
-          <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Abrir Vista Cliente
+          <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> <span>Vista Cliente</span>
         </a>
         <a class="sh-nav-pill" href="the-steakhouse.html">
-          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a Propuestas
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Propuestas</span>
         </a>
       </div>
     </aside>
@@ -58,9 +58,14 @@
           <span class="section-kicker">Vista Personal · Modo Intermedio</span>
           <h1>Control de salón, pedidos y carta</h1>
         </div>
-        <div class="sh-staff-sync-note">
-          <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
-          <span>Sincronizado en vivo con Vista Cliente en este navegador</span>
+        <div class="sh-topbar-actions">
+          <div class="sh-staff-sync-note">
+            <i class="fa-solid fa-circle-dot" aria-hidden="true"></i>
+            <span>En vivo con Vista Cliente</span>
+          </div>
+          <button class="sh-btn-secondary sh-reset-btn" type="button" id="shResetDemo" title="Restablecer datos de demostración">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> <span>Reiniciar demo</span>
+          </button>
         </div>
       </header>
 
@@ -68,6 +73,6 @@
     </main>
   </div>
 
-  <script src="steakhouse-suite.js?v=20261222c" defer></script>
+  <script src="steakhouse-suite.js?v=20261222d" defer></script>
 </body>
 </html>
