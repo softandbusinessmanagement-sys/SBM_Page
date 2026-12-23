@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', function() {
     initProjectsFilter();
     initToolsFilter();
     initSmoothScroll();
-    initLoadingScreen();
 });
 
 // ========== LOADING SCREEN ==========

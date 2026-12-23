@@ -5,9 +5,8 @@
     border: 1px solid rgba(0, 229, 255, .3);
     border-radius: 12px;
     background: #0a0a1a;
-    box-shadow: 0 0 22px rgba(0, 229, 255, .18);
+    box-shadow: 0 0 18px rgba(0, 229, 255, .14);
     object-fit: cover;
-    animation: floating 6s ease-in-out infinite;
 }
 
 .systems-demos {
@@ -194,10 +193,9 @@
     aspect-ratio: 1;
     border: 1px solid rgba(0, 229, 255, .35);
     border-radius: 22%;
-    box-shadow: 0 0 32px rgba(0, 229, 255, .24);
+    box-shadow: 0 0 24px rgba(0, 229, 255, .18);
     object-fit: cover;
     translate: -50% -50%;
-    animation: floating 3.5s ease-in-out infinite;
 }
 
 @media (max-width: 900px) {
