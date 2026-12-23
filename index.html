@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/ux-ui-enhancements.css">
     <link rel="stylesheet" href="assets/css/demo-showcase.css?v=20261222b">
-    <link rel="stylesheet" href="assets/css/videos.css">
+    <link rel="stylesheet" href="assets/css/videos.css?v=20261222a">
     <link rel="stylesheet" href="assets/css/videos-sbm.css?v=20261222a">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logos/sbmtech-logo.png">
@@ -1100,11 +1100,19 @@
                 </p>
             </div>
 
-            <div id="videoGrid" class="video-grid"></div>
+            <div class="video-carousel" data-video-carousel>
+                <button class="video-nav video-nav-prev" type="button" aria-label="Videos anteriores" aria-controls="videoGrid" disabled><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <div id="videoGrid" class="video-grid" tabindex="0" aria-label="Carrusel de videos de SBM TECH"></div>
+                <button class="video-nav video-nav-next" type="button" aria-label="Videos siguientes" aria-controls="videoGrid"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                <div id="videoDots" class="video-dots" role="group" aria-label="Posición del carrusel"></div>
+            </div>
 
             <div class="videos-cta reveal">
                 <a class="btn btn-primary" href="https://www.youtube.com/@SOFTWAREYBUSINESSMANAGEMENTTEC" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-youtube"></i> Ver el canal de YouTube
+                </a>
+                <a class="btn btn-ghost" href="tools/sbmvideos/index.html">
+                    <i class="fas fa-clapperboard"></i> Ver los 53 videos
                 </a>
                 <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61585093587272" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-facebook-f"></i> Seguir en Facebook
@@ -1410,7 +1418,7 @@
     <div class="notification-container"></div>
 
     <!-- Scripts -->
-    <script src="assets/js/videos.js"></script>
+    <script src="assets/js/videos.js?v=20261222a"></script>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/counter.js"></script>
     <script src="assets/js/form.js"></script>
