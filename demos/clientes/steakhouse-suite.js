@@ -1,13 +1,15 @@
 /* =========================================================
-   THE STEAKHOUSE · Suite interactiva de 3 niveles
-   1) Landing + Carta QR
-   2) Personalizado Intermedio (Pedido a WhatsApp + Editor de carta)
-   3) Sistema Completo (Mesas, Parrilla/Cocina y Caja)
+   THE STEAKHOUSE · Suite de 3 vías
+   Vía 1: Landing + Carta QR (simple y compacta)
+   Vía 2: Personalizado Intermedio (Vista Cliente + Vista Personal sincronizadas)
+   Vía 3: Sistema Completo a Medida (alcance bajo pedido)
    ========================================================= */
 (function () {
   'use strict';
 
   const WHATSAPP_NUMBER = '51916096796';
+  const STORAGE_KEY = 'sbm_steakhouse_demo_v2';
+  const CHANNEL_NAME = 'sbm_steakhouse_demo_sync';
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
@@ -34,12 +36,13 @@
     const rawTitle = titleEl ? titleEl.textContent : `Plato ${index + 1}`;
     const name = badgeEl ? rawTitle.replace(badgeEl.textContent, '').trim() : rawTitle.trim();
     const priceEl = $('.menu-price', node);
-    const price = parsePrice(priceEl ? priceEl.textContent : '0');
+    const basePrice = parsePrice(priceEl ? priceEl.textContent : '0');
     return {
       id: `item-${index}`,
       name,
       category: node.dataset.menuCat || 'otros',
-      price,
+      basePrice,
+      price: basePrice,
       soldOut: false,
       node,
       priceEl,
@@ -49,85 +52,63 @@
 
   if (!menuItems.length) return;
 
-  const state = {
-    mode: 'landing', // 'landing' | 'intermedio' | 'sistema'
-    editorOn: false,
-    cart: new Map(), // id -> qty
-    activeTab: 'mesas',
-    selectedTableId: 'M1',
-    shiftSales: 486,
-    closedCount: 3,
-    tables: [
-      { id: 'M1', label: 'Mesa 1 · Salón', items: [], sent: false },
-      { id: 'M2', label: 'Mesa 2 · Terraza', items: [{ name: 'Steakhouse para Dos', price: 189, qty: 1 }, { name: 'Mojito Clásico', price: 24, qty: 2 }], sent: true, status: 'En parrilla' },
-      { id: 'M3', label: 'Mesa 3 · Salón', items: [], sent: false },
-      { id: 'M4', label: 'Mesa 4 · Barra', items: [{ name: 'Picaña', price: 67, qty: 2 }], sent: true, status: 'Pendiente' },
-      { id: 'M5', label: 'Mesa 5 · Familia', items: [{ name: 'Cuatro Carnes', price: 369, qty: 1 }], sent: true, status: 'Listo' },
-      { id: 'M6', label: 'Mesa 6 · Jardín', items: [], sent: false },
-      { id: 'M7', label: 'Mesa 7 · VIP', items: [], sent: false },
-      { id: 'DEL', label: 'Delivery · WhatsApp', items: [], sent: false },
-    ],
-  };
+  const defaultOrders = [
+    {
+      id: 'ord-101',
+      table: 'Mesa 2 · Terraza',
+      source: 'cliente',
+      status: 'En parrilla',
+      items: [{ name: 'Steakhouse para Dos', price: 189, qty: 1 }, { name: 'Mojito Clásico', price: 24, qty: 2 }],
+      total: 237,
+      createdAt: '19:35',
+    },
+    {
+      id: 'ord-102',
+      table: 'Mesa 4 · Barra',
+      source: 'personal',
+      status: 'Pendiente',
+      items: [{ name: 'Picaña', price: 67, qty: 2 }],
+      total: 134,
+      createdAt: '19:42',
+    },
+  ];
 
-  // ---------- 1. Buscador rápido en #carta ----------
-  const searchInput = $('#shMenuSearch');
-  const activeCat = () => $('.menu-tab.is-active')?.dataset.menuTab || 'todo';
-
-  function applyMenuFilter() {
-    const q = (searchInput?.value || '').trim().toLowerCase();
-    const cat = activeCat();
-    menuItems.forEach((item) => {
-      const catOk = cat === 'todo' || item.category === cat;
-      const textOk = !q || item.node.textContent.toLowerCase().includes(q);
-      item.node.hidden = !(catOk && textOk);
-    });
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener('input', applyMenuFilter);
-    $$('.menu-tab').forEach((tab) => {
-      tab.addEventListener('click', () => window.setTimeout(applyMenuFilter, 0));
-    });
-  }
-
-  // ---------- 2. Controles por plato (Agregar + Editor rápido) ----------
-  menuItems.forEach((item) => {
-    const wrap = el('div', 'sh-item-actions');
-    wrap.hidden = true;
-
-    const addBtn = el('button', 'sh-add-btn', '+ Agregar');
-    addBtn.type = 'button';
-    addBtn.addEventListener('click', () => {
-      if (item.soldOut) return;
-      state.cart.set(item.id, (state.cart.get(item.id) || 0) + 1);
-      renderCart();
-    });
-
-    const editWrap = el('div', 'sh-edit-inline');
-    editWrap.hidden = true;
-
-    const priceInput = el('input', 'sh-edit-price-input');
-    priceInput.type = 'number';
-    priceInput.min = '1';
-    priceInput.step = '1';
-    priceInput.value = String(item.price);
-    priceInput.setAttribute('aria-label', `Precio de ${item.name}`);
-    priceInput.addEventListener('input', () => {
-      const val = Number(priceInput.value);
-      if (val > 0) {
-        item.price = val;
-        if (item.priceEl) item.priceEl.textContent = `S/ ${val}`;
-        renderCart();
+  function loadStore() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.orders)) return parsed;
       }
-    });
+    } catch { /* ignore */ }
+    return {
+      orders: defaultOrders,
+      overrides: {}, // id -> { price, soldOut }
+      shiftSales: 486,
+      closedCount: 3,
+    };
+  }
 
-    const stockBtn = el('button', 'sh-stock-btn', 'Marcar agotado');
-    stockBtn.type = 'button';
-    stockBtn.addEventListener('click', () => {
-      item.soldOut = !item.soldOut;
+  let store = loadStore();
+  const channel = typeof window.BroadcastChannel === 'function' ? new window.BroadcastChannel(CHANNEL_NAME) : null;
+
+  function saveStore(broadcast = true) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch { /* ignore */ }
+    if (broadcast && channel) channel.postMessage({ type: 'sync', store });
+  }
+
+  function applyOverridesToMenu() {
+    menuItems.forEach((item) => {
+      const ov = store.overrides[item.id] || {};
+      item.price = typeof ov.price === 'number' && ov.price > 0 ? ov.price : item.basePrice;
+      item.soldOut = Boolean(ov.soldOut);
+
+      if (item.priceEl) item.priceEl.textContent = `S/ ${item.price}`;
       item.node.classList.toggle('is-soldout', item.soldOut);
-      addBtn.disabled = item.soldOut;
-      stockBtn.textContent = item.soldOut ? 'Disponible' : 'Marcar agotado';
+      if (item.addBtn) item.addBtn.disabled = item.soldOut;
+
       let badge = $('.sh-soldout-badge', item.titleEl);
       if (item.soldOut && !badge && item.titleEl) {
         badge = el('span', 'sh-soldout-badge', 'Agotado');
@@ -136,57 +117,157 @@
         badge.remove();
       }
     });
+  }
 
-    editWrap.append(priceInput, stockBtn);
-    wrap.append(addBtn, editWrap);
+  if (channel) {
+    channel.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'sync' && event.data.store) {
+        store = event.data.store;
+        applyOverridesToMenu();
+        renderCart();
+        updateRoleBadges();
+        if (state.via === 'intermedio' && state.role === 'personal') renderStaffView();
+      }
+    });
+  }
+
+  const state = {
+    via: 'landing',     // 'landing' | 'intermedio' | 'sistema'
+    role: 'cliente',    // 'cliente' | 'personal'
+    staffTab: 'pedidos',// 'pedidos' | 'tomar' | 'carta'
+    draftTable: 'Mesa 1 · Salón',
+    draftItems: [],
+    cart: new Map(),    // id -> qty
+  };
+
+  // ---------- 1. Carta compacta por defecto (arranca en Especialidades) + Buscador ----------
+  const searchInput = $('#shMenuSearch');
+  const menuTabs = $$('.menu-tab');
+
+  function getActiveCategory() {
+    return $('.menu-tab.is-active')?.dataset.menuTab || 'especialidades';
+  }
+
+  function applyMenuFilter() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    const cat = getActiveCategory();
+    menuItems.forEach((item) => {
+      const catOk = q ? true : (cat === 'todo' || item.category === cat);
+      const textOk = !q || item.node.textContent.toLowerCase().includes(q);
+      item.node.hidden = !(catOk && textOk);
+    });
+  }
+
+  // Cambiar tab inicial de "Todo" a "Especialidades" para que la carta no sea gigante al abrir
+  const defaultTab = menuTabs.find((t) => t.dataset.menuTab === 'especialidades');
+  if (defaultTab) {
+    menuTabs.forEach((t) => {
+      const active = t === defaultTab;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-pressed', String(active));
+    });
+    applyMenuFilter();
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyMenuFilter);
+  }
+  menuTabs.forEach((tab) => {
+    tab.addEventListener('click', () => window.setTimeout(applyMenuFilter, 0));
+  });
+
+  // ---------- 2. Botón limpio "+ Pedir" en #carta (solo Vista Cliente de Vía 2) ----------
+  menuItems.forEach((item) => {
+    const wrap = el('div', 'sh-client-order-wrap');
+    wrap.hidden = true;
+
+    const addBtn = el('button', 'sh-add-btn', '+ Pedir');
+    addBtn.type = 'button';
+    addBtn.addEventListener('click', () => {
+      if (item.soldOut) return;
+      state.cart.set(item.id, (state.cart.get(item.id) || 0) + 1);
+      renderCart();
+    });
+
+    wrap.appendChild(addBtn);
     const infoBox = item.node.firstElementChild;
     if (infoBox) infoBox.appendChild(wrap);
 
-    item.wrap = wrap;
-    item.editWrap = editWrap;
+    item.orderWrap = wrap;
+    item.addBtn = addBtn;
   });
 
-  // ---------- 3. Carrito flotante (Modo Intermedio) ----------
+  applyOverridesToMenu();
+
+  // ---------- 3. Carrito flotante del comensal ----------
   const cartBar = $('#shCartBar');
-  const cartSummaryTitle = $('#shCartTitle');
-  const cartSummaryDetail = $('#shCartDetail');
+  const cartTitle = $('#shCartTitle');
+  const cartDetail = $('#shCartDetail');
   const cartChannel = $('#shCartChannel');
+  const cartSubmitBtn = $('#shCartSubmit');
   const cartSendBtn = $('#shCartSend');
   const cartClearBtn = $('#shCartClear');
 
-  function renderCart() {
-    if (!cartBar) return;
+  function buildCartPayload() {
+    const items = [];
     let total = 0;
     let count = 0;
-    const lines = [];
     state.cart.forEach((qty, id) => {
       const item = menuItems.find((m) => m.id === id);
-      if (!item || qty <= 0) return;
+      if (!item || qty <= 0 || item.soldOut) return;
       count += qty;
-      const sub = item.price * qty;
-      total += sub;
-      lines.push(`${qty}x ${item.name} (${formatSoles(sub)})`);
+      total += item.price * qty;
+      items.push({ name: item.name, price: item.price, qty });
     });
+    return { items, total, count };
+  }
 
-    cartBar.hidden = state.mode !== 'intermedio' || count === 0;
-    if (cartSummaryTitle) cartSummaryTitle.textContent = `Tu pedido · ${count} ${count === 1 ? 'ítem' : 'ítems'} · ${formatSoles(total)}`;
-    if (cartSummaryDetail) cartSummaryDetail.textContent = lines.slice(0, 3).join(' · ') + (lines.length > 3 ? ` (+${lines.length - 3} más)` : '');
+  function renderCart() {
+    if (!cartBar) return;
+    const { items, total, count } = buildCartPayload();
+    cartBar.hidden = !(state.via === 'intermedio' && state.role === 'cliente' && count > 0);
+    if (cartTitle) cartTitle.textContent = `Tu pedido · ${count} ${count === 1 ? 'plato' : 'platos'} · ${formatSoles(total)}`;
+    if (cartDetail) {
+      const summary = items.slice(0, 3).map((i) => `${i.qty}x ${i.name}`).join(' · ');
+      cartDetail.textContent = summary + (items.length > 3 ? ` (+${items.length - 3} más)` : '');
+    }
+  }
+
+  if (cartSubmitBtn) {
+    cartSubmitBtn.addEventListener('click', () => {
+      const { items, total } = buildCartPayload();
+      if (!items.length) return;
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      store.orders.unshift({
+        id: `ord-${Date.now().toString().slice(-4)}`,
+        table: cartChannel ? cartChannel.value : 'Mesa 1',
+        source: 'cliente',
+        status: 'Pendiente',
+        items,
+        total,
+        createdAt: hhmm,
+      });
+      saveStore();
+      state.cart.clear();
+      renderCart();
+      updateRoleBadges();
+      if (cartDetail) {
+        cartBar.hidden = false;
+        if (cartTitle) cartTitle.textContent = 'Pedido enviado a cocina (demo)';
+        cartDetail.textContent = 'Cambia a "Vista Personal" arriba para verlo entrar en vivo.';
+        window.setTimeout(renderCart, 3500);
+      }
+    });
   }
 
   if (cartSendBtn) {
     cartSendBtn.addEventListener('click', () => {
-      const lines = [];
-      let total = 0;
-      state.cart.forEach((qty, id) => {
-        const item = menuItems.find((m) => m.id === id);
-        if (!item || qty <= 0) return;
-        const sub = item.price * qty;
-        total += sub;
-        lines.push(`• ${qty}x ${item.name} — ${formatSoles(sub)}`);
-      });
-      if (!lines.length) return;
-      const channel = cartChannel ? cartChannel.value : 'Mesa en salón';
-      const msg = `Hola THE STEAKHOUSE, envío mi pedido (${channel}):\n\n${lines.join('\n')}\n\nTotal estimado: ${formatSoles(total)}`;
+      const { items, total } = buildCartPayload();
+      if (!items.length) return;
+      const channelLabel = cartChannel ? cartChannel.value : 'Mesa 1';
+      const lines = items.map((i) => `• ${i.qty}x ${i.name} — ${formatSoles(i.price * i.qty)}`);
+      const msg = `Hola THE STEAKHOUSE, envío mi pedido (${channelLabel}):\n\n${lines.join('\n')}\n\nTotal estimado: ${formatSoles(total)}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
   }
@@ -198,55 +279,73 @@
     });
   }
 
-  // ---------- 4. Editor rápido toggle ----------
-  const editorBtn = $('#shEditorToggle');
-  if (editorBtn) {
-    editorBtn.addEventListener('click', () => {
-      state.editorOn = !state.editorOn;
-      editorBtn.classList.toggle('is-on', state.editorOn);
-      editorBtn.textContent = state.editorOn ? 'Editando carta (activo)' : 'Simular edición de carta';
-      menuItems.forEach((item) => {
-        if (item.editWrap) item.editWrap.hidden = !state.editorOn;
-      });
-    });
-  }
-
-  // ---------- 5. Cambio de modo (1: Landing, 2: Intermedio, 3: Sistema) ----------
+  // ---------- 4. Selector de Vías (1, 2, 3) y Roles (Cliente / Personal) ----------
+  const roleBar = $('#shRoleBar');
+  const staffView = $('#shStaffView');
+  const staffBody = $('#shStaffBody');
+  const staffOrdersBadge = $('#shStaffOrdersBadge');
   const sysDialog = $('#shSystemDialog');
+  const sysClose = $('#shSysClose');
 
-  function setMode(mode) {
-    state.mode = mode;
-    $$('[data-sh-mode]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.shMode === mode);
-    });
-    $$('.sh-tier-card').forEach((card) => {
-      card.classList.toggle('is-selected', card.dataset.tier === mode);
-    });
-
-    const showIntermediate = mode === 'intermedio';
-    menuItems.forEach((item) => {
-      if (item.wrap) item.wrap.hidden = !showIntermediate;
-      if (item.editWrap) item.editWrap.hidden = !(showIntermediate && state.editorOn);
-    });
-    if (editorBtn) editorBtn.hidden = !showIntermediate;
-    renderCart();
-
-    if (mode === 'intermedio') {
-      const carta = $('#carta');
-      if (carta && !sysDialog?.open) carta.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else if (mode === 'sistema' && sysDialog) {
-      renderSystem();
-      if (!sysDialog.open) sysDialog.showModal();
-    }
+  function updateRoleBadges() {
+    const activeOrders = store.orders.filter((o) => o.status !== 'Cobrado').length;
+    if (staffOrdersBadge) staffOrdersBadge.textContent = String(activeOrders);
   }
 
-  $$('[data-sh-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => setMode(btn.dataset.shMode));
+  function syncUI() {
+    $$('[data-sh-via]').forEach((card) => {
+      card.classList.toggle('is-active', card.dataset.shVia === state.via);
+    });
+
+    const isIntermedio = state.via === 'intermedio';
+    if (roleBar) roleBar.hidden = !isIntermedio;
+
+    $$('[data-sh-role]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.shRole === state.role);
+    });
+
+    const showStaff = isIntermedio && state.role === 'personal';
+    if (staffView) staffView.hidden = !showStaff;
+
+    const showClientOrder = isIntermedio && state.role === 'cliente';
+    menuItems.forEach((item) => {
+      if (item.orderWrap) item.orderWrap.hidden = !showClientOrder;
+    });
+
+    renderCart();
+    updateRoleBadges();
+    if (showStaff) renderStaffView();
+  }
+
+  $$('[data-sh-via]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const via = btn.dataset.shVia;
+      if (via === 'sistema') {
+        if (sysDialog && !sysDialog.open) sysDialog.showModal();
+        return;
+      }
+      state.via = via;
+      if (via === 'intermedio') {
+        state.role = 'cliente';
+      }
+      syncUI();
+      if (via === 'intermedio') {
+        const carta = $('#carta');
+        if (carta) carta.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   });
 
-  // ---------- 6. Panel del Sistema Completo (Mesas, Cocina, Caja) ----------
-  const sysBody = $('#shSysBody');
-  const sysClose = $('#shSysClose');
+  $$('[data-sh-role]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.role = btn.dataset.shRole;
+      syncUI();
+      if (state.role === 'cliente') {
+        const carta = $('#carta');
+        if (carta) carta.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
 
   if (sysClose && sysDialog) {
     sysClose.addEventListener('click', () => sysDialog.close());
@@ -255,193 +354,208 @@
     });
   }
 
-  $$('[data-sys-tab]').forEach((tab) => {
+  // ---------- 5. Vista Personal (Pedidos en vivo, Tomar pedido, Editar carta) ----------
+  $$('[data-staff-tab]').forEach((tab) => {
     tab.addEventListener('click', () => {
-      state.activeTab = tab.dataset.sysTab;
-      $$('[data-sys-tab]').forEach((t) => t.classList.toggle('is-active', t === tab));
-      renderSystem();
+      state.staffTab = tab.dataset.staffTab;
+      $$('[data-staff-tab]').forEach((t) => t.classList.toggle('is-active', t === tab));
+      renderStaffView();
     });
   });
 
-  const quickCatalog = menuItems.slice(0, 12);
+  function renderStaffView() {
+    if (!staffBody) return;
+    staffBody.replaceChildren();
 
-  function tableTotal(table) {
-    return table.items.reduce((sum, it) => sum + it.price * it.qty, 0);
-  }
+    const pending = store.orders.filter((o) => o.status !== 'Cobrado');
+    const openSum = pending.reduce((s, o) => s + Number(o.total || 0), 0);
 
-  function renderSystem() {
-    if (!sysBody) return;
-    sysBody.replaceChildren();
-
-    // KPIs superiores
-    const busyCount = state.tables.filter((t) => t.items.length > 0).length;
-    const openTotal = state.tables.reduce((s, t) => s + tableTotal(t), 0);
-    const kpis = el('div', 'sh-sys-kpis');
+    const kpis = el('div', 'sh-staff-kpis');
     [
-      ['Mesas / pedidos activos', `${busyCount} de ${state.tables.length}`],
-      ['Consumo abierto', formatSoles(openTotal)],
-      ['Cuentas cobradas hoy', String(state.closedCount)],
-      ['Venta del turno', formatSoles(state.shiftSales)],
+      ['Pedidos activos', String(pending.length)],
+      ['Consumo por cobrar', formatSoles(openSum)],
+      ['Cuentas cobradas', String(store.closedCount)],
+      ['Venta simulada del turno', formatSoles(store.shiftSales)],
     ].forEach(([label, val]) => {
       const box = el('div', 'sh-kpi');
       box.append(el('small', '', label), el('strong', '', val));
       kpis.appendChild(box);
     });
-    sysBody.appendChild(kpis);
+    staffBody.appendChild(kpis);
 
-    if (state.activeTab === 'mesas') {
-      const grid = el('div', 'sh-tables-grid');
-      state.tables.forEach((t) => {
-        const card = el('button', `sh-table-card${t.items.length ? ' is-busy' : ''}${t.id === state.selectedTableId ? ' is-selected' : ''}`);
-        card.type = 'button';
-        const status = el('span', `sh-table-status ${t.items.length ? 'is-busy' : 'is-free'}`, t.items.length ? (t.status || 'Ocupada') : 'Libre');
-        const name = el('strong', '', t.label);
-        const total = el('small', '', t.items.length ? `${t.items.reduce((a, b) => a + b.qty, 0)} ítems · ${formatSoles(tableTotal(t))}` : 'Sin consumo');
-        card.append(status, name, total);
-        card.addEventListener('click', () => {
-          state.selectedTableId = t.id;
-          renderSystem();
+    if (state.staffTab === 'pedidos') {
+      if (!pending.length) {
+        staffBody.appendChild(el('p', '', 'No hay pedidos activos. Envía uno desde "Vista Cliente" o toma uno nuevo en la pestaña "Tomar pedido".'));
+        return;
+      }
+      const grid = el('div', 'sh-orders-grid');
+      pending.forEach((order) => {
+        const card = el('article', 'sh-order-card');
+        const top = el('div', 'sh-order-top');
+        top.append(
+          el('strong', '', `${order.table} (${order.createdAt})`),
+          el('span', `sh-order-status${order.status === 'Listo' ? ' is-ready' : ''}`, order.status)
+        );
+        const list = el('ul', 'sh-order-items');
+        order.items.forEach((it) => {
+          list.appendChild(el('li', '', `${it.qty}x ${it.name} — ${formatSoles(it.price * it.qty)}`));
         });
+
+        const foot = el('div', 'sh-order-foot');
+        foot.append(el('strong', '', formatSoles(order.total)));
+
+        const nextLabel = order.status === 'Pendiente'
+          ? 'Pasar a parrilla'
+          : order.status === 'En parrilla'
+            ? 'Marcar listo'
+            : 'Cobrar y cerrar';
+
+        const btn = el('button', 'sh-btn-primary', nextLabel);
+        btn.type = 'button';
+        btn.addEventListener('click', () => {
+          if (order.status === 'Pendiente') order.status = 'En parrilla';
+          else if (order.status === 'En parrilla') order.status = 'Listo';
+          else {
+            order.status = 'Cobrado';
+            store.shiftSales += Number(order.total || 0);
+            store.closedCount += 1;
+          }
+          saveStore();
+          updateRoleBadges();
+          renderStaffView();
+        });
+        foot.appendChild(btn);
+
+        card.append(top, el('small', '', `Origen: ${order.source === 'cliente' ? 'QR / Celular del cliente' : 'Tomado por personal'}`), list, foot);
         grid.appendChild(card);
       });
-      sysBody.appendChild(grid);
+      staffBody.appendChild(grid);
+    } else if (state.staffTab === 'tomar') {
+      const split = el('div', 'sh-staff-new-grid');
 
-      const selected = state.tables.find((t) => t.id === state.selectedTableId) || state.tables[0];
-      const split = el('div', 'sh-pos-split');
-
-      // Izquierda: agregar platos de la carta real
-      const left = el('div', 'sh-pos-panel');
-      left.appendChild(el('h4', '', `Agregar a ${selected.label}`));
+      const left = el('div', 'sh-panel');
+      left.appendChild(el('h4', '', 'Platos rápidos de THE STEAKHOUSE'));
       const qGrid = el('div', 'sh-quick-items');
-      quickCatalog.forEach((dish) => {
+      menuItems.slice(0, 14).forEach((item) => {
         const btn = el('button', 'sh-quick-item');
         btn.type = 'button';
-        btn.append(el('span', '', dish.name), el('strong', '', `S/ ${dish.price}`));
+        btn.disabled = item.soldOut;
+        btn.append(el('span', '', item.soldOut ? `${item.name} (Agotado)` : item.name), el('strong', '', `S/ ${item.price}`));
         btn.addEventListener('click', () => {
-          const existing = selected.items.find((i) => i.name === dish.name);
-          if (existing) existing.qty += 1;
-          else selected.items.push({ name: dish.name, price: dish.price, qty: 1 });
-          if (!selected.status) selected.status = 'Pendiente';
-          renderSystem();
+          const found = state.draftItems.find((i) => i.name === item.name);
+          if (found) found.qty += 1;
+          else state.draftItems.push({ name: item.name, price: item.price, qty: 1 });
+          renderStaffView();
         });
         qGrid.appendChild(btn);
       });
       left.appendChild(qGrid);
 
-      // Derecha: comanda actual + enviar a parrilla / cobrar
-      const right = el('div', 'sh-pos-panel');
-      right.appendChild(el('h4', '', `Comanda · ${selected.label}`));
-      const lines = el('div', 'sh-order-lines');
-      if (!selected.items.length) {
-        lines.appendChild(el('p', '', 'Mesa libre. Selecciona platos de la izquierda para iniciar una comanda.'));
+      const right = el('div', 'sh-panel');
+      right.appendChild(el('h4', '', 'Nueva comanda de mozo'));
+
+      const tableSel = el('select', 'sh-cart-select');
+      ['Mesa 1 · Salón', 'Mesa 2 · Terraza', 'Mesa 3 · Salón', 'Mesa 4 · Barra', 'Mesa 5 · Familia', 'Delivery · WhatsApp'].forEach((lbl) => {
+        const opt = el('option', '', lbl);
+        opt.value = lbl;
+        if (lbl === state.draftTable) opt.selected = true;
+        tableSel.appendChild(opt);
+      });
+      tableSel.addEventListener('change', () => { state.draftTable = tableSel.value; });
+      right.appendChild(tableSel);
+
+      const list = el('ul', 'sh-order-items');
+      list.style.margin = '12px 0';
+      if (!state.draftItems.length) {
+        list.appendChild(el('li', '', 'Selecciona platos de la izquierda para armar el pedido.'));
       } else {
-        selected.items.forEach((it, idx) => {
-          const row = el('div', 'sh-order-line');
-          row.append(el('span', '', `${it.qty}x ${it.name}`), el('strong', '', formatSoles(it.price * it.qty)));
-          const del = el('button', 'sh-stock-btn', '×');
-          del.type = 'button';
-          del.setAttribute('aria-label', `Quitar ${it.name}`);
-          del.addEventListener('click', () => {
-            selected.items.splice(idx, 1);
-            if (!selected.items.length) { selected.sent = false; selected.status = ''; }
-            renderSystem();
+        state.draftItems.forEach((it, idx) => {
+          const row = el('li', '');
+          row.style.display = 'flex';
+          row.style.justifyContent = 'space-between';
+          row.append(el('span', '', `${it.qty}x ${it.name} (${formatSoles(it.price * it.qty)})`));
+          const rm = el('button', 'sh-btn-secondary', 'Quitar');
+          rm.type = 'button';
+          rm.addEventListener('click', () => {
+            state.draftItems.splice(idx, 1);
+            renderStaffView();
           });
-          row.appendChild(del);
-          lines.appendChild(row);
+          row.appendChild(rm);
+          list.appendChild(row);
         });
       }
-      right.appendChild(lines);
+      right.appendChild(list);
 
-      if (selected.items.length) {
-        right.appendChild(el('p', '', `Total mesa: ${formatSoles(tableTotal(selected))}`));
-        const actions = el('div', 'sh-item-actions');
-        const sendKitchen = el('button', 'sh-btn-primary', selected.sent ? 'Actualizar en cocina' : 'Enviar a parrilla / cocina');
-        sendKitchen.type = 'button';
-        sendKitchen.addEventListener('click', () => {
-          selected.sent = true;
-          if (!selected.status || selected.status === 'Listo') selected.status = 'Pendiente';
-          state.activeTab = 'cocina';
-          $$('[data-sys-tab]').forEach((t) => t.classList.toggle('is-active', t.dataset.sysTab === 'cocina'));
-          renderSystem();
+      if (state.draftItems.length) {
+        const total = state.draftItems.reduce((s, i) => s + i.price * i.qty, 0);
+        const sendBtn = el('button', 'sh-btn-primary', `Enviar comanda · ${formatSoles(total)}`);
+        sendBtn.type = 'button';
+        sendBtn.addEventListener('click', () => {
+          const now = new Date();
+          const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          store.orders.unshift({
+            id: `ord-${Date.now().toString().slice(-4)}`,
+            table: state.draftTable,
+            source: 'personal',
+            status: 'Pendiente',
+            items: state.draftItems.map((x) => ({ ...x })),
+            total,
+            createdAt: hhmm,
+          });
+          state.draftItems = [];
+          state.staffTab = 'pedidos';
+          $$('[data-staff-tab]').forEach((t) => t.classList.toggle('is-active', t.dataset.staffTab === 'pedidos'));
+          saveStore();
+          updateRoleBadges();
+          renderStaffView();
         });
-        const goPay = el('button', 'sh-btn-secondary', 'Ir a cobrar');
-        goPay.type = 'button';
-        goPay.addEventListener('click', () => {
-          state.activeTab = 'caja';
-          $$('[data-sys-tab]').forEach((t) => t.classList.toggle('is-active', t.dataset.sysTab === 'caja'));
-          renderSystem();
-        });
-        actions.append(sendKitchen, goPay);
-        right.appendChild(actions);
+        right.appendChild(sendBtn);
       }
 
       split.append(left, right);
-      sysBody.appendChild(split);
-    } else if (state.activeTab === 'cocina') {
-      const tickets = state.tables.filter((t) => t.items.length > 0 && t.sent);
-      if (!tickets.length) {
-        sysBody.appendChild(el('p', '', 'No hay comandas pendientes en parrilla o barra.'));
-        return;
-      }
-      const grid = el('div', 'sh-kitchen-grid');
-      tickets.forEach((t) => {
-        const card = el('div', 'sh-ticket');
-        card.append(
-          el('span', 'sh-table-status is-busy', t.status || 'Pendiente'),
-          el('strong', '', t.label)
-        );
-        const list = el('div', 'sh-order-lines');
-        t.items.forEach((it) => {
-          list.appendChild(el('div', 'sh-order-line', `${it.qty}x ${it.name}`));
-        });
-        card.appendChild(list);
+      staffBody.appendChild(split);
+    } else if (state.staffTab === 'carta') {
+      const info = el('p', '', 'Los cambios que hagas aquí (precio o agotado) se reflejan al instante en la Vista Cliente sin mezclar controles en la carta pública.');
+      info.style.marginBottom = '12px';
+      info.style.color = '#cbbba9';
+      staffBody.appendChild(info);
 
-        const nextLabel = t.status === 'Pendiente' ? 'Pasar a parrilla' : t.status === 'En parrilla' ? 'Marcar listo' : 'Pedido listo';
-        const btn = el('button', 'sh-btn-primary', nextLabel);
-        btn.type = 'button';
-        btn.disabled = t.status === 'Listo';
-        btn.addEventListener('click', () => {
-          t.status = t.status === 'Pendiente' ? 'En parrilla' : 'Listo';
-          renderSystem();
+      const list = el('div', 'sh-catalog-admin');
+      menuItems.forEach((item) => {
+        const row = el('div', 'sh-admin-row');
+        row.append(el('span', '', item.name));
+
+        const priceInput = el('input', 'sh-edit-price-input');
+        priceInput.type = 'number';
+        priceInput.min = '1';
+        priceInput.step = '1';
+        priceInput.value = String(item.price);
+        priceInput.setAttribute('aria-label', `Precio de ${item.name}`);
+        priceInput.addEventListener('change', () => {
+          const val = Number(priceInput.value);
+          if (val > 0) {
+            store.overrides[item.id] = { ...(store.overrides[item.id] || {}), price: val };
+            applyOverridesToMenu();
+            saveStore();
+          }
         });
-        card.appendChild(btn);
-        grid.appendChild(card);
+
+        const stockBtn = el('button', 'sh-btn-secondary', item.soldOut ? 'Reactivar' : 'Marcar agotado');
+        stockBtn.type = 'button';
+        stockBtn.addEventListener('click', () => {
+          const next = !item.soldOut;
+          store.overrides[item.id] = { ...(store.overrides[item.id] || {}), soldOut: next };
+          applyOverridesToMenu();
+          saveStore();
+          renderStaffView();
+        });
+
+        row.append(priceInput, stockBtn);
+        list.appendChild(row);
       });
-      sysBody.appendChild(grid);
-    } else if (state.activeTab === 'caja') {
-      const active = state.tables.filter((t) => t.items.length > 0);
-      if (!active.length) {
-        sysBody.appendChild(el('p', '', 'Todas las mesas están libres y cobradas.'));
-        return;
-      }
-      const grid = el('div', 'sh-kitchen-grid');
-      active.forEach((t) => {
-        const total = tableTotal(t);
-        const card = el('div', 'sh-ticket');
-        card.append(
-          el('strong', '', t.label),
-          el('p', '', `Precuenta total: ${formatSoles(total)}`)
-        );
-        const method = el('select', 'sh-cart-select');
-        ['Yape / Plin', 'Efectivo', 'Tarjeta POS'].forEach((m) => {
-          const opt = el('option', '', m);
-          opt.value = m;
-          method.appendChild(opt);
-        });
-        const payBtn = el('button', 'sh-btn-primary', `Cobrar ${formatSoles(total)}`);
-        payBtn.type = 'button';
-        payBtn.addEventListener('click', () => {
-          state.shiftSales += total;
-          state.closedCount += 1;
-          t.items = [];
-          t.sent = false;
-          t.status = '';
-          renderSystem();
-        });
-        card.append(method, payBtn);
-        grid.appendChild(card);
-      });
-      sysBody.appendChild(grid);
+      staffBody.appendChild(list);
     }
   }
+
+  syncUI();
 })();
