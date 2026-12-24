@@ -37,6 +37,30 @@
 
     const SBM_LOCAL = [
         {
+            title: 'Old money sin logos: 3 prendas clave',
+            description: 'Polo de punto neutro, chino arena y mocasín de cuero. Reel de Montaro.',
+            src: 'assets/videos/reels/reel-montaro-3prendas.mp4',
+            poster: 'assets/videos/reels/posters/reel-montaro-3prendas.jpg'
+        },
+        {
+            title: 'Si no estás en Google, no existes',
+            description: 'Google Maps desde S/ 80 y tu página web desde S/ 800.',
+            src: 'assets/videos/reels/reel-google-5dias.mp4',
+            poster: 'assets/videos/reels/posters/reel-google-5dias.jpg'
+        },
+        {
+            title: 'Contabilidad todo el año',
+            description: 'Orden contable, planillas y estados financieros con Ohanna.',
+            src: 'assets/videos/reels/reel-contabilidad.mp4',
+            poster: 'assets/videos/reels/posters/reel-contabilidad.jpg'
+        },
+        {
+            title: 'THE STEAKHOUSE: carta digital y reservas',
+            description: 'Caso real: QR en la mesa y reservas por WhatsApp.',
+            src: 'assets/videos/reels/reel-steakhouse.mp4',
+            poster: 'assets/videos/reels/posters/reel-steakhouse.jpg'
+        },
+        {
             title: 'EXCELPRO: tus Excel en orden',
             description: 'Une, limpia y convierte Excel y CSV en tu navegador.',
             src: 'assets/videos/sbm/excelpro.mp4',

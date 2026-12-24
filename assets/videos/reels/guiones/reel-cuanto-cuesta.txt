@@ -1,0 +1,43 @@
+reel: reel-cuanto-cuesta
+tema: SBM TECH (azul oscuro, cian)
+formato: 9:16 · 720x1280 · 30 fps
+
+--- escena 1 (hook) ---
+pantalla: ¿Cuánto cuesta una web en Perú? *Te lo digo*
+voz: ¿Cuánto cuesta una web para tu negocio en Perú? Te lo digo sin vueltas.
+antetitulo: Sin letra chica
+
+--- escena 2 (point) ---
+pantalla: Página web *S/ 800*
+voz: Página web: ochocientos soles.
+foto: captura:serv-precios.png
+nota: 1 página · WhatsApp · mapa · formulario
+
+--- escena 3 (point) ---
+pantalla: Carta con QR *S/ 950*
+voz: Para restaurantes, carta con QR: novecientos cincuenta.
+foto: captura:serv-precios.png
+nota: Para restaurantes, pollerías y cafés
+
+--- escena 4 (point) ---
+pantalla: Catálogo con pedidos *S/ 1,700*
+voz: Catálogo con pedidos por WhatsApp: mil setecientos.
+foto: captura:serv-precios.png
+nota: Hasta 50 productos con carrito
+
+--- escena 5 (point) ---
+pantalla: Sistema de ventas desde *S/ 2,800*
+voz: Sistema de ventas e inventario: desde dos mil ochocientos.
+foto: captura:serv-precios.png
+nota: Stock, ventas, caja y usuarios
+
+--- escena 6 (cta) ---
+pantalla: Precios con *IGV incluido*
+voz: Todos los precios incluyen IGV. Míralos en sbmtech punto pe, barra servicios.
+antetitulo: SBM TECH · Precios claros
+boton: Ver todos los precios · sbmtech.pe/servicios.html
+
+--- publicacion ---
+caption: ¿Cuánto cuesta una web en Perú? Precios claros con IGV: página web S/ 800, carta con QR S/ 950, catálogo con pedidos S/ 1,700 y sistema desde S/ 2,800. Míralos en sbmtech.pe/servicios.html
+hashtags: #PreciosWeb #PaginaWebPeru #Negocios #Huancayo #SbmTech
+alt: Video vertical de SBM TECH / Montaro con el mensaje: ¿Cuánto cuesta una web en Perú? Te lo digo

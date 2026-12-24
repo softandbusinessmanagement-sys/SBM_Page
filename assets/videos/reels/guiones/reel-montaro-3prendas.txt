@@ -1,0 +1,44 @@
+reel: reel-montaro-3prendas
+tema: Montaro (crema, verde, dorado)
+formato: 9:16 · 720x1280 · 30 fps
+
+--- escena 1 (hook) ---
+pantalla: 3 prendas para verte *old money* (sin logos)
+voz: Si quieres verte old money sin marcas caras, necesitas estas tres prendas.
+antetitulo: Montaro · Old Money
+
+--- escena 2 (point) ---
+pantalla: Polo de punto *neutro*
+voz: Uno: un polo de punto neutro. Marfil, arena o tabaco.
+foto: montaro/img/polo-tabaco.webp
+nota: Marfil · arena · tabaco
+
+--- escena 3 (point) ---
+pantalla: Chino *arena* de pierna recta
+voz: Dos: un chino arena de pierna recta. Ni chupado ni ancho.
+foto: montaro/img/chino-arena.webp
+nota: Ni chupado ni ancho
+
+--- escena 4 (point) ---
+pantalla: Mocasín de *cuero*
+voz: Tres: mocasines de cuero. El calzado es la mitad del look.
+foto: montaro/img/mocasin-cuero.webp
+nota: El calzado es la mitad del look
+
+--- escena 5 (point) ---
+pantalla: Menos prendas, *mejor elegidas*
+voz: Combinan entre sí. Old money es eso: menos prendas, mejor elegidas.
+foto: montaro/img/oxford3.webp
+nota: Las tres combinan entre sí
+antetitulo: El conjunto
+
+--- escena 6 (cta) ---
+pantalla: Míralas en *Montaro*
+voz: Están en Montaro: sbmtech punto pe, barra montaro.
+antetitulo: Montaro · Huancayo
+boton: Ver Montaro · sbmtech.pe/montaro · Vista previa
+
+--- publicacion ---
+caption: 3 prendas para verte old money sin logos ni marcas caras: polo de punto neutro, chino arena recto y mocasín de cuero. ¿Cuál te falta? Míralas en sbmtech.pe/montaro (vista previa).
+hashtags: #OldMoney #OldMoneyPeru #ModaHombrePeru #Huancayo #Montaro
+alt: Video vertical de SBM TECH / Montaro con el mensaje: 3 prendas para verte old money (sin logos)

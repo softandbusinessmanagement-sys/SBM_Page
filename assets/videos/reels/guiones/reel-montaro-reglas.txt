@@ -1,0 +1,37 @@
+reel: reel-montaro-reglas
+tema: Montaro (crema, verde, dorado)
+formato: 9:16 · 720x1280 · 30 fps
+
+--- escena 1 (hook) ---
+pantalla: Old money *no es ropa cara*
+voz: Old money no es ropa cara. Es silencio, corte y colores que combinan.
+antetitulo: El estilo que sí funciona
+
+--- escena 2 (point) ---
+pantalla: Menos logos, *más textura*
+voz: Menos logos y más textura: punto, tweed, algodón y cuero.
+foto: montaro/img/trenza.webp
+nota: Punto · tweed · algodón · cuero
+
+--- escena 3 (point) ---
+pantalla: Colores *neutros* primero
+voz: Colores neutros primero: marfil, camel, azul marino y verde bosque.
+foto: captura:montaro-om.png
+nota: Marfil · camel · marino · verde
+
+--- escena 4 (point) ---
+pantalla: Compra por *conjunto*
+voz: Y compra por conjunto: si no combina con dos prendas que ya tienes, no lo compres.
+foto: captura:montaro-coleccion.png
+nota: Si no combina con dos prendas, no lo compres
+
+--- escena 5 (cta) ---
+pantalla: Arma tu clóset en *Montaro*
+voz: Tienes la guía completa en sbmtech punto pe, barra montaro.
+antetitulo: Montaro · Old Money
+boton: Ver colección Old Money · sbmtech.pe/montaro · Guía de estilo
+
+--- publicacion ---
+caption: Old money no es ropa cara: es menos logos, colores neutros y comprar por conjunto. Guarda esta guía para armar tu clóset. sbmtech.pe/montaro
+hashtags: #OldMoney #EstiloOldMoney #ModaHombre #ModaPeru #Montaro
+alt: Video vertical de SBM TECH / Montaro con el mensaje: Old money no es ropa cara

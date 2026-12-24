@@ -1,0 +1,38 @@
+reel: reel-steakhouse
+tema: SBM TECH (azul oscuro, cian)
+formato: 9:16 · 720x1280 · 30 fps
+
+--- escena 1 (hookimg) ---
+pantalla: Tu restaurante con *carta digital* y reservas
+voz: Así se ve un restaurante con carta digital y reservas por WhatsApp.
+foto: captura:steak-carta.png
+antetitulo: Caso real · La Merced
+
+--- escena 2 (point) ---
+pantalla: El cliente escanea el *QR* en la mesa
+voz: El cliente escanea el QR de su mesa y ve la carta completa.
+foto: captura:steak-carta.png
+nota: Carta completa en el celular
+
+--- escena 3 (point) ---
+pantalla: Cortes, vinos y *cócteles* con foto
+voz: Cortes, vinos y cócteles con foto y precio, sin descargar un PDF.
+foto: demos/clientes/assets/steakhouse/corte-entrana.webp
+nota: Sin descargar un PDF
+
+--- escena 4 (point) ---
+pantalla: Reservas directo a tu *WhatsApp*
+voz: Las reservas llegan a tu WhatsApp. Y hay una vista para tu personal.
+foto: captura:steak-home.png
+nota: Y vista para tu personal
+
+--- escena 5 (cta) ---
+pantalla: ¿Quieres una demo así? *Pídela*
+voz: Pide tu demo en sbmtech punto pe. Tiene validez de doce días.
+antetitulo: SBM TECH · Demos reales
+boton: Pedir mi demo · sbmtech.pe · 973 012 326
+
+--- publicacion ---
+caption: Así se ve THE STEAKHOUSE: carta digital con QR en la mesa y reservas directas a WhatsApp. Pide tu demo personalizada gratis (válida 12 días) en sbmtech.pe
+hashtags: #Restaurantes #CartaDigital #QR #Chanchamayo #SbmTech
+alt: Video vertical de SBM TECH / Montaro con el mensaje: Tu restaurante con carta digital y reservas

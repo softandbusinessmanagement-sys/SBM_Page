@@ -1,0 +1,37 @@
+reel: reel-pov-cuaderno
+tema: SBM TECH (azul oscuro, cian)
+formato: 9:16 · 720x1280 · 30 fps
+
+--- escena 1 (hook) ---
+pantalla: POV: sigues anotando tus ventas en un *cuaderno*
+voz: POV: sigues anotando tus ventas en un cuaderno y no sabes cuánto ganaste.
+antetitulo: Negocios · SBM TECH
+
+--- escena 2 (point) ---
+pantalla: No sabes tu *stock* real
+voz: Un sistema de ventas e inventario te muestra entradas, salidas y stock bajo.
+foto: captura:sys-farmacia.png
+nota: Entradas, salidas y stock bajo
+
+--- escena 3 (point) ---
+pantalla: Ventas y *caja diaria* al día
+voz: Ves tus ventas y tu caja diaria sin sumar papeles al final del día.
+foto: captura:sys-gimnasio.png
+nota: Sin sumar papeles al final del día
+
+--- escena 4 (point) ---
+pantalla: Sistema desde *S/ 2,800*
+voz: Sistema de ventas e inventario desde dos mil ochocientos soles.
+foto: captura:serv-precios.png
+nota: Con usuarios, permisos y capacitación
+
+--- escena 5 (cta) ---
+pantalla: Prueba las *demos por rubro*
+voz: Prueba las demos por rubro gratis en sbmtech punto pe.
+antetitulo: SBM TECH · Sistemas de gestión
+boton: Ver demos por rubro · sbmtech.pe · 23 negocios de ejemplo
+
+--- publicacion ---
+caption: POV: sigues anotando tus ventas en un cuaderno. Un sistema de ventas e inventario te da stock, ventas y caja diaria desde S/ 2,800. Prueba las demos por rubro en sbmtech.pe
+hashtags: #Inventario #SistemaDeVentas #Pymes #NegociosPeru #SbmTech
+alt: Video vertical de SBM TECH / Montaro con el mensaje: POV: sigues anotando tus ventas en un cuaderno

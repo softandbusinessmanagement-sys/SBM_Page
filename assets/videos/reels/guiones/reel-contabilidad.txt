@@ -1,0 +1,37 @@
+reel: reel-contabilidad
+tema: SBM TECH (azul oscuro, cian)
+formato: 9:16 · 720x1280 · 30 fps
+
+--- escena 1 (hook) ---
+pantalla: Si tu contador solo aparece en *marzo*, cambia
+voz: Si tu contador solo aparece cuando toca declarar, tienes un problema.
+antetitulo: Contabilidad · SBM TECH
+
+--- escena 2 (point) ---
+pantalla: Orden *contable* todo el año
+voz: Ordenamos tus libros, declaraciones, planillas y estados financieros.
+foto: captura:serv-contables.png
+nota: Libros · planillas · declaraciones · estados
+
+--- escena 3 (point) ---
+pantalla: Te atiende *Ohanna*, jefa contable
+voz: Te atiende Ohanna Quintana, jefa contable de SBM TECH.
+foto: captura:serv-contables.png
+nota: Ohanna Quintana Veliz · SBM TECH
+
+--- escena 4 (point) ---
+pantalla: Cotización según *tu régimen*
+voz: El precio depende de tu régimen y tamaño. Te cotizamos por WhatsApp.
+foto: captura:serv-contables.png
+nota: Te cotizamos por WhatsApp
+
+--- escena 5 (cta) ---
+pantalla: Pide tu *cotización contable*
+voz: Pide tu cotización en sbmtech punto pe, sección servicios.
+antetitulo: SBM TECH · Contabilidad
+boton: Pedir cotización · sbmtech.pe/servicios.html#contables
+
+--- publicacion ---
+caption: Si tu contador solo aparece en marzo, cambia. Orden contable, libros, planillas, declaraciones y estados financieros con Ohanna, jefa contable de SBM TECH. Pide tu cotización por WhatsApp.
+hashtags: #Contabilidad #Contador #NegociosPeru #Huancayo #SbmTech
+alt: Video vertical de SBM TECH / Montaro con el mensaje: Si tu contador solo aparece en marzo, cambia

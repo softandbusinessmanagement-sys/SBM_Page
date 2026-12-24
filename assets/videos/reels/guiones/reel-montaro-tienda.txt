@@ -1,0 +1,41 @@
+reel: reel-montaro-tienda
+tema: Montaro (crema, verde, dorado)
+formato: 9:16 · 720x1280 · 30 fps
+
+--- escena 1 (hookimg) ---
+pantalla: Así se ve una tienda old money hecha en *Huancayo*
+voz: Así se ve una tienda old money hecha en Huancayo.
+foto: captura:montaro-home.png
+antetitulo: Montaro · Tienda online
+
+--- escena 2 (point) ---
+pantalla: Prendas, conjuntos y *colecciones*
+voz: Tiene prendas, conjuntos combinados y colecciones curadas.
+foto: captura:montaro-coleccion.png
+nota: Old Money · Oficina · Fin de semana · Noche
+antetitulo: Dentro de la tienda
+
+--- escena 3 (point) ---
+pantalla: Eliges tu talla y pides por *WhatsApp*
+voz: Eliges tu talla, agregas al pedido y lo envías por WhatsApp.
+foto: captura:montaro-producto.png
+nota: Tallas · favoritos · carrito
+antetitulo: Pedido fácil
+
+--- escena 4 (point) ---
+pantalla: Hasta *accesorios* para el look
+voz: Y accesorios para completar el look: bolsos, cinturones y relojes.
+foto: captura:montaro-accesorios.png
+nota: Bolsos · cinturones · corbatas · relojes
+antetitulo: Para completar
+
+--- escena 5 (cta) ---
+pantalla: Entra a *Montaro*
+voz: Entra a sbmtech punto pe, barra montaro.
+antetitulo: Montaro · Hecho en Huancayo
+boton: Ver la tienda · sbmtech.pe/montaro · Vista previa
+
+--- publicacion ---
+caption: Así se ve Montaro: una tienda old money hecha en Huancayo. Prendas, conjuntos, colecciones, tallas, carrito y pedido por WhatsApp. sbmtech.pe/montaro
+hashtags: #OldMoneyPeru #TiendaDeRopa #Huancayo #Moda #Montaro
+alt: Video vertical de SBM TECH / Montaro con el mensaje: Así se ve una tienda old money hecha en Huancayo

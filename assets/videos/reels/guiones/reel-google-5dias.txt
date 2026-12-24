@@ -1,0 +1,37 @@
+reel: reel-google-5dias
+tema: SBM TECH (azul oscuro, cian)
+formato: 9:16 · 720x1280 · 30 fps
+
+--- escena 1 (hook) ---
+pantalla: Si no estás en *Google*, no existes
+voz: Si tu negocio no está en Google, para tus clientes no existe.
+antetitulo: SBM TECH · Huancayo
+
+--- escena 2 (point) ---
+pantalla: Tu negocio en *Google Maps*
+voz: Primero: tu ficha en Google Maps desde ochenta soles. Horario, fotos y enlace.
+foto: captura:serv-precios.png
+nota: S/ 80 · horario, fotos y enlace
+
+--- escena 3 (point) ---
+pantalla: Tu página web desde *S/ 800*
+voz: Tu página web desde ochocientos soles: celular, computadora, WhatsApp y mapa.
+foto: captura:serv-precios.png
+nota: Celular y computadora · botón de WhatsApp
+
+--- escena 4 (point) ---
+pantalla: Lista en *5 a 7 días hábiles*
+voz: Lista en cinco a siete días hábiles, con dominio y hosting del primer año.
+foto: captura:sbm-home-hero.png
+nota: Dominio y hosting del primer año incluidos
+
+--- escena 5 (cta) ---
+pantalla: Pide tu propuesta en *sbmtech.pe*
+voz: Pide tu propuesta en sbmtech punto pe.
+antetitulo: SBM TECH · Servicios y precios
+boton: Hablar por WhatsApp · Precios con IGV · Hecho en Huancayo
+
+--- publicacion ---
+caption: Si tu negocio no está en Google, para tus clientes no existe. Tu ficha en Google Maps desde S/ 80 y tu página web desde S/ 800, lista en 5 a 7 días hábiles. Escríbenos por WhatsApp.
+hashtags: #GoogleMaps #PaginasWeb #NegociosPeru #Huancayo #SbmTech
+alt: Video vertical de SBM TECH / Montaro con el mensaje: Si no estás en Google, no existes

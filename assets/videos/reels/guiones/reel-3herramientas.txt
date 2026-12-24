@@ -1,0 +1,37 @@
+reel: reel-3herramientas
+tema: SBM TECH (azul oscuro, cian)
+formato: 9:16 · 720x1280 · 30 fps
+
+--- escena 1 (hook) ---
+pantalla: 3 herramientas *gratis* que tu negocio debería usar
+voz: Tres herramientas gratis que tu negocio debería usar. Sin instalar nada.
+antetitulo: SBM TECH · Web
+
+--- escena 2 (point) ---
+pantalla: *QRBUSINESS*: un QR para todo
+voz: QRBUSINESS: un solo QR para tu WhatsApp, tu web, tu Wi-Fi o tu contacto.
+foto: captura:tool-qrbusiness.png
+nota: WhatsApp · web · Wi-Fi · contacto
+
+--- escena 3 (point) ---
+pantalla: *COTIZAPRO*: cotizaciones en segundos
+voz: COTIZAPRO: cotizaciones y proformas ordenadas en segundos.
+foto: captura:tool-cotizapro.png
+nota: Proformas ordenadas y listas para enviar
+
+--- escena 4 (point) ---
+pantalla: *PRECIOPRO*: tu precio de venta real
+voz: PRECIOPRO: calculas tu precio de venta real, con costos y margen.
+foto: captura:tool-preciopro.png
+nota: Costos, margen y precio final
+
+--- escena 5 (cta) ---
+pantalla: Pruébalas *gratis* en sbmtech.pe
+voz: Pruébalas gratis en sbmtech punto pe. Todo en tu navegador.
+antetitulo: SBM TECH · Herramientas web
+boton: Ver herramientas · 100% en tu navegador · sin registro
+
+--- publicacion ---
+caption: 3 herramientas gratis para tu negocio: QRBUSINESS (un QR para tu WhatsApp, web, Wi-Fi o contacto), COTIZAPRO (cotizaciones en segundos) y PRECIOPRO (tu precio de venta real). Sin instalar nada: sbmtech.pe
+hashtags: #HerramientasGratis #Emprendedores #NegociosPeru #Productividad #SbmTech
+alt: Video vertical de SBM TECH / Montaro con el mensaje: 3 herramientas gratis que tu negocio debería usar

@@ -1,0 +1,37 @@
+reel: reel-demo-gratis
+tema: SBM TECH (azul oscuro, cian)
+formato: 9:16 · 720x1280 · 30 fps
+
+--- escena 1 (hook) ---
+pantalla: Mira tu negocio con *web y sistema* antes de pagar
+voz: Mira tu negocio con web y sistema antes de pagar.
+antetitulo: Demo personalizada · Gratis
+
+--- escena 2 (point) ---
+pantalla: La armamos con *tus datos*
+voz: Te preparamos una demo con tus datos, fotos y servicios.
+foto: captura:sbm-personal-demos.png
+nota: Fotos, servicios y lo que vendes
+
+--- escena 3 (point) ---
+pantalla: Válida por *12 días*
+voz: La usas durante doce días con el enlace que te enviamos.
+foto: captura:sbm-personal-demos.png
+nota: Un enlace para verla en tu celular
+
+--- escena 4 (point) ---
+pantalla: Si te gusta, *seguimos*
+voz: Si te gusta, la pasamos a tu web definitiva con dominio propio.
+foto: captura:sbm-home-hero.png
+nota: Tu web con dominio propio
+
+--- escena 5 (cta) ---
+pantalla: Escríbenos *DEMO* por WhatsApp
+voz: Escríbenos DEMO por WhatsApp y te la preparamos.
+antetitulo: SBM TECH · Hecho en Huancayo
+boton: Pedir mi demo gratis · sbmtech.pe · 973 012 326
+
+--- publicacion ---
+caption: Mira tu negocio con su web y su sistema antes de pagar. Demo personalizada gratis con tus datos, fotos y servicios, válida 12 días. Escríbenos DEMO por WhatsApp: 973 012 326
+hashtags: #DemoGratis #PaginaWeb #SistemaDeVentas #Huancayo #SbmTech
+alt: Video vertical de SBM TECH / Montaro con el mensaje: Mira tu negocio con web y sistema antes de pagar

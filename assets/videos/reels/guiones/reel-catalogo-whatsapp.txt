@@ -1,0 +1,37 @@
+reel: reel-catalogo-whatsapp
+tema: SBM TECH (azul oscuro, cian)
+formato: 9:16 · 720x1280 · 30 fps
+
+--- escena 1 (hook) ---
+pantalla: ¿Sigues mandando tu catálogo *foto por foto*?
+voz: ¿Sigues mandando tu catálogo foto por foto por WhatsApp?
+antetitulo: Vender por WhatsApp
+
+--- escena 2 (point) ---
+pantalla: Tu catálogo web desde *S/ 1,700*
+voz: Tu cliente arma su pedido y te llega ordenado a tu WhatsApp. Hasta cincuenta productos con carrito.
+foto: captura:serv-precios.png
+nota: Hasta 50 productos con carrito
+
+--- escena 3 (point) ---
+pantalla: Así se ve: *Montaro*
+voz: Así se ve Montaro: prendas, tallas, carrito y pedido por WhatsApp.
+foto: captura:montaro-home.png
+nota: Un ejemplo real en sbmtech.pe/montaro
+
+--- escena 4 (point) ---
+pantalla: Capacitación y *hosting* incluidos
+voz: Incluye capacitación, dominio y hosting del primer año. Precio con IGV.
+foto: captura:serv-hero.png
+nota: Precio con IGV incluido
+
+--- escena 5 (cta) ---
+pantalla: Pide tu *catálogo web*
+voz: Pide tu catálogo en sbmtech punto pe.
+antetitulo: SBM TECH · Catálogos con pedidos
+boton: Hablar por WhatsApp · sbmtech.pe · Mira Montaro
+
+--- publicacion ---
+caption: ¿Sigues mandando tu catálogo foto por foto? Un catálogo web con carrito que te envía el pedido ordenado a WhatsApp, desde S/ 1,700. Mira Montaro como ejemplo: sbmtech.pe/montaro
+hashtags: #CatalogoDigital #WhatsAppBusiness #TiendaOnline #Peru #SbmTech
+alt: Video vertical de SBM TECH / Montaro con el mensaje: ¿Sigues mandando tu catálogo foto por foto?

@@ -60,4 +60,4 @@ Abre `http://localhost:8000` para el catálogo o las rutas indicadas en la tabla
 
 ## Galería de videos
 
-`sbmvideos/` no es una herramienta: es la galería de videos verticales (9:16) de las herramientas, los 23 rubros, las demos de clientes y los sistemas de gestión. Las versiones web se guardan en `assets/videos/` y las finales para redes en la carpeta local `Videos SBM/`, fuera del repositorio. Los guiones editables viven en `assets/videos/sbm/guiones/`.
+`sbmvideos/` no es una herramienta: es la galería de videos verticales (9:16) de las herramientas, los 23 rubros, las demos de clientes, los sistemas de gestión y los reels de Montaro y negocios (64 en total). Las versiones web se guardan en `assets/videos/`; los reels nuevos, en `assets/videos/reels/` con sus guiones y captaciones en `guiones/`. Las finales para redes viven en la carpeta local `Videos SBM/`, fuera del repositorio.
