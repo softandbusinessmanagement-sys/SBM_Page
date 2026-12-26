@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Sistema inmobiliario: recorrido 360, medidas y ventas | SBM TECH</title>
+  <meta name="description" content="Demo del sistema inmobiliario de SBM TECH: web con plano interactivo de lotes y departamentos, recorrido 360 con medidas reales, simulador de cuotas, separaciones, ventas, plan de pagos y cobranza.">
+  <link rel="canonical" href="https://www.sbmtech.pe/demos/inmobiliario/index.html">
+  <meta property="og:title" content="Sistema inmobiliario SBM TECH: lo que ve es lo que mide">
+  <meta property="og:description" content="Plano de unidades, recorrido 360 con medidas, simulador de cuotas y panel de ventas y cobranza para inmobiliarias. Demo interactiva con datos de ejemplo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.sbmtech.pe/demos/inmobiliario/index.html">
+  <meta property="og:image" content="https://www.sbmtech.pe/assets/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/images/logos/sbmtech-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="inmobiliario.css?v=20261226a">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html#demos" aria-label="SBM TECH, volver a demos">
+        <img src="../../assets/images/logos/sbmtech-logo.png" alt="" width="38" height="38">
+        <span class="brand-text"><strong>SBM TECH</strong><small>Inmobiliario</small></span>
+      </a>
+      <nav class="top-nav" aria-label="Modo de la demo">
+        <button type="button" class="nav-btn" data-act="nav" data-id="/web" data-mode="web"><i class="fa-solid fa-house" aria-hidden="true"></i> Web pública</button>
+        <button type="button" class="nav-btn" data-act="nav" data-id="/panel/inicio" data-mode="panel"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Panel de ventas</button>
+        <a class="nav-btn ghost" href="../../index.html#demos"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Demos SBM TECH</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <h1 id="titulo-vista" class="sr-only">Sistema inmobiliario SBM TECH</h1>
+    <div id="app"><div class="boot">Cargando la demo inmobiliaria…</div></div>
+  </main>
+
+  <div id="modal-root" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <p><strong>Demo interactiva · Sistema inmobiliario SBM TECH (v1.0).</strong> Datos, precios, tasas y moras de ejemplo guardados solo en este navegador. Los importes y el interés final los confirma el contador de cada inmobiliaria. Recorridos con panoramas ilustrativos propios; en el piloto real se usan fotos 360 y medidor láser.</p>
+      <p><a href="../../servicios.html">Servicios y precios</a> · <a href="../../privacidad.html">Privacidad</a> · <a href="../../terminos.html">Términos</a> · <a href="../../libro-reclamaciones.html">Libro de Reclamaciones</a> · SBM TECH E.I.R.L. · Huancayo, Perú</p>
+    </div>
+  </footer>
+
+  <noscript><p class="boot">Esta demo necesita JavaScript para mostrar el plano, el recorrido 360 y el panel de ventas.</p></noscript>
+  <script src="core.js?v=20261226a"></script>
+  <script src="escenas.js?v=20261226a"></script>
+  <script src="data.js?v=20261226a"></script>
+  <script src="app.js?v=20261226a"></script>
+  <script src="panel.js?v=20261226a"></script>
+</body>
+</html>

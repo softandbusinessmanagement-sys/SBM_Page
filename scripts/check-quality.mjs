@@ -40,6 +40,7 @@ const publicSeoPages = [
   'reembolsos.html',
   'libro-reclamaciones.html',
   'demos/demo-experience.html',
+  'demos/inmobiliario/index.html',
   ...readdirSync(join(root, 'tools'))
     .filter((entry) => statSync(join(root, 'tools', entry)).isDirectory() && entry !== 'shared')
     .map((entry) => `tools/${entry}/index.html`)
