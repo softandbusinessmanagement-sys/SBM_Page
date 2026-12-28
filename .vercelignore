@@ -3,6 +3,8 @@
 .github
 .vscode
 .idea
+.agents
+.opencode
 .vercelignore
 .gitignore
 .htaccess

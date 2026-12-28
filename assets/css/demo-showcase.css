@@ -121,6 +121,13 @@
     font-size: .82rem;
 }
 
+.featured-demo-note a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .demo-card-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

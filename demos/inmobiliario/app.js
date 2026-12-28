@@ -380,6 +380,7 @@
       '<h2 class="display sm">Empieza con un <em>piloto</em> de un proyecto</h2>' +
       '<p>Web pública con panel, plano y hasta 10 puntos 360 con medidas. Luego se suman ventas, plan de pagos y cobranza.</p></div>' +
       '<div class="cta-actions"><a class="btn primary lg" href="https://wa.me/51973012326?text=' + encodeURIComponent('Hola SBM TECH, quiero información sobre el sistema inmobiliario.') + '" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Hablar con SBM TECH</a>' +
+      '<a class="btn ghost lg" href="plantillas/index.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Ver 3 diseños de landing</a>' +
       '<a class="btn ghost lg" href="#/panel/inicio">Entrar al panel</a></div>' +
       '</section>' +
       '</div>';

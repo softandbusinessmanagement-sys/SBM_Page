@@ -92,3 +92,22 @@ La demo valida producto y flujos; el sistema real según la propuesta requiere:
 - Licencia mensual o venta del sistema; primer proyecto piloto (GyV / Casa Verde / Inmobiliaria Huancayo u otro).
 - Quién es dueño de fotos y código; contrato y adelanto antes de iniciar la v1.0.
 - Tasas, mora, IGV y modelo de contrato por cada inmobiliaria.
+
+## 7. Diseños de landing para el rubro (`plantillas/`)
+
+**Galería:** https://www.sbmtech.pe/demos/inmobiliario/plantillas/
+**Código:** `demos/inmobiliario/plantillas/` · **Skill:** `.agents/skills/inmobiliario-disenos/`
+
+Tres plantillas originales de una sola página, con textos, marcas e ilustraciones SVG propias (`assets/*.svg`), pensadas como punto de partida para inmobiliarias y proyectos de lotes. No copian código, textos, fotos ni marca de otras webs; replican patrones de diseño identificados en referencias del rubro.
+
+| Plantilla | Estilo | Referencia de patrones | Secciones clave |
+|---|---|---|---|
+| `verde-corporativo.html` | Corporativo | Ancosur | Header píldora flotante, hero carrusel con tarjeta de datos en vidrio, 3 proyectos, cifras, pilares, testimonio, formulario WhatsApp + FAQ. |
+| `lotes-valle.html` | Comercial | GyV Inmobiliaria | Hero azul con buscador, cinta animada, testimonios/métricas, filtro en vivo de proyectos, comparador «otros vs. nosotros», quiz de financiamiento de 4 pasos, formulario WhatsApp. |
+| `residencial-violeta.html` | Editorial | Beatriz Campos | Header blanco flotante, hero atardecer con tarjeta de precio, tarjetas con pills, por qué elegirnos, pasos, galería, testimonio, oficinas, CTA degradado con formulario. |
+
+- **Interacciones compartidas:** `assets/plantillas.js` (menú móvil, slider del hero, formularios que abren WhatsApp con el mensaje armado, filtro de proyectos, quiz de 4 pasos, animación de aparición). Sin scripts ni manejadores en línea; respeta `prefers-reduced-motion`.
+- **Estilos:** `assets/verde.css`, `assets/valle.css`, `assets/violeta.css` y `assets/plantillas.css` (galería). Cada plantilla es autónoma y responsiva desde 360 px.
+- **Previews:** `assets/preview-verde.webp`, `preview-valle.webp`, `preview-violeta.webp` (capturas de portada 1440×900 usadas en la galería).
+- **Datos demostrativos:** marcas, cifras, precios, direcciones, teléfonos y testimonios son ficticios; el pie indica «Diseño demo» y enlaza a SBM TECH. El número de WhatsApp de las plantillas es el de contacto comercial de SBM TECH; al personalizar se reemplaza por el del cliente.
+- **Uso como skill:** la skill `inmobiliario-disenos` documenta paletas, tipografías, estructura de secciones y reglas de originalidad para replicar estos estilos o combinarlos en nuevas landings.
