@@ -364,8 +364,8 @@
     via: {
       nombre: 'Vía principal', svg: via,
       foto: 'assets/fotos/via-principal.webp',
-      alt: 'Vista referencial de una calle residencial asfaltada con casas y montañas al fondo',
-      fuente: 'imagen referencial generada con Pollinations (Flux)',
+      alt: 'Calle residencial asfaltada con casas y montañas al fondo',
+      fuente: 'banco fotográfico Pexels',
     },
   };
 }(typeof globalThis === 'undefined' ? this : globalThis));

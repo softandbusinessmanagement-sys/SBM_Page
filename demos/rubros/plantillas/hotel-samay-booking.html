@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#956022">
+  <title>Hotel Samay Huancayo | Reserva tu habitación en línea</title>
+  <meta name="description" content="Diseño demo de motor de reservas para hotel: busca fechas, compara habitaciones y consulta por WhatsApp. Plantilla original de SBM TECH en tonos marrón y crema con fotos referenciales.">
+  <link rel="canonical" href="https://www.sbmtech.pe/demos/rubros/plantillas/hotel-samay-booking.html">
+  <meta property="og:title" content="Hotel Samay Huancayo | Diseño de página de reservas">
+  <meta property="og:description" content="Propuesta visual tipo motor de reservas con buscador, pasos y tarjetas de habitaciones.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.sbmtech.pe/demos/rubros/plantillas/hotel-samay-booking.html">
+  <meta property="og:image" content="https://www.sbmtech.pe/assets/images/og-image.png">
+  <link rel="icon" type="image/png" href="../../../assets/images/logos/sbmtech-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/samay.css?v=20261228a">
+  <script src="assets/plantillas.js?v=20261228b" defer></script>
+  <script src="assets/samay.js?v=20261228a" defer></script>
+</head>
+<body class="sm">
+  <a class="sm-skip" href="#contenido">Saltar al contenido</a>
+
+  <div class="sm-topbar">
+    <div class="sm-wrap sm-topbar-inner">
+      <a href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a los diseños</a>
+      <div class="sm-top-links">
+        <a href="#habitaciones">Habitaciones</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+        <a class="sm-login" href="#contacto"><i class="fa-regular fa-user" aria-hidden="true"></i> Consultar reserva</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="sm-header">
+    <div class="sm-wrap sm-brand-wrap">
+      <a class="sm-brand" href="#inicio" aria-label="Hotel Samay Huancayo, inicio">
+        <svg viewBox="0 0 64 52" fill="none" aria-hidden="true">
+          <circle cx="32" cy="16" r="7" fill="#c98e4f"/>
+          <path d="M22 16c0 6 4 10 10 10s10-4 10-10" stroke="#956022" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M26 32c-4 3-6 7-6 12h24c0-5-2-9-6-12" fill="#956022"/>
+          <path d="M29 30c2-2 4-2 6 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M23 37h-4M41 37h4M27 41h-4M37 41h4" stroke="#956022" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span><strong>Hotel Samay</strong><small>HUANCAYO · JUNÍN</small></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="sm-strip" aria-label="Galería del hotel">
+      <figure><img src="assets/fotos/hab-ejecutiva.webp" alt="Habitación ejecutiva del hotel (foto referencial)" width="1600" height="1000" loading="lazy"></figure>
+      <figure><img src="assets/fotos/piscina-terraza.webp" alt="Piscina en terraza del hotel (foto referencial)" width="1200" height="900" loading="lazy"></figure>
+      <figure><img src="assets/fotos/hotel-montana.webp" alt="Fachada del hotel entre montañas (foto referencial)" width="1200" height="1400" loading="lazy"></figure>
+      <figure><img src="assets/fotos/hab-suite.webp" alt="Suite amplia con cama king y sala (foto referencial)" width="1200" height="900" loading="lazy"></figure>
+      <figure><img src="assets/fotos/salon-clasico.webp" alt="Salón de eventos del hotel (foto referencial)" width="1200" height="900" loading="lazy"></figure>
+    </section>
+
+    <section class="sm-wrap sm-booking-step" aria-label="Pasos de la reserva">
+      <ol class="sm-stepper">
+        <li class="is-active"><span>1</span><strong>Elegir habitación</strong></li>
+        <li><span>2</span><strong>Reserva y extras</strong></li>
+        <li><span>3</span><strong>Checkout</strong></li>
+        <li><span>4</span><strong>Gracias</strong></li>
+      </ol>
+    </section>
+
+    <section class="sm-wrap" id="inicio">
+      <form class="sm-search" data-booking-search aria-label="Buscar disponibilidad">
+        <label class="sm-field sm-field-dest"><span>Destino</span><strong><i class="fa-solid fa-hotel" aria-hidden="true"></i> Hotel Samay - Huancayo</strong><input type="hidden" name="destino" value="Hotel Samay - Huancayo"></label>
+        <label class="sm-field"><span>Llegada</span><input type="date" name="llegada" data-booking-arrival></label>
+        <label class="sm-field"><span>Salida</span><input type="date" name="salida" data-booking-departure></label>
+        <label class="sm-field"><span>Huéspedes</span><select name="huespedes" data-booking-guests><option>1 adulto</option><option selected>2 adultos</option><option>2 adultos, 1 niño</option><option>3 adultos</option><option>Familia (4 personas)</option></select></label>
+        <button class="sm-search-btn" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Buscar</button>
+        <p class="sm-search-status" data-booking-status role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="sm-best">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <div><strong>Mejor tarifa garantizada</strong><span>Reserva directo con el hotel. Sin comisiones de agencias.</span></div>
+      </div>
+    </section>
+
+    <section class="sm-wrap sm-rooms" id="habitaciones" aria-label="Habitaciones disponibles">
+      <article class="sm-room" data-room="Habitación Ejecutiva">
+        <div class="sm-room-media">
+          <img src="assets/fotos/hab-ejecutiva.webp" alt="Habitación ejecutiva con cama matrimonial y luz cálida (foto referencial)" width="1600" height="1000" loading="lazy">
+          <span class="sm-photo-tag"><i class="fa-solid fa-images" aria-hidden="true"></i> Foto referencial</span>
+        </div>
+        <div class="sm-room-body">
+          <h2>Habitación Ejecutiva</h2>
+          <p>Habitación cómoda con cama matrimonial, baño privado, clóset, TV con Smart TV y Wi-Fi. Ideal para viajes de trabajo o escapadas en pareja.</p>
+          <p class="sm-room-meta">Matrimonial · Hasta 2 adultos, 1 niño y 1 bebé</p>
+          <ul class="sm-amenities"><li>No fumadores</li><li>Estacionamiento</li><li>Frigobar</li><li>Servicio a la habitación</li><li>Televisor</li></ul>
+          <span class="sm-more">+19 más</span>
+          <div class="sm-room-foot">
+            <span class="sm-price"><small>Desde</small> S/ 160 <small>por noche (ejemplo)</small></span>
+            <a class="sm-room-btn" data-book-room href="https://wa.me/51973012326?text=Hola%20Hotel%20Samay%2C%20quiero%20reservar%20la%20Habitaci%C3%B3n%20Ejecutiva" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Seleccionar fechas</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="sm-room" data-room="Habitación Deluxe">
+        <div class="sm-room-media">
+          <img src="assets/fotos/hab-moderna.webp" alt="Habitación deluxe con cama grande y televisor (foto referencial)" width="1200" height="900" loading="lazy">
+          <span class="sm-photo-tag"><i class="fa-solid fa-images" aria-hidden="true"></i> Foto referencial</span>
+        </div>
+        <div class="sm-room-body">
+          <h2>Habitación Deluxe</h2>
+          <p>Habitación amplia con una terraza y vista a los jardines y áreas verdes del hotel. Baño moderno con ducha amplia y amenidades.</p>
+          <p class="sm-room-meta">Queen · Hasta 2 adultos, 1 niño y 1 bebé</p>
+          <ul class="sm-amenities"><li>No fumadores</li><li>Estacionamiento</li><li>Frigobar</li><li>Servicio a la habitación</li><li>Televisor</li></ul>
+          <span class="sm-more">+25 más</span>
+          <div class="sm-room-foot">
+            <span class="sm-price"><small>Desde</small> S/ 210 <small>por noche (ejemplo)</small></span>
+            <a class="sm-room-btn" data-book-room href="https://wa.me/51973012326?text=Hola%20Hotel%20Samay%2C%20quiero%20reservar%20la%20Habitaci%C3%B3n%20Deluxe" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Seleccionar fechas</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="sm-room" data-room="Habitación Suite">
+        <div class="sm-room-media">
+          <img src="assets/fotos/hab-suite.webp" alt="Suite con cama amplia, sillón y ventanal (foto referencial)" width="1200" height="900" loading="lazy">
+          <span class="sm-photo-tag"><i class="fa-solid fa-images" aria-hidden="true"></i> Foto referencial</span>
+        </div>
+        <div class="sm-room-body">
+          <h2>Habitación Suite</h2>
+          <p>Nuestra habitación más amplia: sala de estar, terraza privada con vista a la piscina, jardines y el valle. Cama king y baño con tina.</p>
+          <p class="sm-room-meta">King · Hasta 2 adultos, 2 niños y 1 bebé</p>
+          <ul class="sm-amenities"><li>No fumadores</li><li>Caja fuerte</li><li>Frigobar</li><li>Servicio a la habitación</li><li>Estacionamiento</li></ul>
+          <span class="sm-more">+25 más</span>
+          <div class="sm-room-foot">
+            <span class="sm-price"><small>Desde</small> S/ 320 <small>por noche (ejemplo)</small></span>
+            <a class="sm-room-btn" data-book-room href="https://wa.me/51973012326?text=Hola%20Hotel%20Samay%2C%20quiero%20reservar%20la%20Habitaci%C3%B3n%20Suite" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Seleccionar fechas</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="sm-room" data-room="Habitación Doble Twin">
+        <div class="sm-room-media">
+          <img src="assets/fotos/hab-doble.webp" alt="Habitación doble twin con dos camas y decoración de madera (foto referencial)" width="1200" height="900" loading="lazy">
+          <span class="sm-photo-tag"><i class="fa-solid fa-images" aria-hidden="true"></i> Foto referencial</span>
+        </div>
+        <div class="sm-room-body">
+          <h2>Habitación Doble Twin</h2>
+          <p>Habitación de dos camas para compartir con un amigo o familiar. Ventanal con vista a los jardines, baño privado y desayuno disponible.</p>
+          <p class="sm-room-meta">2 camas Twin · Hasta 2 adultos, 1 niño y 1 bebé</p>
+          <ul class="sm-amenities"><li>No fumadores</li><li>Servicio a la habitación</li><li>Estacionamiento</li><li>Televisor</li><li>Baño privado</li></ul>
+          <span class="sm-more">+17 más</span>
+          <div class="sm-room-foot">
+            <span class="sm-price"><small>Desde</small> S/ 175 <small>por noche (ejemplo)</small></span>
+            <a class="sm-room-btn" data-book-room href="https://wa.me/51973012326?text=Hola%20Hotel%20Samay%2C%20quiero%20reservar%20la%20Habitaci%C3%B3n%20Doble%20Twin" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Seleccionar fechas</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="sm-services" id="servicios">
+      <div class="sm-wrap">
+        <div class="sm-sec-head">
+          <span>Servicios del hotel</span>
+          <h2>Más que una habitación</h2>
+          <p>Espacios para descansar, trabajar y celebrar en Huancayo. Todo a pocos minutos del centro.</p>
+        </div>
+        <div class="sm-service-grid">
+          <article><img src="assets/fotos/piscina-terraza.webp" alt="Piscina en terraza del hotel (foto referencial)" width="1200" height="900" loading="lazy"><div><h3>Piscina y terraza</h3><p>Relájate en la terraza con camastros y vista abierta.</p></div></article>
+          <article><img src="assets/fotos/piscina-montana.webp" alt="Piscina con vista a las montañas (foto referencial)" width="1600" height="1000" loading="lazy"><div><h3>Áreas verdes</h3><p>Jardines y zonas de descanso para leer o compartir.</p></div></article>
+          <article><img src="assets/fotos/hotel-montana.webp" alt="Hotel entre montañas (foto referencial)" width="1200" height="1400" loading="lazy"><div><h3>Ubicación tranquila</h3><p>Un entorno sereno bien conectado con la ciudad.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sm-contact" id="contacto">
+      <div class="sm-wrap sm-contact-grid">
+        <div>
+          <span class="sm-kicker">Reserva directa</span>
+          <h2>¿Listo para tu estadía?</h2>
+          <p>Escríbenos con tus fechas y número de huéspedes. Te confirmamos disponibilidad, tarifa y condiciones por WhatsApp.</p>
+          <ul class="sm-contact-list">
+            <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp y llamadas: 973 012 326</li>
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Huancayo, Junín (referencia demo)</li>
+            <li><i class="fa-regular fa-clock" aria-hidden="true"></i> Recepción 24 horas</li>
+          </ul>
+        </div>
+        <form class="sm-form" data-wa-form data-wa-number="51973012326" data-wa-prefix="Hola Hotel Samay, quiero consultar disponibilidad.">
+          <label>Nombre<input name="nombre" data-label="Nombre" required maxlength="80" autocomplete="name" placeholder="Tu nombre"></label>
+          <label>WhatsApp<input name="whatsapp" data-label="WhatsApp" type="tel" inputmode="tel" required maxlength="15" autocomplete="tel" placeholder="9xx xxx xxx"></label>
+          <label>Llegada<input type="date" name="llegada" data-label="Llegada"></label>
+          <label>Salida<input type="date" name="salida" data-label="Salida"></label>
+          <label class="full">Habitación<select name="habitacion" data-label="Habitación"><option>Habitación Ejecutiva</option><option>Habitación Deluxe</option><option>Habitación Suite</option><option>Habitación Doble Twin</option></select></label>
+          <label class="full">Mensaje (opcional)<textarea name="mensaje" data-label="Mensaje" maxlength="300" placeholder="Número de huéspedes, consultas"></textarea></label>
+          <div class="full"><button class="sm-btn" type="submit"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar consulta</button></div>
+          <p class="sm-form-status full" data-form-status role="status" aria-live="polite"></p>
+          <small class="full">Al enviar se abre WhatsApp con tu consulta lista. Demo sin base de datos; fotos referenciales de Pexels.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sm-footer">
+    <div class="sm-wrap sm-footer-grid">
+      <div>
+        <a class="sm-brand" href="#inicio" aria-label="Hotel Samay Huancayo, inicio">
+          <svg viewBox="0 0 64 52" fill="none" aria-hidden="true"><circle cx="32" cy="16" r="7" fill="#e0b27b"/><path d="M22 16c0 6 4 10 10 10s10-4 10-10" stroke="#e0b27b" stroke-width="2.4" stroke-linecap="round"/><path d="M26 32c-4 3-6 7-6 12h24c0-5-2-9-6-12" fill="#e0b27b"/><path d="M29 30c2-2 4-2 6 0" stroke="#2a2118" stroke-width="2" stroke-linecap="round"/><path d="M23 37h-4M41 37h4M27 41h-4M37 41h4" stroke="#e0b27b" stroke-width="2" stroke-linecap="round"/></svg>
+          <span><strong>Hotel Samay</strong><small>HUANCAYO · JUNÍN</small></span>
+        </a>
+        <p class="sm-footer-desc">Hospedaje en Huancayo con habitaciones cómodas y atención cercana. Marca ficticia y datos de ejemplo para demostración de diseño.</p>
+      </div>
+      <div><h3>Hotel</h3><ul><li><a href="#habitaciones">Habitaciones</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div><h3>Diseños</h3><ul><li><a href="../index.html">Demos por rubro</a></li><li><a href="index.html">Otros diseños de hospedaje</a></li><li><a href="../../inmobiliario/plantillas/index.html">Diseños inmobiliarios</a></li></ul></div>
+      <div><h3>Legal</h3><ul><li><a href="../../../privacidad.html">Privacidad</a></li><li><a href="../../../terminos.html">Términos de uso</a></li><li><a href="../../../libro-reclamaciones.html">Libro de Reclamaciones</a></li><li><a href="../../../cookies.html">Cookies</a></li></ul></div>
+    </div>
+    <div class="sm-wrap sm-footer-bottom">
+      <span>© 2026 Hotel Samay (demo) · Diseño y desarrollo: <a href="../../../index.html#demos">SBM TECH</a></span>
+      <span>Vista previa de diseño · fotos referenciales · tarifas y disponibilidad de ejemplo</span>
+    </div>
+  </footer>
+
+  <a class="sm-notice" href="https://wa.me/51973012326?text=Hola%20Hotel%20Samay%2C%20quiero%20informaci%C3%B3n%20de%20habitaciones" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <span><strong>¿Necesitas ayuda?</strong><small>Escríbenos por WhatsApp</small></span>
+  </a>
+</body>
+</html>

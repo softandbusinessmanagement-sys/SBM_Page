@@ -65,7 +65,7 @@
 
 - Persistencia: `localStorage` (`sbm-inmobiliaria-v1` y sesión). Al abrir otra pestaña, los cambios se comparten por el evento `storage`; antes de operar se relee el estado más reciente (simula la transacción con bloqueo de fila).
 - Recorrido: visor propio con arrastre, teclado y botones; sin librerías externas; fotografías WebP referenciales (en producción se reemplazan por fotos 360 propias con Pannellum o Photo Sphere Viewer).
-- **Honestidad:** las fotos son *referenciales* (banco de imágenes Unsplash/Pexels y una imagen generada) y están rotuladas como tales; no corresponden a una propiedad real. Los datos son ficticios (DNI `0000000x`, nombres demo); precios, tasas y moras son referenciales y deben ser validados por el contador antes de uso real.
+- **Honestidad:** las fotos son *referenciales* (banco de imágenes Unsplash y Pexels) y están rotuladas como tales; no corresponden a una propiedad real. Los datos son ficticios (DNI `0000000x`, nombres demo); precios, tasas y moras son referenciales y deben ser validados por el contador antes de uso real.
 
 ## 4. Qué falta para producción (fuera del alcance de esta demo estática)
 

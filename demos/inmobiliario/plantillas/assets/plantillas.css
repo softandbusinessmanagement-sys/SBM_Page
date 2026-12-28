@@ -42,7 +42,7 @@ a { color: inherit; }
 .tpl-cards { display: grid; gap: 22px; margin: 30px 0 36px; }
 .tpl-card { display: grid; grid-template-columns: 1.06fr .94fr; background: linear-gradient(180deg, #0f2038, #0b1829); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .28); }
 .tpl-prev { background: #0a1526; padding: 20px; display: flex; align-items: center; }
-.tpl-prev img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 22px 44px rgba(0, 0, 0, .45); background: #0f1e35; }
+.tpl-prev img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 22px 44px rgba(0, 0, 0, .45); background: #0f1e35; }
 .tpl-body { padding: 26px 28px 28px; display: flex; flex-direction: column; }
 .tpl-card .tpl-eyebrow { margin-bottom: 6px; }
 .tpl-card.s1 .tpl-eyebrow { color: #52dd9a; }

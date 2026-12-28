@@ -100,7 +100,7 @@ Inspiración de patrones: Inmobiliaria Beatriz Campos (morado/magenta, serif edi
 
 ## Fotografía referencial y datos realistas
 
-- **Fotos compartidas:** `demos/inmobiliario/assets/fotos/` (Unsplash, Pexels y una imagen generada). Desde HTML: `../assets/fotos/archivo.webp`; desde CSS: `../../assets/fotos/archivo.webp`. Créditos en `docs/creditos-fotos-inmobiliario.md`.
+- **Fotos compartidas:** `demos/inmobiliario/assets/fotos/` (Unsplash y Pexels). Desde HTML: `../assets/fotos/archivo.webp`; desde CSS: `../../assets/fotos/archivo.webp`. Créditos en `docs/creditos-fotos-inmobiliario.md`.
 - **Asignación por plantilla:**
   - Verde Corporativo: hero `edificio-noche.webp`, `lotes-valle.webp`, `torre-dia.webp`; tarjetas `torre-dia.webp`, `lotes-valle.webp`, `edificio-dia.webp`.
   - Lotes del Valle: hero `casa-dia.webp`; tarjetas `lotes-valle.webp`, `casa-dia.webp`, `torre-dia.webp`, `lotes-aereo.webp`.

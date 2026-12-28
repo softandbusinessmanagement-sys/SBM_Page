@@ -22,12 +22,7 @@ Licencias:
 | `dormitorio.webp` | Recorrido: dormitorio principal | Unsplash | https://images.unsplash.com/photo-1616594039964-ae9021a400a0 |
 | `bano.webp` | Recorrido: baño | Unsplash | https://images.unsplash.com/photo-1584622650111-993a426fbf0a |
 | `lote-frente.webp` | Recorrido: frente del lote | Unsplash | https://images.unsplash.com/photo-1592595896551-12b371d546d5 |
-
-## Imagen generada
-
-| Archivo | Uso | Origen |
-|---|---|---|
-| `via-principal.webp` | Recorrido: vía principal | Imagen generada con Pollinations (modelo Flux) a partir de un prompt propio de SBM TECH; se recortó la marca inferior. Se usa como referencia visual, no como fotografía de un lugar real. |
+| `via-principal.webp` | Recorrido: vía principal | Pexels | https://www.pexels.com/photo/32972226/ |
 
 ## Recomendaciones al personalizar para un cliente
 

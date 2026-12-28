@@ -34,6 +34,7 @@ const htmlByPath = new Map(htmlFiles.map((file) => [normalizePath(relative(root,
 const publicSeoPages = [
   'index.html',
   'servicios.html',
+  'anuncios.html',
   'privacidad.html',
   'terminos.html',
   'cookies.html',
@@ -45,6 +46,11 @@ const publicSeoPages = [
   'demos/inmobiliario/plantillas/verde-corporativo.html',
   'demos/inmobiliario/plantillas/lotes-valle.html',
   'demos/inmobiliario/plantillas/residencial-violeta.html',
+  'demos/rubros/plantillas/index.html',
+  'demos/rubros/plantillas/lodge-wayra.html',
+  'demos/rubros/plantillas/salon-villa-encanto.html',
+  'demos/rubros/plantillas/hotel-qantu.html',
+  'demos/rubros/plantillas/hotel-samay-booking.html',
   ...readdirSync(join(root, 'tools'))
     .filter((entry) => statSync(join(root, 'tools', entry)).isDirectory() && entry !== 'shared')
     .map((entry) => `tools/${entry}/index.html`)
