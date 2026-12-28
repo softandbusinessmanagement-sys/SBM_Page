@@ -24,7 +24,8 @@ Tres plantillas originales de landing para el rubro inmobiliario, hechas con HTM
 Las referencias se usan solo para estudiar **patrones de diseño**: jerarquía, distribución, paleta, tipografía, tipo de secciones y tono visual.
 
 - **No** copiar HTML, CSS, JavaScript, imágenes, textos, testimonios, precios reales, logos ni nombres de las webs de referencia.
-- **Sí** crear marca ficticia, textos propios, ilustraciones SVG propias (o fotos con licencia del cliente) y testimonios/cifras rotulados como ejemplos.
+- **Sí** crear marca ficticia, textos propios, ilustraciones SVG propias o fotografías con licencia (banco de imágenes o del cliente) y testimonios/cifras rotulados como ejemplos.
+- Las fotos de banco se usan como **imágenes referenciales** y se acreditan en `docs/creditos-fotos-inmobiliario.md`; nunca se presentan como propiedades reales del proyecto.
 - Las plantillas son demos: el pie debe decir «Diseño demo» / «Vista previa de diseño» y enlazar a SBM TECH.
 - No publicar tarifas de SBM TECH dentro de la demo. El CTA comercial va por WhatsApp al 973 012 326 o a `https://www.sbmtech.pe`.
 - Si se adapta para un cliente real: reemplazar marca, textos, precios, teléfonos y fotos; retirar la etiqueta de demo solo cuando el cliente lo apruebe.
@@ -81,7 +82,7 @@ Detalle completo de tokens en [`references/identidades.md`](references/identidad
 1. **Elige la identidad** de la tabla y copia su HTML + CSS como base (no mezcles tokens de varias sin definir una paleta coherente).
 2. **Define tokens** en `:root` (colores, tipografía, radios, sombras). Mantén contraste AA en textos y botones.
 3. **Reutiliza `assets/plantillas.js`** agregando atributos `data-*` (`data-slider`, `data-wa-form`, `data-filter-form`, `data-quiz`, `data-nav-toggle`, `.reveal`). Todo comportamiento nuevo va en JS externo con `addEventListener`; **nunca** `onclick` ni `<script>` en línea (CSP sin `unsafe-inline` en scripts).
-4. **Ilustraciones:** usa los SVG propios de `assets/` (`edificio-noche.svg`, `edificio-dia.svg`, `torre-dia.svg`, `casa-atardecer.svg`, `casa-dia.svg`, `lotes-dia.svg`, `lotes-aereo.svg`) o genera nuevos vectores propios; no descargues fotos de las referencias.
+4. **Imágenes:** usa las fotografías referenciales de `demos/inmobiliario/assets/fotos/` (`edificio-noche.webp`, `torre-dia.webp`, `edificio-dia.webp`, `lotes-valle.webp`, `casa-dia.webp`, `casa-atardecer.webp`, `lotes-aereo.webp`, `sala-comedor.webp`, `cocina.webp`, `dormitorio.webp`, `bano.webp`, `lote-frente.webp`, `via-principal.webp`) desde las plantillas con `../assets/fotos/...` y desde el CSS con `../../assets/fotos/...`. Para un cliente real se reemplazan por fotos propias. No descargues fotos de las webs de referencia; si usas nuevas fotos de banco, actualiza `docs/creditos-fotos-inmobiliario.md` y la etiqueta «imagen referencial».
 5. **Formularios:** `<form data-wa-form data-wa-number="51..." data-wa-prefix="...">` con campos `name` y `data-label`; el JS arma el mensaje y abre `wa.me`. No hay backend en las plantillas.
 6. **Accesibilidad:** `lang="es"`, skip link, `main` con id, un solo `h1`, `alt` en imágenes, `aria-label` en botones icónicos, foco visible, `prefers-reduced-motion`.
 7. **SEO de la página:** título único, meta description única, canonical absoluta con `https://www.sbmtech.pe/...`, Open Graph, favicon; si es página pública, agrégala a `scripts/check-quality.mjs` y `sitemap.xml`.
@@ -96,9 +97,11 @@ Detalle completo de tokens en [`references/identidades.md`](references/identidad
 - `demos/inmobiliario/plantillas/residencial-violeta.html` + `assets/violeta.css`.
 - `demos/inmobiliario/plantillas/assets/plantillas.js` — interacciones compartidas.
 - `demos/inmobiliario/plantillas/assets/plantillas.css` — estilos de la galería.
-- `demos/inmobiliario/plantillas/assets/*.svg` — ilustraciones propias.
-- `demos/inmobiliario/` — sistema inmobiliario demo (plano, recorrido 360, simulador, panel de ventas) al que las plantillas pueden enlazar.
+- `demos/inmobiliario/plantillas/assets/preview-*.webp` — capturas de portada de cada plantilla para la galería.
+- `demos/inmobiliario/assets/fotos/*.webp` — 13 fotografías referenciales compartidas (proyectos, entorno e interiores del recorrido).
+- `demos/inmobiliario/` — sistema inmobiliario demo (plano, recorrido 360 con fotos referenciales, simulador, panel de ventas) al que las plantillas pueden enlazar.
 - `docs/sistema-inmobiliario.md` — documentación del sistema y de las plantillas.
+- `docs/creditos-fotos-inmobiliario.md` — origen, licencia y uso de cada fotografía referencial.
 
 ## Conexión con el sistema inmobiliario
 

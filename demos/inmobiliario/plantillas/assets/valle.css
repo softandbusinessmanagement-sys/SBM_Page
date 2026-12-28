@@ -49,7 +49,7 @@ p { margin: 0; }
 .lv-toggle { display: none; background: transparent; border: 1px solid var(--line); color: var(--navy); border-radius: 8px; width: 42px; height: 42px; font-size: 17px; cursor: pointer; }
 
 /* hero */
-.lv-hero { position: relative; color: #fff; padding: 86px 0 110px; background: linear-gradient(95deg, rgba(2, 18, 46, .93) 0%, rgba(2, 34, 82, .76) 42%, rgba(2, 30, 70, .32) 80%), url("casa-dia.svg") center / cover no-repeat; }
+.lv-hero { position: relative; color: #fff; padding: 86px 0 110px; background: linear-gradient(95deg, rgba(2, 18, 46, .93) 0%, rgba(2, 34, 82, .76) 42%, rgba(2, 30, 70, .32) 80%), url("../../assets/fotos/casa-dia.webp") center / cover no-repeat; }
 .lv-hero::after { content: ""; position: absolute; inset: auto 0 0; height: 120px; background: linear-gradient(transparent, rgba(2, 16, 40, .55)); pointer-events: none; }
 .lv-hero-inner { position: relative; z-index: 1; max-width: 820px; }
 .lv-hero h1 { font-size: clamp(38px, 5.8vw, 72px); font-weight: 800; letter-spacing: -.025em; text-transform: uppercase; line-height: 1; }

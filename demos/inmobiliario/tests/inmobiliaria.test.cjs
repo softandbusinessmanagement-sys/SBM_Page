@@ -1,5 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const Core = require('../core.js');
 
 test('plan S/ 36,000 a 36 meses sin interés: 36 cuotas de S/ 1,000.00', () => {
@@ -190,4 +192,19 @@ test('separación vencida se detecta por fecha y no libera sola la unidad', () =
   assert.equal(Core.separacionVencida(sep, '2027-01-06'), true);
   assert.equal(Core.separacionVencida({ ...sep, estado: 'Liberada' }, '2027-02-01'), false);
   assert.equal(Core.estadoCuota({ capitalCents: 100000, interesCents: 0, cuotaCents: 100000, fecha: '2027-01-10', pagadoCapitalCents: 100000, pagadoInteresCents: 0, pagadoMoraCents: 0 }, '2027-02-01'), 'Pagada');
+});
+
+test('cada panorama del recorrido tiene su foto referencial existente', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'escenas.js'), 'utf8');
+  const fotos = [...src.matchAll(/foto:\s*'([^']+)'/g)].map((m) => m[1]);
+  assert.equal(fotos.length, 6);
+  for (const foto of fotos) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', foto)), `falta la foto ${foto}`);
+  }
+});
+
+test('modelo y proyecto incluyen acabados y servicios realistas de ejemplo', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'data.js'), 'utf8');
+  assert.match(src, /acabados:\s*\[/);
+  assert.match(src, /servicios:\s*\[/);
 });

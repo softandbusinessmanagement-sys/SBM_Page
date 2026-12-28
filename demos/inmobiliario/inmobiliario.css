@@ -107,7 +107,7 @@ main { min-height: 60vh; }
 .phone-bar { width: 80px; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .25); margin: 4px auto 12px; }
 .phone-screen { border-radius: 28px; background: linear-gradient(165deg, #17364f, #0c2034); padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 380px; }
 .phone-chip { align-self: flex-start; background: var(--accent2); color: #231903; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; }
-.phone-pano { flex: 1; min-height: 180px; border-radius: 18px; background: radial-gradient(circle at 70% 25%, rgba(94, 234, 212, .35), transparent 55%), linear-gradient(180deg, #1d5670 0%, #143b4c 55%, #4a6b4e 56%, #2f5038 100%); display: grid; place-items: center; text-align: center; gap: 6px; color: #eafffb; font-weight: 700; border: 1px solid rgba(255, 255, 255, .14); }
+.phone-pano { flex: 1; min-height: 180px; border-radius: 18px; background: linear-gradient(180deg, rgba(6, 20, 35, .18), rgba(6, 20, 35, .78)), url("assets/fotos/sala-comedor.webp") center / cover no-repeat; display: grid; place-items: center; text-align: center; gap: 6px; color: #eafffb; font-weight: 700; border: 1px solid rgba(255, 255, 255, .14); text-shadow: 0 2px 10px rgba(0, 0, 0, .55); }
 .phone-pano i { font-size: 28px; display: block; margin-bottom: 6px; color: var(--accent); }
 .phone-rows { display: grid; gap: 6px; }
 .phone-rows span { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 600; color: #d9e8f5; }
@@ -118,7 +118,10 @@ main { min-height: 60vh; }
 .card { background: linear-gradient(180deg, rgba(19, 37, 63, .92), rgba(12, 25, 45, .94)); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 16px 38px rgba(0, 0, 0, .22); min-width: 0; }
 .card.pad { padding: 21px; }
 .project-card { overflow: hidden; }
-.project-cover { position: relative; height: 142px; display: grid; place-items: center; font-size: 52px; color: rgba(255, 255, 255, .85); }
+.project-cover { position: relative; height: 172px; display: grid; place-items: center; font-size: 52px; color: rgba(255, 255, 255, .85); overflow: hidden; isolation: isolate; }
+.project-cover::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(5, 16, 30, .08) 0%, rgba(5, 16, 30, .72) 100%); pointer-events: none; }
+.project-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.project-cover .cover-tag { position: absolute; left: 12px; bottom: 12px; z-index: 2; }
 .cover-lotes { background: radial-gradient(circle at 75% 20%, rgba(144, 255, 214, .35), transparent 55%), linear-gradient(135deg, #1c7f6b, #0d3b36); }
 .cover-edificio { background: radial-gradient(circle at 75% 20%, rgba(150, 190, 255, .35), transparent 55%), linear-gradient(135deg, #3a5c97, #16223e); }
 .cover-tag { position: absolute; top: 13px; left: 13px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: rgba(4, 14, 26, .62); border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; padding: 4px 10px; color: #fff; }
@@ -195,8 +198,9 @@ main { min-height: 60vh; }
 .pano-shell { position: relative; }
 .pano-viewport { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #08131f; border-radius: 15px; border: 1px solid var(--line2); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .pano-viewport:active { cursor: grabbing; }
-.pano-world { position: absolute; left: 0; top: 50%; width: 170%; height: 100%; transform: translate(0, -50%); will-change: transform; }
-.pano-world > svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.pano-world { position: absolute; left: 0; top: 50%; width: 140%; height: 100%; transform: translate(0, -50%); will-change: transform; }
+.pano-world > svg, .pano-photo { width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.pano-photo { object-fit: cover; }
 .vacio [data-mobiliario] { display: none; }
 .hotspot { position: absolute; transform: translate(-50%, -50%); z-index: 3; display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(255, 255, 255, .55); background: rgba(7, 17, 31, .78); color: #fff; border-radius: 999px; padding: 5px 9px; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); backdrop-filter: blur(4px); }
 .hotspot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
@@ -227,6 +231,9 @@ main { min-height: 60vh; }
 .measure-list li strong { color: #fff; font-weight: 700; }
 .measure-list li small { grid-column: 1 / -1; color: var(--muted); font-size: 11.5px; }
 .measure-list.compact li { grid-template-columns: 1fr auto; font-size: 12.5px; padding: 5px 9px; }
+.finish-list { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; font-size: 12.5px; line-height: 1.45; color: #d5e3f1; }
+.finish-list li { display: flex; align-items: flex-start; gap: 8px; }
+.finish-list i { color: var(--accent); font-size: 10px; margin-top: 4px; flex: none; }
 .furn-form { display: grid; gap: 9px; margin-top: 8px; }
 .furn-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .furn-result { margin-top: 11px; }

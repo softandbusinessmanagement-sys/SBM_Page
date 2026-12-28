@@ -54,7 +54,7 @@ p { margin: 0; }
 .vi-toggle { display: none; background: #fff; border: 1px solid var(--line); color: var(--plum); width: 42px; height: 42px; border-radius: 50%; font-size: 16px; cursor: pointer; }
 
 /* hero */
-.vi-hero { position: relative; min-height: min(920px, 100vh); display: flex; align-items: center; padding: 150px 0 130px; color: #fff; overflow: hidden; background: linear-gradient(90deg, rgba(26, 6, 48, .94) 0%, rgba(42, 11, 71, .8) 42%, rgba(42, 11, 71, .28) 80%), url("casa-atardecer.svg") center / cover no-repeat; }
+.vi-hero { position: relative; min-height: min(920px, 100vh); display: flex; align-items: center; padding: 150px 0 130px; color: #fff; overflow: hidden; background: linear-gradient(90deg, rgba(26, 6, 48, .94) 0%, rgba(42, 11, 71, .8) 42%, rgba(42, 11, 71, .28) 80%), url("../../assets/fotos/casa-atardecer.webp") center / cover no-repeat; }
 .vi-hero::before { content: ""; position: absolute; left: -240px; top: 30%; width: 640px; height: 640px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); pointer-events: none; }
 .vi-hero::after { content: ""; position: absolute; right: -160px; top: -180px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(224, 38, 127, .35), transparent 65%); pointer-events: none; }
 .vi-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; gap: 40px; align-items: center; }

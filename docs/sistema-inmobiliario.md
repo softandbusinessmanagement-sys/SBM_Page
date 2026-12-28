@@ -11,7 +11,8 @@
 ### Portal público (`#/web`)
 - **Dos proyectos:** *Valle Verde · Hualhuas* (22 lotes en manzanas A, B y C) y *Residencial Los Laureles* (16 departamentos en 4 pisos).
 - **Plano interactivo SVG:** colores por estado (Disponible, Separado, Vendido, Bloqueado); filtros por área, precio y manzana/piso; ficha de unidad con área, linderos, frente/fondo, precio y precio por m².
-- **Recorrido panorámico (360 simulado):** escenas ilustrativas propias (sala-comedor, cocina, dormitorio, baño, frente de lote y vía principal). Se arrastra para mirar, se cambia de escena con flechas/chips (puntos «ir»), se alterna **amoblado / vacío** y se tocan puntos con **medidas reales de ambiente y muebles**.
+- **Recorrido panorámico (360 simulado):** fotografías referenciales de banco de imágenes (sala-comedor, cocina, dormitorio, baño, frente de lote y vía principal) con panoramas SVG propios como respaldo. Se arrastra para mirar, se cambia de escena con flechas/chips (puntos «ir») y se tocan puntos con **medidas reales de ambiente y muebles**. Las fotos de interiores se muestran amobladas y llevan la etiqueta «Imagen referencial».
+- **Acabados y servicios:** la ficha del departamento lista acabados y equipamiento (pisos, cocina, baño, ventanas, instalaciones); la del lote lista servicios y título. La ficha del proyecto muestra la misma información.
 - **¿Entra mi mueble?:** el comprador elige el ambiente e ingresa ancho y largo de su mueble; el sistema responde si entra (incluso girado), cuánto sobra o falta, y dibuja el ambiente y el mueble a escala.
 - **Simulador de cuotas:** precio, inicial, plazo, TEA (0 = sin interés) y primera fecha. Tabla completa de cuotas con ajuste de la última.
 - **Prospecto + WhatsApp:** formulario que registra al interesado (origen Web) y reparte al asesor con menos carga; abre WhatsApp con la unidad y el plan simulado.
@@ -55,15 +56,16 @@
 | `index.html` | Contenedor accesible de la demo (SEO, topbar, main, footer, scripts). |
 | `inmobiliario.css` | Estilos responsivos desde 360 px (tema oscuro, plano claro, impresión aparte). |
 | `core.js` | Motor puro: dinero, fechas, plan de pagos, mora, pagos, reglas, CSV, permisos. |
-| `escenas.js` | Panoramas ilustrativos propios en SVG (con capa de muebles `data-mobiliario`). |
-| `data.js` | Datos de ejemplo: 2 proyectos, 38 unidades, 6 escenas, 3 ventas, 4 separaciones activas/históricas, prospectos, proforma y aprobación pendiente. |
+| `escenas.js` | Fotografías referenciales del recorrido y panoramas SVG propios de respaldo. |
+| `data.js` | Datos de ejemplo: 2 proyectos, 38 unidades, 6 escenas, 3 ventas, 4 separaciones activas/históricas, prospectos, proforma y aprobación pendiente; incluye acabados y servicios realistas de ejemplo. |
 | `app.js` | Estado, router por hash, portal público, recorrido, simulador, prospectos, modales, exportaciones. |
+| `assets/fotos/` | 13 fotografías referenciales en WebP (edificios, casa, lotes, interiores y vía) compartidas con las plantillas. Créditos en `docs/creditos-fotos-inmobiliario.md`. |
 | `panel.js` | Vistas y acciones del panel de ventas. |
 | `tests/inmobiliaria.test.cjs` | Pruebas unitarias de reglas (se ejecutan en `npm test`). |
 
 - Persistencia: `localStorage` (`sbm-inmobiliaria-v1` y sesión). Al abrir otra pestaña, los cambios se comparten por el evento `storage`; antes de operar se relee el estado más reciente (simula la transacción con bloqueo de fila).
-- Recorrido: visor propio con arrastre, teclado y botones; sin librerías externas; imágenes SVG livianas (en producción se reemplazan por fotos 360 WebP con Pannellum o Photo Sphere Viewer).
-- **Honestidad:** las escenas son *renders ilustrativos* rotulados como tales; los datos son ficticios (DNI `0000000x`, nombres demo); precios, tasas y moras son referenciales y deben ser validados por el contador antes de uso real.
+- Recorrido: visor propio con arrastre, teclado y botones; sin librerías externas; fotografías WebP referenciales (en producción se reemplazan por fotos 360 propias con Pannellum o Photo Sphere Viewer).
+- **Honestidad:** las fotos son *referenciales* (banco de imágenes Unsplash/Pexels y una imagen generada) y están rotuladas como tales; no corresponden a una propiedad real. Los datos son ficticios (DNI `0000000x`, nombres demo); precios, tasas y moras son referenciales y deben ser validados por el contador antes de uso real.
 
 ## 4. Qué falta para producción (fuera del alcance de esta demo estática)
 
@@ -98,7 +100,7 @@ La demo valida producto y flujos; el sistema real según la propuesta requiere:
 **Galería:** https://www.sbmtech.pe/demos/inmobiliario/plantillas/
 **Código:** `demos/inmobiliario/plantillas/` · **Skill:** `.agents/skills/inmobiliario-disenos/`
 
-Tres plantillas originales de una sola página, con textos, marcas e ilustraciones SVG propias (`assets/*.svg`), pensadas como punto de partida para inmobiliarias y proyectos de lotes. No copian código, textos, fotos ni marca de otras webs; replican patrones de diseño identificados en referencias del rubro.
+Tres plantillas originales de una sola página, con textos y marcas propias y fotografías referenciales compartidas en `demos/inmobiliario/assets/fotos/` (ver `docs/creditos-fotos-inmobiliario.md`), pensadas como punto de partida para inmobiliarias y proyectos de lotes. No copian código, textos, fotos ni marca de otras webs; replican patrones de diseño identificados en referencias del rubro.
 
 | Plantilla | Estilo | Referencia de patrones | Secciones clave |
 |---|---|---|---|
@@ -108,6 +110,7 @@ Tres plantillas originales de una sola página, con textos, marcas e ilustracion
 
 - **Interacciones compartidas:** `assets/plantillas.js` (menú móvil, slider del hero, formularios que abren WhatsApp con el mensaje armado, filtro de proyectos, quiz de 4 pasos, animación de aparición). Sin scripts ni manejadores en línea; respeta `prefers-reduced-motion`.
 - **Estilos:** `assets/verde.css`, `assets/valle.css`, `assets/violeta.css` y `assets/plantillas.css` (galería). Cada plantilla es autónoma y responsiva desde 360 px.
+- **Fotografías:** `demos/inmobiliario/assets/fotos/*.webp` (13 imágenes referenciales: 7 de proyectos/entorno y 6 del recorrido). Se usan en heroes, tarjetas, galería y recorrido inmersivo. Créditos y licencias en `docs/creditos-fotos-inmobiliario.md`.
 - **Previews:** `assets/preview-verde.webp`, `preview-valle.webp`, `preview-violeta.webp` (capturas de portada 1440×900 usadas en la galería).
-- **Datos demostrativos:** marcas, cifras, precios, direcciones, teléfonos y testimonios son ficticios; el pie indica «Diseño demo» y enlaza a SBM TECH. El número de WhatsApp de las plantillas es el de contacto comercial de SBM TECH; al personalizar se reemplaza por el del cliente.
+- **Datos demostrativos:** marcas, cifras, precios, direcciones, teléfonos y testimonios son ficticios; las fotos son referenciales y no corresponden a propiedades reales. El pie indica «Diseño demo» y enlaza a SBM TECH. El número de WhatsApp de las plantillas es el de contacto comercial de SBM TECH; al personalizar se reemplaza por el del cliente.
 - **Uso como skill:** la skill `inmobiliario-disenos` documenta paletas, tipografías, estructura de secciones y reglas de originalidad para replicar estos estilos o combinarlos en nuevas landings.

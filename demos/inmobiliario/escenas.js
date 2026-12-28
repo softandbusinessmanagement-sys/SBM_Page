@@ -331,11 +331,41 @@
   `);
 
   root.INMO_PANORAMAS = {
-    sala: { nombre: 'Sala-comedor', svg: sala },
-    cocina: { nombre: 'Cocina', svg: cocina },
-    dormitorio: { nombre: 'Dormitorio principal', svg: dormitorio },
-    bano: { nombre: 'Baño', svg: bano },
-    lote: { nombre: 'Frente del lote', svg: lote },
-    via: { nombre: 'Vía principal', svg: via },
+    sala: {
+      nombre: 'Sala-comedor', svg: sala,
+      foto: 'assets/fotos/sala-comedor.webp',
+      alt: 'Sala-comedor amoblada con sofá, mesa de centro, ventanal y muro de madera',
+      fuente: 'banco fotográfico Unsplash',
+    },
+    cocina: {
+      nombre: 'Cocina', svg: cocina,
+      foto: 'assets/fotos/cocina.webp',
+      alt: 'Cocina moderna con refrigerador, muebles blancos, isla con taburetes y microondas',
+      fuente: 'banco fotográfico Unsplash',
+    },
+    dormitorio: {
+      nombre: 'Dormitorio principal', svg: dormitorio,
+      foto: 'assets/fotos/dormitorio.webp',
+      alt: 'Dormitorio principal con cama de dos plazas, veladores y ventana con cortinas',
+      fuente: 'banco fotográfico Unsplash',
+    },
+    bano: {
+      nombre: 'Baño', svg: bano,
+      foto: 'assets/fotos/bano.webp',
+      alt: 'Baño moderno con ducha de vidrio, mueble de lavadero, espejo y sanitario',
+      fuente: 'banco fotográfico Unsplash',
+    },
+    lote: {
+      nombre: 'Frente del lote', svg: lote,
+      foto: 'assets/fotos/lote-frente.webp',
+      alt: 'Vista referencial de un lote con vereda, área verde y viviendas vecinas',
+      fuente: 'banco fotográfico Unsplash',
+    },
+    via: {
+      nombre: 'Vía principal', svg: via,
+      foto: 'assets/fotos/via-principal.webp',
+      alt: 'Vista referencial de una calle residencial asfaltada con casas y montañas al fondo',
+      fuente: 'imagen referencial generada con Pollinations (Flux)',
+    },
   };
 }(typeof globalThis === 'undefined' ? this : globalThis));

@@ -98,6 +98,17 @@ Inspiración de patrones: Inmobiliaria Beatriz Campos (morado/magenta, serif edi
 - **Redes flotantes:** barra vertical blanca a la derecha en escritorio (WhatsApp verde, Facebook azul, YouTube rojo, correo degradado); en móvil se reemplaza por botón circular de WhatsApp abajo.
 - **Tipografía:** Playfair Display 600–800 para titulares y números; Outfit 300–600 para interfaz y cuerpo.
 
+## Fotografía referencial y datos realistas
+
+- **Fotos compartidas:** `demos/inmobiliario/assets/fotos/` (Unsplash, Pexels y una imagen generada). Desde HTML: `../assets/fotos/archivo.webp`; desde CSS: `../../assets/fotos/archivo.webp`. Créditos en `docs/creditos-fotos-inmobiliario.md`.
+- **Asignación por plantilla:**
+  - Verde Corporativo: hero `edificio-noche.webp`, `lotes-valle.webp`, `torre-dia.webp`; tarjetas `torre-dia.webp`, `lotes-valle.webp`, `edificio-dia.webp`.
+  - Lotes del Valle: hero `casa-dia.webp`; tarjetas `lotes-valle.webp`, `casa-dia.webp`, `torre-dia.webp`, `lotes-aereo.webp`.
+  - Residencial Violeta: hero `casa-atardecer.webp`; tarjetas `lotes-valle.webp`, `lotes-aereo.webp`, `casa-dia.webp`; galería `lotes-aereo.webp`, `lotes-valle.webp`, `edificio-dia.webp`.
+  - Recorrido inmersivo: `sala-comedor.webp`, `cocina.webp`, `dormitorio.webp`, `bano.webp`, `lote-frente.webp`, `via-principal.webp` (etiquetadas «Imagen referencial»).
+- **Datos realistas:** distancias y áreas coherentes (lote 90–150 m², dpto. 68 m², ambientes 5.20 × 4.10 m, etc.), precios de mercado referenciales en soles con IGV, formas de pago reales (contado, financiamiento directo, crédito hipotecario), acabados concretos (piso laminado, porcelanato, muebles altos y bajos, vidrio templado) y servicios del lote (agua, luz, desagüe, vías, título). Mantener la nota de que son datos de ejemplo.
+- **Etiquetas obligatorias:** «Imagen referencial» en el recorrido, «Fotografías referenciales» en el pie de las plantillas/galería y «no corresponde a una propiedad real» donde se muestre la foto.
+
 ## Tabla rápida de decisión
 
 | Si el cliente… | Recomendar |
@@ -111,5 +122,6 @@ Inspiración de patrones: Inmobiliaria Beatriz Campos (morado/magenta, serif edi
 - Mezclar el header píldora de una plantilla con los tokens de otra sin recalcular contrastes.
 - Cambiar el número de WhatsApp de SBM sin actualizar también el footer y los botones flotantes.
 - Dejar testimonios, cifras o direcciones reales de las webs de referencia: siempre usar datos ficticios rotulados.
+- Presentar fotos de banco o generadas como si fueran del proyecto real: usar siempre la etiqueta «imagen referencial» y actualizar los créditos.
 - Usar `style="width:..."` innecesario o manejadores en línea: la CSP bloquea scripts y eventos inline.
 - Olvidar `prefers-reduced-motion`: la marquesina, el slider y las animaciones de aparición deben desactivarse.

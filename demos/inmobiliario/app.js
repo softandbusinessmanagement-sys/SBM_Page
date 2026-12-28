@@ -313,7 +313,7 @@
       const minPrecio = Math.min.apply(null, precios);
       return '<article class="card project-card">' +
         '<div class="project-cover cover-' + esc(p.tipo) + '">' +
-        '<i class="fa-solid ' + (p.tipo === 'lotes' ? 'fa-map-location-dot' : 'fa-building') + '" aria-hidden="true"></i>' +
+        '<img class="project-cover-img" src="assets/fotos/' + (p.tipo === 'lotes' ? 'lotes-valle.webp' : 'torre-dia.webp') + '" alt="" loading="lazy">' +
         '<span class="cover-tag">' + (p.tipo === 'lotes' ? 'Proyecto de lotes' : 'Departamentos') + '</span>' +
         '</div>' +
         '<div class="project-body">' +
@@ -483,6 +483,7 @@
       '<section class="section">' +
       '<div class="grid-2">' +
       '<div class="card pad"><p class="eyebrow">Documentos del proyecto</p><h3>Información para decidir</h3>' +
+      ((p.servicios || p.acabados || []).length ? '<ul class="finish-list">' + (p.servicios || p.acabados).map(function (x) { return '<li><i class="fa-solid fa-check" aria-hidden="true"></i> ' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       '<p class="muted">Descarga la lista de precios actualizada o el plano para revisarlo con calma. En el piloto real se reemplazan por el plano del arquitecto y los documentos firmados.</p>' +
       '<div class="btn-row">' +
       '<button type="button" class="btn ghost" data-act="download-units" data-id="' + esc(p.id) + '"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Lista de precios (CSV)</button>' +
@@ -538,6 +539,7 @@
     const sceneId = params.get('e');
     const active = scenes.find(function (s) { return s.id === sceneId; }) || scenes[0];
     const pano = PANOS[active.panorama] || PANOS.sala;
+    const hasPhoto = Boolean(pano.foto);
     const model = unit.modeloId ? modeloById(unit.modeloId) : null;
     setMeta('Recorrido ' + unit.codigo + ' | ' + p.nombre + ' | SBM TECH', 'Recorrido 360° · ' + unit.codigo);
     ui.tourHotspot = null;
@@ -565,7 +567,9 @@
         '<h4>Muebles de referencia</h4><ul class="measure-list compact">' +
         model.muebles.map(function (m) {
           return '<li><span>' + esc(m.nombre) + '</span><strong>' + m.anchoM.toFixed(2) + ' × ' + m.profundoM.toFixed(2) + ' m</strong></li>';
-        }).join('') + '</ul></div>';
+        }).join('') + '</ul>' +
+        (model.acabados && model.acabados.length ? '<div class="measure-block"><h4>Acabados y equipamiento</h4><ul class="finish-list">' + model.acabados.map(function (a) { return '<li><i class="fa-solid fa-check" aria-hidden="true"></i> ' + esc(a) + '</li>'; }).join('') + '</ul></div>' : '') +
+        '</div>';
       furnitureHtml = '<div class="measure-block"><h4>¿Entra mi mueble?</h4>' +
         '<p class="muted small">Elige el ambiente y escribe las medidas de tu mueble. Comprobamos si cabe (también girado).</p>' +
         '<form class="furn-form" data-form="furniture" data-id="' + esc(model.id) + '">' +
@@ -582,6 +586,7 @@
         '<li><span>Izquierda</span><strong>' + esc(unit.fondoM) + ' m</strong><small>' + esc(l.izquierda || '') + '</small></li>' +
         '<li><span>Derecha</span><strong>' + esc(unit.fondoM) + ' m</strong><small>' + esc(l.derecha || '') + '</small></li>' +
         '<li><span>Área</span><strong>' + esc(unit.areaM2) + ' m²</strong></li></ul>' +
+        (p.servicios && p.servicios.length ? '<div class="measure-block"><h4>Servicios y título</h4><ul class="finish-list">' + p.servicios.map(function (s) { return '<li><i class="fa-solid fa-check" aria-hidden="true"></i> ' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
         '<p class="muted small">Medidas de ejemplo de la demo. En el piloto se toman en campo con medidor láser y el cliente firma el cuadro de medidas.</p></div>';
       furnitureHtml = '<div class="notice info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> El comprobador de muebles está disponible en departamentos. En lotes puedes revisar linderos y medidas sobre el recorrido.</div>';
     }
@@ -594,19 +599,25 @@
 
       '<div class="tour-layout">' +
       '<div class="tour-viewer card">' +
-      '<div class="tour-viewer-head"><div><p class="eyebrow">' + esc(active.tipo || 'Escena') + (active.tipo === 'Render' ? ' ilustrativo' : '') + '</p><h3 id="tour-scene-title">' + esc(active.nombre) + '</h3></div>' +
-      '<div class="tour-viewer-tools"><button type="button" class="btn ghost sm" data-act="toggle-furnished" id="btn-vacio" aria-pressed="' + (ui.tourVacio ? 'true' : 'false') + '">' + (ui.tourVacio ? 'Ver amoblado' : 'Ver vacío') + '</button></div></div>' +
-      '<div class="pano-shell' + (ui.tourVacio ? ' vacio' : '') + '" id="pano-shell">' +
+      '<div class="tour-viewer-head"><div><p class="eyebrow">' + esc(active.tipo || 'Escena') + '</p><h3 id="tour-scene-title">' + esc(active.nombre) + '</h3></div>' +
+      '<div class="tour-viewer-tools">' + (hasPhoto
+        ? '<span class="pill gold"><i class="fa-solid fa-camera" aria-hidden="true"></i> Imagen referencial</span>'
+        : '<button type="button" class="btn ghost sm" data-act="toggle-furnished" id="btn-vacio" aria-pressed="' + (ui.tourVacio ? 'true' : 'false') + '">' + (ui.tourVacio ? 'Ver amoblado' : 'Ver vacío') + '</button>') + '</div></div>' +
+      '<div class="pano-shell' + (!hasPhoto && ui.tourVacio ? ' vacio' : '') + '" id="pano-shell">' +
       '<a class="pano-nav prev" href="#/web/recorrido/' + encodeURIComponent(unit.id) + '?e=' + encodeURIComponent(prev.id) + '" aria-label="Escena anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>' +
       '<a class="pano-nav next" href="#/web/recorrido/' + encodeURIComponent(unit.id) + '?e=' + encodeURIComponent(next.id) + '" aria-label="Escena siguiente"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>' +
       '<div class="pano-viewport" id="pano-viewport" tabindex="0" role="application" aria-label="Vista panorámica de ' + esc(active.nombre) + '. Arrastra o usa las flechas del teclado para mirar alrededor.">' +
-      '<div class="pano-world" id="pano-world">' + pano.svg + hotspotButtons + '</div>' +
+      '<div class="pano-world" id="pano-world">' + (hasPhoto
+        ? '<img class="pano-photo" src="' + esc(pano.foto) + '" alt="' + esc((pano.alt || active.nombre) + ' · imagen referencial') + '" draggable="false">'
+        : pano.svg) + hotspotButtons + '</div>' +
       '<span class="pano-hint"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Arrastra para mirar · toca los puntos para ver medidas</span>' +
       '</div></div>' +
       '<div class="tour-chips" role="tablist" aria-label="Ambientes del recorrido">' + chips + '</div>' +
       '<div class="hotspot-list" aria-label="Puntos de la escena"><span class="muted small">Puntos:</span> ' + (hotspotList || '<span class="muted small">Sin puntos en esta escena</span>') + '</div>' +
       '<div class="tour-info" id="tour-info" aria-live="polite"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Toca un punto del panorama para leer su medida. Los puntos dorados son muebles y los celestes, ambientes o linderos.</div>' +
-      '<p class="muted small">' + (active.tipo === 'Render' ? 'Render ilustrativo de la distribución y medidas del modelo.' : 'Escena ilustrativa de la demo.') + ' En el piloto real las fotos 360 se toman a 1.60 m de altura con cámara certificada y las medidas con medidor láser.</p>' +
+      '<p class="muted small">' + (hasPhoto
+        ? 'Foto referencial (' + esc(pano.fuente || 'banco fotográfico') + ') para mostrar cómo se vería la unidad o el lote; no corresponde a una propiedad real.'
+        : (active.tipo === 'Render' ? 'Render ilustrativo de la distribución y medidas del modelo.' : 'Escena ilustrativa de la demo.')) + ' En el piloto real las fotos 360 se toman a 1.60 m de altura con cámara certificada y las medidas con medidor láser.</p>' +
       '</div>' +
 
       '<aside class="tour-side">' +
@@ -627,7 +638,7 @@
     const vp = document.getElementById('pano-viewport');
     const world = document.getElementById('pano-world');
     if (!vp || !world) return;
-    const maxShift = Math.max(0, vp.clientWidth * 0.7);
+    const maxShift = Math.max(0, vp.clientWidth * 0.4);
     world.style.transform = 'translate(' + (-ui.tourPan * maxShift).toFixed(1) + 'px, -50%)';
   }
 
@@ -648,7 +659,7 @@
       if (Math.abs(dx) > 4) tourDrag.moved = true;
       if (tourDrag.moved) {
         e.preventDefault();
-        ui.tourPan = Math.min(1, Math.max(0, tourDrag.pan - dx / vp.clientWidth / 0.7));
+        ui.tourPan = Math.min(1, Math.max(0, tourDrag.pan - dx / vp.clientWidth / 0.4));
         applyTourPan();
       }
     });
