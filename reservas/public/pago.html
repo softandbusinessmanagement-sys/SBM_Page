@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pago de reserva · SBM Reservas (demo)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="r-header">
+    <div class="r-wrap r-header-inner">
+      <a class="r-brand" href="index.html">
+        <span class="r-logo" aria-hidden="true">S</span>
+        <span><strong>SBM Reservas</strong><small>Producto demo · hoteles y salones</small></span>
+      </a>
+      <nav class="r-nav" aria-label="Navegación">
+        <span class="r-badge">Pago demo</span>
+        <a href="index.html">Volver a reservar</a>
+        <a href="admin.html">Panel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="r-wrap r-main">
+    <div class="r-two">
+      <section class="r-panel" aria-labelledby="resTitle">
+        <h2 id="resTitle">Estado de tu reserva</h2>
+        <p class="r-hint">Código de reserva: <strong id="resCode">—</strong></p>
+        <p class="r-alert" id="pageAlert" role="status" aria-live="polite"></p>
+        <div id="resBody"><p class="r-hint">Cargando reserva…</p></div>
+        <div class="r-actions">
+          <button class="r-btn ghost" type="button" id="refreshBtn">Actualizar estado</button>
+        </div>
+      </section>
+
+      <section class="r-panel" aria-labelledby="payTitle">
+        <h2 id="payTitle">Cómo pagar</h2>
+        <div id="payInfo"></div>
+        <form id="reportForm">
+          <div class="r-form-grid">
+            <label class="r-field">Método<select id="payMethod"><option>Yape</option><option>Transferencia BCP</option><option>Transferencia interbancaria</option><option>Otro</option></select></label>
+            <label class="r-field">Número de operación<input id="payRef" required maxlength="60" placeholder="Ej. 0123456"></label>
+          </div>
+          <div class="r-actions">
+            <button class="r-btn" type="submit">Reportar pago</button>
+          </div>
+          <p class="r-alert" id="reportAlert" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="r-footer">
+    <div class="r-wrap">SBM Reservas · producto demo de <strong>SBM TECH E.I.R.L.</strong> · <a href="https://www.sbmtech.pe/">sbmtech.pe</a></div>
+  </footer>
+  <script src="pago.js"></script>
+</body>
+</html>

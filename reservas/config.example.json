@@ -1,0 +1,13 @@
+{
+  "hotelName": "Hotel Samay Demo",
+  "currency": "PEN",
+  "adminToken": "sbm-admin-2026",
+  "demoMode": true,
+  "whatsapp": "51973012326",
+  "publicPayment": {
+    "holder": "Hotel Samay",
+    "yape": "999999999",
+    "bcp": "0000000000000",
+    "cci": "00000000000000000000"
+  }
+}

@@ -16,6 +16,7 @@ scripts
 tests
 supabase
 ventas
+reservas
 *.md
 **/*.md
 **/*.test.js

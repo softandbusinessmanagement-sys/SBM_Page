@@ -8,7 +8,8 @@
     "check:links": "node scripts/check-links.mjs",
     "check:quality": "node scripts/check-quality.mjs",
     "check": "npm run check:links && npm run check:quality",
-    "verify": "npm test && npm run check"
+    "verify": "npm test && npm run check",
+    "reservas": "node reservas/server.js"
   },
   "engines": {
     "node": ">=20"

@@ -34,3 +34,16 @@ Abre `http://localhost:8000/ventas/` en el navegador. Los datos quedan guardados
 - La oferta de lanzamiento (3 primeros clientes a S/ 250 por el Arranque) está propuesta en la web; si Joseph decide cambiarla, actualizar `anuncios.html` y la constante `OFERTAS` en `ventas.js`.
 - Las condiciones comerciales están pendientes de revisión legal; la propuesta indica que el contrato final se entrega por escrito.
 - No se guardan contraseñas ni datos bancarios en esta herramienta.
+
+## Página de cobro
+
+- URL para enviar al cliente: `https://www.sbmtech.pe/pago.html?concepto=Paquete%20Arranque&monto=350`
+- Muestra Yape, cuenta BCP soles y CCI interbancario de SBM TECH, con botones para copiar y envío del comprobante por WhatsApp.
+- La página tiene `noindex` y está enlazada desde servicios, pero puede compartirse directo por WhatsApp.
+
+## Producto SBM Reservas
+
+- Código: `reservas/` (backend Node.js sin dependencias; ver `reservas/README.md`).
+- Se ejecuta con `npm run reservas` o `node reservas/server.js` → http://127.0.0.1:8787/
+- Token admin demo: `sbm-admin-2026` (cambiar en `reservas/config.local.json`).
+- Oferta sugerida a hoteles/lodges: implementación desde S/ 1,900 + mantenimiento desde S/ 150/mes.

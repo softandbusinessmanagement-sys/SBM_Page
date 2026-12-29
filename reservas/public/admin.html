@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de reservas · SBM Reservas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="r-header">
+    <div class="r-wrap r-header-inner">
+      <a class="r-brand" href="index.html">
+        <span class="r-logo" aria-hidden="true">S</span>
+        <span><strong>SBM Reservas</strong><small>Panel de administración · demo</small></span>
+      </a>
+      <nav class="r-nav" aria-label="Navegación">
+        <a href="index.html">Página de reservas</a>
+        <button class="r-btn sm ghost r-hidden" type="button" id="logoutBtn">Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="r-wrap r-main">
+    <section id="loginSection" class="r-panel r-login" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Acceso al panel</h2>
+      <p class="r-hint">Ingresa el token de administrador. Por defecto en la demo es <strong>sbm-admin-2026</strong>; cámbialo en <code>config.local.json</code>.</p>
+      <form id="loginForm">
+        <label class="r-field">Token<input id="tokenInput" type="password" autocomplete="current-password" required></label>
+        <p class="r-alert" id="loginAlert" role="status" aria-live="polite"></p>
+        <div class="r-actions"><button class="r-btn" type="submit">Entrar al panel</button></div>
+      </form>
+    </section>
+
+    <section id="adminSection" class="r-hidden" aria-label="Panel de reservas">
+      <div class="r-admin-bar">
+        <div><h1 id="adminHotel" class="r-code">Panel de reservas</h1><p class="r-hint">Gestiona reservas, pagos reportados y tarifas. Los cambios se guardan en el servidor local.</p></div>
+        <div class="r-actions"><button class="r-btn sm ghost" type="button" id="refreshBtn">Actualizar</button></div>
+      </div>
+      <div class="r-stats" id="statsGrid"></div>
+      <div class="r-panel">
+        <h2>Reservas</h2>
+        <p class="r-hint" id="resHint"></p>
+        <div class="r-table-wrap">
+          <table class="r-table">
+            <thead><tr><th>Código</th><th>Huésped</th><th>Habitación</th><th>Fechas</th><th>Total</th><th>Pago reportado</th><th>Estado</th></tr></thead>
+            <tbody id="reservationsBody"></tbody>
+          </table>
+        </div>
+        <p class="r-empty" id="resEmpty" hidden>No hay reservas todavía. Crea una desde la página de reservas.</p>
+      </div>
+      <div class="r-panel">
+        <h2>Habitaciones y tarifas</h2>
+        <p class="r-hint">Ajusta tarifa por noche y unidades disponibles. Se aplica a nuevas reservas y disponibilidad.</p>
+        <div class="r-rooms-edit" id="roomsEdit"></div>
+        <p class="r-alert" id="roomsAlert" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="r-footer">
+    <div class="r-wrap">SBM Reservas · producto demo de <strong>SBM TECH E.I.R.L.</strong> · <a href="https://www.sbmtech.pe/">sbmtech.pe</a></div>
+  </footer>
+  <script src="admin.js"></script>
+</body>
+</html>

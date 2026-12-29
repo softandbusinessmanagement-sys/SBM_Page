@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SBM Reservas · Demo de reservas para hoteles y salones</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="r-header">
+    <div class="r-wrap r-header-inner">
+      <a class="r-brand" href="index.html">
+        <span class="r-logo" aria-hidden="true">S</span>
+        <span><strong>SBM Reservas</strong><small>Producto demo · hoteles y salones</small></span>
+      </a>
+      <nav class="r-nav" aria-label="Navegación">
+        <span class="r-badge">Demo local</span>
+        <a href="admin.html">Panel de administración</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="r-wrap r-main">
+    <section class="r-hero">
+      <div>
+        <span class="r-badge">Producto SBM TECH</span>
+        <h1>Reservas directas para tu hotel, lodge o salón.</h1>
+        <p>El huésped consulta disponibilidad, elige su habitación y deja sus datos. Tú recibes la reserva en un panel, controlas tu inventario y confirmas el pago. Sin comisiones de agencias.</p>
+        <p class="r-alert warn">Demostración funcional: las reservas son de prueba y los pagos no son reales. Cada hotel configura sus propias tarifas y medios de pago.</p>
+      </div>
+      <div class="r-panel">
+        <h2>Buscar disponibilidad</h2>
+        <p class="r-hint">Elige fechas y huéspedes. El sistema muestra solo habitaciones disponibles.</p>
+        <form class="r-search" id="searchForm">
+          <label class="r-field">Llegada<input type="date" id="checkin" required></label>
+          <label class="r-field">Salida<input type="date" id="checkout" required></label>
+          <label class="r-field">Huéspedes
+            <select id="guests"><option value="1">1 huésped</option><option value="2" selected>2 huéspedes</option><option value="3">3 huéspedes</option><option value="4">4 huéspedes</option><option value="5">5 huéspedes</option></select>
+          </label>
+          <button class="r-btn" type="submit">Ver habitaciones</button>
+        </form>
+        <p class="r-alert" id="searchAlert" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="roomsSection" hidden aria-labelledby="roomsTitle">
+      <div class="r-panel">
+        <h2 id="roomsTitle">Habitaciones disponibles</h2>
+        <p class="r-hint" id="roomsHint"></p>
+        <div class="r-rooms" id="roomsGrid"></div>
+      </div>
+    </section>
+
+    <section id="bookingSection" hidden aria-labelledby="bookingTitle">
+      <div class="r-panel">
+        <h2 id="bookingTitle">Completa tu reserva</h2>
+        <p class="r-hint" id="bookingHint"></p>
+        <div id="bookingSummary" class="r-summary"></div>
+        <p class="r-alert" id="bookingAlert" role="status" aria-live="polite"></p>
+        <form id="bookingForm">
+          <div class="r-form-grid">
+            <label class="r-field">Nombre y apellido<input id="guestName" required maxlength="90" autocomplete="name"></label>
+            <label class="r-field">WhatsApp o teléfono<input id="guestPhone" required maxlength="30" inputmode="tel" autocomplete="tel"></label>
+            <label class="r-field">Correo (opcional)<input id="guestEmail" type="email" maxlength="90" autocomplete="email"></label>
+            <label class="r-field">Número de huéspedes<input id="guestCount" type="number" min="1" max="12" value="2" required></label>
+            <label class="r-field full">Pedido especial (opcional)<textarea id="guestNotes" maxlength="300" placeholder="Hora de llegada, cuna, estacionamiento…"></textarea></label>
+          </div>
+          <p class="r-alert info">Al confirmar se registra la reserva en este servidor local con estado «Pendiente». En un hotel real, aquí se muestra el link de pago o los datos de transferencia configurados por el hotel.</p>
+          <div class="r-actions">
+            <button class="r-btn" type="submit">Confirmar reserva</button>
+            <button class="r-btn ghost" type="button" id="cancelBooking">Elegir otra habitación</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="confirmation" hidden aria-labelledby="confirmTitle">
+      <div class="r-panel">
+        <h2 id="confirmTitle">Reserva registrada</h2>
+        <p class="r-hint">Guarda tu código. El hotel lo usará para confirmar disponibilidad y pago.</p>
+        <p class="r-code" id="confirmCode"></p>
+        <div class="r-summary" id="confirmSummary"></div>
+        <p class="r-alert ok">Reserva de demostración creada correctamente. No se realizó ningún cobro.</p>
+        <div class="r-actions">
+          <a class="r-btn" id="payLink" href="pago.html">Ver estado y pago</a>
+          <a class="r-btn ghost" id="whatsappRoom" href="https://wa.me/51973012326" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          <button class="r-btn ghost" type="button" id="newSearch">Hacer otra reserva</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="r-footer">
+    <div class="r-wrap">SBM Reservas · producto demo de <strong>SBM TECH E.I.R.L.</strong> · Huancayo, Perú · <a href="https://www.sbmtech.pe/servicios.html">Conocer SBM TECH</a></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

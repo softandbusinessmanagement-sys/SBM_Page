@@ -69,3 +69,8 @@ custom.css
 
 # Videos finales para redes (se conservan en local; las versiones web sí se publican)
 Videos SBM/
+
+# Producto SBM Reservas: base local y configuración privada
+reservas/data/
+reservas/config.local.json
+reservas/*.log

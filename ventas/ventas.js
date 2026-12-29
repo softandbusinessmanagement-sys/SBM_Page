@@ -48,6 +48,8 @@
     { id: 's6', titulo: 'Cierre del Arranque', texto: 'Perfecto, [nombre]. Para empezar necesitamos: su logo, 5 a 10 fotos propias y las respuestas de estas preguntas. El pago es 50 % al inicio y 50 % antes de publicar. Le envío la propuesta por escrito y coordinamos la fecha de entrega. ¿Le parece hoy?' },
     { id: 's7', titulo: 'Oferta de lanzamiento (3 primeros)', texto: 'Estamos lanzando el servicio de anuncios y los 3 primeros clientes pagan S/ 250 por el paquete Arranque, en lugar de S/ 350, a cambio de que nos permitan mostrar sus resultados reales. Incluye dos imágenes, un video, la campaña configurada y el informe. ¿Le interesa que le reserve uno de los cupos?' },
     { id: 's8', titulo: 'Pedir referidos a un cliente', texto: 'Gracias por confiar en SBM TECH, [nombre]. ¿Conoce a otro negocio al que le vendría bien recibir más mensajes por WhatsApp? Si me recomienda, le doy un descuento en su siguiente pieza o mes.' }
+,
+    { id: 's9', titulo: 'Enviar enlace de pago', texto: 'Perfecto, [nombre]. Puede realizar el pago por Yape o BCP desde este enlace seguro de SBM TECH: https://www.sbmtech.pe/pago.html?concepto=[servicio]&monto=[monto]\nCuando lo hagas, envíame el comprobante por aquí y empezamos. Si prefieres link de pago con tarjeta, también te lo gestiono.' }
   ];
 
   const PLAN = [
