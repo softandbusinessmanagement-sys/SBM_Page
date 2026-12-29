@@ -71,6 +71,16 @@ function stripCode(html) {
     .replace(/<!--[\s\S]*?-->/g, '');
 }
 
+function metaContent(html, key) {
+  for (const tag of html.match(/<meta\b[^>]*>/gi) ?? []) {
+    const nameMatch = tag.match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i);
+    if (!nameMatch || nameMatch[1].toLowerCase() !== key.toLowerCase()) continue;
+    const contentMatch = tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i);
+    if (contentMatch) return contentMatch[1];
+  }
+  return '';
+}
+
 // Per-page structural checks
 const titles = new Map();
 const descriptions = new Map();
@@ -129,6 +139,40 @@ for (const [relativePath, html] of htmlByPath) {
 
     if (!/<meta\s+name=["']viewport["']/i.test(html)) errors.push(`${relativePath}: falta meta viewport.`);
     if (!/<meta\s+charset=["']?utf-8/i.test(html)) errors.push(`${relativePath}: falta meta charset UTF-8.`);
+  }
+
+  const ogImage = metaContent(html, 'og:image');
+  if (publicSeoPages.includes(relativePath)) {
+    for (const [key, label] of [
+      ['og:title', 'título Open Graph'],
+      ['og:description', 'descripción Open Graph'],
+      ['og:url', 'URL Open Graph'],
+      ['og:image', 'imagen Open Graph'],
+      ['twitter:card', 'Twitter Card'],
+      ['twitter:image', 'imagen de Twitter'],
+    ]) {
+      if (!metaContent(html, key)) errors.push(`${relativePath}: falta ${label} (${key}).`);
+    }
+  }
+
+  if (ogImage) {
+    if (!ogImage.startsWith('https://www.sbmtech.pe/')) {
+      errors.push(`${relativePath}: og:image debe ser una URL absoluta de https://www.sbmtech.pe (${ogImage}).`);
+    } else {
+      const localImage = ogImage.replace('https://www.sbmtech.pe/', '').split(/[?#]/)[0];
+      const imagePath = join(root, localImage);
+      if (!existsSync(imagePath)) {
+        errors.push(`${relativePath}: og:image apunta a un archivo inexistente (${localImage}).`);
+      } else if (statSync(imagePath).size < 5000) {
+        errors.push(`${relativePath}: og:image parece vacía o demasiado pequeña (${localImage}).`);
+      }
+    }
+    if (metaContent(html, 'twitter:card') !== 'summary_large_image') {
+      errors.push(`${relativePath}: twitter:card debe ser summary_large_image.`);
+    }
+    if (!metaContent(html, 'twitter:image')) {
+      errors.push(`${relativePath}: falta twitter:image.`);
+    }
   }
 }
 
