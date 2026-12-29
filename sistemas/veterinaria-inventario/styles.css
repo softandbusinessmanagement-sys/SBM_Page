@@ -202,10 +202,10 @@ body[data-mode="demo"] #service-form .form-actions { margin-top: 2px; }
   .attention-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 800px) {
-  .app-shell { grid-template-columns: 1fr; }
-  .sidebar { padding: 14px 14px 10px; }
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { min-width: 0; max-width: 100%; padding: 14px 14px 10px; }
   .brand { padding: 0 4px 13px; }
-  .navigation { display: flex; overflow-x: auto; padding-bottom: 3px; }
+  .navigation { display: flex; min-width: 0; max-width: 100%; overflow-x: auto; padding-bottom: 3px; }
   .nav-link { flex: 0 0 auto; padding: 9px 10px; font-size: 10px; }
   .sidebar-bottom { display: none; }
   .main-content { padding: 19px 14px 24px; }

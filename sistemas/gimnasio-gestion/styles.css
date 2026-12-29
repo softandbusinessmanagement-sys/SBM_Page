@@ -162,10 +162,10 @@ label .form-hint { font-weight: 500; }
   .split-grid { grid-template-columns: minmax(240px, .75fr) minmax(0, 1.3fr); }
 }
 @media (max-width: 850px) {
-  .app-shell { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; padding: 13px 12px 8px; overflow: visible; }
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; min-width: 0; max-width: 100%; height: auto; padding: 13px 12px 8px; overflow: visible; }
   .brand { padding: 0 5px 12px; }
-  .navigation { display: flex; overflow-x: auto; align-items: center; gap: 4px; padding-bottom: 5px; }
+  .navigation { display: flex; min-width: 0; max-width: 100%; overflow-x: auto; align-items: center; gap: 4px; padding-bottom: 5px; }
   .nav-group-label { display: none; }
   .nav-link { flex: 0 0 auto; white-space: nowrap; }
   .sidebar-note { display: none; }

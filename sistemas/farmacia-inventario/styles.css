@@ -100,10 +100,10 @@ tfoot th { background: #f3f8f4; color: var(--green-900); }
   .section-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-  .app-shell { grid-template-columns: 1fr; }
-  .sidebar { padding: 14px 14px 10px; }
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { min-width: 0; max-width: 100%; padding: 14px 14px 10px; }
   .brand { padding: 0 4px 13px; }
-  .navigation { display: flex; overflow-x: auto; padding-bottom: 3px; }
+  .navigation { display: flex; min-width: 0; max-width: 100%; overflow-x: auto; padding-bottom: 3px; }
   .nav-link { white-space: nowrap; padding: 9px 11px; font-size: 12px; }
   .sidebar-note { display: none; }
   .main { padding: 21px 14px 32px; }
