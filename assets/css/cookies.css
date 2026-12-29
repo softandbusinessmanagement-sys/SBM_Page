@@ -51,7 +51,6 @@
 .cookie-btn-primary:hover { filter: brightness(1.07); }
 .cookie-btn-secondary { border-color: rgba(148, 163, 184, .42); background: transparent; color: #eaf2ff; }
 .cookie-btn-secondary:hover { border-color: #67e8f9; color: #67e8f9; }
-.cookie-btn-link { padding-inline: 4px; background: transparent; color: #67e8f9; text-decoration: underline; }
 .cookie-settings-link {
   margin-left: .35rem;
   padding: 0;
@@ -69,5 +68,4 @@
   .cookie-banner-inner { gap: 12px; }
   .cookie-banner-actions { width: 100%; }
   .cookie-banner-actions .cookie-btn { flex: 1 1 150px; }
-  .cookie-btn-link { flex: 1 1 100%; min-height: 28px; }
-}
+  }

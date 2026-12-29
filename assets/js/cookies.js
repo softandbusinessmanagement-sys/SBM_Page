@@ -131,7 +131,6 @@
       + '  <div class="cookie-banner-actions">'
       + '    <button type="button" class="cookie-btn cookie-btn-primary" data-cookie-accept>Aceptar cookies</button>'
       + '    <button type="button" class="cookie-btn cookie-btn-secondary" data-cookie-reject>Solo necesarias</button>'
-      + '    <a class="cookie-btn cookie-btn-link" href="/cookies.html">Política</a>'
       + '  </div>'
       + '</div>';
     document.body.appendChild(banner);
