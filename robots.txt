@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /ventas/
 
 Sitemap: https://www.sbmtech.pe/sitemap.xml

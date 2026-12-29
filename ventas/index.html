@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Centro de ventas · SBM TECH</title>
+  <meta name="description" content="Herramienta interna de SBM TECH para prospectos, propuestas comerciales, guiones de WhatsApp y plan de ventas.">
+  <link rel="icon" type="image/png" href="../assets/images/logos/sbmtech-logo.png">
+  <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="ventas.css?v=20261228a">
+</head>
+<body>
+  <header class="v-top">
+    <div class="v-wrap v-top-inner">
+      <a class="v-brand" href="../index.html">
+        <img src="../assets/images/logos/sbmtech-logo.png" alt="" width="38" height="38">
+        <span><strong>SBM TECH</strong><small>Centro de ventas · uso interno</small></span>
+      </a>
+      <div class="v-top-actions">
+        <a href="../anuncios.html" target="_blank" rel="noopener noreferrer">Página de anuncios</a>
+        <a href="../servicios.html" target="_blank" rel="noopener noreferrer">Servicios y precios</a>
+        <span class="v-pill">Datos guardados en este navegador</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="v-tabs" aria-label="Secciones del centro de ventas">
+    <div class="v-wrap v-tabs-inner">
+      <button class="v-tab is-active" type="button" data-tab="pipeline"><i class="fa-solid fa-users" aria-hidden="true"></i> Prospectos <span class="v-count" id="tabCount">0</span></button>
+      <button class="v-tab" type="button" data-tab="propuesta"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> Propuesta</button>
+      <button class="v-tab" type="button" data-tab="guiones"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Guiones</button>
+      <button class="v-tab" type="button" data-tab="plan"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Plan 14 días</button>
+    </div>
+  </nav>
+
+  <main class="v-wrap v-main">
+    <section class="v-panel" id="panel-pipeline" aria-labelledby="tituloPipeline">
+      <h1 class="sr-only" id="tituloPipeline">Prospectos y seguimiento comercial</h1>
+      <div class="v-kpis">
+        <div class="v-kpi"><span>Prospectos</span><strong id="kpiTotal">0</strong></div>
+        <div class="v-kpi"><span>Contactados</span><strong id="kpiContactados">0</strong></div>
+        <div class="v-kpi"><span>Propuestas</span><strong id="kpiPropuestas">0</strong></div>
+        <div class="v-kpi"><span>Cerrados</span><strong id="kpiCerrados">0</strong></div>
+        <div class="v-kpi is-money"><span>Ingreso cerrado + potencial</span><strong id="kpiMonto">S/ 0</strong></div>
+      </div>
+
+      <div class="v-card">
+        <div class="v-toolbar">
+          <input class="v-input" id="searchProspects" type="search" placeholder="Buscar negocio, rubro o zona…" aria-label="Buscar prospectos" autocomplete="off">
+          <button class="v-btn primary" type="button" id="btnNewProspect"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nuevo prospecto</button>
+          <button class="v-btn" type="button" id="btnExportCsv"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Exportar CSV</button>
+          <button class="v-btn" type="button" id="btnResetData" title="Vuelve a cargar la lista inicial de prospectos"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Restaurar</button>
+        </div>
+
+        <form class="v-card" id="prospectForm" hidden>
+          <h2 id="formTitle">Nuevo prospecto</h2>
+          <p class="v-hint">Registra el negocio, su contacto público y el siguiente paso. Los cambios se guardan en este navegador.</p>
+          <input type="hidden" id="editId">
+          <div class="v-form-grid">
+            <label>Negocio *<input class="v-input" name="negocio" id="fNegocio" required maxlength="90"></label>
+            <label>Rubro<select class="v-input" name="rubro" id="fRubro"><option>Hotel / hospedaje</option><option>Lodge / cabañas</option><option>Salón de eventos</option><option>Restaurante / cafetería</option><option>Tienda / boutique</option><option>Turismo / recreo</option><option>Otro</option></select></label>
+            <label>Zona<input class="v-input" name="zona" id="fZona" maxlength="70" placeholder="Ej. Huancayo centro"></label>
+            <label>Teléfono / WhatsApp<input class="v-input" name="telefono" id="fTelefono" maxlength="30" placeholder="9xx xxx xxx"></label>
+            <label>Correo<input class="v-input" name="email" id="fEmail" type="email" maxlength="90"></label>
+            <label>Web o red social<input class="v-input" name="web" id="fWeb" maxlength="160" placeholder="https://..."></label>
+            <label>Oferta sugerida<select class="v-input" name="oferta" id="fOferta"></select></label>
+            <label>Estado<select class="v-input" name="estado" id="fEstado"><option>Nuevo</option><option>Contactado</option><option>Interesado</option><option>Propuesta enviada</option><option>Cerrado</option><option>Perdido</option></select></label>
+            <label>Siguiente acción<input class="v-input" name="siguiente" id="fSiguiente" maxlength="120" placeholder="Ej. Llamar el martes"></label>
+            <label class="full">Notas<textarea class="v-input" name="notas" id="fNotas" maxlength="500" placeholder="Qué vende, qué necesita, qué se conversó"></textarea></label>
+          </div>
+          <div class="v-form-actions">
+            <button class="v-btn primary" type="submit"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Guardar prospecto</button>
+            <button class="v-btn" type="button" id="btnCancelProspect">Cancelar</button>
+          </div>
+        </form>
+
+        <div class="v-table-wrap">
+          <table class="v-table">
+            <thead>
+              <tr><th>Negocio</th><th>Contacto</th><th>Oferta</th><th>Estado</th><th>Siguiente paso</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="prospectRows"></tbody>
+          </table>
+        </div>
+        <p class="v-empty" id="emptyProspects" hidden>No hay prospectos con ese filtro.</p>
+        <p class="v-note" style="margin-top:12px"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Los teléfonos y webs iniciales provienen de páginas públicas de cada negocio (fuente indicada en la ficha). Verifica siempre el contacto antes de escribir y respeta sus preferencias. No envíes mensajes masivos sin permiso.</p>
+      </div>
+    </section>
+
+    <section class="v-panel" id="panel-propuesta" hidden aria-labelledby="tituloPropuesta">
+      <h1 class="sr-only" id="tituloPropuesta">Generador de propuestas comerciales</h1>
+      <div class="v-card no-print">
+        <h2>Propuesta lista para enviar o imprimir</h2>
+        <p class="v-hint">Elige un prospecto o escribe el nombre del negocio, el paquete y el precio. Se genera una propuesta imprimible y un mensaje de WhatsApp.</p>
+        <div class="v-form-grid">
+          <label>Prospecto<select class="v-input" id="propProspecto"><option value="">— Escribir negocio nuevo —</option></select></label>
+          <label>Negocio *<input class="v-input" id="propNegocio" required maxlength="90" placeholder="Nombre del negocio"></label>
+          <label>Contacto<input class="v-input" id="propContacto" maxlength="70" placeholder="Nombre de la persona (opcional)"></label>
+          <label>Teléfono / WhatsApp<input class="v-input" id="propTelefono" maxlength="30" placeholder="9xx xxx xxx"></label>
+          <label>Paquete<select class="v-input" id="propOferta"></select></label>
+          <label>Precio personalizado (S/)<input class="v-input" id="propPrecio" type="number" min="0" step="10" placeholder="Vacío = precio del paquete"></label>
+          <label>Fecha<input class="v-input" id="propFecha" type="date"></label>
+          <label>Validez (días)<input class="v-input" id="propValidez" type="number" min="1" max="30" value="7"></label>
+          <label class="full">Observación para el cliente<input class="v-input" id="propNota" maxlength="220" placeholder="Ej. Incluye una ronda adicional de cambios"></label>
+        </div>
+        <div class="v-form-actions">
+          <button class="v-btn primary" type="button" id="btnBuildProposal"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Generar propuesta</button>
+          <button class="v-btn" type="button" id="btnPrintProposal"><i class="fa-solid fa-print" aria-hidden="true"></i> Imprimir / PDF</button>
+          <button class="v-btn wa" type="button" id="btnProposalWa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar por WhatsApp</button>
+          <button class="v-btn" type="button" id="btnCopyProposal"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copiar mensaje</button>
+        </div>
+      </div>
+      <div class="v-prop-preview" id="proposalPreview">
+        <div class="v-card"><p class="v-hint">Genera una propuesta para verla aquí.</p></div>
+      </div>
+    </section>
+
+    <section class="v-panel" id="panel-guiones" hidden aria-labelledby="tituloGuiones">
+      <h1 class="sr-only" id="tituloGuiones">Guiones de venta para WhatsApp</h1>
+      <div class="v-card">
+        <h2>Guiones listos para copiar</h2>
+        <p class="v-hint">Personaliza [negocio] y [nombre]. El primer mensaje no lleva precio; el precio se envía cuando lo preguntan.</p>
+        <div class="v-scripts" id="scriptsList"></div>
+      </div>
+    </section>
+
+    <section class="v-panel" id="panel-plan" hidden aria-labelledby="tituloPlan">
+      <h1 class="sr-only" id="tituloPlan">Plan de ventas de 14 días</h1>
+      <div class="v-card">
+        <h2>Plan de 14 días para cerrar los primeros clientes</h2>
+        <p class="v-hint">Marca cada tarea al completarla. El avance se guarda en este navegador.</p>
+        <div class="v-progress" aria-label="Avance del plan"><i id="planProgress"></i></div>
+        <p class="v-hint" id="planProgressText">0 de 0 tareas completadas</p>
+        <div class="v-plan" id="planList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="v-toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="print-area" aria-hidden="true"></div>
+  <script src="ventas.js?v=20261228a"></script>
+</body>
+</html>
