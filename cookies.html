@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Política de Cookies de SBM TECH: uso de almacenamiento local, recursos de terceros y cómo gestionar tus preferencias.">
+  <meta name="description" content="Política de Cookies de SBM TECH: cookies propias, medición anónima con consentimiento, almacenamiento local y recursos de terceros.">
   <meta name="theme-color" content="#070b17">
   <title>Política de Cookies | SBM TECH</title>
   <link rel="canonical" href="https://www.sbmtech.pe/cookies.html">
   <link rel="icon" type="image/png" href="assets/images/logos/sbmtech-logo.png">
   <link rel="stylesheet" href="assets/css/legal.css">
   <meta property="og:title" content="Política de Cookies | SBM TECH">
-  <meta property="og:description" content="Política de Cookies de SBM TECH: uso de almacenamiento local, recursos de terceros y cómo gestionar tus preferencias.">
+  <meta property="og:description" content="Política de Cookies de SBM TECH: cookies propias, medición anónima con consentimiento, almacenamiento local y recursos de terceros.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.sbmtech.pe/cookies.html">
   <meta property="og:image" content="https://www.sbmtech.pe/assets/images/og-image.png">
@@ -18,8 +18,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Política de Cookies | SBM TECH">
-  <meta name="twitter:description" content="Política de Cookies de SBM TECH: uso de almacenamiento local, recursos de terceros y cómo gestionar tus preferencias.">
+  <meta name="twitter:description" content="Política de Cookies de SBM TECH: cookies propias, medición anónima con consentimiento, almacenamiento local y recursos de terceros.">
   <meta name="twitter:image" content="https://www.sbmtech.pe/assets/images/og-image.png">
+  <link rel="stylesheet" href="assets/css/cookies.css?v=20261229a">
 </head>
 <body class="legal-page">
   <header class="legal-header">
@@ -40,12 +41,32 @@
     <article class="legal-card">
       <p class="legal-eyebrow">Información legal</p>
       <h1>Política de Cookies</h1>
-      <p class="legal-updated">Última actualización: 20 de diciembre de 2026</p>
+      <p class="legal-updated">Última actualización: 29 de diciembre de 2026</p>
 
       <p>Esta política explica cómo <strong>SBM TECH E.I.R.L.</strong> utiliza cookies y tecnologías similares en <a href="https://www.sbmtech.pe">www.sbmtech.pe</a>.</p>
 
-      <h2>1. ¿Usamos cookies propias?</h2>
-      <p>Actualmente el sitio <strong>no instala cookies publicitarias, de perfilado ni de analítica propias</strong>. Tampoco utilizamos píxeles de redes sociales ni herramientas de seguimiento de terceros con fines publicitarios.</p>
+      <h2>1. ¿Qué cookies usamos?</h2>
+      <p>Usamos únicamente cookies propias y <strong>no instalamos cookies publicitarias, de perfilado ni píxeles de redes sociales</strong>. La medición de visitas y clics es agregada y solo se activa si das tu consentimiento.</p>
+      <table class="legal-table">
+        <thead>
+          <tr><th>Cookie</th><th>Tipo</th><th>Finalidad</th><th>Duración</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>sbm_consent</code></td>
+            <td>Necesaria</td>
+            <td>Recuerda si aceptaste o rechazaste las cookies de medición. No permite identificarte.</td>
+            <td>6 meses</td>
+          </tr>
+          <tr>
+            <td><code>sbm_visitor</code></td>
+            <td>Analítica anónima (opcional)</td>
+            <td>Identificador aleatorio que se usa solo para contar visitantes únicos por día de forma agregada. No se asocia a tu identidad ni se usa para publicidad. Solo se crea si pulsas «Aceptar cookies»; se elimina si eliges «Solo necesarias».</td>
+            <td>6 meses</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>La cookie necesaria <code>sbm_consent</code> se guarda siempre para recordar tu decisión. Las mediciones de páginas vistas y clics en botones de WhatsApp se envían a nuestro propio endpoint <code>/api/track</code> y solo se registran si aceptas la cookie de medición; si la rechazas, no se envía ningún evento.</p>
 
       <h2>2. Almacenamiento local</h2>
       <p>Algunas herramientas y demos guardan información en el almacenamiento local (<em>localStorage</em>) de tu navegador para funcionar. Esta información permanece en tu dispositivo y no se envía automáticamente a nuestros servidores. Ejemplos:</p>
@@ -67,10 +88,15 @@
       <h2>3. Recursos de terceros</h2>
       <p>El sitio carga recursos desde CDNs y servicios externos para mostrar tipografías, iconos, bibliotecas y algunas imágenes. Al conectarte a esos servicios, el tercero puede registrar tu dirección IP y datos técnicos de la solicitud conforme a su propia política de privacidad. Estos servicios incluyen Google Fonts, cdnjs (Cloudflare), jsDelivr, Unsplash, Font Awesome, Supabase y Google Identity. Cuando se habilite el pago con Mercado Pago, serás redirigido a su sitio y Mercado Pago podrá usar sus propias cookies conforme a su política. No utilizamos estos recursos para identificarte con fines publicitarios.</p>
 
-      <h2>4. Cambios futuros y consentimiento</h2>
-      <p>Si en el futuro incorporamos analítica o cookies no esenciales, actualizaremos esta política y solicitaremos tu consentimiento cuando corresponda, ofreciendo opciones para aceptarlas o rechazarlas.</p>
+      <h2>4. Cómo aceptar, rechazar o cambiar tu elección</h2>
+      <p>La primera vez que visitas el sitio verás un aviso con las opciones <strong>Aceptar cookies</strong> y <strong>Solo necesarias</strong>. Puedes cambiar tu elección en cualquier momento desde el enlace <strong>Preferencias de cookies</strong> disponible en el pie de página o con el siguiente botón:</p>
+      <p><button type="button" class="cookie-settings-link" data-cookie-settings>Cambiar mis preferencias de cookies</button></p>
+      <p>También puedes eliminar las cookies desde la configuración de tu navegador. Si rechazas la medición, seguirás navegando con normalidad y solo se conservará la cookie necesaria para recordar tu decisión.</p>
 
-      <h2>5. Más información</h2>
+      <h2>5. Cambios futuros</h2>
+      <p>Si en el futuro incorporamos nuevas cookies o servicios de analítica, actualizaremos esta política y solicitaremos tu consentimiento cuando corresponda, ofreciendo opciones para aceptarlas o rechazarlas.</p>
+
+      <h2>6. Más información</h2>
       <p>Para dudas sobre esta política, escríbenos a <a href="mailto:sbm.tech.eirl@gmail.com">sbm.tech.eirl@gmail.com</a>. Consulta también nuestra <a href="privacidad.html">Política de Privacidad</a>.</p>
     </article>
   </main>
@@ -86,5 +112,6 @@
     </nav>
     <span>&copy; 2026 SBM TECH E.I.R.L.</span>
   </footer>
+  <script src="assets/js/cookies.js?v=20261229a" defer></script>
 </body>
 </html>

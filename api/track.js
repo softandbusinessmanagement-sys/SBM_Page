@@ -7,8 +7,9 @@
  * Si falta Upstash, responde 202 y no rompe la navegación del visitante.
  */
 const DEFAULT_ORIGINS = ['https://sbmtech.pe', 'https://www.sbmtech.pe'];
-const ALLOWED_EVENTS = new Set(['whatsapp', 'form', 'pago', 'llamada']);
+const ALLOWED_EVENTS = new Set(['whatsapp', 'form', 'pago', 'llamada', 'pageview']);
 const KEY_PATTERN = /^[a-z0-9][a-z0-9-]{0,39}$/;
+const VISITOR_PATTERN = /^[a-f0-9]{16,40}$/i;
 
 function respond(res, status, payload) {
   res.setHeader('Cache-Control', 'no-store');
@@ -94,31 +95,45 @@ function parseHash(result) {
   return out;
 }
 
-async function recordClick(event, source) {
+function visitorKey(date) {
+  return `sbm:track:visitors:${date}`;
+}
+
+async function recordClick(event, source, visitor) {
   const date = new Date().toISOString().slice(0, 10);
   const counterKey = `${event}:${source}`;
-  const result = await redisPipeline([
+  const commands = [
     ['HINCRBY', 'sbm:track:total', counterKey, '1'],
     ['HINCRBY', dayKey(date), counterKey, '1'],
     ['EXPIRE', dayKey(date), '5184000'],
-  ]);
+  ];
+  if (event === 'pageview' && visitor) {
+    commands.push(['PFADD', visitorKey(date), visitor], ['EXPIRE', visitorKey(date), '5184000']);
+  }
+  const result = await redisPipeline(commands);
   return result.configured;
 }
 
 async function fetchStats() {
   const days = lastDays(14);
-  const commands = [['HGETALL', 'sbm:track:total']].concat(days.map((day) => ['HGETALL', dayKey(day)]));
+  const commands = [['HGETALL', 'sbm:track:total']];
+  days.forEach((day) => {
+    commands.push(['HGETALL', dayKey(day)], ['PFCOUNT', visitorKey(day)]);
+  });
   const result = await redisPipeline(commands);
   if (!result.configured) return { configured: false, data: null };
   const rows = Array.isArray(result.data) ? result.data : [];
   const total = parseHash(rows[0] && rows[0].result);
   const byDay = {};
+  const uniqueByDay = {};
   days.forEach((day, idx) => {
-    const hash = parseHash(rows[idx + 1] && rows[idx + 1].result);
+    const hash = parseHash(rows[1 + idx * 2] && rows[1 + idx * 2].result);
     const sum = Object.values(hash).reduce((a, b) => a + b, 0);
     if (sum > 0) byDay[day] = sum;
+    const uniques = Number(rows[2 + idx * 2] && rows[2 + idx * 2].result) || 0;
+    if (uniques > 0) uniqueByDay[day] = uniques;
   });
-  return { configured: true, total, byDay };
+  return { configured: true, total, byDay, uniqueByDay };
 }
 
 function escapeHtml(value) {
@@ -131,12 +146,12 @@ function renderDashboard(stats) {
     ? entries.map(([key, count]) => `<tr><td>${escapeHtml(key)}</td><td>${count}</td></tr>`).join('')
     : '<tr><td colspan="2">Todavía no hay clics registrados.</td></tr>';
   const dayRows = Object.entries(stats.byDay || {}).sort((a, b) => b[0].localeCompare(a[0]))
-    .map(([day, count]) => `<tr><td>${escapeHtml(day)}</td><td>${count}</td></tr>`).join('');
+    .map(([day, count]) => `<tr><td>${escapeHtml(day)}</td><td>${count}</td><td>${Number((stats.uniqueByDay || {})[day]) || 0}</td></tr>`).join('');
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Métricas de clics · SBM TECH</title></head><body>` +
-    '<h1>Métricas de clics de WhatsApp</h1>' +
-    '<p>Conteo por evento y demo. Solo se guarda el nombre de la página y el tipo de evento; no se almacenan datos personales.</p>' +
-    '<h2>Totales por demo</h2><table border="1" cellpadding="6"><thead><tr><th>Demo / evento</th><th>Clics</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    (dayRows ? '<h2>Últimos 14 días</h2><table border="1" cellpadding="6"><thead><tr><th>Fecha (UTC)</th><th>Clics</th></tr></thead><tbody>' + dayRows + '</tbody></table>' : '') +
+    '<h1>Métricas de visitas y clics</h1>' +
+    '<p>Conteo por evento y demo. Solo se guarda el nombre de la página, el tipo de evento y un identificador anónimo para contar visitantes únicos por día; no se almacenan datos personales.</p>' +
+    '<h2>Totales por demo</h2><table border="1" cellpadding="6"><thead><tr><th>Demo / evento</th><th>Total</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    (dayRows ? '<h2>Últimos 14 días</h2><table border="1" cellpadding="6"><thead><tr><th>Fecha (UTC)</th><th>Eventos</th><th>Visitantes únicos</th></tr></thead><tbody>' + dayRows + '</tbody></table>' : '') +
     '</body></html>';
 }
 
@@ -183,10 +198,11 @@ module.exports = async function trackHandler(req, res) {
   const event = String(body.event || 'whatsapp').toLowerCase();
   if (!ALLOWED_EVENTS.has(event)) return respond(res, 400, { error: 'invalid_event' });
   const source = cleanSource(body.source || body.page || 'otro');
+  const visitor = typeof body.visitor === 'string' && VISITOR_PATTERN.test(body.visitor) ? body.visitor.toLowerCase() : '';
   if (!redisConfig()) return respond(res, 202, { ok: true, stored: false });
 
   try {
-    const stored = await recordClick(event, source);
+    const stored = await recordClick(event, source, visitor);
     return respond(res, 200, { ok: true, stored });
   } catch (error) {
     console.error('Track error:', error.message);

@@ -13,7 +13,11 @@
   }
 
   var lastSent = {};
+  function hasConsent() {
+    return !!(window.SBMCookies && typeof window.SBMCookies.canMeasure === 'function' && window.SBMCookies.canMeasure());
+  }
   function track(event) {
+    if (!hasConsent()) return;
     try {
       var source = getSource();
       var key = event + ':' + source;

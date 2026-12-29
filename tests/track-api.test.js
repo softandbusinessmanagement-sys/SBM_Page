@@ -98,14 +98,35 @@ test('con Upstash incrementa el contador por evento y demo', async () => {
   });
 });
 
-test('estadísticas protegidas por token y formato JSON', async () => {
-  global.fetch = async () => ({
-    ok: true,
-    json: async () => [
-      { result: ['whatsapp:xians-hotel', '3', 'whatsapp:anuncios', '2'] },
-      ...Array.from({ length: 14 }, (_, i) => ({ result: i === 0 ? ['whatsapp:xians-hotel', '1'] : [] })),
-    ],
+test('registra página vista con visitante anónimo usando HyperLogLog', async () => {
+  const calls = [];
+  global.fetch = async (url, options) => {
+    calls.push({ url, options, body: JSON.parse(options.body) });
+    return { ok: true, json: async () => [{ result: 1 }, { result: 1 }, { result: 1 }, { result: 1 }, { result: 1 }] };
+  };
+  await withEnvironment({ UPSTASH_REDIS_REST_URL: 'https://redis.example', UPSTASH_REDIS_REST_TOKEN: 'secret' }, async () => {
+    const res = await invoke({ body: { event: 'pageview', source: 'inicio', visitor: 'A1B2C3D4E5F60718' } });
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.stored, true);
+    assert.equal(calls.length, 1);
+    assert.deepEqual(calls[0].body[0], ['HINCRBY', 'sbm:track:total', 'pageview:inicio', '1']);
+    assert.equal(calls[0].body[3][0], 'PFADD');
+    assert.match(calls[0].body[3][1], /^sbm:track:visitors:\d{4}-\d{2}-\d{2}$/);
+    assert.equal(calls[0].body[3][2], 'a1b2c3d4e5f60718');
+    assert.equal(calls[0].body[4][0], 'EXPIRE');
+    const badVisitor = await invoke({ body: { event: 'pageview', source: 'inicio', visitor: 'no-es-id' } });
+    assert.equal(badVisitor.statusCode, 200);
+    assert.equal(calls[1].body.length, 3);
   });
+});
+
+test('estadísticas protegidas por token y formato JSON', async () => {
+  const rows = [{ result: ['whatsapp:xians-hotel', '3', 'whatsapp:anuncios', '2', 'pageview:inicio', '5'] }];
+  for (let i = 0; i < 14; i += 1) {
+    rows.push({ result: i === 0 ? ['whatsapp:xians-hotel', '1', 'pageview:inicio', '2'] : [] });
+    rows.push({ result: i === 0 ? 4 : 0 });
+  }
+  global.fetch = async () => ({ ok: true, json: async () => rows });
   await withEnvironment({
     UPSTASH_REDIS_REST_URL: 'https://redis.example',
     UPSTASH_REDIS_REST_TOKEN: 'secret',
@@ -117,10 +138,13 @@ test('estadísticas protegidas por token y formato JSON', async () => {
     assert.equal(ok.statusCode, 200);
     assert.equal(ok.body.total['whatsapp:xians-hotel'], 3);
     assert.equal(ok.body.total['whatsapp:anuncios'], 2);
-    assert.equal(Object.values(ok.body.byDay)[0], 1);
+    assert.equal(ok.body.total['pageview:inicio'], 5);
+    assert.equal(Object.values(ok.body.byDay)[0], 3);
+    assert.equal(Object.values(ok.body.uniqueByDay)[0], 4);
     const html = await invoke({ method: 'GET', url: '/api/track?stats=1&token=token-123' });
     assert.equal(html.statusCode, 200);
-    assert.match(html.sent, /Métricas de clics de WhatsApp/);
+    assert.match(html.sent, /Métricas de visitas y clics/);
     assert.match(html.sent, /whatsapp:xians-hotel/);
+    assert.match(html.sent, /Visitantes únicos/);
   });
 });
