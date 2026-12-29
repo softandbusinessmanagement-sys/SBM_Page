@@ -64,6 +64,10 @@
     {
       "source": "/api/complaints",
       "destination": "/api/complaints.js"
+    },
+    {
+      "source": "/api/track",
+      "destination": "/api/track.js"
     }
   ],
   "redirects": [
