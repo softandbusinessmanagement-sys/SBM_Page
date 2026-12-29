@@ -32,3 +32,6 @@ sistemas/ontable/dashboard
 sistemas/inventario-main/sg.js
 **/Code.gs
 **/apps-script
+
+# Demo privada de prospecto (no se publica en el sitio)
+demos/finca-madero
