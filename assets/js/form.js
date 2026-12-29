@@ -99,15 +99,14 @@ function initContactForm() {
             })
             .catch(error => {
                 console.error('Error sending contact form:', error);
-                const message = error.status === 429
-                    ? 'Se alcanzó el límite temporal de envíos. Inténtalo de nuevo en un minuto.'
-                    : error.status === 503
-                        ? 'El servicio de contacto no está disponible por el momento. Inténtalo más tarde.'
-                        : 'No se pudo enviar tu mensaje. Inténtalo de nuevo más tarde.';
-                showNotification('danger', 'No se pudo enviar', message);
+                const limitReached = error.status === 429;
+                const message = limitReached
+                    ? 'Se alcanzó el límite temporal de envíos por correo. Tu consulta ya está lista en WhatsApp para enviarla ahora mismo.'
+                    : 'El envío por correo no está disponible en este momento. Tu consulta ya está lista en WhatsApp para que la envíes directamente.';
+                showNotification(limitReached ? 'warning' : 'info', 'Envía tu consulta por WhatsApp', message, 7000);
                 showContactFormStatus(
                     form,
-                    'No se pudo confirmar el envío por correo. WhatsApp puede seguir preparado; revisa el enlace antes de volver a enviar.',
+                    'El envío por correo no está disponible ahora, pero WhatsApp quedó preparado con tu mensaje. Revísalo y pulsa enviar para que tu consulta llegue directamente.',
                     whatsappUrl
                 );
             })
