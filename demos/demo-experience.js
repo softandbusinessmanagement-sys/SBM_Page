@@ -83,7 +83,8 @@
   };
 
   const params = new URLSearchParams(window.location.search);
-  const demo = demos[params.get('demo')];
+  const demoKey = params.get('demo') || 'inventory';
+  const demo = demos[demoKey];
   const experience = document.getElementById('experience');
   const title = document.querySelector('[data-demo-title]');
   const description = document.querySelector('[data-demo-description]');
@@ -209,7 +210,7 @@
   stageName.textContent = demo.stageName;
   stageIndex.textContent = '01 — 03';
   caption.textContent = demo.caption;
-  stage.dataset.demo = params.get('demo');
+  stage.dataset.demo = demoKey;
   features.replaceChildren(...demo.features.map((feature) => {
     const item = document.createElement('li');
     item.textContent = feature;
