@@ -1,6 +1,6 @@
 # Herramientas de SBM TECH
 
-Las veinte herramientas del catálogo tienen un flujo de navegador local. No requieren cuenta y no sincronizan datos con un servidor. Las funciones que necesitan IA remota, alojamiento público, firma digital certificada, pagos o una base de datos multiempresa no se presentan como disponibles.
+Las veintiuna herramientas del catálogo tienen un flujo de navegador local. No requieren cuenta y no sincronizan datos con un servidor. Las funciones que necesitan IA remota, alojamiento público, firma digital certificada, pagos o una base de datos multiempresa no se presentan como disponibles.
 
 | Herramienta | Ruta | Flujo principal |
 |---|---|---|
@@ -24,10 +24,11 @@ Las veinte herramientas del catálogo tienen un flujo de navegador local. No req
 | MENUPRO | `menupro/index.html` | Edita identidad, productos, categorías, precios y disponibilidad; guarda un borrador, previsualiza, imprime o descarga una carta HTML autónoma. No publica una URL. |
 | BIOPRO | `biopro/index.html` | Crea una tarjeta profesional descargable como HTML local. No la aloja en internet. |
 | WEBTOOLS PRO | `webtools/index.html` | Valida JSON, transforma URL/Base64, cuenta palabras, crea contraseñas y convierte colores. |
+| DIAGRAMPRO | `diagrampro/index.html` | Diseña diagramas entidad-relación con tablas, PK/FK, relaciones 1:1, 1:N y N:M, validación de coherencia, estilos personalizables y exportación SQL (PostgreSQL, MySQL, SQLite), SVG y JSON. |
 
 ## Diseño y organización
 
-Las 20 herramientas comparten la base oscura azul marino de SBM TECH, con cian eléctrico y violeta como colores de marca; cada herramienta tiene un acento azul o violeta propio para distinguir acciones, estados e iconografía. Los encabezados muestran el isotipo oficial junto al icono representativo de cada herramienta, y el catálogo principal retoma sus acentos. Quince herramientas usan el kit compartido (`shared/sbm-kit.css`, `shared/sbm-apps.css` y `shared/sbm-kit.js`), mientras que cinco (`calculapro`, `cotizapro`, `excelpro`, `menupro`, `pdfmaster`) usan `../assets/css/tools.css` y sus propios flujos. Las vistas de documentos y las áreas de previsualización imprimible pueden conservar tonos de papel para representar fielmente el resultado exportado.
+Las 21 herramientas comparten la base oscura azul marino de SBM TECH, con cian eléctrico y violeta como colores de marca; cada herramienta tiene un acento azul o violeta propio para distinguir acciones, estados e iconografía. Los encabezados muestran el isotipo oficial junto al icono representativo de cada herramienta, y el catálogo principal retoma sus acentos. Quince herramientas usan el kit compartido (`shared/sbm-kit.css`, `shared/sbm-apps.css` y `shared/sbm-kit.js`), mientras que cinco (`calculapro`, `cotizapro`, `excelpro`, `menupro`, `pdfmaster`) usan `../assets/css/tools.css` y sus propios flujos. Las vistas de documentos y las áreas de previsualización imprimible pueden conservar tonos de papel para representar fielmente el resultado exportado.
 
 El lenguaje de cada pantalla describe el alcance real: las herramientas de IA basadas en plantillas no se presentan como modelos de IA, los documentos se identifican como borradores cuando corresponde y las estimaciones no se anuncian como resultados exactos. Los formularios compartidos incluyen validación nativa para los campos esenciales y límites no negativos en entradas numéricas.
 

@@ -106,7 +106,7 @@ para conocer su alcance y configuración.
 
 ## Catálogo de herramientas
 
-El repositorio incluye 20 herramientas web. La mayoría procesa la información
+El repositorio incluye 21 herramientas web. La mayoría procesa la información
 localmente en el navegador; sus funciones, límites y dependencias están
 detallados en el [README del catálogo](tools/README.md).
 
@@ -131,6 +131,7 @@ detallados en el [README del catálogo](tools/README.md).
 | LINKPRO | Crear enlaces de contacto y códigos QR estáticos. | [Abrir](tools/linkpro/index.html) |
 | MENUPRO | Diseñar una carta y descargarla como archivo HTML autónomo. | [Abrir](tools/menupro/index.html) |
 | BIOPRO | Crear una tarjeta profesional descargable como HTML local. | [Abrir](tools/biopro/index.html) |
+| DIAGRAMPRO | Diseñar diagramas entidad-relación y generar SQL para PostgreSQL, MySQL o SQLite, con validación y exportación SVG/JSON. | [Abrir](tools/diagrampro/index.html) |
 | WEBTOOLS PRO | Utilidades para JSON, URL, Base64, texto, contraseñas y colores. | [Abrir](tools/webtools/index.html) |
 
 ## Servicios y líneas de trabajo

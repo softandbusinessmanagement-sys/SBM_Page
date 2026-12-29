@@ -3,7 +3,7 @@
 Lee este archivo completo antes de editar código, mover archivos o desplegar.
 
 ## 1. Qué es este proyecto
-Sitio web corporativo, catálogo de **20 herramientas web locales**, **demos por rubro y de clientes reales**, y **sistemas de gestión** de **SBM TECH E.I.R.L.** (Huancayo, Perú).
+Sitio web corporativo, catálogo de **21 herramientas web locales**, **demos por rubro y de clientes reales**, y **sistemas de gestión** de **SBM TECH E.I.R.L.** (Huancayo, Perú).
 - **Producción:** `https://www.sbmtech.pe` (alojado en Vercel, rama `main`).
 - **Stack:** HTML5, CSS3 y JavaScript Vanilla (sin bundler ni paso de compilación en el sitio principal), más 2 funciones serverless de Vercel (`api/contact.js`, `api/complaints.js`) y migraciones SQL de Supabase (`supabase/migrations/`).
 - **Node.js:** `>=20` (sin dependencias npm en la raíz; las pruebas usan `node:test`).
@@ -21,7 +21,7 @@ Sitio web corporativo, catálogo de **20 herramientas web locales**, **demos por
    - Toda nueva tabla en `supabase/migrations/` **debe** activar `ENABLE ROW LEVEL SECURITY` y **no debe** conceder `INSERT/UPDATE/DELETE/ALL` a `anon`.
    - En funciones serverless (`api/*.js`), usa `getClientIp(req)` priorizando `x-vercel-forwarded-for` y `x-real-ip`, valida origen y `Content-Type: application/json`, y escapa/sanitiza cualquier dato antes de renderizar HTML.
 3. **Veracidad funcional:**
-   - Las 20 herramientas corren 100% en el navegador. No prometas IA real, sincronización en la nube, firma digital certificada ni pagos donde no existan (ver `tools/README.md`).
+   - Las 21 herramientas corren 100% en el navegador. No prometas IA real, sincronización en la nube, firma digital certificada ni pagos donde no existan (ver `tools/README.md`).
 4. **Rutas y redirecciones:**
    - No cambies URLs públicas sin dejar redirecciones permanentes (`301`/`permanent: true`) en `vercel.json` y actualizar `sitemap.xml`, `index.html`, `scripts/check-links.mjs` y `scripts/check-quality.mjs`.
 
@@ -46,7 +46,7 @@ Sitio web corporativo, catálogo de **20 herramientas web locales**, **demos por
 │   ├── js/                     # JS del sitio principal (main, form, account, complaints-book...)
 │   ├── images/                 # Imágenes optimizadas (.webp / .svg / .png)
 │   └── vendor/                 # Librerías locales (fontawesome, jszip, pdfjs, pdf-lib, supabase)
-├── tools/                      # 20 herramientas web locales
+├── tools/                      # 21 herramientas web locales
 │   ├── shared/                 # sbm-kit.{js,css}, sbm-apps.css, sbm-tool-logic.js, inline-actions.js
 │   └── <herramienta>/          # Cada una tiene index.html y app.js (+ *-core.js y *.test.js si aplica)
 ├── demos/                      # Demos visuales y catálogo comercial
