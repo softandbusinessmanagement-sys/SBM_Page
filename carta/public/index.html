@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SBM Carta · Carta digital con pedidos por mesa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="c-header">
+    <div class="c-wrap c-header-inner">
+      <a class="c-brand" href="index.html">
+        <span class="c-logo" aria-hidden="true">C</span>
+        <span><strong>SBM Carta</strong><small>Producto demo · restaurantes y cafés</small></span>
+      </a>
+      <nav class="c-nav" aria-label="Navegación">
+        <span class="c-badge" id="tableBadge">Mesa</span>
+        <a href="admin.html">Panel de cocina</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="c-wrap c-main">
+    <section class="c-hero">
+      <div>
+        <span class="c-badge">Carta digital · demo</span>
+        <h1 id="restName">Restaurante El Mantaro Demo</h1>
+        <p id="restMeta">Huancayo, Junín · Lunes a domingo · 11:00 a 22:00</p>
+      </div>
+      <p class="c-hint">Elige tus platos, arma tu pedido y envíalo a cocina. Demostración local: los pedidos son de prueba.</p>
+    </section>
+
+    <div class="c-layout">
+      <section aria-label="Menú">
+        <div class="c-cats" id="categories" role="tablist" aria-label="Categorías de la carta"></div>
+        <div class="c-menu" id="menuGrid"><p class="c-hint">Cargando carta…</p></div>
+      </section>
+
+      <aside class="c-cart" aria-labelledby="cartTitle">
+        <div id="cartView">
+          <h2 id="cartTitle">Tu pedido</h2>
+          <p class="c-hint" id="cartHint">Toca «Agregar» en los platos que quieras.</p>
+          <div class="c-cart-items" id="cartItems"></div>
+          <div class="c-total"><span>Total</span><span id="cartTotal">S/ 0.00</span></div>
+          <form class="c-form" id="orderForm">
+            <label class="c-field">Mesa<select id="tableSelect" required></select></label>
+            <label class="c-field">Tu nombre (opcional)<input id="customerName" maxlength="70" autocomplete="name" placeholder="Para llamarte cuando esté listo"></label>
+            <label class="c-field">Nota para cocina (opcional)<textarea id="orderNotes" maxlength="300" placeholder="Sin ají, sin cebolla, término medio…"></textarea></label>
+            <p class="c-alert" id="orderAlert" role="status" aria-live="polite"></p>
+            <button class="c-btn" type="submit" id="submitOrder" disabled>Enviar pedido a cocina</button>
+          </form>
+        </div>
+
+        <div id="confirmView" class="c-confirm c-hidden" aria-live="polite">
+          <h2>¡Pedido enviado!</h2>
+          <p class="c-hint">Guarda tu código. Cocina lo verá en el panel al instante.</p>
+          <p class="c-code" id="orderCode"></p>
+          <ul class="c-confirm-list" id="confirmList"></ul>
+          <p class="c-alert ok">Pedido de demostración registrado. No se realizó ningún cobro.</p>
+          <div class="c-actions">
+            <a class="c-btn c-wa" id="waOrder" href="https://wa.me/51973012326" target="_blank" rel="noopener noreferrer">Enviar también por WhatsApp</a>
+            <button class="c-btn ghost" type="button" id="newOrderBtn">Hacer otro pedido</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="c-footer">
+    <div class="c-wrap">SBM Carta · producto demo de <strong>SBM TECH E.I.R.L.</strong> · Huancayo, Perú · <a href="https://www.sbmtech.pe/servicios.html">Conocer SBM TECH</a></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

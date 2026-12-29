@@ -74,3 +74,8 @@ Videos SBM/
 reservas/data/
 reservas/config.local.json
 reservas/*.log
+
+# Producto SBM Carta: base local y configuración privada
+carta/data/
+carta/config.local.json
+carta/*.log

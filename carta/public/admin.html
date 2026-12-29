@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de cocina · SBM Carta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="c-header">
+    <div class="c-wrap c-header-inner">
+      <a class="c-brand" href="index.html">
+        <span class="c-logo" aria-hidden="true">C</span>
+        <span><strong>SBM Carta</strong><small>Panel de cocina y administración · demo</small></span>
+      </a>
+      <nav class="c-nav" aria-label="Navegación">
+        <a href="index.html">Ver carta</a>
+        <button class="c-btn sm ghost c-hidden" type="button" id="logoutBtn">Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="c-wrap c-main">
+    <section id="loginSection" class="c-panel c-login" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Acceso al panel</h2>
+      <p class="c-hint">Token de demostración: <strong>sbm-carta-2026</strong>. Cámbialo en <code>carta/config.local.json</code>.</p>
+      <form id="loginForm" class="c-form">
+        <label class="c-field">Token<input id="tokenInput" type="password" autocomplete="current-password" required></label>
+        <p class="c-alert" id="loginAlert" role="status" aria-live="polite"></p>
+        <button class="c-btn" type="submit">Entrar al panel</button>
+      </form>
+    </section>
+
+    <section id="adminSection" class="c-hidden" aria-label="Panel de cocina">
+      <div class="c-panel">
+        <h2 id="adminTitle">Pedidos de hoy</h2>
+        <p class="c-hint">Los pedidos nuevos aparecen aquí al instante. Actualiza el estado para que el cliente y cocina sepan cómo avanza.</p>
+        <div class="c-stats" id="statsGrid"></div>
+        <div class="c-table-wrap">
+          <table class="c-table">
+            <thead><tr><th>Código</th><th>Mesa</th><th>Pedido</th><th>Total</th><th>Hora</th><th>Estado</th></tr></thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+        <p class="c-empty" id="ordersEmpty" hidden>No hay pedidos todavía. Haz una prueba desde la carta.</p>
+      </div>
+
+      <div class="c-panel">
+        <h2>Carta y precios</h2>
+        <p class="c-hint">Marca «Disponible» para ocultar platos agotados, cambia precios y guarda. Los cambios se ven al instante en la carta pública.</p>
+        <div class="c-table-wrap">
+          <table class="c-table">
+            <thead><tr><th>Plato</th><th>Categoría</th><th>Precio (S/)</th><th>Disponible</th><th></th></tr></thead>
+            <tbody id="productsBody"></tbody>
+          </table>
+        </div>
+        <p class="c-alert" id="productsAlert" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="c-panel">
+        <h2>Agregar plato</h2>
+        <form id="addProductForm">
+          <div class="c-form-grid">
+            <label class="c-field">Nombre<input id="newName" required maxlength="90" placeholder="Ej. Ceviche mixto"></label>
+            <label class="c-field">Categoría<select id="newCategory" required></select></label>
+            <label class="c-field">Precio (S/)<input id="newPrice" type="number" required min="1" step="0.5" placeholder="25"></label>
+            <label class="c-field">Descripción<input id="newDesc" maxlength="180" placeholder="Ingredientes o acompañamientos"></label>
+          </div>
+          <p class="c-alert" id="addAlert" role="status" aria-live="polite"></p>
+          <div class="c-actions"><button class="c-btn" type="submit">Agregar a la carta</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="c-footer">
+    <div class="c-wrap">SBM Carta · producto demo de <strong>SBM TECH E.I.R.L.</strong> · <a href="https://www.sbmtech.pe/">sbmtech.pe</a></div>
+  </footer>
+  <script src="admin.js"></script>
+</body>
+</html>

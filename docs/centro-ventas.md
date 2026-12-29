@@ -47,3 +47,10 @@ Abre `http://localhost:8000/ventas/` en el navegador. Los datos quedan guardados
 - Se ejecuta con `npm run reservas` o `node reservas/server.js` → http://127.0.0.1:8787/
 - Token admin demo: `sbm-admin-2026` (cambiar en `reservas/config.local.json`).
 - Oferta sugerida a hoteles/lodges: implementación desde S/ 1,900 + mantenimiento desde S/ 150/mes.
+
+## Producto SBM Carta
+
+- Código: `carta/` (backend Node.js sin dependencias; ver `carta/README.md`).
+- Se ejecuta con `npm run carta` o `node carta/server.js` → http://127.0.0.1:8788/
+- Token admin demo: `sbm-carta-2026` (cambiar en `carta/config.local.json`).
+- Oferta sugerida a restaurantes/cafés: implementación desde S/ 1,200 + mantenimiento desde S/ 100/mes.

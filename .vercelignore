@@ -17,6 +17,7 @@ tests
 supabase
 ventas
 reservas
+carta
 *.md
 **/*.md
 **/*.test.js
