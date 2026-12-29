@@ -15,7 +15,7 @@ window.SBM_FOTOS = {
   'hotel': { file: 'hotel.webp', credit: "Foto: Sergiy Galyonkin · CC BY-SA 4.0 · Wikimedia Commons" },
   'inmobiliaria': { file: 'inmobiliaria.webp', credit: "Foto: Wiki.cullin · CC0 · Wikimedia Commons" },
   'joyeria': { file: 'joyeria.webp', credit: "Foto: Berthold Werner · CC BY-SA 4.0 · Wikimedia Commons" },
-  'local-eventos': { file: 'local-eventos.webp', credit: "Foto: Paradisus Bali · CC BY-SA 4.0 · Wikimedia Commons" },
+  'local-eventos': { file: 'local-eventos.webp', credit: "Foto: Royal Castle, Laeken · CC0 · Wikimedia Commons" },
   'muebleria': { file: 'muebleria.webp', credit: "Foto: Michael Garlick · CC BY-SA 2.0 · Wikimedia Commons" },
   'polleria': { file: 'polleria.webp', credit: "Foto: safaritravelplus · CC0 · Wikimedia Commons" },
   'restaurante': { file: 'restaurante.webp', credit: "Foto: Caoimheen3 · CC BY-SA 4.0 · Wikimedia Commons" },
