@@ -43,6 +43,7 @@ const publicSeoPages = [
   'demos/demo-experience.html',
   'demos/inmobiliario/index.html',
   'demos/inventario-cpp/index.html',
+  'demos/finca-madero/index.html',
   'demos/inmobiliario/plantillas/index.html',
   'demos/inmobiliario/plantillas/verde-corporativo.html',
   'demos/inmobiliario/plantillas/lotes-valle.html',

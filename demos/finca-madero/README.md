@@ -1,6 +1,6 @@
-# Finca Madero · muestra de diseño privada
+# Finca Madero · muestra de diseño
 
-Demo de una sola página (HTML + CSS + JS) para Finca Madero, creada por SBM TECH como **muestra de diseño**. No debe publicarse como web oficial ni usarse como trabajo realizado sin autorización de Finca Madero.
+Demo de una sola página (HTML + CSS + JS) para Finca Madero, creada por SBM TECH como **muestra de diseño** y publicada como demo en `https://www.sbmtech.pe/demos/finca-madero/`. No es la web oficial de Finca Madero.
 
 ## Ver en local
 
@@ -10,7 +10,7 @@ python3 -m http.server 8000
 
 Abrir: `http://localhost:8000/demos/finca-madero/`
 
-La carpeta está excluida de Vercel en `.vercelignore`, así que no se publica en `sbmtech.pe`. Para enviarla en privado: comprimir la carpeta `demos/finca-madero/` o subirla a un enlace privado con contraseña.
+La demo se publica en `https://www.sbmtech.pe/demos/finca-madero/` y está enlazada desde la portada de SBM TECH y el sitemap. Se mantiene la etiqueta «Muestra de diseño preparada por SBM TECH» y el aviso de que no es la página oficial.
 
 ## Contenido
 
@@ -36,4 +36,4 @@ La carpeta está excluida de Vercel en `.vercelignore`, así que no se publica e
 - [ ] Confirmar la calificación 4,7 y las 60 reseñas en Google antes de publicar.
 - [ ] Confirmar si desean mostrar precios (no se publicó «desde S/ 10 000»).
 - [ ] Reemplazar fotos de redes por fotos originales del catálogo y el logo PNG oficial.
-- [ ] Validar datos con el encargado y mantener el pie «Muestra de diseño preparada por SBM TECH» mientras sea una propuesta.
+- [ ] Validar datos con el encargado y mantener el pie «Muestra de diseño preparada por SBM TECH».
