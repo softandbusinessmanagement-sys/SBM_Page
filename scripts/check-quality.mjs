@@ -42,6 +42,7 @@ const publicSeoPages = [
   'libro-reclamaciones.html',
   'demos/demo-experience.html',
   'demos/inmobiliario/index.html',
+  'demos/inventario-cpp/index.html',
   'demos/inmobiliario/plantillas/index.html',
   'demos/inmobiliario/plantillas/verde-corporativo.html',
   'demos/inmobiliario/plantillas/lotes-valle.html',

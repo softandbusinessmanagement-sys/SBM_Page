@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Sistema de Inventario en C++ con listas enlazadas | SBM TECH</title>
+  <meta name="description" content="Demo interactiva de un sistema de inventario en C++ con listas enlazadas: agrega, busca, edita, elimina y ordena productos; haz clic en cada nodo para ver el código C++ y cómo se mueven los punteros.">
+  <link rel="canonical" href="https://www.sbmtech.pe/demos/inventario-cpp/index.html">
+  <meta property="og:title" content="Sistema de Inventario en C++ · Listas enlazadas | SBM TECH">
+  <meta property="og:description" content="Visualiza la lista enlazada de un inventario y aprende con el código C++ real: CRUD, búsqueda O(n) y ordenamiento merge sort O(n log n).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.sbmtech.pe/demos/inventario-cpp/index.html">
+  <meta property="og:image" content="https://www.sbmtech.pe/assets/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/images/logos/sbmtech-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="inventario.css?v=20261229a">
+</head>
+<body class="ic">
+  <a class="ic-skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="ic-header">
+    <div class="ic-wrap ic-header-inner">
+      <a class="ic-brand" href="../../index.html#demos" aria-label="SBM TECH, ir a demos">
+        <img src="../../assets/images/logos/sbmtech-logo.png" alt="" width="38" height="38">
+        <span><strong>SBM TECH</strong><small>Laboratorio de estructuras · C++</small></span>
+      </a>
+      <nav class="ic-nav" aria-label="Acciones">
+        <a class="ic-btn ghost sm" href="../../index.html#demos"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Demos</a>
+        <a class="ic-btn primary sm" href="inventario.cpp" download><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar inventario.cpp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="ic-hero ic-wrap">
+      <span class="ic-eyebrow">Estructuras de datos · Listas enlazadas</span>
+      <h1>Sistema de Inventario en <em>C++</em></h1>
+      <p class="ic-lead">Cada producto es un <strong>Nodo</strong> con datos y un puntero <code>sig</code> al siguiente. Agrega, busca, edita, elimina y ordena con <strong>merge sort</strong>; haz clic en cualquier casilla para ver su dirección de memoria, su enlace y el <strong>código C++</strong> que ejecuta la operación.</p>
+      <ul class="ic-chips">
+        <li><i class="fa-solid fa-plus" aria-hidden="true"></i> CRUD enlazado</li>
+        <li><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Búsqueda O(n)</li>
+        <li><i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i> Merge sort O(n log n)</li>
+        <li><i class="fa-solid fa-memory" aria-hidden="true"></i> Memoria dinámica</li>
+      </ul>
+    </section>
+
+    <div class="ic-wrap ic-layout">
+      <section class="ic-board" aria-labelledby="boardTitle">
+        <div class="ic-board-head">
+          <div>
+            <p class="ic-kicker">inventario.cpp · vista en memoria</p>
+            <h2 id="boardTitle">Lista enlazada</h2>
+          </div>
+          <div class="ic-stats">
+            <span><small>Nodos</small><strong id="statNodes">0</strong></span>
+            <span><small>Head</small><strong id="statHead">NULL</strong></span>
+            <span><small>Operación</small><strong id="statOp">listo</strong></span>
+          </div>
+        </div>
+
+        <div class="ic-toolbar">
+          <form class="ic-search" id="searchForm" role="search">
+            <label class="ic-sr" for="searchInput">Buscar producto por código</label>
+            <input id="searchInput" type="search" placeholder="Buscar por código: P-002…" autocomplete="off">
+            <button class="ic-btn" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Buscar</button>
+          </form>
+          <div class="ic-sort">
+            <label class="ic-sr" for="sortField">Ordenar por</label>
+            <select id="sortField">
+              <option value="1">Código</option>
+              <option value="2">Nombre</option>
+              <option value="3">Precio</option>
+              <option value="4">Stock</option>
+            </select>
+            <button class="ic-btn" type="button" id="btnSort"><i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i> Ordenar</button>
+          </div>
+          <button class="ic-btn" type="button" id="btnTraverse"><i class="fa-solid fa-route" aria-hidden="true"></i> Recorrer</button>
+          <button class="ic-btn ghost" type="button" id="btnReset"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reiniciar</button>
+        </div>
+
+        <div class="ic-chain-wrap">
+          <div class="ic-chain" id="chain" aria-label="Nodos de la lista enlazada"></div>
+        </div>
+
+        <div class="ic-board-actions">
+          <button class="ic-btn primary" type="button" id="btnAdd"><i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar producto</button>
+          <button class="ic-btn" type="button" id="btnEdit" disabled><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar seleccionado</button>
+          <button class="ic-btn danger" type="button" id="btnDelete" disabled><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Eliminar seleccionado</button>
+          <span class="ic-hint"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Haz clic en una casilla para ver su código C++</span>
+        </div>
+
+        <div class="ic-console" aria-live="polite">
+          <span class="ic-console-dot" aria-hidden="true"></span>
+          <p id="logOutput">Listo. Lista enlazada cargada con 5 nodos de ejemplo.</p>
+        </div>
+      </section>
+
+      <aside class="ic-side" aria-labelledby="panelTitle">
+        <div class="ic-tabs" role="tablist" aria-label="Panel de código">
+          <button class="ic-tab is-active" type="button" role="tab" aria-selected="true" data-tab="op">Operación</button>
+          <button class="ic-tab" type="button" role="tab" aria-selected="false" data-tab="node">Nodo</button>
+          <button class="ic-tab" type="button" role="tab" aria-selected="false" data-tab="full">Código completo</button>
+        </div>
+        <div class="ic-code-head">
+          <div>
+            <p class="ic-kicker" id="panelKicker">Código C++</p>
+            <h2 id="panelTitle">Explicación y comandos</h2>
+          </div>
+          <button class="ic-copy" type="button" id="btnCopyCode" aria-label="Copiar código visible"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copiar</button>
+        </div>
+        <div class="ic-panel-body" id="panelBody" role="tabpanel"></div>
+      </aside>
+    </div>
+
+    <section class="ic-wrap ic-learn" aria-labelledby="learnTitle">
+      <h2 id="learnTitle">¿Cómo funciona la lista enlazada?</h2>
+      <div class="ic-learn-grid">
+        <article><span>1</span><h3>Nodo</h3><p>Cada casilla guarda un <code>Producto</code> y un puntero <code>Nodo* sig</code> que apunta al siguiente nodo o a <code>nullptr</code>.</p></article>
+        <article><span>2</span><h3>Inicio (head)</h3><p>Es la única entrada a la lista. Si <code>inicio</code> es <code>nullptr</code>, el inventario está vacío.</p></article>
+        <article><span>3</span><h3>Recorrido</h3><p>Para buscar, listar o llegar al final se sigue <code>aux = aux-&gt;sig</code>. Cada operación recorre como máximo n nodos: O(n).</p></article>
+        <article><span>4</span><h3>Eliminar y ordenar</h3><p>Eliminar reconecta <code>anterior-&gt;sig = actual-&gt;sig</code>. Ordenar usa merge sort moviendo solo punteros: O(n log n).</p></article>
+      </div>
+      <p class="ic-compile"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Compila el programa real: <code>g++ -std=c++17 -O2 inventario.cpp -o inventario &amp;&amp; ./inventario</code></p>
+    </section>
+  </main>
+
+  <dialog class="ic-dialog" id="productDialog" aria-labelledby="dialogTitle">
+    <form id="productForm" method="dialog">
+      <div class="ic-dialog-head">
+        <div><p class="ic-kicker" id="dialogKicker">Nuevo nodo</p><h2 id="dialogTitle">Agregar producto</h2></div>
+        <button class="ic-icon-btn" type="button" id="dialogClose" aria-label="Cerrar ventana"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="ic-form-grid">
+        <label>Código<input id="fCode" required maxlength="12" pattern="[A-Za-z0-9-]+" placeholder="P-006"></label>
+        <label>Nombre<input id="fName" required maxlength="70" placeholder="Producto y presentación"></label>
+        <label>Stock<input id="fStock" required type="number" min="0" max="99999" step="1" value="1"></label>
+        <label>Precio (S/)<input id="fPrice" required type="number" min="0" max="99999" step="0.10" value="1.00"></label>
+      </div>
+      <p class="ic-form-error" id="formError" role="alert"></p>
+      <div class="ic-dialog-actions">
+        <button class="ic-btn ghost" type="button" id="dialogCancel">Cancelar</button>
+        <button class="ic-btn primary" type="submit" id="dialogSave">Guardar nodo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="ic-footer">
+    <div class="ic-wrap ic-footer-inner">
+      <span>© 2026 SBM TECH E.I.R.L. · Demo educativa de listas enlazadas en C++</span>
+      <span><a href="inventario.cpp" download>inventario.cpp</a> · <a href="../../servicios.html">Servicios</a> · <a href="../../privacidad.html">Privacidad</a></span>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261229a"></script>
+</body>
+</html>
