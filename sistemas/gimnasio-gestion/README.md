@@ -11,11 +11,20 @@ disponible fuera del modo local.
 Abre `dma-demos/index.html` para elegir entre cuatro conceptos de landing page:
 **Movimiento** (comunidad y bienestar), **Propuesta web**, **Legado** (negro y
 dorado) y **Potencia** (rojo y negro), cada uno en su propio archivo HTML.
-Comparten la misma propuesta funcional y abren el mismo panel en modo local con
-datos de ejemplo. Las imágenes entregadas para el diseño están en
-`dma-demos/assets/`.
-En `propuesta-web.html`, la vista móvil incluye navegación por secciones y
-accesos persistentes al Free Pass y a consultas por WhatsApp.
+Las cuatro landings fueron rediseñadas con información pública real de DMA GYM
+(dirección, teléfonos, horarios, disciplinas y promociones publicadas en sus
+redes) y fotos/afiches de su Instagram oficial. La estructura sigue buenas
+prácticas de webs de gimnasios: hero con llamada a la acción, beneficios,
+disciplinas, planes, horarios, comunidad, ubicación, preguntas frecuentes y
+contacto por WhatsApp. En móvil incluyen navegación por secciones y accesos
+persistentes a planes y WhatsApp. Las fotos procesadas están en
+`dma-demos/assets/fotos/`, el logo en `dma-demos/assets/logo-dma.png` y los
+estilos nuevos en `dma-demos/dma-landing.css`; fuentes y créditos en
+`docs/creditos-fotos-dma-gym.md`.
+
+Las tarifas y horarios mostrados son referencias de publicaciones oficiales y
+deben confirmarse con el gimnasio antes de publicar la web final. El formulario
+solo prepara un mensaje de WhatsApp: no guarda datos ni envía correos.
 La propuesta complementaria `dma-demos/app-socios.html` contiene un prototipo
 navegable para consultar rutinas, seguir una sesión y revisar avances. Usa
 datos ficticios en memoria: no crea cuentas, valida membresías ni guarda
