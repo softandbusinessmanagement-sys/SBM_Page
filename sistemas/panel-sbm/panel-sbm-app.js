@@ -92,7 +92,7 @@ const NUM = 'inputmode="decimal" step="any" min="0"', COMP = [['NINGUNO', 'Todav
 const MENU = [['inicio', 'Inicio', 'DC'], ['vender', 'Vender', 'DC'], ['agenda', 'Agenda', 'DCT', 'agenda'], ['ventas', 'Ventas', 'DC'], ['caja', 'Caja', 'DC'], ['productos', 'Productos', 'DC'], ['clientes', 'Clientes', 'DCT'], ['gastos', 'Compras y gastos', 'DC'], ['reportes', 'Reportes', 'D'], ['contador', 'Para el contador', 'D'], ['ajustes', 'Ajustes', 'D']];
 const menu = () => MENU.filter(m => m[2].includes(LETRA[S.d.yo.rol]) && (!m[3] || mod(m[3])));
 function pintar(arriba) {
-  if (!S.d) return; const M = menu(); if (!M.some(m => m[0] === S.vista)) S.vista = M[0][0]; const c = S.d.config; color(c.color); document.title = c.negocio + ' · Panel SBM | SBM TECH';
+  if (!S.d) return; const M = menu(); if (!S.__moduloListo) { S.__moduloListo = true; const qm = new URLSearchParams(location.search).get('modulo'); if (qm && M.some(m => m[0] === qm)) S.vista = qm; } if (!M.some(m => m[0] === S.vista)) S.vista = M[0][0]; const c = S.d.config; color(c.color); document.title = c.negocio + ' · Panel SBM | SBM TECH';
   const y = scrollY, foco = document.activeElement?.id, sel = document.activeElement?.selectionStart, princ = M.slice(0, 4);
   app.innerHTML = pon(h`<div class="app"><nav class="rail" aria-label="Módulos"><b>${c.negocio}</b>${M.map(m => h`<button data-a="ir" data-x="${m[0]}" ${new Html(m[0] === S.vista ? 'aria-current="page"' : '')}>${ico(m[0])}${m[1]}</button>`)}<p class="pie">${S.d.yo.nombre}${S.ini.pin && h` · <button class="lnk" style="color:#fff;display:inline;width:auto;padding:0;min-height:0" data-a="salir">Salir</button>`}<br><a href="../../index.html">Panel SBM · SBM TECH</a></p></nav>
   <div>${barraEjemplo()}<main>${V[S.vista]()}</main></div>

@@ -1,5 +1,8 @@
 # Panel SBM · demo pública por rubro
 
+- Catálogo público de demos y paneles: `/demos/panel-sbm/index.html`.
+- Demo interactiva: `/sistemas/panel-sbm/index.html` (acepta `?rubro=` y `?modulo=`).
+
 Demo interactiva del sistema **Panel SBM** (SBM TECH) para negocios pequeños del Perú: ventas (POS), caja, stock, clientes, agenda, compras y gastos, reportes, libro para el contador y ajustes.
 
 ## Qué muestra la demo
