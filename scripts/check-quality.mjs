@@ -40,6 +40,11 @@ const publicSeoPages = [
   'cookies.html',
   'reembolsos.html',
   'libro-reclamaciones.html',
+  'panel-sbm.html',
+  'recursos/index.html',
+  'recursos/precio-pagina-web-huancayo.html',
+  'recursos/sistema-de-ventas-e-inventario.html',
+  'recursos/cierre-de-caja-diario.html',
   'demos/panel-sbm/index.html',
   'sistemas/panel-sbm/index.html',
   ...readdirSync(join(root, 'tools'))

@@ -1,15 +1,45 @@
 /* SBM TECH · medidor de clics de WhatsApp (sin cookies ni datos personales)
-   Envía un evento a /api/track cuando el visitante abre WhatsApp desde un enlace o ventana. */
+   Envía un evento a /api/track cuando el visitante abre WhatsApp desde un enlace o ventana.
+   Si la URL trae utm_source / utm_campaign (por ejemplo ?utm_source=tiktok), los agrega al origen
+   para saber qué red trajo el clic. Solo se envía si el visitante aceptó la medición. */
 (function () {
   'use strict';
+
+  var utmCache;
+  function readUtm() {
+    if (utmCache !== undefined) return utmCache;
+    utmCache = null;
+    try {
+      var params = new URLSearchParams(location.search);
+      function clean(value) {
+        return String(value || '').toLowerCase().trim()
+          .replace(/[^a-z0-9-]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 24);
+      }
+      var source = clean(params.get('utm_source'));
+      var campaign = clean(params.get('utm_campaign'));
+      if (source) utmCache = { source: source, campaign: campaign };
+    } catch (err) { utmCache = null; }
+    return utmCache;
+  }
 
   function getSource() {
     var explicit = document.documentElement.getAttribute('data-medidor')
       || (document.body && document.body.getAttribute('data-medidor'));
-    if (explicit) return explicit.slice(0, 40);
-    var path = String(location.pathname || '/').replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
-    if (path === '/' || path === '') return 'inicio';
-    return path.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9-]+/g, '-').slice(0, 40).toLowerCase() || 'inicio';
+    var base;
+    if (explicit) {
+      base = explicit.slice(0, 40);
+    } else {
+      var path = String(location.pathname || '/').replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
+      base = (path === '/' || path === '')
+        ? 'inicio'
+        : path.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9-]+/g, '-').slice(0, 40).toLowerCase() || 'inicio';
+    }
+    var utm = readUtm();
+    if (!utm) return base;
+    var suffix = '-' + utm.source + (utm.campaign ? '-' + utm.campaign : '');
+    return (base + suffix).slice(0, 40);
   }
 
   var lastSent = {};
