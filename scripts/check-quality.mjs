@@ -62,6 +62,7 @@ const publicSeoPages = [
   'sistemas/veterinaria-inventario/index.html',
   'sistemas/ontable/index.html',
   'sistemas/inventario-main/index.html',
+  'sistemas/panel-sbm/index.html',
 ];
 
 function stripCode(html) {
